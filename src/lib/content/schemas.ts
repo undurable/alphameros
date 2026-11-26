@@ -89,8 +89,10 @@ export const Exercise = z.discriminatedUnion('type', [
   z.object({
     ...exerciseBase,
     type: z.literal('match'),
-    /** Each item is shown in Greek and matched to its name/translit/gloss. */
+    /** Each item is shown in Greek and matched to its translit, name or gloss. */
     pairs: z.array(ItemRef).min(2),
+    /** What the right-hand column shows. Default: translit for letters, gloss for lemmas. */
+    show: z.enum(['translit', 'name', 'gloss']).optional(),
   }),
   z.object({
     ...exerciseBase,

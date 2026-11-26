@@ -1,0 +1,80 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: saying-and-seeing
+order: 4
+title: Saying and seeing
+objectives:
+  - Learn ten verbs in the dictionary form (I …)
+  - Read short sentences with he/she/it (-ει, -ei)
+lemmaIds: [eimi, lego, grapho, echo, blepo, akouo, gignosko, phileo, manthano, ou]
+exercises:
+  - id: saying-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: blepo }
+  - id: saying-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: lemma, itemId: phileo }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: lemma, itemId: ou }
+  - id: saying-read-gignosko
+    type: read-greek
+    prompt: How do you read this word?
+    greek: γιγνώσκω
+    answers: [gignōskō]
+    distractors: [ginōskō, gingōskō, gignoskō]
+    itemRefs: [{ itemType: lemma, itemId: gignosko }]
+  - id: saying-sentence-1
+    type: read-greek
+    prompt: "-ει (-ei) means he, she or it does something. What does this mean?"
+    greek: ὁ ἄνθρωπος γράφει.
+    answers: [The person writes.]
+    distractors: [The person speaks., The god writes., I write.]
+    itemRefs:
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: grapho }
+  - id: saying-sentence-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ φίλος λέγει.
+    answers: [The friend speaks.]
+    distractors: [The friend hears., The horse speaks., I speak.]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: lego }
+  - id: saying-sentence-3
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ ἄνθρωπος βλέπει τὸν ἥλιον.
+    answers: [The person sees the sun.]
+    distractors: [The person sees the sea., The sun sees the person., The god hears the sun.]
+    itemRefs:
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: helios }
+  - id: saying-sentence-4
+    type: read-greek
+    prompt: What does this mean?
+    greek: οὐ γράφω.
+    answers: [I do not write.]
+    distractors: [I write., He does not write., I do not hear.]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: grapho }
+  - id: saying-sentence-5
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ θεὸς ἀκούει.
+    answers: [The god hears.]
+    distractors: [The god sees., The friend hears., I hear.]
+    itemRefs:
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: akouo }

@@ -1,0 +1,77 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: mneme
+    greek: μνήμη
+    translit: mnēmē
+    gloss: memory
+    pos: noun
+    tags:
+      - lesson-6
+  - id: lethe
+    greek: λήθη
+    translit: lēthē
+    gloss: forgetting, oblivion
+    pos: noun
+    tags:
+      - lesson-6
+  - id: glossa
+    greek: γλῶσσα
+    translit: glōssa
+    gloss: tongue, language
+    pos: noun
+    forms:
+      - greek: γλῶσσαν
+        translit: glōssan
+        parse: acc. sg.
+    tags:
+      - lesson-6
+  - id: gramma
+    greek: γράμμα
+    translit: gramma
+    gloss: letter (of the alphabet), writing
+    pos: noun
+    tags:
+      - lesson-6
+  - id: biblion
+    greek: βιβλίον
+    translit: biblion
+    gloss: book
+    pos: noun
+    tags:
+      - lesson-6
+  - id: chronos
+    greek: χρόνος
+    translit: chronos
+    gloss: time
+    pos: noun
+    tags:
+      - lesson-6
+  - id: aei
+    greek: ἀεί
+    translit: aei
+    gloss: always
+    pos: adv
+    tags:
+      - lesson-6
+  - id: nyn
+    greek: νῦν
+    translit: nyn
+    gloss: now
+    pos: adv
+    tags:
+      - lesson-6
+  - id: en
+    greek: ἐν
+    translit: en
+    gloss: in (+ dative)
+    pos: prep
+    tags:
+      - lesson-6
+  - id: de
+    greek: δέ
+    translit: de
+    gloss: and, but
+    pos: particle
+    tags:
+      - lesson-6

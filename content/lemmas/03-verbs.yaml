@@ -1,0 +1,107 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: eimi
+    greek: εἰμί
+    translit: eimi
+    gloss: I am
+    pos: verb
+    forms:
+      - greek: ἐστί
+        translit: esti
+        parse: pres. ind. 3sg.
+      - greek: ἐστίν
+        translit: estin
+        parse: pres. ind. 3sg. (before a vowel or at the end)
+    tags:
+      - lesson-4
+  - id: lego
+    greek: λέγω
+    translit: legō
+    gloss: I say, I speak
+    pos: verb
+    forms:
+      - greek: λέγει
+        translit: legei
+        parse: pres. ind. 3sg.
+    tags:
+      - lesson-4
+  - id: grapho
+    greek: γράφω
+    translit: graphō
+    gloss: I write
+    pos: verb
+    forms:
+      - greek: γράφει
+        translit: graphei
+        parse: pres. ind. 3sg.
+    tags:
+      - lesson-4
+  - id: echo
+    greek: ἔχω
+    translit: echō
+    gloss: I have, I hold
+    pos: verb
+    forms:
+      - greek: ἔχει
+        translit: echei
+        parse: pres. ind. 3sg.
+    tags:
+      - lesson-4
+  - id: blepo
+    greek: βλέπω
+    translit: blepō
+    gloss: I see, I look
+    pos: verb
+    forms:
+      - greek: βλέπει
+        translit: blepei
+        parse: pres. ind. 3sg.
+    tags:
+      - lesson-4
+  - id: akouo
+    greek: ἀκούω
+    translit: akouō
+    gloss: I hear
+    pos: verb
+    forms:
+      - greek: ἀκούει
+        translit: akouei
+        parse: pres. ind. 3sg.
+    tags:
+      - lesson-4
+  - id: gignosko
+    greek: γιγνώσκω
+    translit: gignōskō
+    gloss: I know, I recognize
+    pos: verb
+    tags:
+      - lesson-4
+  - id: phileo
+    greek: φιλέω
+    translit: phileō
+    gloss: I love, I like
+    pos: verb
+    tags:
+      - lesson-4
+  - id: manthano
+    greek: μανθάνω
+    translit: manthanō
+    gloss: I learn
+    pos: verb
+    tags:
+      - lesson-4
+  - id: ou
+    greek: οὐ
+    translit: ou
+    gloss: not
+    pos: adv
+    forms:
+      - greek: οὐκ
+        translit: ouk
+        parse: before a smooth breathing
+      - greek: οὐχ
+        translit: ouch
+        parse: before a rough breathing
+    tags:
+      - lesson-4

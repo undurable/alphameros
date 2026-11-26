@@ -1,0 +1,149 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: alphabet
+order: 1
+title: The alphabet
+objectives:
+  - Recognize the 24 letters, small and capital
+  - Read each letter with its Latin transliteration
+  - Read your first words, with breathings
+letterIds: [alpha, beta, gamma, delta, epsilon, zeta, eta, theta, iota, kappa, lambda, mu, nu, xi, omicron, pi, rho, sigma, tau, upsilon, phi, chi, psi, omega]
+exercises:
+  - id: alphabet-match-1
+    type: match
+    prompt: Match each letter to its sound
+    pairs:
+      - { itemType: letter, itemId: alpha }
+      - { itemType: letter, itemId: beta }
+      - { itemType: letter, itemId: gamma }
+      - { itemType: letter, itemId: delta }
+      - { itemType: letter, itemId: epsilon }
+      - { itemType: letter, itemId: zeta }
+  - id: alphabet-match-2
+    type: match
+    prompt: Match each letter to its sound
+    pairs:
+      - { itemType: letter, itemId: eta }
+      - { itemType: letter, itemId: theta }
+      - { itemType: letter, itemId: iota }
+      - { itemType: letter, itemId: kappa }
+      - { itemType: letter, itemId: lambda }
+      - { itemType: letter, itemId: mu }
+  - id: alphabet-match-3
+    type: match
+    prompt: Match each letter to its sound
+    pairs:
+      - { itemType: letter, itemId: nu }
+      - { itemType: letter, itemId: xi }
+      - { itemType: letter, itemId: omicron }
+      - { itemType: letter, itemId: pi }
+      - { itemType: letter, itemId: rho }
+      - { itemType: letter, itemId: sigma }
+  - id: alphabet-match-4
+    type: match
+    prompt: Match each letter to its sound
+    pairs:
+      - { itemType: letter, itemId: tau }
+      - { itemType: letter, itemId: upsilon }
+      - { itemType: letter, itemId: phi }
+      - { itemType: letter, itemId: chi }
+      - { itemType: letter, itemId: psi }
+      - { itemType: letter, itemId: omega }
+  - id: alphabet-read-eta
+    type: read-greek
+    prompt: Which sound is this letter?
+    greek: η
+    answers: [ē]
+    distractors: [e, i, ō]
+    itemRefs: [{ itemType: letter, itemId: eta }]
+  - id: alphabet-read-rho
+    type: read-greek
+    prompt: Which sound is this letter?
+    greek: ρ
+    answers: [r]
+    distractors: [p, b, ph]
+    itemRefs: [{ itemType: letter, itemId: rho }]
+  - id: alphabet-read-upsilon
+    type: read-greek
+    prompt: Which sound is this letter?
+    greek: υ
+    answers: [y]
+    distractors: [u, n, i]
+    itemRefs: [{ itemType: letter, itemId: upsilon }]
+  - id: alphabet-read-xi
+    type: read-greek
+    prompt: Which sound is this letter?
+    greek: ξ
+    answers: [x]
+    distractors: [z, ch, ps]
+    itemRefs: [{ itemType: letter, itemId: xi }]
+  - id: alphabet-read-omega
+    type: read-greek
+    prompt: Which sound is this letter?
+    greek: ω
+    answers: [ō]
+    distractors: [o, ē, w]
+    itemRefs: [{ itemType: letter, itemId: omega }]
+  - id: alphabet-match-names
+    type: match
+    prompt: Match each letter to its name
+    show: name
+    pairs:
+      - { itemType: letter, itemId: theta }
+      - { itemType: letter, itemId: phi }
+      - { itemType: letter, itemId: chi }
+      - { itemType: letter, itemId: psi }
+  - id: alphabet-read-theos
+    type: read-greek
+    prompt: How do you read this word?
+    greek: θεός
+    answers: [theos]
+    distractors: [teos, pheos, thios]
+    itemRefs:
+      - { itemType: letter, itemId: theta }
+      - { itemType: letter, itemId: epsilon }
+      - { itemType: letter, itemId: omicron }
+      - { itemType: letter, itemId: sigma }
+  - id: alphabet-read-psyche
+    type: read-greek
+    prompt: How do you read this word?
+    greek: ψυχή
+    answers: [psychē]
+    distractors: [phychē, psykē, psyche]
+    itemRefs:
+      - { itemType: letter, itemId: psi }
+      - { itemType: letter, itemId: upsilon }
+      - { itemType: letter, itemId: chi }
+      - { itemType: letter, itemId: eta }
+  - id: alphabet-read-homeros
+    type: read-greek
+    prompt: "The mark ῾ over the first vowel is a rough breathing: say h. How do you read this name?"
+    greek: Ὅμηρος
+    answers: [Homēros]
+    distractors: [Omēros, Homeros, Hōmēros]
+    itemRefs:
+      - { itemType: letter, itemId: omicron }
+      - { itemType: letter, itemId: mu }
+      - { itemType: letter, itemId: eta }
+      - { itemType: letter, itemId: rho }
+  - id: alphabet-read-athenai
+    type: read-greek
+    prompt: "The mark ᾿ is a smooth breathing: it is silent. How do you read this name?"
+    greek: Ἀθῆναι
+    answers: [Athēnai]
+    distractors: [Hathēnai, Atēnai, Athenai]
+    itemRefs:
+      - { itemType: letter, itemId: alpha }
+      - { itemType: letter, itemId: theta }
+      - { itemType: letter, itemId: eta }
+      - { itemType: letter, itemId: nu }
+      - { itemType: letter, itemId: iota }
+  - id: alphabet-read-angelos
+    type: read-greek
+    prompt: "γ (g) before γ, κ, ξ, χ (g, k, x, ch) sounds like n. How do you read this word?"
+    greek: ἄγγελος
+    answers: [angelos]
+    distractors: [aggelos, agelos, angēlos]
+    itemRefs:
+      - { itemType: letter, itemId: gamma }
+      - { itemType: letter, itemId: epsilon }
+      - { itemType: letter, itemId: lambda }

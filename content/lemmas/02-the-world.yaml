@@ -1,0 +1,77 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: psyche
+    greek: ψυχή
+    translit: psychē
+    gloss: soul, life, breath
+    pos: noun
+    tags:
+      - lesson-3
+  - id: ge
+    greek: γῆ
+    translit: gē
+    gloss: earth, land
+    pos: noun
+    tags:
+      - lesson-3
+  - id: thalassa
+    greek: θάλασσα
+    translit: thalassa
+    gloss: sea
+    pos: noun
+    tags:
+      - lesson-3
+  - id: hemera
+    greek: ἡμέρα
+    translit: hēmera
+    gloss: day
+    pos: noun
+    tags:
+      - lesson-3
+  - id: nyx
+    greek: νύξ
+    translit: nyx
+    gloss: night
+    pos: noun
+    tags:
+      - lesson-3
+  - id: helios
+    greek: ἥλιος
+    translit: hēlios
+    gloss: sun
+    pos: noun
+    forms:
+      - greek: ἥλιον
+        translit: hēlion
+        parse: acc. sg.
+    tags:
+      - lesson-3
+  - id: hydor
+    greek: ὕδωρ
+    translit: hydōr
+    gloss: water
+    pos: noun
+    tags:
+      - lesson-3
+  - id: dendron
+    greek: δένδρον
+    translit: dendron
+    gloss: tree
+    pos: noun
+    tags:
+      - lesson-3
+  - id: bios
+    greek: βίος
+    translit: bios
+    gloss: life, way of life
+    pos: noun
+    tags:
+      - lesson-3
+  - id: phos
+    greek: φῶς
+    translit: phōs
+    gloss: light
+    pos: noun
+    tags:
+      - lesson-3

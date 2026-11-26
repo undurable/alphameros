@@ -1,0 +1,88 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: ho
+    greek: ὁ
+    translit: ho
+    gloss: the (masculine)
+    pos: article
+    forms:
+      - greek: τόν
+        translit: ton
+        parse: acc. sg. masc.
+      - greek: τῷ
+        translit: tōi
+        parse: dat. sg. masc.
+    tags:
+      - lesson-2
+  - id: he
+    greek: ἡ
+    translit: hē
+    gloss: the (feminine)
+    pos: article
+    forms:
+      - greek: τήν
+        translit: tēn
+        parse: acc. sg. fem.
+    tags:
+      - lesson-2
+  - id: to
+    greek: τό
+    translit: to
+    gloss: the (neuter)
+    pos: article
+    tags:
+      - lesson-2
+  - id: kai
+    greek: καί
+    translit: kai
+    gloss: and; also
+    pos: conj
+    tags:
+      - lesson-2
+  - id: logos
+    greek: λόγος
+    translit: logos
+    gloss: word, speech, reason
+    pos: noun
+    tags:
+      - lesson-2
+  - id: anthropos
+    greek: ἄνθρωπος
+    translit: anthrōpos
+    gloss: human being, person
+    pos: noun
+    tags:
+      - lesson-2
+  - id: theos
+    greek: θεός
+    translit: theos
+    gloss: god
+    pos: noun
+    tags:
+      - lesson-2
+  - id: hippos
+    greek: ἵππος
+    translit: hippos
+    gloss: horse
+    pos: noun
+    tags:
+      - lesson-2
+  - id: oikos
+    greek: οἶκος
+    translit: oikos
+    gloss: house, household
+    pos: noun
+    forms:
+      - greek: οἴκῳ
+        translit: oikōi
+        parse: dat. sg.
+    tags:
+      - lesson-2
+  - id: philos
+    greek: φίλος
+    translit: philos
+    gloss: friend; dear
+    pos: noun
+    tags:
+      - lesson-2

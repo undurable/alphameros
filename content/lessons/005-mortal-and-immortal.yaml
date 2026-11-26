@@ -1,0 +1,84 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: mortal-and-immortal
+order: 5
+title: Mortal and immortal
+objectives:
+  - Learn eleven adjectives
+  - "Say what something is with ἐστί(ν) (esti(n): is)"
+lemmaIds: [agathos, kalos, kakos, megas, mikros, sophos, neos, palaios, thnetos, athanatos, ephemeros]
+exercises:
+  - id: mortal-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: agathos }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: kakos }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: sophos }
+  - id: mortal-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: neos }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: thnetos }
+      - { itemType: lemma, itemId: athanatos }
+      - { itemType: lemma, itemId: ephemeros }
+  - id: mortal-mean-ephemeros
+    type: read-greek
+    prompt: "ἐπί (epi, on) + ἡμέρα (hēmera, day). What does this word mean?"
+    greek: ἐφήμερος
+    answers: [lasting a day, short-lived]
+    distractors: [immortal, ancient, every day]
+    itemRefs: [{ itemType: lemma, itemId: ephemeros }]
+  - id: mortal-sentence-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ ἄνθρωπος θνητός ἐστιν.
+    answers: [The human being is mortal.]
+    distractors: [The human being is immortal., The god is mortal., The horse is mortal.]
+    itemRefs:
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: thnetos }
+      - { itemType: lemma, itemId: eimi }
+  - id: mortal-sentence-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ θεὸς ἀθάνατός ἐστιν.
+    answers: [The god is immortal.]
+    distractors: [The god is mortal., The god is wise., The soul is immortal.]
+    itemRefs:
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: athanatos }
+      - { itemType: lemma, itemId: eimi }
+  - id: mortal-sentence-3
+    type: read-greek
+    prompt: "Greek can leave out is. What does this mean?"
+    greek: ἡ ψυχὴ ἀθάνατος.
+    answers: [The soul is immortal.]
+    distractors: [The soul is mortal., The sea is immortal., The life is short.]
+    itemRefs:
+      - { itemType: lemma, itemId: psyche }
+      - { itemType: lemma, itemId: athanatos }
+  - id: mortal-sentence-4
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ ἵππος μέγας ἐστίν.
+    answers: [The horse is big.]
+    distractors: [The horse is small., The house is big., The horse is beautiful.]
+    itemRefs:
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: eimi }
+  - id: mortal-sentence-5
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ φίλος σοφός ἐστιν.
+    answers: [The friend is wise.]
+    distractors: [The friend is good., The god is wise., The friend is young.]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: eimi }

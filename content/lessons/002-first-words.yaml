@@ -1,0 +1,70 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: first-words
+order: 2
+title: First words
+objectives:
+  - Learn ten common words
+  - "Meet the article ὁ, ἡ, τό (ho, hē, to: the)"
+lemmaIds: [ho, he, to, kai, logos, anthropos, theos, hippos, oikos, philos]
+exercises:
+  - id: first-words-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: lemma, itemId: oikos }
+  - id: first-words-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: ho }
+      - { itemType: lemma, itemId: he }
+      - { itemType: lemma, itemId: to }
+  - id: first-words-read-anthropos
+    type: read-greek
+    prompt: How do you read this word?
+    greek: ἄνθρωπος
+    answers: [anthrōpos]
+    distractors: [anthropos, antrōpos, anthrōpus]
+    itemRefs: [{ itemType: lemma, itemId: anthropos }]
+  - id: first-words-mean-hippos
+    type: read-greek
+    prompt: What does this word mean?
+    greek: ἵππος
+    answers: [horse]
+    distractors: [house, friend, god]
+    itemRefs: [{ itemType: lemma, itemId: hippos }]
+  - id: first-words-mean-oikos
+    type: read-greek
+    prompt: What does this word mean?
+    greek: οἶκος
+    answers: [house]
+    distractors: [word, horse, person]
+    itemRefs: [{ itemType: lemma, itemId: oikos }]
+  - id: first-words-sentence-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ ἄνθρωπος καὶ ὁ ἵππος
+    answers: [the person and the horse]
+    distractors: [the god and the house, the friend and the horse, the person and the word]
+    itemRefs:
+      - { itemType: lemma, itemId: ho }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: hippos }
+  - id: first-words-sentence-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ θεὸς καὶ ὁ λόγος
+    answers: [the god and the word]
+    distractors: [the god and the horse, the friend and the word, the house and the god]
+    itemRefs:
+      - { itemType: lemma, itemId: ho }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: logos }

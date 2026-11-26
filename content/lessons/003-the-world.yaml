@@ -1,0 +1,74 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: the-world
+order: 3
+title: The world
+objectives:
+  - Name the earth, the sea, the sun and the light
+  - Read phrases with the article
+lemmaIds: [psyche, ge, thalassa, hemera, nyx, helios, hydor, dendron, bios, phos]
+exercises:
+  - id: the-world-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: ge }
+      - { itemType: lemma, itemId: thalassa }
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: nyx }
+      - { itemType: lemma, itemId: helios }
+  - id: the-world-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: hydor }
+      - { itemType: lemma, itemId: dendron }
+      - { itemType: lemma, itemId: bios }
+      - { itemType: lemma, itemId: phos }
+      - { itemType: lemma, itemId: psyche }
+  - id: the-world-read-thalassa
+    type: read-greek
+    prompt: How do you read this word?
+    greek: θάλασσα
+    answers: [thalassa]
+    distractors: [talassa, thalasa, phalassa]
+    itemRefs: [{ itemType: lemma, itemId: thalassa }]
+  - id: the-world-mean-phos
+    type: read-greek
+    prompt: What does this word mean?
+    greek: φῶς
+    answers: [light]
+    distractors: [sun, water, life]
+    itemRefs: [{ itemType: lemma, itemId: phos }]
+  - id: the-world-sentence-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἡ ἡμέρα καὶ ἡ νύξ
+    answers: [the day and the night]
+    distractors: [the sun and the night, the day and the sea, the earth and the night]
+    itemRefs:
+      - { itemType: lemma, itemId: he }
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: nyx }
+  - id: the-world-sentence-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἡ γῆ καὶ ἡ θάλασσα
+    answers: [the earth and the sea]
+    distractors: [the earth and the water, the soul and the sea, the day and the sea]
+    itemRefs:
+      - { itemType: lemma, itemId: he }
+      - { itemType: lemma, itemId: ge }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: thalassa }
+  - id: the-world-sentence-3
+    type: read-greek
+    prompt: What does this mean?
+    greek: τὸ φῶς καὶ τὸ ὕδωρ
+    answers: [the light and the water]
+    distractors: [the light and the tree, the sun and the water, the life and the light]
+    itemRefs:
+      - { itemType: lemma, itemId: to }
+      - { itemType: lemma, itemId: phos }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: hydor }

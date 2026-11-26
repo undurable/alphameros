@@ -1,0 +1,84 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: agathos
+    greek: ἀγαθός
+    translit: agathos
+    gloss: good
+    pos: adj
+    tags:
+      - lesson-5
+  - id: kalos
+    greek: καλός
+    translit: kalos
+    gloss: beautiful, fine
+    pos: adj
+    forms:
+      - greek: καλή
+        translit: kalē
+        parse: nom. sg. fem.
+    tags:
+      - lesson-5
+  - id: kakos
+    greek: κακός
+    translit: kakos
+    gloss: bad
+    pos: adj
+    tags:
+      - lesson-5
+  - id: megas
+    greek: μέγας
+    translit: megas
+    gloss: big, great
+    pos: adj
+    tags:
+      - lesson-5
+  - id: mikros
+    greek: μικρός
+    translit: mikros
+    gloss: small
+    pos: adj
+    tags:
+      - lesson-5
+  - id: sophos
+    greek: σοφός
+    translit: sophos
+    gloss: wise
+    pos: adj
+    tags:
+      - lesson-5
+  - id: neos
+    greek: νέος
+    translit: neos
+    gloss: new, young
+    pos: adj
+    tags:
+      - lesson-5
+  - id: palaios
+    greek: παλαιός
+    translit: palaios
+    gloss: old, ancient
+    pos: adj
+    tags:
+      - lesson-5
+  - id: thnetos
+    greek: θνητός
+    translit: thnētos
+    gloss: mortal
+    pos: adj
+    tags:
+      - lesson-5
+  - id: athanatos
+    greek: ἀθάνατος
+    translit: athanatos
+    gloss: immortal
+    pos: adj
+    tags:
+      - lesson-5
+  - id: ephemeros
+    greek: ἐφήμερος
+    translit: ephēmeros
+    gloss: lasting a day, short-lived
+    pos: adj
+    tags:
+      - lesson-5

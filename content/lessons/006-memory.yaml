@@ -1,0 +1,83 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: memory
+order: 6
+title: Memory and forgetting
+objectives:
+  - Learn words for memory, language and time
+  - Read sentences about learning
+lemmaIds: [mneme, lethe, glossa, gramma, biblion, chronos, aei, nyn, en, de]
+exercises:
+  - id: memory-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: mneme }
+      - { itemType: lemma, itemId: lethe }
+      - { itemType: lemma, itemId: glossa }
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: biblion }
+  - id: memory-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: chronos }
+      - { itemType: lemma, itemId: aei }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: de }
+  - id: memory-read-lethe
+    type: read-greek
+    prompt: How do you read this word?
+    greek: λήθη
+    answers: [lēthē]
+    distractors: [lethe, lētē, lēphē]
+    itemRefs: [{ itemType: lemma, itemId: lethe }]
+  - id: memory-sentence-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἡ μνήμη καλή ἐστιν.
+    answers: [Memory is beautiful.]
+    distractors: [Forgetting is beautiful., Memory is bad., Time is beautiful.]
+    itemRefs:
+      - { itemType: lemma, itemId: mneme }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: eimi }
+  - id: memory-sentence-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: νῦν μανθάνω τὴν γλῶσσαν.
+    answers: [Now I am learning the language.]
+    distractors: [Now I am writing the book., I always learn the language., Now I hear the language.]
+    itemRefs:
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: lemma, itemId: glossa }
+  - id: memory-sentence-3
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἔχω βιβλίον.
+    answers: [I have a book.]
+    distractors: [I write a book., I have a letter., He has a book.]
+    itemRefs:
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: biblion }
+  - id: memory-sentence-4
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ φίλος ἐν τῷ οἴκῳ ἐστίν.
+    answers: [The friend is in the house.]
+    distractors: [The friend is in the sea., The god is in the house., The friend has a house.]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikos }
+      - { itemType: lemma, itemId: eimi }
+  - id: memory-sentence-5
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἀεὶ μανθάνω.
+    answers: [I am always learning.]
+    distractors: [I never learn., Now I am learning., I always write.]
+    itemRefs:
+      - { itemType: lemma, itemId: aei }
+      - { itemType: lemma, itemId: manthano }
