@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { transliterate } from '../lib/greek/transliterate.ts';
+
+const name = 'ἀλφαμέρος';
+---
+
+<Base title="Alphameros">
+  <main>
+    <h1 lang="grc">
+      {name} <small lang="en">({transliterate(name)})</small>
+    </h1>
+    <p>A Greek course that forgets, unless you remember it.</p>
+    <p>Work in progress.</p>
+  </main>
+</Base>
