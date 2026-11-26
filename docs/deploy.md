@@ -8,6 +8,7 @@ Linux VPS running Docker Compose: Caddy serves the static site and proxies
 
 ```sh
 docker compose up --build    # http://localhost:8080
+docker compose logs -f api   # sign-in links are printed here (MAILER=console)
 docker compose down          # keep data
 docker compose down -v       # also delete the database volume
 ```
@@ -25,7 +26,13 @@ proxies `/api` to 8787).
    SITE_ADDRESS=alphameros.undurable.com
    PUBLIC_ORIGIN=https://alphameros.undurable.com
    HTTP_PORT=80
+   BETTER_AUTH_SECRET=<openssl rand -base64 32>
+   MAILER=smtp
+   SMTP_URL=smtps://user:password@smtp.provider.eu:465
+   MAIL_FROM=Alphameros <no-reply@undurable.com>
    ```
+
+   The API refuses to start on an https origin without a real secret and SMTP.
 
    and a `docker-compose.override.yml` that also publishes `443:443`
    (and `443:443/udp` for HTTP/3) on the `web` service. Caddy then obtains

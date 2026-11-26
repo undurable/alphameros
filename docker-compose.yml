@@ -8,6 +8,12 @@ services:
       target: api
     environment:
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8080}
+      # Locally: magic links are printed to the log (docker compose logs api).
+      # On a public https origin the API refuses to start without a secret and SMTP.
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
+      MAILER: ${MAILER:-console}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-Alphameros <no-reply@undurable.com>}
     volumes:
       - api-data:/data
     restart: unless-stopped

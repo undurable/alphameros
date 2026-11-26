@@ -56,3 +56,59 @@ update this file when that happens. Newest last.
   entity should be named.
 - **`syllabify`** (listed in SPEC §5) is deferred to Phase 2, where the
   fading render needs it.
+
+## 2026-11-26 — Phase 1
+
+- **Decay model** (`src/lib/decay`, parameters in `config.ts`):
+  `vitality(t) = v0 · exp(−(t − lastSeen)/τ)`. First success: v0 = 1,
+  τ = 1 day. On success τ is multiplied by `1 + 2.5 · (1 − v)`, where v is the
+  vitality just before the review: reviewing a faded word strengthens it a lot,
+  repeating it immediately adds almost nothing (no reward for cramming). On
+  failure τ × 0.8 and v0 = 0.5 (the answer was just shown). τ is clamped to
+  [4 hours, 365 days]. An item never reviewed has vitality 0.
+- **Learner state is derived by replay.** The server stores review events
+  (append-only, unique per user + client event id) and recomputes an item's
+  state by replaying its whole history ordered by (server time, arrival).
+  This makes sync idempotent and guest merge trivial: the guest outbox is
+  uploaded after sign-in and replayed together with the account's history.
+- **Client**: `LearnerClient` keeps an outbox and a cache in IndexedDB.
+  Local updates are optimistic; the server's state replaces the cache after
+  every sync. The client shows vitality against an estimate of the server
+  clock (`serverNow` offset); decay itself is never computed from the client
+  clock on the server.
+- **Sign-out wipes the device copy** (after sending pending events). Signing
+  in with a different account on the same device drops the previous cache.
+- **Better Auth configuration**: magic links expire in 15 minutes, are single
+  use and stored hashed; 5 requests per 15 minutes per IP; sessions last 60
+  days, refreshed daily. Session rows never store IP or user agent (database
+  hook); the IP is used in memory for rate limiting only, read from
+  `X-Forwarded-For`, which Caddy overwrites with the client address.
+  Drizzle adapter runs with `transaction: false` (better-sqlite3 is sync).
+- **CSRF**: SameSite=Lax cookies, Better Auth's own origin checks, and for our
+  routes any write carrying a cookie must have `Origin` = `PUBLIC_ORIGIN`.
+- **Account deletion** deletes the user row (sessions, accounts, events and
+  items cascade) and pending magic-link tokens for that email, then clears the
+  cookie. Backups still contain the data until they rotate out (≤ 6 months),
+  as stated in the privacy policy.
+- **Fail-fast configuration**: on an `https` origin the API refuses to start
+  with the development secret or without SMTP.
+- **CSP** via Astro's built-in `security.csp` (hashes for its inline scripts
+  and styles, in a `<meta>` tag). `script-src` has no `unsafe-inline`.
+- **Exercises in Phase 1**: `match` and `read-greek` (multiple choice). Results
+  are recorded per item after each exercise. A match pair counts as correct
+  only if no mistake involved that item.
+- **Transliteration in exercises** is shown under every Greek text unless the
+  exercise asks for the reading itself (the answer equals the transliteration,
+  or a letter match), where it would give the answer away.
+- **Lessons**: alphabet + 5 starter lessons, 51 lemmas (slightly above the
+  ~40 in the spec, to fill five themed lessons). All sentences written for
+  Alphameros (CC BY-SA 4.0). Lessons are not locked; the next one is
+  highlighted.
+- **Fonts**: system fonts only (no web-font requests to third parties).
+- **Minimum age 16** (GDPR default) until the owner decides (SPEC §9.5).
+- **Privacy policy** is a draft: controller name and contact are placeholders.
+- **E2E**: Playwright runs the production build served by the API process
+  (`STATIC_DIR`) with a fresh database and a file mailer, and walks the whole
+  Phase 1 acceptance journey.
+- **`npm audit`** reports moderate issues in `drizzle-kit`'s dev-only
+  dependencies (`@esbuild-kit`); not shipped in the API image.

@@ -6,7 +6,7 @@ _A Greek course that forgets, unless you remember it._
 "ephemeral"): the ephemeral alphabet. An online Ancient Greek course where
 knowledge decays unless practiced. Part of the [Undurable](https://undurable.com) lab.
 
-Status: **Phase 0** (setup). See [SPEC.md](SPEC.md) for the product and the plan.
+Status: **Phase 1** (alphabet, lessons, accounts). See [SPEC.md](SPEC.md) for the product and the plan.
 
 ## Stack
 
@@ -23,6 +23,8 @@ npm run dev:api         # API on :8787 (creates ./data/alphameros.db)
 npm run dev             # site on :4321
 ```
 
+Sign-in links are printed in the API log in development (`MAILER=console`).
+
 Full stack in Docker: `docker compose up --build` → http://localhost:8080.
 
 ## Scripts
@@ -35,7 +37,8 @@ Full stack in Docker: `docker compose up --build` → http://localhost:8080.
 | `npm run validate:content` | Schemas, references, transliterations in /content |
 | `npm run db:generate`      | New migration from `api/db/schema.ts`             |
 | `npm run db:migrate`       | Apply migrations (also done at API startup)       |
-| `npm run ci`               | Everything CI runs, locally                       |
+| `npm run e2e`              | Build, then Playwright end-to-end tests           |
+| `npm run ci`               | Everything CI runs, locally (except e2e)          |
 
 ## Layout
 
@@ -45,7 +48,8 @@ src/lib/      pure shared code: greek, content, decay, srs, sync
 src/pages/    Astro pages
 api/          Hono server, Drizzle schema and migrations
 deploy/       Dockerfile, Caddyfile
-docs/         decisions, transliteration, pronunciation, content guide, deploy
+docs/         decisions, transliteration, pronunciation, content guide, privacy, deploy
+e2e/          Playwright tests
 ```
 
 ## License
