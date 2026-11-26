@@ -1,0 +1,29 @@
+# The 24 letters of the Classical (Ionic) Greek alphabet.
+# Pronunciation: Erasmian convention, see docs/pronunciation.md.
+# Transliteration: see docs/transliteration.md.
+# License: CC BY-SA 4.0 (written for Alphameros).
+letters:
+  - { id: alpha, order: 1, upper: Α, lower: α, name: { greek: ἄλφα, translit: alpha }, sound: 'a as in father (short or long)', translit: a }
+  - { id: beta, order: 2, upper: Β, lower: β, name: { greek: βῆτα, translit: bēta }, sound: 'b as in bed', translit: b }
+  - { id: gamma, order: 3, upper: Γ, lower: γ, name: { greek: γάμμα, translit: gamma }, sound: 'g as in go; n as in sing before γ κ ξ χ', translit: g }
+  - { id: delta, order: 4, upper: Δ, lower: δ, name: { greek: δέλτα, translit: delta }, sound: 'd as in dog', translit: d }
+  - { id: epsilon, order: 5, upper: Ε, lower: ε, name: { greek: ἒ ψιλόν, translit: e psilon }, sound: 'short e as in pet', translit: e }
+  - { id: zeta, order: 6, upper: Ζ, lower: ζ, name: { greek: ζῆτα, translit: zēta }, sound: 'zd as in wisdom', translit: z }
+  - { id: eta, order: 7, upper: Η, lower: η, name: { greek: ἦτα, translit: ēta }, sound: 'long open e as in air', translit: ē }
+  - { id: theta, order: 8, upper: Θ, lower: θ, name: { greek: θῆτα, translit: thēta }, sound: 'th as in thin', translit: th }
+  - { id: iota, order: 9, upper: Ι, lower: ι, name: { greek: ἰῶτα, translit: iōta }, sound: 'i as in machine (short or long)', translit: i }
+  - { id: kappa, order: 10, upper: Κ, lower: κ, name: { greek: κάππα, translit: kappa }, sound: 'k as in kit', translit: k }
+  - { id: lambda, order: 11, upper: Λ, lower: λ, name: { greek: λάμβδα, translit: lambda }, sound: 'l as in let', translit: l }
+  - { id: mu, order: 12, upper: Μ, lower: μ, name: { greek: μῦ, translit: my }, sound: 'm as in man', translit: m }
+  - { id: nu, order: 13, upper: Ν, lower: ν, name: { greek: νῦ, translit: ny }, sound: 'n as in net', translit: n }
+  - { id: xi, order: 14, upper: Ξ, lower: ξ, name: { greek: ξεῖ, translit: xei }, sound: 'x as in axe', translit: x }
+  - { id: omicron, order: 15, upper: Ο, lower: ο, name: { greek: ὂ μικρόν, translit: o mikron }, sound: 'short o as in pot', translit: o }
+  - { id: pi, order: 16, upper: Π, lower: π, name: { greek: πεῖ, translit: pei }, sound: 'p as in pen', translit: p }
+  - { id: rho, order: 17, upper: Ρ, lower: ρ, name: { greek: ῥῶ, translit: rhō }, sound: 'trilled r', translit: r }
+  - { id: sigma, order: 18, upper: Σ, lower: σ, lowerFinal: ς, name: { greek: σῖγμα, translit: sigma }, sound: 's as in sun; ς at the end of a word', translit: s }
+  - { id: tau, order: 19, upper: Τ, lower: τ, name: { greek: ταῦ, translit: tau }, sound: 't as in top', translit: t }
+  - { id: upsilon, order: 20, upper: Υ, lower: υ, name: { greek: ὖ ψιλόν, translit: y psilon }, sound: 'French u, German ü', translit: y }
+  - { id: phi, order: 21, upper: Φ, lower: φ, name: { greek: φεῖ, translit: phei }, sound: 'f as in fun (Erasmian)', translit: ph }
+  - { id: chi, order: 22, upper: Χ, lower: χ, name: { greek: χεῖ, translit: chei }, sound: 'ch as in Scottish loch', translit: ch }
+  - { id: psi, order: 23, upper: Ψ, lower: ψ, name: { greek: ψεῖ, translit: psei }, sound: 'ps as in lapse', translit: ps }
+  - { id: omega, order: 24, upper: Ω, lower: ω, name: { greek: ὦ μέγα, translit: ō mega }, sound: 'long open o as in saw', translit: ō }

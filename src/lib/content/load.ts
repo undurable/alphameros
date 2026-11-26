@@ -1,0 +1,79 @@
+/**
+ * Load and validate /content from disk. Node-only (build time and API).
+ */
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import type { z } from 'zod';
+import {
+  Fragment,
+  LemmasFile,
+  Lesson,
+  LettersFile,
+  type Lemma,
+  type Letter,
+} from './schemas.ts';
+
+export interface Content {
+  letters: Letter[];
+  lemmas: Lemma[];
+  lessons: Lesson[];
+  fragments: Fragment[];
+}
+
+function yamlFiles(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'))
+    .sort()
+    .map((f) => join(dir, f));
+}
+
+function parseFile<S extends z.ZodType>(
+  file: string,
+  schema: S,
+  problems: string[],
+): z.infer<S> | undefined {
+  let raw: unknown;
+  try {
+    raw = parse(readFileSync(file, 'utf8'));
+  } catch (err) {
+    problems.push(`${file}: YAML error: ${(err as Error).message}`);
+    return undefined;
+  }
+  const result = schema.safeParse(raw);
+  if (!result.success) {
+    for (const issue of result.error.issues) {
+      problems.push(`${file}: ${issue.path.join('.') || '(root)'}: ${issue.message}`);
+    }
+    return undefined;
+  }
+  return result.data;
+}
+
+/** Read every content file and validate it against the schemas (no cross-references). */
+export function readContent(root: string): { content: Content; problems: string[] } {
+  const problems: string[] = [];
+  const content: Content = { letters: [], lemmas: [], lessons: [], fragments: [] };
+
+  const lettersFile = join(root, 'alphabet', 'letters.yaml');
+  if (existsSync(lettersFile)) {
+    content.letters = parseFile(lettersFile, LettersFile, problems)?.letters ?? [];
+  } else {
+    problems.push(`${lettersFile}: missing`);
+  }
+  for (const f of yamlFiles(join(root, 'lemmas'))) {
+    content.lemmas.push(...(parseFile(f, LemmasFile, problems)?.lemmas ?? []));
+  }
+  for (const f of yamlFiles(join(root, 'lessons'))) {
+    const lesson = parseFile(f, Lesson, problems);
+    if (lesson) content.lessons.push(lesson);
+  }
+  for (const f of yamlFiles(join(root, 'fragments'))) {
+    const fragment = parseFile(f, Fragment, problems);
+    if (fragment) content.fragments.push(fragment);
+  }
+  content.lessons.sort((a, b) => a.order - b.order);
+  content.letters.sort((a, b) => a.order - b.order);
+  return { content, problems };
+}

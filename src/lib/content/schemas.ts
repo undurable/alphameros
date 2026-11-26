@@ -1,0 +1,158 @@
+/**
+ * Zod schemas for the static course content in /content.
+ * Shared by the Astro build, the API and scripts/validate-content.ts.
+ */
+import { z } from 'zod';
+import { isNormalizedGreek } from '../greek/normalize.ts';
+
+export const Id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'kebab-case id');
+
+/** Greek text, stored in canonical form (NFC, final sigma fixed). */
+export const Greek = z
+  .string()
+  .min(1)
+  .refine(isNormalizedGreek, 'Greek text must be normalized (run normalizeGreek)');
+
+/** A single letter form: NFC only (a lone σ must not become ς). */
+const GreekLetterForm = z
+  .string()
+  .length(1)
+  .refine((s) => s === s.normalize('NFC'), 'must be NFC');
+
+export const ItemType = z.enum(['letter', 'lemma']);
+export type ItemType = z.infer<typeof ItemType>;
+
+export const ItemRef = z.object({ itemType: ItemType, itemId: Id });
+export type ItemRef = z.infer<typeof ItemRef>;
+
+export const Letter = z.object({
+  id: Id,
+  order: z.number().int().positive(),
+  upper: GreekLetterForm,
+  lower: GreekLetterForm,
+  /** Word-final form, only for sigma. */
+  lowerFinal: GreekLetterForm.optional(),
+  name: z.object({ greek: Greek, translit: z.string().min(1) }),
+  /** Erasmian pronunciation hint, in plain English. */
+  sound: z.string().min(1),
+  translit: z.string().min(1),
+});
+export type Letter = z.infer<typeof Letter>;
+
+export const LettersFile = z.object({ letters: z.array(Letter).min(1) });
+
+export const PartOfSpeech = z.enum([
+  'noun',
+  'verb',
+  'adj',
+  'adv',
+  'pron',
+  'prep',
+  'conj',
+  'particle',
+  'article',
+  'num',
+  'interj',
+]);
+
+export const LemmaForm = z.object({
+  greek: Greek,
+  translit: z.string().min(1),
+  /** Parsing, e.g. "gen. sg." or "aor. ind. act. 3sg". */
+  parse: z.string().min(1),
+});
+
+export const Lemma = z.object({
+  id: Id,
+  greek: Greek,
+  translit: z.string().min(1),
+  gloss: z.string().min(1),
+  pos: PartOfSpeech,
+  forms: z.array(LemmaForm).default([]),
+  tags: z.array(z.string()).default([]),
+});
+export type Lemma = z.infer<typeof Lemma>;
+
+export const LemmasFile = z.object({ lemmas: z.array(Lemma).min(1) });
+
+const exerciseBase = {
+  id: Id,
+  prompt: z.string().min(1),
+};
+
+const answers = z.array(z.string().min(1)).min(1);
+const distractors = z.array(z.string().min(1)).default([]);
+/** Items this exercise reviews: results are recorded against these. */
+const itemRefs = z.array(ItemRef).min(1);
+
+export const Exercise = z.discriminatedUnion('type', [
+  z.object({
+    ...exerciseBase,
+    type: z.literal('match'),
+    /** Each item is shown in Greek and matched to its name/translit/gloss. */
+    pairs: z.array(ItemRef).min(2),
+  }),
+  z.object({
+    ...exerciseBase,
+    type: z.literal('read-greek'),
+    greek: Greek,
+    answers,
+    distractors,
+    itemRefs,
+  }),
+  z.object({
+    ...exerciseBase,
+    type: z.literal('type-translit'),
+    greek: Greek,
+    answers,
+    itemRefs,
+  }),
+  z.object({
+    ...exerciseBase,
+    type: z.literal('translate'),
+    /** Source text: Greek when direction is grc→en, English otherwise. */
+    source: z.string().min(1),
+    direction: z.enum(['grc-en', 'en-grc']),
+    answers,
+    distractors,
+    itemRefs,
+  }),
+  z.object({
+    ...exerciseBase,
+    type: z.literal('order-words'),
+    /** Words in the correct order. */
+    words: z.array(Greek).min(2),
+    distractors: z.array(Greek).default([]),
+    translation: z.string().min(1),
+    itemRefs,
+  }),
+  // 'fill-lacuna' arrives in phase 3.
+]);
+export type Exercise = z.infer<typeof Exercise>;
+
+export const Lesson = z.object({
+  id: Id,
+  order: z.number().int().positive(),
+  title: z.string().min(1),
+  objectives: z.array(z.string().min(1)).min(1),
+  letterIds: z.array(Id).default([]),
+  lemmaIds: z.array(Id).default([]),
+  exercises: z.array(Exercise).min(1),
+});
+export type Lesson = z.infer<typeof Lesson>;
+
+/** Phase 3. Defined now so the content format is settled early. */
+export const Fragment = z.object({
+  id: Id,
+  author: z.string().min(1),
+  work: z.string().min(1),
+  /** Book/line/section reference, e.g. "1.1–5". */
+  locus: z.string().min(1),
+  edition: z.string().min(1),
+  license: z.string().min(1),
+  sourceUrl: z.url(),
+  /** Gaps are marked [[word]] (Leiden-like square brackets for lost text). */
+  text: Greek,
+  glosses: z.record(z.string(), z.string()).default({}),
+});
+export type Fragment = z.infer<typeof Fragment>;
