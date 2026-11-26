@@ -1,0 +1,122 @@
+/**
+ * Phase 1 acceptance: a new user learns the alphabet as a guest, creates an
+ * account, finds the progress on another device, exports and deletes it.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, test, type Page } from '@playwright/test';
+import { readContent } from '../src/lib/content/load.ts';
+import { E2E_DIR } from '../playwright.config.ts';
+
+const { content } = readContent(resolve('content'));
+const found = content.lessons.find((l) => l.id === 'alphabet');
+if (!found) throw new Error('alphabet lesson missing');
+const alphabet = found;
+
+function lastMagicLink(email: string): string {
+  const lines = readFileSync(`${E2E_DIR}/mail.jsonl`, 'utf8').trim().split('\n');
+  const mail = lines
+    .map((l) => JSON.parse(l) as { to: string; text: string })
+    .filter((m) => m.to === email)
+    .at(-1);
+  const url = mail?.text.match(/https?:\/\/\S+/)?.[0];
+  if (!url) throw new Error(`no magic link for ${email}`);
+  return url;
+}
+
+async function signIn(page: Page, email: string) {
+  await page.goto('/account/');
+  await page.getByLabel('Email').fill(email);
+  await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
+  await expect(page.getByTestId('link-sent')).toBeVisible();
+  await page.goto(lastMagicLink(email));
+  await expect(page).toHaveURL(/\/learn\/$/);
+}
+
+/** Play a lesson answering everything correctly, using the content as the answer key. */
+async function playAlphabet(page: Page) {
+  await page.goto('/learn/alphabet/');
+  for (const ex of alphabet.exercises) {
+    await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
+    if (ex.type === 'match') {
+      for (const pair of ex.pairs) {
+        const key = `${pair.itemType}:${pair.itemId}`;
+        await page.locator(`[aria-label="Greek"] [data-key="${key}"]`).click();
+        await page.locator(`[aria-label="Matches"] [data-key="${key}"]`).click();
+      }
+    } else if (ex.type === 'read-greek') {
+      await page.getByRole('button', { name: ex.answers[0], exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  await expect(page.getByRole('heading', { name: 'Lesson complete' })).toBeVisible();
+}
+
+test('guest → account → second device → export → delete', async ({ page, browser }) => {
+  const consoleErrors: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
+  const email = `learner-${Date.now()}@example.com`;
+
+  // 1. Guest learns the alphabet.
+  await playAlphabet(page);
+  await expect(page.getByText('answers right', { exact: false })).toBeVisible();
+  await expect(page.getByTestId('save-progress')).toBeVisible();
+
+  await page.goto('/words/');
+  await expect(page.locator('tr[data-key="letter:alpha"]')).toContainText('100%');
+
+  // 2. Create an account: guest progress is merged.
+  await page.getByRole('link', { name: 'Account' }).click();
+  await signIn(page, email);
+  await expect(page.locator('.lessons li').first()).toContainText('Done');
+
+  // 3. Another device (fresh browser context) finds the same progress.
+  const other = await browser.newContext();
+  const page2 = await other.newPage();
+  await signIn(page2, email);
+  await page2.goto('/words/');
+  await expect(page2.locator('tbody tr')).toHaveCount(alphabet.letterIds.length);
+  await expect(page2.locator('tr[data-key="letter:omega"]')).toBeVisible();
+
+  // 4. Export from the second device.
+  await page2.goto('/account/');
+  await expect(page2.getByTestId('signed-in-as')).toContainText(email);
+  const downloadPromise = page2.waitForEvent('download');
+  await page2.getByRole('link', { name: 'Download my data (JSON)' }).click();
+  const download = await downloadPromise;
+  const exported = JSON.parse(readFileSync(await download.path(), 'utf8')) as {
+    user: { email: string };
+    reviewEvents: unknown[];
+  };
+  expect(exported.user.email).toBe(email);
+  expect(exported.reviewEvents.length).toBeGreaterThanOrEqual(alphabet.letterIds.length);
+
+  // 5. Delete the account.
+  await page2.getByText('Delete my account', { exact: true }).first().click();
+  await page2.getByLabel('Confirmation').fill('delete');
+  await page2.getByRole('button', { name: 'Delete my account' }).click();
+  await expect(page2).toHaveURL(/\/\?deleted=1$/);
+  await other.close();
+
+  // The first device's session is gone too; signing up again starts from zero.
+  await page.goto('/account/');
+  await expect(page.getByLabel('Email')).toBeVisible();
+  await signIn(page, email);
+  await page.goto('/words/');
+  await expect(page.getByText('No words yet.')).toBeVisible();
+
+  // No CSP violations or script errors along the way (401s from /api/me are expected).
+  expect(consoleErrors.filter((e) => !e.includes('401'))).toEqual([]);
+});
+
+test('lesson controls are reachable by keyboard', async ({ page }) => {
+  await page.goto('/learn/alphabet/');
+  await expect(page.locator('[aria-label="Greek"] button').first()).toBeVisible();
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('Tab');
+    if (await page.locator('[aria-label="Greek"] button:focus').count()) break;
+  }
+  await expect(page.locator('[aria-label="Greek"] button:focus')).toHaveCount(1);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[aria-label="Greek"] button[aria-pressed="true"]')).toHaveCount(1);
+});
