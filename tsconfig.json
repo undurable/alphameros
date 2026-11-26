@@ -4,6 +4,8 @@
   "exclude": ["dist", "api"],
   "compilerOptions": {
     "types": ["node"],
-    "erasableSyntaxOnly": true
+    "erasableSyntaxOnly": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
   }
 }
