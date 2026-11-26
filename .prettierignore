@@ -1,0 +1,9 @@
+dist/
+.astro/
+node_modules/
+package-lock.json
+api/db/migrations/
+data/
+SPEC.md
+# Content YAML is hand-formatted (compact tables); validated by npm run validate:content
+content/

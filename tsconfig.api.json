@@ -1,0 +1,9 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "include": ["api/**/*", "src/lib/**/*", "scripts/**/*", "*.config.ts"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "types": ["node"],
+    "erasableSyntaxOnly": true
+  }
+}
