@@ -1,9 +1,8 @@
 /**
  * Drizzle schema. Every change here needs a migration: npm run db:generate.
  *
- * `users` follows the core user model of Better Auth (phase 1), so the auth
- * library can use it through the Drizzle adapter with `modelName: 'users'`.
- * Session, account and verification tables arrive with the auth migration.
+ * `users`, `sessions`, `accounts` and `verifications` follow Better Auth's core
+ * models (see api/auth.ts). All user-owned rows cascade on user deletion.
  */
 import { sql } from 'drizzle-orm';
 import {
@@ -30,6 +29,67 @@ export const users = sqliteTable('users', {
     .notNull()
     .default(sql`(unixepoch('subsec') * 1000)`),
 });
+
+const timestamps = {
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .default(sql`(unixepoch('subsec') * 1000)`),
+  updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .default(sql`(unixepoch('subsec') * 1000)`),
+};
+
+export const sessions = sqliteTable(
+  'sessions',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    token: text('token').notNull().unique(),
+    expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
+    /** Always null: we do not store IP addresses or user agents (see auth.ts). */
+    ipAddress: text('ip_address'),
+    userAgent: text('user_agent'),
+    ...timestamps,
+  },
+  (t) => [index('sessions_user').on(t.userId)],
+);
+
+/** Sign-in methods linked to a user (magic link creates none; OAuth later). */
+export const accounts = sqliteTable(
+  'accounts',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    accountId: text('account_id').notNull(),
+    providerId: text('provider_id').notNull(),
+    accessToken: text('access_token'),
+    refreshToken: text('refresh_token'),
+    idToken: text('id_token'),
+    accessTokenExpiresAt: integer('access_token_expires_at', { mode: 'timestamp_ms' }),
+    refreshTokenExpiresAt: integer('refresh_token_expires_at', { mode: 'timestamp_ms' }),
+    scope: text('scope'),
+    password: text('password'),
+    ...timestamps,
+  },
+  (t) => [index('accounts_user').on(t.userId)],
+);
+
+/** Short-lived magic-link tokens (stored hashed). */
+export const verifications = sqliteTable(
+  'verifications',
+  {
+    id: text('id').primaryKey(),
+    identifier: text('identifier').notNull(),
+    value: text('value').notNull(),
+    expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
+    ...timestamps,
+  },
+  (t) => [index('verifications_identifier').on(t.identifier)],
+);
 
 export const itemTypes = ['letter', 'lemma'] as const;
 export const reviewResults = ['correct', 'incorrect'] as const;
