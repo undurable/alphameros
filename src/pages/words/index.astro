@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import WordList from '../../components/WordList.tsx';
+import { siteContent } from '../../lib/content/site.ts';
+
+const { letters, lemmas } = siteContent();
+---
+
+<Base title="Your words">
+  <h1>Your words</h1>
+  <p>
+    Every letter and word you have met, with its vitality: 100% right after a review, fading with
+    time. Fading is not failure, only information.
+  </p>
+  <WordList client:only="react" letters={letters} lemmas={lemmas} />
+</Base>

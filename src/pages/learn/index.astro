@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import LessonList from '../../components/LessonList.tsx';
+import { siteContent } from '../../lib/content/site.ts';
+
+const lessons = siteContent().lessons.map(
+  ({ id, order, title, objectives, letterIds, lemmaIds }) => ({
+    id,
+    order,
+    title,
+    objectives,
+    letterIds,
+    lemmaIds,
+  }),
+);
+---
+
+<Base title="Lessons">
+  <h1>Lessons</h1>
+  <LessonList client:only="react" lessons={lessons} />
+</Base>

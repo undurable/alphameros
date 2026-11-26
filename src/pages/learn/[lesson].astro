@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import LessonPlayer from '../../components/LessonPlayer.tsx';
+import type { Lesson } from '../../lib/content/schemas.ts';
+import { siteContent } from '../../lib/content/site.ts';
+import { exerciseRefs, itemDataFor } from '../../lib/content/view.ts';
+
+export function getStaticPaths() {
+  const { lessons } = siteContent();
+  return lessons.map((lesson, i) => {
+    const nextLesson = lessons[i + 1];
+    return {
+      params: { lesson: lesson.id },
+      props: { lesson, next: nextLesson && { id: nextLesson.id, title: nextLesson.title } },
+    };
+  });
+}
+
+interface Props {
+  lesson: Lesson;
+  next?: { id: string; title: string } | undefined;
+}
+const { lesson, next } = Astro.props;
+const data = itemDataFor(lesson.exercises.flatMap(exerciseRefs), siteContent());
+---
+
+<Base title={lesson.title}>
+  <h1>
+    {lesson.order}. {lesson.title}
+  </h1>
+  <ul class="small">
+    {lesson.objectives.map((o) => (
+      <li>{o}</li>
+    ))}
+  </ul>
+  <LessonPlayer client:only="react" lesson={lesson} data={data} next={next} />
+  <noscript>
+    <p>The lessons need JavaScript.</p>
+  </noscript>
+</Base>

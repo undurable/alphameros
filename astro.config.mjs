@@ -1,9 +1,27 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 
 export default defineConfig({
   site: 'https://alphameros.undurable.com',
   output: 'static',
+  trailingSlash: 'always',
+  integrations: [react()],
+  // No code blocks on the site; Shiki's inline styles would conflict with the CSP.
+  markdown: { syntaxHighlight: false },
+  security: {
+    // Astro adds a CSP <meta> with hashes for its own inline scripts and styles.
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
+    },
+  },
   server: { port: 4321 },
   vite: {
     server: {

@@ -1,9 +1,12 @@
 ---
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description?: string;
 }
 const { title, description = 'A Greek course that forgets, unless you remember it.' } = Astro.props;
+const fullTitle = title === 'Alphameros' ? title : `${title} · Alphameros`;
 ---
 
 <!doctype html>
@@ -12,31 +15,29 @@ const { title, description = 'A Greek course that forgets, unless you remember i
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
   </head>
   <body>
-    <slot />
+    <header class="site-header">
+      <a class="brand" href="/">
+        Alphameros
+      </a>
+      <nav aria-label="Main">
+        <a href="/learn/">Learn</a>
+        <a href="/words/">Words</a>
+        <a href="/account/">Account</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        An <a href="https://undurable.com">Undurable</a> project. Pronunciation follows the Erasmian
+        convention. <a href="/privacy/">Privacy</a> · Code MIT · Content CC BY-SA 4.0
+      </p>
+    </footer>
   </body>
 </html>
-
-<style is:global>
-  :root {
-    color-scheme: light dark;
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
-  }
-  body {
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 2rem 1rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
-</style>
