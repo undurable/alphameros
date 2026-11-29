@@ -49,7 +49,7 @@ async function playAlphabet(page: Page) {
     }
     await page.getByRole('button', { name: 'Continue' }).click();
   }
-  await expect(page.getByRole('heading', { name: 'Lesson complete' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /complete$/ })).toBeVisible();
 }
 
 test('guest → account → second device → export → delete', async ({ page, browser }) => {
@@ -63,7 +63,7 @@ test('guest → account → second device → export → delete', async ({ page,
   await expect(page.getByTestId('save-progress')).toBeVisible();
 
   await page.goto('/words/');
-  await expect(page.locator('tr[data-key="letter:alpha"]')).toContainText('100%');
+  await expect(page.locator('li[data-key="letter:alpha"]')).toContainText('100%');
 
   // 2. Create an account: guest progress is merged.
   await page.getByRole('link', { name: 'Account' }).click();
@@ -75,8 +75,8 @@ test('guest → account → second device → export → delete', async ({ page,
   const page2 = await other.newPage();
   await signIn(page2, email);
   await page2.goto('/words/');
-  await expect(page2.locator('tbody tr')).toHaveCount(alphabet.letterIds.length);
-  await expect(page2.locator('tr[data-key="letter:omega"]')).toBeVisible();
+  await expect(page2.locator('.words li')).toHaveCount(alphabet.letterIds.length);
+  await expect(page2.locator('li[data-key="letter:omega"]')).toBeVisible();
 
   // 4. Export from the second device.
   await page2.goto('/account/');
@@ -120,3 +120,57 @@ test('lesson controls are reachable by keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('[aria-label="Greek"] button[aria-pressed="true"]')).toHaveCount(1);
 });
+
+test('theme: follows the system, can be forced, and persists', async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: 'dark' });
+  const page = await context.newPage();
+  const bg = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+
+  await page.goto('/account/');
+  expect(await bg()).toBe('rgb(26, 22, 18)'); // system says dark
+
+  await page.getByRole('radio', { name: 'Light' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  expect(await bg()).toBe('rgb(242, 233, 216)');
+
+  await page.goto('/learn/'); // persists across pages, applied before paint
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  expect(await bg()).toBe('rgb(242, 233, 216)');
+
+  await page.goto('/account/');
+  await page.getByRole('radio', { name: 'Light' }).focus();
+  await page.keyboard.press('ArrowRight'); // radio group: arrows move the choice
+  await expect(page.getByRole('radio', { name: 'Dark' })).toHaveAttribute('aria-checked', 'true');
+  expect(await bg()).toBe('rgb(26, 22, 18)');
+
+  await page.getByRole('radio', { name: 'System' }).click();
+  expect(await page.evaluate(() => localStorage.getItem('alphameros-theme'))).toBeNull();
+  await context.close();
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`every page renders without CSP or script errors (${colorScheme})`, async ({ browser }) => {
+    const context = await browser.newContext({ colorScheme });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on(
+      'console',
+      (m) => m.type() === 'error' && !m.text().includes('401') && errors.push(m.text()),
+    );
+    page.on('pageerror', (e) => errors.push(e.message));
+    for (const path of [
+      '/',
+      '/learn/',
+      '/learn/alphabet/',
+      '/learn/memory/',
+      '/words/',
+      '/account/',
+      '/privacy/',
+    ]) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+    }
+    expect(errors).toEqual([]);
+    await context.close();
+  });
+}
