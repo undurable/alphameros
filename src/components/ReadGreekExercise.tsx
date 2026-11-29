@@ -1,39 +1,49 @@
 import { useMemo, useState } from 'react';
 import type { Exercise } from '../lib/content/schemas.ts';
-import { asksForReading, shuffle } from '../lib/content/view.ts';
+import { asksForReading, describeItem, shuffle, type ItemData } from '../lib/content/view.ts';
 import { Greek } from './Greek.tsx';
+import { Icon } from './Icon.tsx';
 
 type ReadGreek = Extract<Exercise, { type: 'read-greek' }>;
 
 interface Props {
   exercise: ReadGreek;
+  data: ItemData;
+  /** Fragment label shown on the sheet, e.g. "fr. 5.7". */
+  fragment: string;
   onDone: (correct: boolean) => void;
 }
 
-export function ReadGreekExercise({ exercise, onDone }: Props) {
+/** First sense of a gloss, for the compact word breakdown. */
+const shortGloss = (g: string) => g.split(/[,;(]/)[0]?.trim() ?? g;
+
+export function ReadGreekExercise({ exercise, data, fragment, onDone }: Props) {
   const options = useMemo(
     () => shuffle([exercise.answers[0] ?? '', ...exercise.distractors]),
     [exercise],
   );
+  const reading = asksForReading(exercise);
+  const words = exercise.itemRefs
+    .filter((r) => r.itemType === 'lemma')
+    .map((r) => ({ id: r.itemId, ...describeItem(r, data) }));
   const [chosen, setChosen] = useState<string | null>(null);
   const correct = chosen !== null && exercise.answers.includes(chosen);
 
   return (
     <div className="exercise">
-      <p className="prompt">{exercise.prompt}</p>
-      <div className="question">
-        <Greek text={exercise.greek} translit={!asksForReading(exercise)} size="large" />
+      <div className="exercise-head">
+        <h2>{exercise.prompt}</h2>
+      </div>
+      <div className="sheet question">
+        <span className="frag" aria-hidden="true">
+          {fragment}
+        </span>
+        <Greek text={exercise.greek} translit={!reading} size="large" />
       </div>
       <div className="options" role="group" aria-label="Answers">
         {options.map((o) => {
-          const state =
-            chosen === null
-              ? ''
-              : exercise.answers.includes(o)
-                ? 'right'
-                : o === chosen
-                  ? 'wrong'
-                  : '';
+          const isAnswer = exercise.answers.includes(o);
+          const state = chosen === null ? '' : isAnswer ? 'right' : o === chosen ? 'wrong' : 'dim';
           return (
             <button
               key={o}
@@ -43,15 +53,31 @@ export function ReadGreekExercise({ exercise, onDone }: Props) {
               aria-pressed={chosen === o}
               onClick={() => setChosen(o)}
             >
-              {o}
+              <span className={reading ? 'translit' : ''} lang={reading ? 'grc-Latn' : undefined}>
+                {o}
+              </span>
+              {state === 'right' && <Icon name="check" label="Correct answer" size={18} />}
+              {state === 'wrong' && <Icon name="close" label="Your answer, wrong" size={18} />}
             </button>
           );
         })}
       </div>
       {chosen !== null && (
         <div className={`feedback ${correct ? 'right' : 'wrong'}`} role="status">
-          <p>{correct ? 'Right.' : `Not quite: ${exercise.answers[0]}.`}</p>
-          <button type="button" className="primary" autoFocus onClick={() => onDone(correct)}>
+          <p className="verdict">{correct ? 'Right.' : `Not quite: ${exercise.answers[0]}`}</p>
+          {words.length > 1 && (
+            <ul className="breakdown" aria-label="Words in this sentence">
+              {words.map((w) => (
+                <li key={w.id}>
+                  <span lang="grc" className="greek">
+                    {w.greek}
+                  </span>
+                  <span>{shortGloss(w.gloss)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <button type="button" className="primary block" autoFocus onClick={() => onDone(correct)}>
             Continue
           </button>
         </div>

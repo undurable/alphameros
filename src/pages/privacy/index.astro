@@ -3,67 +3,71 @@ import Base from '../../layouts/Base.astro';
 ---
 
 <Base title="Privacy">
-  <h1>Privacy</h1>
-  <p class="small">Last updated: 26 November 2026. Draft, pending review by the owner.</p>
+  <div class="prose">
+    <h1>Privacy</h1>
+    <p class="small">Last updated: 26 November 2026. Draft, pending review by the owner.</p>
 
-  <h2>Who we are</h2>
-  <p>
-    Alphameros is a project of the Undurable lab (<a href="https://undurable.com">undurable.com</a>
-    ). Data controller and contact: <strong>[name and contact email to be completed]</strong>.
-  </p>
+    <h2>Who we are</h2>
+    <p>
+      Alphameros is a project of the Undurable lab (
+      <a href="https://undurable.com">undurable.com</a>
+      ). Data controller and contact: <strong>[name and contact email to be completed]</strong>.
+    </p>
 
-  <h2>What we collect</h2>
-  <ul>
-    <li>
-      <strong>Your email address</strong>, to send sign-in links and identify your account.
-    </li>
-    <li>
-      <strong>Your learning progress</strong>: which letters and words you reviewed, when (server
-      time) and whether you answered correctly, plus the vitality we compute from that.
-    </li>
-    <li>
-      <strong>A session record</strong> while you are signed in (an opaque token and its expiry). We
-      do not store your IP address or browser details. Your IP address is used briefly, in memory,
-      to limit sign-in attempts.
-    </li>
-  </ul>
-  <p>
-    As a guest, your progress stays in your browser (IndexedDB) and is sent to us only when you
-    create an account or sign in.
-  </p>
+    <h2>What we collect</h2>
+    <ul>
+      <li>
+        <strong>Your email address</strong>, to send sign-in links and identify your account.
+      </li>
+      <li>
+        <strong>Your learning progress</strong>: which letters and words you reviewed, when (server
+        time) and whether you answered correctly, plus the vitality we compute from that.
+      </li>
+      <li>
+        <strong>A session record</strong> while you are signed in (an opaque token and its expiry).
+        We do not store your IP address or browser details. Your IP address is used briefly, in
+        memory, to limit sign-in attempts.
+      </li>
+    </ul>
+    <p>
+      As a guest, your progress stays in your browser (IndexedDB) and is sent to us only when you
+      create an account or sign in.
+    </p>
 
-  <h2>Why</h2>
-  <p>
-    To provide the course you ask for (GDPR art. 6(1)(b)). No advertising, no profiling, no
-    third-party trackers or analytics.
-  </p>
+    <h2>Why</h2>
+    <p>
+      To provide the course you ask for (GDPR art. 6(1)(b)). No advertising, no profiling, no
+      third-party trackers or analytics.
+    </p>
 
-  <h2>Cookies</h2>
-  <p>
-    One cookie only: the session cookie that keeps you signed in. It is strictly necessary, so no
-    consent banner is needed.
-  </p>
+    <h2>Cookies</h2>
+    <p>
+      One cookie only: the session cookie that keeps you signed in. It is strictly necessary, so no
+      consent banner is needed. If you choose a light or dark theme, that choice is saved in your
+      browser (local storage) and never sent to us.
+    </p>
 
-  <h2>Who else sees it</h2>
-  <p>
-    Our hosting provider (a server in the EU) and our email provider, only to deliver sign-in
-    emails. Community statistics, when they arrive, are aggregate and anonymous.
-  </p>
+    <h2>Who else sees it</h2>
+    <p>
+      Our hosting provider (a server in the EU) and our email provider, only to deliver sign-in
+      emails. Community statistics, when they arrive, are aggregate and anonymous.
+    </p>
 
-  <h2>How long</h2>
-  <p>
-    Until you delete your account. Sign-in links expire after 15 minutes; sessions after 60 days of
-    inactivity. Encrypted backups are kept for up to 6 months.
-  </p>
+    <h2>How long</h2>
+    <p>
+      Until you delete your account. Sign-in links expire after 15 minutes; sessions after 60 days
+      of inactivity. Encrypted backups are kept for up to 6 months.
+    </p>
 
-  <h2>Your rights</h2>
-  <p>
-    On your <a href="/account/">account page</a> you can download all your data as JSON and delete
-    your account; deletion removes everything immediately from the live database. You also have the
-    right to rectification, restriction, objection and to complain to your data protection authority
-    (in Italy, the Garante per la protezione dei dati personali).
-  </p>
+    <h2>Your rights</h2>
+    <p>
+      On your <a href="/account/">account page</a> you can download all your data as JSON and delete
+      your account; deletion removes everything immediately from the live database. You also have
+      the right to rectification, restriction, objection and to complain to your data protection
+      authority (in Italy, the Garante per la protezione dei dati personali).
+    </p>
 
-  <h2>Age</h2>
-  <p>You must be at least 16 years old to create an account.</p>
+    <h2>Age</h2>
+    <p>You must be at least 16 years old to create an account.</p>
+  </div>
 </Base>

@@ -1,48 +1,45 @@
-import { vitalityAt } from '../lib/decay/model.ts';
+import { useState } from 'react';
 import type { Lemma, Letter } from '../lib/content/schemas.ts';
+import { vitalityAt } from '../lib/decay/model.ts';
 import { useLearner } from './learner.ts';
-import { Greek } from './Greek.tsx';
 
 interface Props {
   letters: Letter[];
   lemmas: Lemma[];
 }
 
-function Vitality({ value }: { value: number }) {
-  const pct = Math.round(value * 100);
-  return (
-    <span className="vitality">
-      <meter min={0} max={100} low={30} high={70} optimum={100} value={pct} aria-hidden="true" />
-      <span>{pct}%</span>
-    </span>
-  );
+type Filter = 'all' | 'fading' | 'letters' | 'words';
+const FADING = 0.6;
+
+function level(v: number): string {
+  return v >= FADING ? 'v-high' : v >= 0.2 ? 'v-mid' : 'v-low';
 }
 
 export default function WordList({ letters, lemmas }: Props) {
   const { snapshot } = useLearner();
-  if (!snapshot) return <p>Loading…</p>;
+  const [filter, setFilter] = useState<Filter>('all');
+  if (!snapshot) return <p className="muted">Loading…</p>;
   const { items, now } = snapshot;
 
-  const rows = [
+  const all = [
     ...letters.map((l) => ({
       key: `letter:${l.id}`,
+      kind: 'letters' as const,
       greek: `${l.upper} ${l.lower}`,
-      meaning: l.name.translit,
-      kind: 'Letter',
+      gloss: `letter · ${l.name.translit}`,
     })),
     ...lemmas.map((w) => ({
       key: `lemma:${w.id}`,
+      kind: 'words' as const,
       greek: w.greek,
-      meaning: w.gloss,
-      kind: 'Word',
+      gloss: `${w.gloss} · ${w.translit}`,
     })),
   ]
-    .map((r) => ({ ...r, state: items.get(r.key) }))
-    .filter((r) => r.state)
-    .map((r) => ({ ...r, vitality: vitalityAt(r.state, now) }))
+    .filter((r) => items.has(r.key))
+    .map((r) => ({ ...r, vitality: vitalityAt(items.get(r.key), now) }))
     .sort((a, b) => a.vitality - b.vitality);
 
-  if (!rows.length) {
+  if (!all.length) {
     return (
       <p>
         No words yet. <a href="/learn/">Start the first lesson</a>.
@@ -50,33 +47,58 @@ export default function WordList({ letters, lemmas }: Props) {
     );
   }
 
+  const counts = {
+    all: all.length,
+    fading: all.filter((r) => r.vitality < FADING).length,
+    letters: all.filter((r) => r.kind === 'letters').length,
+    words: all.filter((r) => r.kind === 'words').length,
+  };
+  const shown = all.filter((r) =>
+    filter === 'all' ? true : filter === 'fading' ? r.vitality < FADING : r.kind === filter,
+  );
+  const labels: Record<Filter, string> = {
+    all: 'All',
+    fading: 'Fading',
+    letters: 'Letters',
+    words: 'Words',
+  };
+
   return (
-    <table className="words">
-      <caption>
-        {rows.length} items, faintest first. Vitality is how alive each one is in your memory now.
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col">Greek</th>
-          <th scope="col">Meaning</th>
-          <th scope="col">Vitality</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr key={r.key} data-key={r.key}>
-            <td>
-              <Greek text={r.greek} />
-            </td>
-            <td>
-              {r.meaning} <span className="kind">({r.kind.toLowerCase()})</span>
-            </td>
-            <td>
-              <Vitality value={r.vitality} />
-            </td>
-          </tr>
+    <>
+      <div className="chips" role="group" aria-label="Filter">
+        {(Object.keys(labels) as Filter[]).map((f) => (
+          <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
+            {labels[f]} · {counts[f]}
+          </button>
         ))}
-      </tbody>
-    </table>
+      </div>
+      {shown.length === 0 ? (
+        <p className="muted">Nothing here: everything is alive.</p>
+      ) : (
+        <ul className="words" aria-label="Your words, faintest first">
+          {shown.map((r) => {
+            const pct = Math.round(r.vitality * 100);
+            return (
+              <li key={r.key} data-key={r.key}>
+                <span className="word-main">
+                  <span lang="grc" className="greek">
+                    {r.greek}
+                  </span>
+                  <span className="gloss">{r.gloss}</span>
+                </span>
+                <span className={`vitality ${level(r.vitality)}`}>
+                  <span className="pct">
+                    {pct}%<span className="visually-hidden"> alive</span>
+                  </span>
+                  <span className="bar" aria-hidden="true">
+                    <span style={{ width: `${pct}%` }} />
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </>
   );
 }

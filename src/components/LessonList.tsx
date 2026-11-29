@@ -1,4 +1,5 @@
-import { lessonProgress } from '../lib/content/view.ts';
+import { lessonItemKeys, lessonProgress } from '../lib/content/view.ts';
+import { vitalityAt } from '../lib/decay/model.ts';
 import { useLearner } from './learner.ts';
 
 export interface LessonSummary {
@@ -8,19 +9,59 @@ export interface LessonSummary {
   objectives: string[];
   letterIds: string[];
   lemmaIds: string[];
+  /** A Greek letter that stands for the lesson. */
+  glyph: string;
 }
+
+/** Vitality below this counts as "fading" in summaries. */
+const FADING = 0.6;
 
 export default function LessonList({ lessons }: { lessons: LessonSummary[] }) {
   const { snapshot } = useLearner();
   const items = snapshot?.items ?? new Map();
+  const now = snapshot?.now ?? 0;
   const progress = lessons.map((l) => lessonProgress(l, items));
   const nextIndex = progress.findIndex((p) => p < 1);
+  const fading = [...items.values()].filter((i) => vitalityAt(i, now) < FADING).length;
+
+  function status(l: LessonSummary, p: number): { sub: string; tag: string; done: boolean } {
+    const keys = lessonItemKeys(l);
+    if (p >= 1) {
+      const alive = keys.reduce((sum, k) => sum + vitalityAt(items.get(k), now), 0) / keys.length;
+      const noun = l.letterIds.length ? 'letters' : 'words';
+      return {
+        sub: `${keys.length} ${noun} · ${Math.round(alive * 100)}% alive`,
+        tag: 'Done',
+        done: true,
+      };
+    }
+    if (p > 0) {
+      const seen = Math.round(p * keys.length);
+      return { sub: `${seen} of ${keys.length} seen`, tag: `${Math.round(p * 100)}%`, done: false };
+    }
+    return { sub: l.objectives[0] ?? '', tag: '', done: false };
+  }
 
   return (
     <>
+      {snapshot && fading > 0 && (
+        <div className="sheet summary">
+          <div>
+            <p>
+              <strong>
+                {fading} {fading === 1 ? 'item is' : 'items are'} fading
+              </strong>
+            </p>
+            <p className="small">Go back to them before they are gone.</p>
+          </div>
+          <a className="button primary" href="/words/">
+            See them
+          </a>
+        </div>
+      )}
       {snapshot && !snapshot.user && progress.some((p) => p > 0) && (
         <div className="callout">
-          <p>
+          <p className="small">
             You are learning as a guest: progress is kept only in this browser.{' '}
             <a href="/account/">Create an account</a> to keep it.
           </p>
@@ -29,21 +70,22 @@ export default function LessonList({ lessons }: { lessons: LessonSummary[] }) {
       <ol className="lessons">
         {lessons.map((l, i) => {
           const p = progress[i] ?? 0;
+          const s = status(l, p);
+          const cls = i === nextIndex ? 'next' : p === 0 ? 'todo' : '';
           return (
-            <li key={l.id} className={i === nextIndex ? 'next' : ''}>
+            <li key={l.id} className={cls}>
               <a href={`/learn/${l.id}/`}>
-                <span className="lesson-title">
-                  {l.order}. {l.title}
+                <span className="lesson-glyph" lang="grc" aria-hidden="true">
+                  {l.glyph}
                 </span>
-                <span className="lesson-objectives">{l.objectives.join(' · ')}</span>
-                <span className="lesson-status">
-                  {p === 0
-                    ? i === nextIndex
-                      ? 'Start here'
-                      : 'Not started'
-                    : p < 1
-                      ? `${Math.round(p * 100)}% seen`
-                      : 'Done'}
+                <span className="lesson-text">
+                  <span className="lesson-title">
+                    {l.order}. {l.title}
+                  </span>
+                  <span className="lesson-sub">{s.sub}</span>
+                </span>
+                <span className={`lesson-tag ${s.done ? 'done' : ''}`}>
+                  {s.tag || (i === nextIndex ? 'Start' : '')}
                 </span>
               </a>
             </li>

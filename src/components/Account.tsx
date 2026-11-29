@@ -1,10 +1,23 @@
 import { useState } from 'react';
 import { useLearner } from './learner.ts';
+import { ThemePicker } from './ThemePicker.tsx';
 
 const ERRORS: Record<string, string> = {
   INVALID_TOKEN: 'That sign-in link is invalid or has already been used. Ask for a new one.',
   EXPIRED_TOKEN: 'That sign-in link has expired. Ask for a new one.',
 };
+
+function Pronunciation() {
+  return (
+    <section>
+      <h2>Pronunciation</h2>
+      <p className="small">
+        Erasmian, the convention most schools teach. It is a teaching convention, not a claim about
+        how Greek sounded at any one time.
+      </p>
+    </section>
+  );
+}
 
 export default function Account() {
   const { client, snapshot } = useLearner();
@@ -14,7 +27,7 @@ export default function Account() {
   const [busy, setBusy] = useState(false);
   const linkError = new URLSearchParams(globalThis.location?.search ?? '').get('error');
 
-  if (!snapshot) return <p>Loading…</p>;
+  if (!snapshot) return <p className="muted">Loading…</p>;
 
   async function sendLink(form: FormData) {
     setStatus('sending');
@@ -28,74 +41,82 @@ export default function Account() {
 
   if (!snapshot.user) {
     return (
-      <section>
-        <h2>Sign in or create an account</h2>
-        {linkError && (
-          <p className="error" role="alert">
-            {ERRORS[linkError] ?? 'Sign-in failed. Please try again.'}
-          </p>
-        )}
-        {snapshot.pending > 0 && (
-          <p>Your guest progress on this device will be added to your account when you sign in.</p>
-        )}
-        {status === 'sent' ? (
-          <p role="status" data-testid="link-sent">
-            Check your inbox: we sent a sign-in link to <strong>{email}</strong>. It works once and
-            expires in 15 minutes.
-          </p>
-        ) : (
-          <form action={sendLink}>
-            <label htmlFor="email">Email</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <button type="submit" className="primary" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending…' : 'Email me a sign-in link'}
-            </button>
-            {status === 'error' && (
-              <p className="error" role="alert">
-                Could not send the link. Wait a minute and try again.
-              </p>
-            )}
-            <p className="small">
-              No password. We store your email and your learning progress, nothing else. See the{' '}
-              <a href="/privacy/">privacy policy</a>.
+      <>
+        <section className="sheet">
+          <h2 style={{ marginTop: 0 }}>Sign in or create an account</h2>
+          {linkError && (
+            <p className="error" role="alert">
+              {ERRORS[linkError] ?? 'Sign-in failed. Please try again.'}
             </p>
-          </form>
-        )}
-      </section>
+          )}
+          {status === 'sent' ? (
+            <p role="status" data-testid="link-sent">
+              Check your inbox: we sent a sign-in link to <strong>{email}</strong>. It works once
+              and expires in 15 minutes.
+            </p>
+          ) : (
+            <form action={sendLink}>
+              <p className="small">
+                We email you a link that signs you in. No password.
+                {snapshot.pending > 0 && ' Your guest progress on this device comes with you.'}
+              </p>
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <button type="submit" className="primary block" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Email me a sign-in link'}
+              </button>
+              {status === 'error' && (
+                <p className="error" role="alert" style={{ marginTop: '0.75rem' }}>
+                  Could not send the link. Wait a minute and try again.
+                </p>
+              )}
+            </form>
+          )}
+        </section>
+        <ThemePicker />
+        <Pronunciation />
+        <p className="small" style={{ marginTop: '1.5rem' }}>
+          We keep your email and your progress, nothing else. <a href="/privacy/">Privacy</a>
+        </p>
+      </>
     );
   }
 
   return (
-    <section>
-      <h2>Your account</h2>
-      <p data-testid="signed-in-as">
-        Signed in as <strong>{snapshot.user.email}</strong>.
-        {snapshot.pending > 0 && ` ${snapshot.pending} review(s) waiting to sync.`}
-      </p>
-      <p className="actions">
-        <a className="button" href="/api/me/export" download="alphameros-export.json">
-          Download my data (JSON)
-        </a>
-        <button
-          type="button"
-          disabled={busy}
-          onClick={async () => {
-            setBusy(true);
-            await client.signOut();
-            setBusy(false);
-          }}
-        >
-          Sign out
-        </button>
-      </p>
+    <>
+      <section className="card">
+        <p data-testid="signed-in-as" style={{ marginBottom: '0.75rem' }}>
+          Signed in as <strong>{snapshot.user.email}</strong>.
+          {snapshot.pending > 0 && ` ${snapshot.pending} review(s) waiting to sync.`}
+        </p>
+        <div className="actions">
+          <a className="button" href="/api/me/export" download="alphameros-export.json">
+            Download my data (JSON)
+          </a>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              await client.signOut();
+              setBusy(false);
+            }}
+          >
+            Sign out
+          </button>
+        </div>
+      </section>
+      <ThemePicker />
+      <Pronunciation />
 
       <details className="danger-zone">
         <summary>Delete my account</summary>
@@ -123,6 +144,6 @@ export default function Account() {
           </button>
         </form>
       </details>
-    </section>
+    </>
   );
 }

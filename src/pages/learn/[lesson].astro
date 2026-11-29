@@ -21,20 +21,22 @@ interface Props {
   next?: { id: string; title: string } | undefined;
 }
 const { lesson, next } = Astro.props;
-const data = itemDataFor(lesson.exercises.flatMap(exerciseRefs), siteContent());
+const refs = [
+  ...lesson.exercises.flatMap(exerciseRefs),
+  ...lesson.letterIds.map((itemId) => ({ itemType: 'letter' as const, itemId })),
+  ...lesson.lemmaIds.map((itemId) => ({ itemType: 'lemma' as const, itemId })),
+];
+const data = itemDataFor(refs, siteContent());
 ---
 
-<Base title={lesson.title}>
-  <h1>
+<Base title={lesson.title} immersive>
+  <h1 class="visually-hidden">
     {lesson.order}. {lesson.title}
   </h1>
-  <ul class="small">
-    {lesson.objectives.map((o) => (
-      <li>{o}</li>
-    ))}
-  </ul>
   <LessonPlayer client:only="react" lesson={lesson} data={data} next={next} />
   <noscript>
-    <p>The lessons need JavaScript.</p>
+    <p>
+      The lessons need JavaScript. <a href="/learn/">Back to lessons</a>
+    </p>
   </noscript>
 </Base>
