@@ -112,3 +112,31 @@ update this file when that happens. Newest last.
   Phase 1 acceptance journey.
 - **`npm audit`** reports moderate issues in `drizzle-kit`'s dev-only
   dependencies (`@esbuild-kit`); not shipped in the API image.
+
+## 2026-11-29 — Visual design: "Papyrus" (direction A), light and dark
+
+- **Direction A, "Papyrus"**, chosen by the owner from three proposals
+  (design canvas: Alphameros — design directions). Ink on a fragment: warm
+  paper ground, sepia accent, serif Greek, phrases shown as "fragments"
+  (`fr. <lesson>.<exercise>`), sheet-shaped panels.
+- **Tokens** live in `src/styles/global.css` as CSS custom properties, one set
+  per theme. `src/styles/contrast.test.ts` reads them and fails CI if any text
+  colour drops below 4.5:1 on any ground (or the two dark copies diverge).
+- **Dark mode** ("by lamplight"): follows `prefers-color-scheme` by default;
+  the Account page offers System / Light / Dark (an ARIA radio group with arrow
+  keys). The choice is stored in `localStorage` (`alphameros-theme`) on this
+  device only, never sent to the server, and disclosed in the privacy policy.
+  It is applied before first paint by `public/theme-init.js`, a tiny
+  render-blocking script. It is a static file, not inline, because Astro's CSP
+  does not hash `is:inline` scripts.
+- **No inline `style` attributes in `.astro` pages**: the CSP blocks them
+  (React-set styles go through the DOM and are allowed). An e2e test visits
+  every page in both themes and fails on any CSP violation.
+- **Fonts self-hosted** in `public/fonts` (Noto Serif for Greek and
+  transliteration, Inter for UI; SIL OFL 1.1; latin, latin-ext, greek,
+  greek-ext subsets, ~540 KB total, only the needed subsets load). No requests
+  to Google or any third party.
+- **Navigation**: top bar on wide screens, bottom tab bar on phones; hidden
+  during a lesson (a close button leads back).
+- **Not yet**: visual fading of words (letters dropping, shadow state) is
+  Phase 2. The canvas's token board defines the five stages to implement.
