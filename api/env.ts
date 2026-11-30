@@ -17,6 +17,15 @@ const Env = z
     /** e.g. smtps://user:pass@smtp.example.eu:465 */
     SMTP_URL: z.string().optional(),
     MAIL_FROM: z.string().default('Alphameros <no-reply@undurable.com>'),
+    /**
+     * Test deployments only: allow MAILER=console on a public origin. Sign-in
+     * links then appear only in the server log (docker compose logs api), so only
+     * whoever can read the log can sign in. Never for real users.
+     */
+    ALLOW_CONSOLE_MAILER: z
+      .enum(['true', 'false', '1', '0'])
+      .default('false')
+      .transform((v) => v === 'true' || v === '1'),
     /** Serve the static site from this directory (single-process mode, e2e tests). */
     STATIC_DIR: z.string().optional(),
   })
@@ -29,11 +38,12 @@ const Env = z
         message: 'must be set to a random value (openssl rand -base64 32) on a public origin',
       });
     }
-    if (https && env.MAILER !== 'smtp') {
+    if (https && env.MAILER !== 'smtp' && !(env.MAILER === 'console' && env.ALLOW_CONSOLE_MAILER)) {
       ctx.addIssue({
         code: 'custom',
         path: ['MAILER'],
-        message: 'must be smtp on a public origin',
+        message:
+          'must be smtp on a public origin (or console with ALLOW_CONSOLE_MAILER=true, tests only)',
       });
     }
     if (env.MAILER === 'smtp' && !env.SMTP_URL) {

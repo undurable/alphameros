@@ -242,6 +242,20 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ PORT: 'abc' })).toThrow(/Invalid environment/);
   });
 
+  it('allows the console mailer on HTTPS only when explicitly enabled for tests', () => {
+    const base = {
+      PUBLIC_ORIGIN: 'https://alphameros.undurable.com',
+      BETTER_AUTH_SECRET: 'x'.repeat(40),
+    };
+    expect(() => loadEnv({ ...base, MAILER: 'console' })).toThrow(/MAILER/);
+    expect(
+      loadEnv({ ...base, MAILER: 'console', ALLOW_CONSOLE_MAILER: 'true' }).ALLOW_CONSOLE_MAILER,
+    ).toBe(true);
+    expect(() => loadEnv({ ...base, MAILER: 'file', ALLOW_CONSOLE_MAILER: 'true' })).toThrow(
+      /MAILER/,
+    );
+  });
+
   it('refuses the dev secret and console mailer on an HTTPS origin', () => {
     expect(() => loadEnv({ PUBLIC_ORIGIN: 'https://alphameros.undurable.com' })).toThrow(
       /BETTER_AUTH_SECRET[\s\S]*MAILER/,

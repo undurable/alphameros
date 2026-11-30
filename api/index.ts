@@ -9,6 +9,11 @@ import { createMailer } from './email/mailer.ts';
 import { loadEnv } from './env.ts';
 
 const env = loadEnv();
+if (env.MAILER === 'console' && env.PUBLIC_ORIGIN.startsWith('https:')) {
+  console.warn(
+    '[warning] MAILER=console on a public origin: sign-in links are only written to this log. Test use only.',
+  );
+}
 const db = openDb(env.DATABASE_PATH);
 runMigrations(db);
 

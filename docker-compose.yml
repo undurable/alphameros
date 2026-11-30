@@ -14,6 +14,7 @@ services:
       MAILER: ${MAILER:-console}
       SMTP_URL: ${SMTP_URL:-}
       MAIL_FROM: ${MAIL_FROM:-Alphameros <no-reply@undurable.com>}
+      ALLOW_CONSOLE_MAILER: ${ALLOW_CONSOLE_MAILER:-false}
     volumes:
       - api-data:/data
     restart: unless-stopped
