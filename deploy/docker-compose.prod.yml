@@ -1,0 +1,19 @@
+# Production override, used by deploy/deploy.sh together with docker-compose.yml:
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d
+# Values come from the server's .env (created by deploy.sh on the first run).
+services:
+  api:
+    restart: always
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '5'
+
+  web:
+    restart: always
+    # docker-compose.yml already publishes ${HTTP_PORT}:80 (HTTP_PORT=80 in production).
+    ports:
+      - '443:443'
+      - '443:443/udp' # HTTP/3
+    logging: *logging
