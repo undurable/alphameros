@@ -16,29 +16,45 @@ docker compose down -v       # also delete the database volume
 Without Docker: `npm run dev:api` (port 8787) and `npm run dev` (port 4321,
 proxies `/api` to 8787).
 
-## Production (outline)
+## Production: `deploy/deploy.sh`
 
-1. DNS: `A`/`AAAA` record for e.g. `alphameros.undurable.com` → VPS.
-   Cloudflare may proxy, but nothing depends on it.
-2. On the server, create `.env` next to `docker-compose.yml`:
+Run from your machine, in a clean checkout of the commit to deploy:
 
-   ```sh
-   SITE_ADDRESS=alphameros.undurable.com
-   PUBLIC_ORIGIN=https://alphameros.undurable.com
-   HTTP_PORT=80
-   BETTER_AUTH_SECRET=<openssl rand -base64 32>
-   MAILER=smtp
-   SMTP_URL=smtps://user:password@smtp.provider.eu:465
-   MAIL_FROM=Alphameros <no-reply@undurable.com>
-   ```
+```sh
+deploy/deploy.sh user@server --check     # checks only: SSH, Docker, ports 80/443, DNS
+deploy/deploy.sh user@server             # deploy the current commit
+deploy/deploy.sh user@server --logs      # follow API and Caddy logs
+deploy/deploy.sh user@server --rollback  # back to the previous release
+```
 
-   The API refuses to start on an https origin without a real secret and SMTP.
+The script packs the committed code (`git archive`), uploads it to
+`~/alphameros/releases/<commit>` on the server, points `~/alphameros/current` at
+it, builds and starts the containers with `deploy/docker-compose.prod.yml`, and
+waits for `/api/health`. The last 5 releases are kept. The database is in the
+Docker volume `alphameros_api-data` and survives deploys and rollbacks. No
+GitHub access is needed on the server. `DOMAIN` (default
+`alphameros.undurable.com`) and `REMOTE_DIR` can be overridden by environment.
 
-   and a `docker-compose.override.yml` that also publishes `443:443`
-   (and `443:443/udp` for HTTP/3) on the `web` service. Caddy then obtains
-   certificates automatically.
+On the first run it asks for the settings and writes `~/alphameros/.env` on
+the server (mode 600; secrets go over SSH stdin). `BETTER_AUTH_SECRET` is
+generated. Mail: SMTP, or **test mode** (`MAILER=console` +
+`ALLOW_CONSOLE_MAILER=true`): sign-in links are only written to the server log
+(`--logs`), so only the owner can sign in. Switch to SMTP before inviting
+anyone: edit `~/alphameros/.env`, then deploy again.
 
-3. `docker compose up -d --build`. Migrations run at API startup.
+### Server preparation (once)
+
+1. A Linux server with Docker Engine and the compose plugin
+   (https://docs.docker.com/engine/install/), and nothing else on ports 80/443.
+2. SSH key login for a user in the `docker` group
+   (`ssh-copy-id user@server`; `sudo usermod -aG docker user`).
+3. DNS: an `A` (and `AAAA` if IPv6) record for the domain pointing to the
+   server, before the first deploy, so Caddy can obtain the certificate.
+4. Firewall open on 22, 80, 443 (TCP) and 443 (UDP, HTTP/3).
+
+Tested on 2026-11-30 against local Docker through a fake `ssh` (first deploy,
+second deploy, rollback, data kept, HTTPS with a local certificate, test-mode
+sign-in link in the log). Not yet run against a real server.
 
 ## Server hardening (before any real user)
 
