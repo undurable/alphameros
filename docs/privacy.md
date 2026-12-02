@@ -15,5 +15,7 @@ implements it.
 | No third parties in the page     | CSP `default-src 'self'`, system fonts, no analytics                             |
 | Guest data stays local           | IndexedDB until sign-in (`src/lib/sync`)                                         |
 
+Processors: EU hosting; Resend, Inc. (US, sign-in emails; SCCs in its DPA, to be accepted by the owner).
+
 Open: controller identity and contact, minimum age (16 by default), backup
 retention once backups exist (policy says up to 6 months).
