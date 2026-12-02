@@ -208,6 +208,7 @@ test('Italian: switch language, play a lesson, sign in and come back in Italian'
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`every page renders without CSP or script errors (${colorScheme})`, async ({ browser }) => {
+    test.slow(); // 14 pages, each waiting for network idle
     const context = await browser.newContext({ colorScheme });
     const page = await context.newPage();
     const errors: string[] = [];
