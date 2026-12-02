@@ -166,3 +166,17 @@ update this file when that happens. Newest last.
 - **Sign-in email** is written in the language of the page that asked for it,
   read from the magic link's `callbackURL` (`/it/learn/` → Italian), and the
   link brings the learner back to that language.
+
+## 2026-12-02 — Email provider: Resend, over SMTP
+
+- **Resend** sends the sign-in emails (the owner already uses it for MultivRSS).
+  It is used through its SMTP interface (`smtps://resend:<API key>@smtp.resend.com:465`),
+  so no new dependency: `MAILER=smtp` with the existing nodemailer transport.
+- Sender `Alphameros <no-reply@undurable.com>`; the domain is verified in
+  Resend (SPF and DKIM on the `send` subdomain and `resend._domainkey`), with
+  the EU sending region where available. A dedicated, sending-only API key for
+  Alphameros, separate from MultivRSS.
+- Resend, Inc. is a US processor (sign-in emails only: address and link), named
+  in the privacy policy with the SCC basis of its DPA. The owner accepts the DPA.
+- Test deployments can run without email (`ALLOW_CONSOLE_MAILER=true`: links
+  only in the server log).
