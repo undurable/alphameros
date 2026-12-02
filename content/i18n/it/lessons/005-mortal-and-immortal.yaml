@@ -1,0 +1,33 @@
+# Italian: content/lessons/005-mortal-and-immortal.yaml. License: CC BY-SA 4.0.
+id: mortal-and-immortal
+title: Mortale e immortale
+objectives:
+  - Imparare undici aggettivi
+  - "Dire che cosa è qualcosa con ἐστί(ν) (esti(n): è)"
+exercises:
+  mortal-match-1: { prompt: Abbina ogni parola al suo significato }
+  mortal-match-2: { prompt: Abbina ogni parola al suo significato }
+  mortal-mean-ephemeros:
+    prompt: "ἐπί (epi, su) + ἡμέρα (hēmera, giorno). Che cosa significa questa parola?"
+    answers: [che dura un giorno, di breve vita]
+    distractors: [immortale, antico, ogni giorno]
+  mortal-sentence-1:
+    prompt: Che cosa significa?
+    answers: [L’uomo è mortale.]
+    distractors: [L’uomo è immortale., Il dio è mortale., Il cavallo è mortale.]
+  mortal-sentence-2:
+    prompt: Che cosa significa?
+    answers: [Il dio è immortale.]
+    distractors: [Il dio è mortale., Il dio è saggio., L’anima è immortale.]
+  mortal-sentence-3:
+    prompt: Il greco può sottintendere «è». Che cosa significa?
+    answers: [L’anima è immortale.]
+    distractors: [L’anima è mortale., Il mare è immortale., La vita è breve.]
+  mortal-sentence-4:
+    prompt: Che cosa significa?
+    answers: [Il cavallo è grande.]
+    distractors: [Il cavallo è piccolo., La casa è grande., Il cavallo è bello.]
+  mortal-sentence-5:
+    prompt: Che cosa significa?
+    answers: [L’amico è saggio.]
+    distractors: [L’amico è buono., Il dio è saggio., L’amico è giovane.]

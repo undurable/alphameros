@@ -1,6 +1,7 @@
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import nodemailer, { type Transporter } from 'nodemailer';
+import { localeFromPath, type Locale } from '../../src/lib/i18n/locales.ts';
 import type { Env } from '../env.ts';
 
 export interface Mail {
@@ -65,17 +66,40 @@ export function createMailer(env: Env): Mailer {
   }
 }
 
-export function magicLinkMail(to: string, url: string): Mail {
-  return {
-    to,
+const MAGIC_LINK_TEXT: Record<Locale, { subject: string; intro: string; outro: string[] }> = {
+  en: {
     subject: 'Your Alphameros sign-in link',
-    text: [
-      'Open this link to sign in to Alphameros:',
-      '',
-      url,
-      '',
+    intro: 'Open this link to sign in to Alphameros:',
+    outro: [
       'The link works once and expires in 15 minutes.',
       'If you did not ask for it, you can ignore this email.',
-    ].join('\n'),
+    ],
+  },
+  it: {
+    subject: 'Il tuo link di accesso ad Alphameros',
+    intro: 'Apri questo link per accedere ad Alphameros:',
+    outro: [
+      'Il link funziona una sola volta e scade dopo 15 minuti.',
+      'Se non l’hai richiesto, puoi ignorare questa email.',
+    ],
+  },
+};
+
+/**
+ * The sign-in email, in the language of the page that asked for it: the
+ * link's callbackURL is a site path such as /it/learn/.
+ */
+export function magicLinkMail(to: string, url: string): Mail {
+  let callback = '/';
+  try {
+    callback = new URL(url).searchParams.get('callbackURL') ?? '/';
+  } catch {
+    // Not a URL: fall back to English.
+  }
+  const t = MAGIC_LINK_TEXT[localeFromPath(callback)];
+  return {
+    to,
+    subject: t.subject,
+    text: [t.intro, '', url, '', ...t.outro].join('\n'),
   };
 }

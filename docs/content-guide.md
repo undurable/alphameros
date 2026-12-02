@@ -27,3 +27,24 @@ content/lemmas/*.yaml           { lemmas: [...] }, one file per group
 content/lessons/NNN-slug.yaml   one lesson per file
 content/fragments/*.yaml        one fragment per file (phase 3)
 ```
+
+## Translations
+
+The English files above are the source. Each other language has a folder
+`content/i18n/<locale>/` with only the translatable text, keyed by id:
+
+```
+content/i18n/it/letters.yaml          <letter id>: { sound }
+content/i18n/it/lemmas.yaml           <lemma id>: { gloss }
+content/i18n/it/lessons/NNN-slug.yaml id, title, objectives,
+                                      exercises: { <exercise id>: { prompt, answers?, distractors? } }
+```
+
+- Greek, transliterations and references are never translated.
+- Translate `answers` and `distractors` only when they are meanings (same
+  number of distractors as the source). When an exercise asks how to read the
+  Greek, or for a letter's sound, its answers are Latin letters: leave them
+  out of the translation.
+- Every new letter, lemma, lesson or exercise needs its translation, or
+  `npm run validate:content` fails. Lemma `forms[].parse` is not shown in the
+  UI yet and is not translated.

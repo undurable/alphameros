@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Exercise } from '../lib/content/schemas.ts';
 import { asksForReading, describeItem, shuffle, type ItemData } from '../lib/content/view.ts';
+import type { Messages } from '../lib/i18n/messages.ts';
 import { Greek } from './Greek.tsx';
 import { Icon } from './Icon.tsx';
 
@@ -11,13 +12,14 @@ interface Props {
   data: ItemData;
   /** Fragment label shown on the sheet, e.g. "fr. 5.7". */
   fragment: string;
+  t: Messages['exercise'];
   onDone: (correct: boolean) => void;
 }
 
 /** First sense of a gloss, for the compact word breakdown. */
 const shortGloss = (g: string) => g.split(/[,;(]/)[0]?.trim() ?? g;
 
-export function ReadGreekExercise({ exercise, data, fragment, onDone }: Props) {
+export function ReadGreekExercise({ exercise, data, fragment, t, onDone }: Props) {
   const options = useMemo(
     () => shuffle([exercise.answers[0] ?? '', ...exercise.distractors]),
     [exercise],
@@ -40,7 +42,7 @@ export function ReadGreekExercise({ exercise, data, fragment, onDone }: Props) {
         </span>
         <Greek text={exercise.greek} translit={!reading} size="large" />
       </div>
-      <div className="options" role="group" aria-label="Answers">
+      <div className="options" role="group" aria-label={t.answers}>
         {options.map((o) => {
           const isAnswer = exercise.answers.includes(o);
           const state = chosen === null ? '' : isAnswer ? 'right' : o === chosen ? 'wrong' : 'dim';
@@ -56,17 +58,17 @@ export function ReadGreekExercise({ exercise, data, fragment, onDone }: Props) {
               <span className={reading ? 'translit' : ''} lang={reading ? 'grc-Latn' : undefined}>
                 {o}
               </span>
-              {state === 'right' && <Icon name="check" label="Correct answer" size={18} />}
-              {state === 'wrong' && <Icon name="close" label="Your answer, wrong" size={18} />}
+              {state === 'right' && <Icon name="check" label={t.correctAnswer} size={18} />}
+              {state === 'wrong' && <Icon name="close" label={t.wrongAnswer} size={18} />}
             </button>
           );
         })}
       </div>
       {chosen !== null && (
         <div className={`feedback ${correct ? 'right' : 'wrong'}`} role="status">
-          <p className="verdict">{correct ? 'Right.' : `Not quite: ${exercise.answers[0]}`}</p>
+          <p className="verdict">{correct ? t.right : t.notQuite(exercise.answers[0] ?? '')}</p>
           {words.length > 1 && (
-            <ul className="breakdown" aria-label="Words in this sentence">
+            <ul className="breakdown" aria-label={t.breakdown}>
               {words.map((w) => (
                 <li key={w.id}>
                   <span lang="grc" className="greek">
@@ -78,7 +80,7 @@ export function ReadGreekExercise({ exercise, data, fragment, onDone }: Props) {
             </ul>
           )}
           <button type="button" className="primary block" autoFocus onClick={() => onDone(correct)}>
-            Continue
+            {t.continue}
           </button>
         </div>
       )}

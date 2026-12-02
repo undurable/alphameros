@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import type { Lemma, Letter } from '../lib/content/schemas.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
 import { useLearner } from './learner.ts';
 
 interface Props {
+  locale: Locale;
   letters: Letter[];
   lemmas: Lemma[];
 }
@@ -15,10 +18,12 @@ function level(v: number): string {
   return v >= FADING ? 'v-high' : v >= 0.2 ? 'v-mid' : 'v-low';
 }
 
-export default function WordList({ letters, lemmas }: Props) {
+export default function WordList({ locale, letters, lemmas }: Props) {
+  const m = messages(locale);
+  const t = m.wordList;
   const { snapshot } = useLearner();
   const [filter, setFilter] = useState<Filter>('all');
-  if (!snapshot) return <p className="muted">Loading…</p>;
+  if (!snapshot) return <p className="muted">{m.loading}</p>;
   const { items, now } = snapshot;
 
   const all = [
@@ -26,7 +31,7 @@ export default function WordList({ letters, lemmas }: Props) {
       key: `letter:${l.id}`,
       kind: 'letters' as const,
       greek: `${l.upper} ${l.lower}`,
-      gloss: `letter · ${l.name.translit}`,
+      gloss: `${t.letter} · ${l.name.translit}`,
     })),
     ...lemmas.map((w) => ({
       key: `lemma:${w.id}`,
@@ -42,7 +47,7 @@ export default function WordList({ letters, lemmas }: Props) {
   if (!all.length) {
     return (
       <p>
-        No words yet. <a href="/learn/">Start the first lesson</a>.
+        {t.empty} <a href={localePath(locale, '/learn/')}>{t.startFirst}</a>.
       </p>
     );
   }
@@ -56,16 +61,11 @@ export default function WordList({ letters, lemmas }: Props) {
   const shown = all.filter((r) =>
     filter === 'all' ? true : filter === 'fading' ? r.vitality < FADING : r.kind === filter,
   );
-  const labels: Record<Filter, string> = {
-    all: 'All',
-    fading: 'Fading',
-    letters: 'Letters',
-    words: 'Words',
-  };
+  const labels: Record<Filter, string> = t.filters;
 
   return (
     <>
-      <div className="chips" role="group" aria-label="Filter">
+      <div className="chips" role="group" aria-label={t.filter}>
         {(Object.keys(labels) as Filter[]).map((f) => (
           <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
             {labels[f]} · {counts[f]}
@@ -73,9 +73,9 @@ export default function WordList({ letters, lemmas }: Props) {
         ))}
       </div>
       {shown.length === 0 ? (
-        <p className="muted">Nothing here: everything is alive.</p>
+        <p className="muted">{t.nothing}</p>
       ) : (
-        <ul className="words" aria-label="Your words, faintest first">
+        <ul className="words" aria-label={t.list}>
           {shown.map((r) => {
             const pct = Math.round(r.vitality * 100);
             return (
@@ -88,7 +88,7 @@ export default function WordList({ letters, lemmas }: Props) {
                 </span>
                 <span className={`vitality ${level(r.vitality)}`}>
                   <span className="pct">
-                    {pct}%<span className="visually-hidden"> alive</span>
+                    {pct}%<span className="visually-hidden"> {t.alive}</span>
                   </span>
                   <span className="bar" aria-hidden="true">
                     <span style={{ width: `${pct}%` }} />

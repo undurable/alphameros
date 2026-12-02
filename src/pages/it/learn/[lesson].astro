@@ -1,0 +1,8 @@
+---
+import View from '../../../views/Lesson.astro';
+import { lessonPaths } from '../../../views/lesson-paths.ts';
+
+export const getStaticPaths = () => lessonPaths('it');
+---
+
+<View {...Astro.props} />

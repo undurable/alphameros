@@ -1,0 +1,172 @@
+/**
+ * Course content in other languages. The English YAML in /content is the
+ * source; /content/i18n/<locale>/ holds only the translatable text, keyed by id:
+ *
+ *   letters.yaml          { <letter id>: { sound } }
+ *   lemmas.yaml           { <lemma id>: { gloss } }
+ *   lessons/NNN-slug.yaml { id, title, objectives, exercises: { <exercise id>: {
+ *                             prompt, answers?, distractors? } } }
+ *
+ * Greek, transliterations and references are never translated. Answers are
+ * translated only when they are meanings; when an exercise asks for the
+ * reading or a letter's sound (Latin letters) they must be left alone.
+ */
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import { z } from 'zod';
+import type { Locale } from '../i18n/locales.ts';
+import type { Content } from './load.ts';
+import { Id, type Exercise } from './schemas.ts';
+import { asksForReading } from './view.ts';
+
+const Text = z.string().min(1);
+
+export const LettersTranslation = z.record(Id, z.strictObject({ sound: Text }));
+export const LemmasTranslation = z.record(Id, z.strictObject({ gloss: Text }));
+export const ExerciseTranslation = z.strictObject({
+  prompt: Text,
+  answers: z.array(Text).min(1).optional(),
+  distractors: z.array(Text).optional(),
+});
+export const LessonTranslation = z.strictObject({
+  id: Id,
+  title: Text,
+  objectives: z.array(Text).min(1),
+  exercises: z.record(Id, ExerciseTranslation),
+});
+
+export interface Translation {
+  letters: z.infer<typeof LettersTranslation>;
+  lemmas: z.infer<typeof LemmasTranslation>;
+  lessons: z.infer<typeof LessonTranslation>[];
+}
+
+function parseFile<S extends z.ZodType>(file: string, schema: S, problems: string[]): z.infer<S> | undefined {
+  if (!existsSync(file)) {
+    problems.push(`${file}: missing`);
+    return undefined;
+  }
+  let raw: unknown;
+  try {
+    raw = parse(readFileSync(file, 'utf8'));
+  } catch (err) {
+    problems.push(`${file}: YAML error: ${(err as Error).message}`);
+    return undefined;
+  }
+  const result = schema.safeParse(raw);
+  if (!result.success) {
+    for (const issue of result.error.issues) {
+      problems.push(`${file}: ${issue.path.join('.') || '(root)'}: ${issue.message}`);
+    }
+    return undefined;
+  }
+  return result.data;
+}
+
+/** Read /content/i18n/<locale> (schemas only; completeness is checked by localize). */
+export function readTranslation(root: string, locale: Locale): { translation: Translation; problems: string[] } {
+  const dir = join(root, 'i18n', locale);
+  const problems: string[] = [];
+  const translation: Translation = {
+    letters: parseFile(join(dir, 'letters.yaml'), LettersTranslation, problems) ?? {},
+    lemmas: parseFile(join(dir, 'lemmas.yaml'), LemmasTranslation, problems) ?? {},
+    lessons: [],
+  };
+  const lessonsDir = join(dir, 'lessons');
+  if (existsSync(lessonsDir)) {
+    for (const f of readdirSync(lessonsDir).filter((f) => /\.ya?ml$/.test(f)).sort()) {
+      const lesson = parseFile(join(lessonsDir, f), LessonTranslation, problems);
+      if (lesson) translation.lessons.push(lesson);
+    }
+  }
+  return { translation, problems };
+}
+
+function localizeExercise(
+  ex: Exercise,
+  tr: z.infer<typeof ExerciseTranslation> | undefined,
+  where: string,
+  problems: string[],
+): Exercise {
+  if (!tr) {
+    problems.push(`${where}: missing`);
+    return ex;
+  }
+  const out = { ...ex, prompt: tr.prompt };
+  const hasAnswers = 'answers' in ex;
+  // Readings and letter exercises have Latin-letter answers: the same in every language.
+  const neutral =
+    asksForReading(ex) || ('itemRefs' in ex && ex.itemRefs.every((r) => r.itemType === 'letter'));
+  if (!hasAnswers || neutral) {
+    if (tr.answers || tr.distractors) {
+      problems.push(
+        `${where}: ${hasAnswers ? 'answers are readings or letters and must not be translated' : 'has no answers'}`,
+      );
+    }
+    return out;
+  }
+  if (!tr.answers) {
+    problems.push(`${where}: answers are meanings and must be translated`);
+    return out;
+  }
+  const distractors = 'distractors' in ex ? ex.distractors : [];
+  if ((tr.distractors?.length ?? 0) !== distractors.length) {
+    problems.push(`${where}: expected ${distractors.length} distractor(s), got ${tr.distractors?.length ?? 0}`);
+  }
+  const options = [...tr.answers, ...(tr.distractors ?? [])];
+  if (new Set(options).size !== options.length) problems.push(`${where}: answers and distractors must differ`);
+  return { ...out, answers: tr.answers, ...('distractors' in ex ? { distractors: tr.distractors ?? [] } : {}) } as Exercise;
+}
+
+function extra(kind: string, known: Set<string>, ids: string[], problems: string[]): void {
+  for (const id of ids) if (!known.has(id)) problems.push(`${kind}: unknown id "${id}"`);
+}
+
+/**
+ * Apply a translation to the (English) content. Every translatable text must
+ * be present, and nothing may refer to an unknown id.
+ */
+export function localize(content: Content, tr: Translation, locale: Locale): { content: Content; problems: string[] } {
+  const problems: string[] = [];
+  const p = `${locale}:`;
+
+  const letters = content.letters.map((l) => {
+    const t = tr.letters[l.id];
+    if (!t) problems.push(`${p} letter ${l.id}: missing sound`);
+    return t ? { ...l, sound: t.sound } : l;
+  });
+  extra(`${p} letters`, new Set(content.letters.map((l) => l.id)), Object.keys(tr.letters), problems);
+
+  const lemmas = content.lemmas.map((l) => {
+    const t = tr.lemmas[l.id];
+    if (!t) problems.push(`${p} lemma ${l.id}: missing gloss`);
+    return t ? { ...l, gloss: t.gloss } : l;
+  });
+  extra(`${p} lemmas`, new Set(content.lemmas.map((l) => l.id)), Object.keys(tr.lemmas), problems);
+
+  const byId = new Map(tr.lessons.map((l) => [l.id, l]));
+  const lessons = content.lessons.map((lesson) => {
+    const t = byId.get(lesson.id);
+    const where = `${p} lesson ${lesson.id}`;
+    if (!t) {
+      problems.push(`${where}: missing`);
+      return lesson;
+    }
+    if (t.objectives.length !== lesson.objectives.length) {
+      problems.push(`${where}: expected ${lesson.objectives.length} objective(s), got ${t.objectives.length}`);
+    }
+    extra(where, new Set(lesson.exercises.map((e) => e.id)), Object.keys(t.exercises), problems);
+    return {
+      ...lesson,
+      title: t.title,
+      objectives: t.objectives,
+      exercises: lesson.exercises.map((ex) =>
+        localizeExercise(ex, t.exercises[ex.id], `${where} / exercise ${ex.id}`, problems),
+      ),
+    };
+  });
+  extra(`${p} lessons`, new Set(content.lessons.map((l) => l.id)), [...byId.keys()], problems);
+
+  return { content: { ...content, letters, lemmas, lessons }, problems };
+}

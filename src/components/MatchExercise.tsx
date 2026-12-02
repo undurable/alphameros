@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Exercise } from '../lib/content/schemas.ts';
 import { describeItem, matchShows, refKey, shuffle, type ItemData } from '../lib/content/view.ts';
+import type { Messages } from '../lib/i18n/messages.ts';
 import { Greek } from './Greek.tsx';
 
 type Match = Extract<Exercise, { type: 'match' }>;
@@ -8,11 +9,12 @@ type Match = Extract<Exercise, { type: 'match' }>;
 interface Props {
   exercise: Match;
   data: ItemData;
+  t: Messages['exercise'];
   /** Result per item key: correct if matched without a mistake. */
   onDone: (results: Record<string, boolean>) => void;
 }
 
-export function MatchExercise({ exercise, data, onDone }: Props) {
+export function MatchExercise({ exercise, data, t, onDone }: Props) {
   const show = matchShows(exercise);
   const rows = useMemo(
     () =>
@@ -48,10 +50,10 @@ export function MatchExercise({ exercise, data, onDone }: Props) {
 
   const status = done
     ? mistakes.size
-      ? 'All matched.'
-      : 'All matched, no mistakes.'
+      ? t.allMatched
+      : t.allMatchedClean
     : wrong
-      ? `${byKey(wrong.left)?.greek} is not “${byKey(wrong.right)?.answer}”. Try another.`
+      ? t.notThis(byKey(wrong.left)?.greek ?? '', byKey(wrong.right)?.answer ?? '')
       : '';
 
   return (
@@ -59,11 +61,11 @@ export function MatchExercise({ exercise, data, onDone }: Props) {
       <div className="exercise-head">
         <h2>{exercise.prompt}</h2>
         <p className="small" style={{ margin: 0 }}>
-          Choose a Greek item, then its match.
+          {t.matchHint}
         </p>
       </div>
       <div className="match">
-        <div role="group" aria-label="Greek">
+        <div role="group" aria-label={t.greek} data-column="greek">
           {left.map((r) => (
             <button
               key={r.key}
@@ -81,7 +83,7 @@ export function MatchExercise({ exercise, data, onDone }: Props) {
             </button>
           ))}
         </div>
-        <div role="group" aria-label="Matches">
+        <div role="group" aria-label={t.matches} data-column="matches">
           {right.map((r) => (
             <button
               key={r.key}
@@ -106,7 +108,7 @@ export function MatchExercise({ exercise, data, onDone }: Props) {
           autoFocus
           onClick={() => onDone(Object.fromEntries(rows.map((r) => [r.key, !mistakes.has(r.key)])))}
         >
-          Continue
+          {t.continue}
         </button>
       )}
     </div>

@@ -6,19 +6,29 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { readContent } from '../src/lib/content/load.ts';
+import { localize, readTranslation } from '../src/lib/content/localize.ts';
 import { E2E_DIR } from '../playwright.config.ts';
 
 const { content } = readContent(resolve('content'));
+const italian = localize(
+  content,
+  readTranslation(resolve('content'), 'it').translation,
+  'it',
+).content;
 const found = content.lessons.find((l) => l.id === 'alphabet');
 if (!found) throw new Error('alphabet lesson missing');
 const alphabet = found;
 
-function lastMagicLink(email: string): string {
+function lastMail(email: string) {
   const lines = readFileSync(`${E2E_DIR}/mail.jsonl`, 'utf8').trim().split('\n');
-  const mail = lines
-    .map((l) => JSON.parse(l) as { to: string; text: string })
+  return lines
+    .map((l) => JSON.parse(l) as { to: string; subject: string; text: string })
     .filter((m) => m.to === email)
     .at(-1);
+}
+
+function lastMagicLink(email: string): string {
+  const mail = lastMail(email);
   const url = mail?.text.match(/https?:\/\/\S+/)?.[0];
   if (!url) throw new Error(`no magic link for ${email}`);
   return url;
@@ -148,6 +158,54 @@ test('theme: follows the system, can be forced, and persists', async ({ browser 
   await context.close();
 });
 
+test('Italian: switch language, play a lesson, sign in and come back in Italian', async ({
+  page,
+}) => {
+  const lesson = italian.lessons.find((l) => l.id === 'first-words');
+  if (!lesson) throw new Error('first-words lesson missing');
+  const email = `lettore-${Date.now()}@example.com`;
+
+  // The switch leads to the same page in the other language.
+  await page.goto('/learn/');
+  await page.getByRole('link', { name: 'Italiano' }).click();
+  await expect(page).toHaveURL(/\/it\/learn\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+  await expect(page.getByRole('heading', { name: 'Lezioni', level: 1 })).toBeVisible();
+
+  // Play a lesson in Italian, with the Italian content as the answer key.
+  await page.getByRole('link', { name: `${lesson.order}. ${lesson.title}` }).click();
+  await expect(page).toHaveURL(/\/it\/learn\/first-words\/$/);
+  for (const ex of lesson.exercises) {
+    await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
+    if (ex.type === 'match') {
+      for (const pair of ex.pairs) {
+        const key = `${pair.itemType}:${pair.itemId}`;
+        await page.locator(`[data-column="greek"] [data-key="${key}"]`).click();
+        await page.locator(`[data-column="matches"] [data-key="${key}"]`).click();
+      }
+    } else if (ex.type === 'read-greek') {
+      await page.getByRole('button', { name: ex.answers[0], exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'Continua' }).click();
+  }
+  await expect(page.getByRole('heading', { name: `${lesson.title}: completata` })).toBeVisible();
+
+  // Sign in from the Italian account page: Italian email, back to /it/.
+  await page.getByRole('link', { name: 'Crea un account' }).click();
+  await expect(page).toHaveURL(/\/it\/account\/$/);
+  await page.getByLabel('Email').fill(email);
+  await page.getByRole('button', { name: 'Inviami un link di accesso' }).click();
+  await expect(page.getByTestId('link-sent')).toContainText('Controlla la posta');
+  expect(lastMail(email)?.subject).toBe('Il tuo link di accesso ad Alphameros');
+  await page.goto(lastMagicLink(email));
+  await expect(page).toHaveURL(/\/it\/learn\/$/);
+  await expect(page.locator('.lessons li').nth(1)).toContainText('Fatta');
+
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/learn\/$/);
+  await expect(page.locator('.lessons li').nth(1)).toContainText('Done');
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`every page renders without CSP or script errors (${colorScheme})`, async ({ browser }) => {
     const context = await browser.newContext({ colorScheme });
@@ -166,6 +224,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/words/',
       '/account/',
       '/privacy/',
+      '/it/',
+      '/it/learn/',
+      '/it/learn/alphabet/',
+      '/it/learn/memory/',
+      '/it/words/',
+      '/it/account/',
+      '/it/privacy/',
     ]) {
       await page.goto(path);
       await page.waitForLoadState('networkidle');

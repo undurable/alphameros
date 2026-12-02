@@ -1,0 +1,26 @@
+# Italian: content/lessons/003-the-world.yaml. License: CC BY-SA 4.0.
+id: the-world
+title: Il mondo
+objectives:
+  - Nominare la terra, il mare, il sole e la luce
+  - Leggere espressioni con l’articolo
+exercises:
+  the-world-match-1: { prompt: Abbina ogni parola al suo significato }
+  the-world-match-2: { prompt: Abbina ogni parola al suo significato }
+  the-world-read-thalassa: { prompt: Come si legge questa parola? }
+  the-world-mean-phos:
+    prompt: Che cosa significa questa parola?
+    answers: [luce]
+    distractors: [sole, acqua, vita]
+  the-world-sentence-1:
+    prompt: Che cosa significa?
+    answers: [il giorno e la notte]
+    distractors: [il sole e la notte, il giorno e il mare, la terra e la notte]
+  the-world-sentence-2:
+    prompt: Che cosa significa?
+    answers: [la terra e il mare]
+    distractors: [la terra e l’acqua, l’anima e il mare, il giorno e il mare]
+  the-world-sentence-3:
+    prompt: Che cosa significa?
+    answers: [la luce e l’acqua]
+    distractors: [la luce e l’albero, il sole e l’acqua, la vita e la luce]

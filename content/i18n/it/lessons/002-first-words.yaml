@@ -1,0 +1,26 @@
+# Italian: content/lessons/002-first-words.yaml. License: CC BY-SA 4.0.
+id: first-words
+title: Prime parole
+objectives:
+  - Imparare dieci parole comuni
+  - "Conoscere l’articolo ὁ, ἡ, τό (ho, hē, to: il, la, il)"
+exercises:
+  first-words-match-1: { prompt: Abbina ogni parola al suo significato }
+  first-words-match-2: { prompt: Abbina ogni parola al suo significato }
+  first-words-read-anthropos: { prompt: Come si legge questa parola? }
+  first-words-mean-hippos:
+    prompt: Che cosa significa questa parola?
+    answers: [cavallo]
+    distractors: [casa, amico, dio]
+  first-words-mean-oikos:
+    prompt: Che cosa significa questa parola?
+    answers: [casa]
+    distractors: [parola, cavallo, uomo]
+  first-words-sentence-1:
+    prompt: Che cosa significa?
+    answers: [l’uomo e il cavallo]
+    distractors: [il dio e la casa, l’amico e il cavallo, l’uomo e la parola]
+  first-words-sentence-2:
+    prompt: Che cosa significa?
+    answers: [il dio e la parola]
+    distractors: [il dio e il cavallo, l’amico e la parola, la casa e il dio]

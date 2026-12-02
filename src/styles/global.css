@@ -176,6 +176,33 @@ main {
   width: 20px;
   height: 20px;
 }
+.brand {
+  margin-right: auto;
+}
+/* EN · IT: the same page in the other language. */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+}
+.lang-switch a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.375rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.lang-switch a + a::before {
+  content: '·';
+  margin-right: 0.75rem;
+  color: var(--muted);
+}
+.lang-switch a[aria-current='true'] {
+  color: var(--accent);
+  font-weight: 600;
+}
 @media (max-width: 719px) {
   .tabbar {
     position: fixed;

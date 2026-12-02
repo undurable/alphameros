@@ -87,6 +87,21 @@ describe('auth', () => {
     expect(second.headers.getSetCookie().join()).not.toContain('session_token=');
   });
 
+  it('writes the sign-in email in the language of the page that asked', async () => {
+    for (const callbackURL of ['/learn/', '/it/learn/']) {
+      await t.request('/api/auth/sign-in/magic-link', {
+        method: 'POST',
+        body: JSON.stringify({ email: 'lang@example.com', callbackURL }),
+      });
+    }
+    const [en, it] = t.mailer.sent;
+    expect(en?.subject).toBe('Your Alphameros sign-in link');
+    expect(it?.subject).toBe('Il tuo link di accesso ad Alphameros');
+    expect(it?.text).toContain('Apri questo link');
+    const link = new URL(it?.text.match(/https?:\/\/\S+/)?.[0] ?? '');
+    expect(link.searchParams.get('callbackURL')).toBe('/it/learn/');
+  });
+
   it('refuses cross-origin writes to our routes', async () => {
     const cookie = await t.signIn('reader@example.com');
     const res = await t.app.request('http://localhost:4321/api/me', {

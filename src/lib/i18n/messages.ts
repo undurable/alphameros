@@ -1,0 +1,293 @@
+/**
+ * Interface text, one dictionary per locale. English is the reference: the
+ * Italian dictionary must have exactly the same shape (checked by the type).
+ * Course content (glosses, prompts, answers) is translated in /content/i18n.
+ */
+import type { Locale } from './locales.ts';
+
+const en = {
+  site: {
+    tagline: 'A Greek course that forgets, unless you remember it.',
+    nav: 'Main',
+    tabs: { learn: 'Learn', words: 'Words', account: 'Account' },
+    language: 'Language',
+    footer: {
+      project: ['An ', ' project'] as readonly [string, string],
+      pronunciation: 'Erasmian pronunciation',
+      privacy: 'Privacy',
+      licenses: 'Code MIT · Content CC BY-SA 4.0',
+    },
+  },
+  home: {
+    lead: 'Ancient Greek has no native speakers left. Here you are one of its last: every word you learn stays alive only while you use it. Leave it alone and it fades, like ink on an old sheet. Come back and it returns.',
+    quote: 'Sing, goddess, the wrath (Iliad 1.1)',
+    start:
+      'Start with the alphabet, no account needed. Pronunciation follows the Erasmian convention, and every Greek word comes with a Latin transliteration.',
+    startAlphabet: 'Start with the alphabet',
+    allLessons: 'See all lessons',
+  },
+  learn: {
+    title: 'Lessons',
+    hello: 'hello',
+    noScript: 'The lessons need JavaScript.',
+    backToLessons: 'Back to lessons',
+  },
+  words: {
+    title: 'Your words',
+    intro:
+      'Every letter and word you have met, faintest first. Vitality is 100% right after a review and fades with time. Fading is not failure, only information.',
+  },
+  loading: 'Loading…',
+  lessonList: {
+    letters: 'letters',
+    words: 'words',
+    alive: (pct: number) => `${pct}% alive`,
+    seen: (seen: number, total: number) => `${seen} of ${total} seen`,
+    done: 'Done',
+    start: 'Start',
+    fading: (n: number) => `${n} ${n === 1 ? 'item is' : 'items are'} fading`,
+    fadingHint: 'Go back to them before they are gone.',
+    seeThem: 'See them',
+    guest: 'You are learning as a guest: progress is kept only in this browser.',
+    createAccount: 'Create an account',
+    toKeepIt: 'to keep it.',
+  },
+  lesson: {
+    leave: 'Leave lesson',
+    progress: 'Lesson progress',
+    eyebrow: (order: number, title: string) => `Lesson ${order} · ${title}`,
+    unavailable: 'This exercise type is not available yet.',
+    skip: 'Skip',
+    complete: (title: string) => `${title}, complete`,
+    score: (right: number, total: number) =>
+      `${right} of ${total} answers right. What you learned is alive in your memory now. Left alone, it will begin to fade in a day or two.`,
+    items: 'Items in this lesson',
+    weak: (n: number): string =>
+      n === 1
+        ? 'needs another look: it will fade first.'
+        : 'need another look: they will fade first.',
+    keepTitle: 'Keep what you learned',
+    keepText:
+      'Right now your progress lives only in this browser. A free account keeps it, on any device. Just an email: no password.',
+    createAccount: 'Create an account',
+    next: (title: string) => `Next: ${title}`,
+    yourWords: 'Your words',
+    allLessons: 'All lessons',
+  },
+  exercise: {
+    continue: 'Continue',
+    matchHint: 'Choose a Greek item, then its match.',
+    greek: 'Greek',
+    matches: 'Matches',
+    allMatched: 'All matched.',
+    allMatchedClean: 'All matched, no mistakes.',
+    notThis: (greek: string, answer: string) => `${greek} is not “${answer}”. Try another.`,
+    answers: 'Answers',
+    correctAnswer: 'Correct answer',
+    wrongAnswer: 'Your answer, wrong',
+    right: 'Right.',
+    notQuite: (answer: string) => `Not quite: ${answer}`,
+    breakdown: 'Words in this sentence',
+  },
+  wordList: {
+    filter: 'Filter',
+    filters: { all: 'All', fading: 'Fading', letters: 'Letters', words: 'Words' },
+    letter: 'letter',
+    empty: 'No words yet.',
+    startFirst: 'Start the first lesson',
+    nothing: 'Nothing here: everything is alive.',
+    list: 'Your words, faintest first',
+    alive: 'alive',
+  },
+  theme: {
+    title: 'Appearance',
+    labels: { system: 'System', light: 'Light', dark: 'Dark' },
+    hint: 'System follows your device. The choice is saved in this browser.',
+  },
+  account: {
+    title: 'Account',
+    errors: {
+      INVALID_TOKEN: 'That sign-in link is invalid or has already been used. Ask for a new one.',
+      EXPIRED_TOKEN: 'That sign-in link has expired. Ask for a new one.',
+    } as Record<string, string>,
+    signInFailed: 'Sign-in failed. Please try again.',
+    pronunciationTitle: 'Pronunciation',
+    pronunciation:
+      'Erasmian, the convention most schools teach. It is a teaching convention, not a claim about how Greek sounded at any one time.',
+    signInTitle: 'Sign in or create an account',
+    sent: [
+      'Check your inbox: we sent a sign-in link to ',
+      '. It works once and expires in 15 minutes.',
+    ] as readonly [string, string],
+    noPassword: 'We email you a link that signs you in. No password.',
+    guestComes: ' Your guest progress on this device comes with you.',
+    email: 'Email',
+    emailPlaceholder: 'you@example.com',
+    sending: 'Sending…',
+    sendLink: 'Email me a sign-in link',
+    sendError: 'Could not send the link. Wait a minute and try again.',
+    weKeep: 'We keep your email and your progress, nothing else.',
+    privacy: 'Privacy',
+    signedInAs: ['Signed in as ', '.'] as readonly [string, string],
+    pending: (n: number) => ` ${n} review(s) waiting to sync.`,
+    download: 'Download my data (JSON)',
+    signOut: 'Sign out',
+    deleteTitle: 'Delete my account',
+    deleteText: [
+      'This permanently deletes your account and all your progress from our server and this browser. It cannot be undone. Type ',
+      ' to confirm.',
+    ] as readonly [string, string],
+    /** The word to type to confirm deletion. */
+    deleteWord: 'delete',
+    confirmation: 'Confirmation',
+    deleteButton: 'Delete my account',
+  },
+};
+
+export type Messages = typeof en;
+
+const it: Messages = {
+  site: {
+    tagline: 'Un corso di greco che dimentica, se tu non lo ricordi.',
+    nav: 'Principale',
+    tabs: { learn: 'Impara', words: 'Parole', account: 'Account' },
+    language: 'Lingua',
+    footer: {
+      project: ['Un progetto ', ''] as readonly [string, string],
+      pronunciation: 'Pronuncia erasmiana',
+      privacy: 'Privacy',
+      licenses: 'Codice MIT · Contenuti CC BY-SA 4.0',
+    },
+  },
+  home: {
+    lead: 'Il greco antico non ha più parlanti nativi. Qui tu sei uno degli ultimi: ogni parola che impari resta viva solo finché la usi. Se la lasci, sbiadisce, come l’inchiostro su un vecchio foglio. Se torni, ritorna.',
+    quote: 'Canta, o dea, l’ira (Iliade 1.1)',
+    start:
+      'Comincia dall’alfabeto, senza bisogno di un account. La pronuncia segue la convenzione erasmiana e ogni parola greca è accompagnata dalla traslitterazione latina.',
+    startAlphabet: 'Comincia dall’alfabeto',
+    allLessons: 'Vedi tutte le lezioni',
+  },
+  learn: {
+    title: 'Lezioni',
+    hello: 'salve',
+    noScript: 'Le lezioni richiedono JavaScript.',
+    backToLessons: 'Torna alle lezioni',
+  },
+  words: {
+    title: 'Le tue parole',
+    intro:
+      'Ogni lettera e parola che hai incontrato, dalla più sbiadita. La vitalità è al 100% subito dopo un ripasso e cala col tempo. Sbiadire non è un fallimento, è solo un’informazione.',
+  },
+  loading: 'Caricamento…',
+  lessonList: {
+    letters: 'lettere',
+    words: 'parole',
+    alive: (pct: number) => `${pct}% viva`,
+    seen: (seen: number, total: number) => `${seen} su ${total} viste`,
+    done: 'Fatta',
+    start: 'Inizia',
+    fading: (n: number) =>
+      n === 1 ? '1 elemento sta sbiadendo' : `${n} elementi stanno sbiadendo`,
+    fadingHint: 'Ripassali prima che scompaiano.',
+    seeThem: 'Vedili',
+    guest: 'Stai imparando come ospite: i progressi restano solo in questo browser.',
+    createAccount: 'Crea un account',
+    toKeepIt: 'per conservarli.',
+  },
+  lesson: {
+    leave: 'Esci dalla lezione',
+    progress: 'Avanzamento della lezione',
+    eyebrow: (order: number, title: string) => `Lezione ${order} · ${title}`,
+    unavailable: 'Questo tipo di esercizio non è ancora disponibile.',
+    skip: 'Salta',
+    complete: (title: string) => `${title}: completata`,
+    score: (right: number, total: number) =>
+      `${right} risposte giuste su ${total}. Ciò che hai imparato ora è vivo nella tua memoria. Se lo lasci, comincerà a sbiadire in un giorno o due.`,
+    items: 'Elementi di questa lezione',
+    weak: (n: number) =>
+      n === 1 ? 'va rivisto: sbiadirà per primo.' : 'vanno rivisti: sbiadiranno per primi.',
+    keepTitle: 'Conserva ciò che hai imparato',
+    keepText:
+      'Per ora i tuoi progressi vivono solo in questo browser. Un account gratuito li conserva, su qualsiasi dispositivo. Basta un’email: nessuna password.',
+    createAccount: 'Crea un account',
+    next: (title: string) => `Prossima: ${title}`,
+    yourWords: 'Le tue parole',
+    allLessons: 'Tutte le lezioni',
+  },
+  exercise: {
+    continue: 'Continua',
+    matchHint: 'Scegli un elemento greco, poi il suo abbinamento.',
+    greek: 'Greco',
+    matches: 'Abbinamenti',
+    allMatched: 'Tutto abbinato.',
+    allMatchedClean: 'Tutto abbinato, senza errori.',
+    notThis: (greek: string, answer: string) => `${greek} non è «${answer}». Prova un’altra.`,
+    answers: 'Risposte',
+    correctAnswer: 'Risposta giusta',
+    wrongAnswer: 'La tua risposta, sbagliata',
+    right: 'Giusto.',
+    notQuite: (answer: string) => `Non proprio: ${answer}`,
+    breakdown: 'Parole di questa frase',
+  },
+  wordList: {
+    filter: 'Filtro',
+    filters: { all: 'Tutte', fading: 'Sbiadite', letters: 'Lettere', words: 'Parole' },
+    letter: 'lettera',
+    empty: 'Ancora nessuna parola.',
+    startFirst: 'Inizia la prima lezione',
+    nothing: 'Niente qui: è tutto vivo.',
+    list: 'Le tue parole, dalla più sbiadita',
+    alive: 'viva',
+  },
+  theme: {
+    title: 'Aspetto',
+    labels: { system: 'Sistema', light: 'Chiaro', dark: 'Scuro' },
+    hint: 'Sistema segue il tuo dispositivo. La scelta è salvata in questo browser.',
+  },
+  account: {
+    title: 'Account',
+    errors: {
+      INVALID_TOKEN: 'Questo link di accesso non è valido o è già stato usato. Chiedine uno nuovo.',
+      EXPIRED_TOKEN: 'Questo link di accesso è scaduto. Chiedine uno nuovo.',
+    },
+    signInFailed: 'Accesso non riuscito. Riprova.',
+    pronunciationTitle: 'Pronuncia',
+    pronunciation:
+      'Erasmiana, la convenzione insegnata nella maggior parte delle scuole. È una convenzione didattica, non una tesi su come suonasse il greco in un’epoca precisa.',
+    signInTitle: 'Accedi o crea un account',
+    sent: [
+      'Controlla la posta: abbiamo inviato un link di accesso a ',
+      '. Funziona una sola volta e scade dopo 15 minuti.',
+    ] as readonly [string, string],
+    noPassword: 'Ti inviamo per email un link che ti fa accedere. Nessuna password.',
+    guestComes: ' I progressi da ospite su questo dispositivo vengono con te.',
+    email: 'Email',
+    emailPlaceholder: 'tu@esempio.it',
+    sending: 'Invio…',
+    sendLink: 'Inviami un link di accesso',
+    sendError: 'Impossibile inviare il link. Aspetta un minuto e riprova.',
+    weKeep: 'Conserviamo la tua email e i tuoi progressi, nient’altro.',
+    privacy: 'Privacy',
+    signedInAs: ['Accesso effettuato come ', '.'] as readonly [string, string],
+    pending: (n: number) =>
+      n === 1
+        ? ' 1 ripasso in attesa di sincronizzazione.'
+        : ` ${n} ripassi in attesa di sincronizzazione.`,
+    download: 'Scarica i miei dati (JSON)',
+    signOut: 'Esci',
+    deleteTitle: 'Elimina il mio account',
+    deleteText: [
+      'Questa operazione elimina per sempre il tuo account e tutti i tuoi progressi dal nostro server e da questo browser. Non si può annullare. Scrivi ',
+      ' per confermare.',
+    ] as readonly [string, string],
+    deleteWord: 'elimina',
+    confirmation: 'Conferma',
+    deleteButton: 'Elimina il mio account',
+  },
+};
+
+export const MESSAGES: Record<Locale, Messages> = { en, it };
+
+export function messages(locale: Locale): Messages {
+  return MESSAGES[locale];
+}

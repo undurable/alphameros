@@ -1,25 +1,22 @@
 import { useState } from 'react';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
 import { useLearner } from './learner.ts';
 import { ThemePicker } from './ThemePicker.tsx';
 
-const ERRORS: Record<string, string> = {
-  INVALID_TOKEN: 'That sign-in link is invalid or has already been used. Ask for a new one.',
-  EXPIRED_TOKEN: 'That sign-in link has expired. Ask for a new one.',
-};
-
-function Pronunciation() {
+function Pronunciation({ locale }: { locale: Locale }) {
+  const t = messages(locale).account;
   return (
     <section>
-      <h2>Pronunciation</h2>
-      <p className="small">
-        Erasmian, the convention most schools teach. It is a teaching convention, not a claim about
-        how Greek sounded at any one time.
-      </p>
+      <h2>{t.pronunciationTitle}</h2>
+      <p className="small">{t.pronunciation}</p>
     </section>
   );
 }
 
-export default function Account() {
+export default function Account({ locale }: { locale: Locale }) {
+  const m = messages(locale);
+  const t = m.account;
   const { client, snapshot } = useLearner();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -27,12 +24,12 @@ export default function Account() {
   const [busy, setBusy] = useState(false);
   const linkError = new URLSearchParams(globalThis.location?.search ?? '').get('error');
 
-  if (!snapshot) return <p className="muted">Loading…</p>;
+  if (!snapshot) return <p className="muted">{m.loading}</p>;
 
   async function sendLink(form: FormData) {
     setStatus('sending');
     try {
-      await client.requestMagicLink(String(form.get('email') ?? '').trim());
+      await client.requestMagicLink(String(form.get('email') ?? '').trim(), locale);
       setStatus('sent');
     } catch {
       setStatus('error');
@@ -43,49 +40,50 @@ export default function Account() {
     return (
       <>
         <section className="sheet">
-          <h2 style={{ marginTop: 0 }}>Sign in or create an account</h2>
+          <h2 style={{ marginTop: 0 }}>{t.signInTitle}</h2>
           {linkError && (
             <p className="error" role="alert">
-              {ERRORS[linkError] ?? 'Sign-in failed. Please try again.'}
+              {t.errors[linkError] ?? t.signInFailed}
             </p>
           )}
           {status === 'sent' ? (
             <p role="status" data-testid="link-sent">
-              Check your inbox: we sent a sign-in link to <strong>{email}</strong>. It works once
-              and expires in 15 minutes.
+              {t.sent[0]}
+              <strong>{email}</strong>
+              {t.sent[1]}
             </p>
           ) : (
             <form action={sendLink}>
               <p className="small">
-                We email you a link that signs you in. No password.
-                {snapshot.pending > 0 && ' Your guest progress on this device comes with you.'}
+                {t.noPassword}
+                {snapshot.pending > 0 && t.guestComes}
               </p>
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">{t.email}</label>
               <input
                 id="email"
                 name="email"
                 type="email"
                 required
                 autoComplete="email"
-                placeholder="you@example.com"
+                placeholder={t.emailPlaceholder}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
               <button type="submit" className="primary block" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending…' : 'Email me a sign-in link'}
+                {status === 'sending' ? t.sending : t.sendLink}
               </button>
               {status === 'error' && (
                 <p className="error" role="alert" style={{ marginTop: '0.75rem' }}>
-                  Could not send the link. Wait a minute and try again.
+                  {t.sendError}
                 </p>
               )}
             </form>
           )}
         </section>
-        <ThemePicker />
-        <Pronunciation />
+        <ThemePicker locale={locale} />
+        <Pronunciation locale={locale} />
         <p className="small" style={{ marginTop: '1.5rem' }}>
-          We keep your email and your progress, nothing else. <a href="/privacy/">Privacy</a>
+          {t.weKeep} <a href={localePath(locale, '/privacy/')}>{t.privacy}</a>
         </p>
       </>
     );
@@ -95,12 +93,14 @@ export default function Account() {
     <>
       <section className="card">
         <p data-testid="signed-in-as" style={{ marginBottom: '0.75rem' }}>
-          Signed in as <strong>{snapshot.user.email}</strong>.
-          {snapshot.pending > 0 && ` ${snapshot.pending} review(s) waiting to sync.`}
+          {t.signedInAs[0]}
+          <strong>{snapshot.user.email}</strong>
+          {t.signedInAs[1]}
+          {snapshot.pending > 0 && t.pending(snapshot.pending)}
         </p>
         <div className="actions">
           <a className="button" href="/api/me/export" download="alphameros-export.json">
-            Download my data (JSON)
+            {t.download}
           </a>
           <button
             type="button"
@@ -111,36 +111,37 @@ export default function Account() {
               setBusy(false);
             }}
           >
-            Sign out
+            {t.signOut}
           </button>
         </div>
       </section>
-      <ThemePicker />
-      <Pronunciation />
+      <ThemePicker locale={locale} />
+      <Pronunciation locale={locale} />
 
       <details className="danger-zone">
-        <summary>Delete my account</summary>
+        <summary>{t.deleteTitle}</summary>
         <p>
-          This permanently deletes your account and all your progress from our server and this
-          browser. It cannot be undone. Type <strong>delete</strong> to confirm.
+          {t.deleteText[0]}
+          <strong>{t.deleteWord}</strong>
+          {t.deleteText[1]}
         </p>
         <form
           action={async () => {
             setBusy(true);
             await client.deleteAccount();
             setBusy(false);
-            window.location.assign('/?deleted=1');
+            window.location.assign(`${localePath(locale, '/')}?deleted=1`);
           }}
         >
-          <label htmlFor="confirm-delete">Confirmation</label>
+          <label htmlFor="confirm-delete">{t.confirmation}</label>
           <input
             id="confirm-delete"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
             autoComplete="off"
           />
-          <button type="submit" className="danger" disabled={confirm !== 'delete' || busy}>
-            Delete my account
+          <button type="submit" className="danger" disabled={confirm !== t.deleteWord || busy}>
+            {t.deleteButton}
           </button>
         </form>
       </details>

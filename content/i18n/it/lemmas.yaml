@@ -1,0 +1,57 @@
+# Italian: glosses for content/lemmas/*.yaml. License: CC BY-SA 4.0.
+# 01-first-words
+ho: { gloss: il (maschile) }
+he: { gloss: la (femminile) }
+to: { gloss: il (neutro) }
+kai: { gloss: e; anche }
+logos: { gloss: 'parola, discorso, ragione' }
+anthropos: { gloss: 'uomo, essere umano' }
+theos: { gloss: dio }
+hippos: { gloss: cavallo }
+oikos: { gloss: 'casa, famiglia' }
+philos: { gloss: amico; caro }
+# 02-the-world
+psyche: { gloss: 'anima, vita, respiro' }
+ge: { gloss: terra }
+thalassa: { gloss: mare }
+hemera: { gloss: giorno }
+nyx: { gloss: notte }
+helios: { gloss: sole }
+hydor: { gloss: acqua }
+dendron: { gloss: albero }
+bios: { gloss: 'vita, modo di vivere' }
+phos: { gloss: luce }
+# 03-verbs
+eimi: { gloss: io sono }
+lego: { gloss: 'io dico, io parlo' }
+grapho: { gloss: io scrivo }
+echo: { gloss: 'io ho, io tengo' }
+blepo: { gloss: 'io vedo, io guardo' }
+akouo: { gloss: 'io sento, io ascolto' }
+gignosko: { gloss: 'io conosco, io riconosco' }
+phileo: { gloss: 'io amo, io ho caro' }
+manthano: { gloss: io imparo }
+ou: { gloss: non }
+# 04-adjectives
+agathos: { gloss: buono }
+kalos: { gloss: 'bello, nobile' }
+kakos: { gloss: cattivo }
+megas: { gloss: grande }
+mikros: { gloss: piccolo }
+sophos: { gloss: saggio }
+neos: { gloss: 'nuovo, giovane' }
+palaios: { gloss: 'vecchio, antico' }
+thnetos: { gloss: mortale }
+athanatos: { gloss: immortale }
+ephemeros: { gloss: 'che dura un giorno, effimero' }
+# 05-memory
+mneme: { gloss: memoria }
+lethe: { gloss: 'dimenticanza, oblio' }
+glossa: { gloss: lingua }
+gramma: { gloss: 'lettera (dell’alfabeto), scrittura' }
+biblion: { gloss: libro }
+chronos: { gloss: tempo }
+aei: { gloss: sempre }
+nyn: { gloss: 'ora, adesso' }
+en: { gloss: in (+ dativo) }
+de: { gloss: 'e, ma' }

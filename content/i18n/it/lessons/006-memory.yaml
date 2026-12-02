@@ -1,0 +1,30 @@
+# Italian: content/lessons/006-memory.yaml. License: CC BY-SA 4.0.
+id: memory
+title: Memoria e oblio
+objectives:
+  - Imparare parole per memoria, lingua e tempo
+  - Leggere frasi sull’imparare
+exercises:
+  memory-match-1: { prompt: Abbina ogni parola al suo significato }
+  memory-match-2: { prompt: Abbina ogni parola al suo significato }
+  memory-read-lethe: { prompt: Come si legge questa parola? }
+  memory-sentence-1:
+    prompt: Che cosa significa?
+    answers: [La memoria è bella.]
+    distractors: [L’oblio è bello., La memoria è cattiva., Il tempo è bello.]
+  memory-sentence-2:
+    prompt: Che cosa significa?
+    answers: [Ora imparo la lingua.]
+    distractors: [Ora scrivo il libro., Imparo sempre la lingua., Ora ascolto la lingua.]
+  memory-sentence-3:
+    prompt: Che cosa significa?
+    answers: [Ho un libro.]
+    distractors: [Scrivo un libro., Ho una lettera., Ha un libro.]
+  memory-sentence-4:
+    prompt: Che cosa significa?
+    answers: [L’amico è in casa.]
+    distractors: [L’amico è nel mare., Il dio è in casa., L’amico ha una casa.]
+  memory-sentence-5:
+    prompt: Che cosa significa?
+    answers: [Imparo sempre.]
+    distractors: [Non imparo mai., Ora imparo., Scrivo sempre.]

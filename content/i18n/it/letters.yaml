@@ -1,0 +1,26 @@
+# Italian: pronunciation hints for the letters (content/alphabet/letters.yaml).
+# Erasmian convention, see docs/pronunciation.md. License: CC BY-SA 4.0.
+alpha: { sound: 'a come in casa (breve o lunga)' }
+beta: { sound: 'b come in bene' }
+gamma: { sound: 'g dura come in gatto; n come in panca davanti a γ κ ξ χ' }
+delta: { sound: 'd come in dado' }
+epsilon: { sound: 'e breve chiusa come in vela' }
+zeta: { sound: 'zd, come la z di zero' }
+eta: { sound: 'e lunga aperta come in bello' }
+theta: { sound: 'th come nell’inglese thin' }
+iota: { sound: 'i come in vino (breve o lunga)' }
+kappa: { sound: 'c dura come in cane' }
+lambda: { sound: 'l come in luna' }
+mu: { sound: 'm come in mano' }
+nu: { sound: 'n come in naso' }
+xi: { sound: 'x come in taxi' }
+omicron: { sound: 'o breve chiusa come in sole' }
+pi: { sound: 'p come in pane' }
+rho: { sound: 'r vibrante come in rana' }
+sigma: { sound: 's sorda come in sale; ς a fine parola' }
+tau: { sound: 't come in tela' }
+upsilon: { sound: 'u francese, ü tedesca' }
+phi: { sound: 'f come in fumo (erasmiana)' }
+chi: { sound: 'ch come nel tedesco Bach' }
+psi: { sound: 'ps come in psiche' }
+omega: { sound: 'o lunga aperta come in cosa' }

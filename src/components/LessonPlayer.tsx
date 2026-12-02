@@ -7,6 +7,8 @@ import {
   refKey,
   type ItemData,
 } from '../lib/content/view.ts';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
 import type { ReviewInput } from '../lib/sync/client.ts';
 import { Icon } from './Icon.tsx';
 import { useLearner } from './learner.ts';
@@ -14,6 +16,7 @@ import { MatchExercise } from './MatchExercise.tsx';
 import { ReadGreekExercise } from './ReadGreekExercise.tsx';
 
 interface Props {
+  locale: Locale;
   lesson: Lesson;
   data: ItemData;
   next?: { id: string; title: string } | undefined;
@@ -24,7 +27,10 @@ function toReview(key: string, correct: boolean): ReviewInput {
   return { itemType, itemId, result: correct ? 'correct' : 'incorrect' };
 }
 
-export default function LessonPlayer({ lesson, data, next }: Props) {
+export default function LessonPlayer({ locale, lesson, data, next }: Props) {
+  const m = messages(locale);
+  const t = m.lesson;
+  const link = (p: string) => localePath(locale, p);
   const { client, snapshot } = useLearner();
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState({ right: 0, total: 0 });
@@ -63,12 +69,9 @@ export default function LessonPlayer({ lesson, data, next }: Props) {
         <div className="glyph" lang="grc" aria-hidden="true">
           Ω
         </div>
-        <h2 className="end-title">{lesson.title}, complete</h2>
-        <p className="muted">
-          {score.right} of {score.total} answers right. What you learned is alive in your memory
-          now. Left alone, it will begin to fade in a day or two.
-        </p>
-        <div className="sheet items" aria-label="Items in this lesson">
+        <h2 className="end-title">{t.complete(lesson.title)}</h2>
+        <p className="muted">{t.score(score.right, score.total)}</p>
+        <div className="sheet items" aria-label={t.items}>
           {items.map((i) => (
             <span key={i.key} lang="grc" className={`greek ${weak.has(i.key) ? 'weak' : ''}`}>
               {i.greek}
@@ -77,38 +80,31 @@ export default function LessonPlayer({ lesson, data, next }: Props) {
         </div>
         {weakItems.length > 0 && (
           <p className="small">
-            {weakItems.map((i) => i.greek).join(', ')}{' '}
-            {weakItems.length === 1
-              ? 'needs another look: it will'
-              : 'need another look: they will'}{' '}
-            fade first.
+            {weakItems.map((i) => i.greek).join(', ')} {t.weak(weakItems.length)}
           </p>
         )}
         {snapshot && !snapshot.user && (
           <div className="callout" data-testid="save-progress">
             <p>
-              <strong>Keep what you learned</strong>
+              <strong>{t.keepTitle}</strong>
             </p>
-            <p className="small">
-              Right now your progress lives only in this browser. A free account keeps it, on any
-              device. Just an email: no password.
-            </p>
-            <a className="button primary block" href="/account/">
-              Create an account
+            <p className="small">{t.keepText}</p>
+            <a className="button primary block" href={link('/account/')}>
+              {t.createAccount}
             </a>
           </div>
         )}
         <p className="actions" style={{ justifyContent: 'center', marginTop: '1.25rem' }}>
           {next && (
-            <a className="button" href={`/learn/${next.id}/`}>
-              Next: {next.title}
+            <a className="button" href={link(`/learn/${next.id}/`)}>
+              {t.next(next.title)}
             </a>
           )}
-          <a className="button" href="/words/">
-            Your words
+          <a className="button" href={link('/words/')}>
+            {t.yourWords}
           </a>
-          <a className="button" href="/learn/">
-            All lessons
+          <a className="button" href={link('/learn/')}>
+            {t.allLessons}
           </a>
         </p>
       </section>
@@ -121,13 +117,13 @@ export default function LessonPlayer({ lesson, data, next }: Props) {
   return (
     <section className="lesson">
       <div className="lesson-top">
-        <a className="icon-link" href="/learn/" aria-label="Leave lesson">
+        <a className="icon-link" href={link('/learn/')} aria-label={t.leave}>
           <Icon name="close" />
         </a>
         <div
           className="progress-track"
           role="progressbar"
-          aria-label="Lesson progress"
+          aria-label={t.progress}
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={index}
@@ -138,24 +134,29 @@ export default function LessonPlayer({ lesson, data, next }: Props) {
           {index + 1}/{total}
         </span>
       </div>
-      <p className="eyebrow">
-        Lesson {lesson.order} · {lesson.title}
-      </p>
+      <p className="eyebrow">{t.eyebrow(lesson.order, lesson.title)}</p>
       {exercise.type === 'match' ? (
-        <MatchExercise key={exercise.id} exercise={exercise} data={data} onDone={finish} />
+        <MatchExercise
+          key={exercise.id}
+          exercise={exercise}
+          data={data}
+          t={m.exercise}
+          onDone={finish}
+        />
       ) : exercise.type === 'read-greek' ? (
         <ReadGreekExercise
           key={exercise.id}
           exercise={exercise}
           data={data}
+          t={m.exercise}
           fragment={`fr. ${lesson.order}.${index + 1}`}
           onDone={(ok) => void finish(refsResult(ok))}
         />
       ) : (
         <p>
-          This exercise type is not available yet.{' '}
+          {t.unavailable}{' '}
           <button type="button" onClick={() => setIndex(index + 1)}>
-            Skip
+            {t.skip}
           </button>
         </p>
       )}

@@ -1,16 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro';
-import WordList from '../../components/WordList.tsx';
-import { siteContent } from '../../lib/content/site.ts';
-
-const { letters, lemmas } = siteContent();
+import View from '../../views/Words.astro';
 ---
 
-<Base title="Your words" current="words">
-  <h1>Your words</h1>
-  <p class="muted">
-    Every letter and word you have met, faintest first. Vitality is 100% right after a review and
-    fades with time. Fading is not failure, only information.
-  </p>
-  <WordList client:only="react" letters={letters} lemmas={lemmas} />
-</Base>
+<View locale="en" />

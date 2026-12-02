@@ -1,5 +1,7 @@
 import { lessonItemKeys, lessonProgress } from '../lib/content/view.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
 import { useLearner } from './learner.ts';
 
 export interface LessonSummary {
@@ -16,7 +18,15 @@ export interface LessonSummary {
 /** Vitality below this counts as "fading" in summaries. */
 const FADING = 0.6;
 
-export default function LessonList({ lessons }: { lessons: LessonSummary[] }) {
+export default function LessonList({
+  locale,
+  lessons,
+}: {
+  locale: Locale;
+  lessons: LessonSummary[];
+}) {
+  const t = messages(locale).lessonList;
+  const link = (p: string) => localePath(locale, p);
   const { snapshot } = useLearner();
   const items = snapshot?.items ?? new Map();
   const now = snapshot?.now ?? 0;
@@ -28,16 +38,16 @@ export default function LessonList({ lessons }: { lessons: LessonSummary[] }) {
     const keys = lessonItemKeys(l);
     if (p >= 1) {
       const alive = keys.reduce((sum, k) => sum + vitalityAt(items.get(k), now), 0) / keys.length;
-      const noun = l.letterIds.length ? 'letters' : 'words';
+      const noun = l.letterIds.length ? t.letters : t.words;
       return {
-        sub: `${keys.length} ${noun} · ${Math.round(alive * 100)}% alive`,
-        tag: 'Done',
+        sub: `${keys.length} ${noun} · ${t.alive(Math.round(alive * 100))}`,
+        tag: t.done,
         done: true,
       };
     }
     if (p > 0) {
       const seen = Math.round(p * keys.length);
-      return { sub: `${seen} of ${keys.length} seen`, tag: `${Math.round(p * 100)}%`, done: false };
+      return { sub: t.seen(seen, keys.length), tag: `${Math.round(p * 100)}%`, done: false };
     }
     return { sub: l.objectives[0] ?? '', tag: '', done: false };
   }
@@ -48,22 +58,19 @@ export default function LessonList({ lessons }: { lessons: LessonSummary[] }) {
         <div className="sheet summary">
           <div>
             <p>
-              <strong>
-                {fading} {fading === 1 ? 'item is' : 'items are'} fading
-              </strong>
+              <strong>{t.fading(fading)}</strong>
             </p>
-            <p className="small">Go back to them before they are gone.</p>
+            <p className="small">{t.fadingHint}</p>
           </div>
-          <a className="button primary" href="/words/">
-            See them
+          <a className="button primary" href={link('/words/')}>
+            {t.seeThem}
           </a>
         </div>
       )}
       {snapshot && !snapshot.user && progress.some((p) => p > 0) && (
         <div className="callout">
           <p className="small">
-            You are learning as a guest: progress is kept only in this browser.{' '}
-            <a href="/account/">Create an account</a> to keep it.
+            {t.guest} <a href={link('/account/')}>{t.createAccount}</a> {t.toKeepIt}
           </p>
         </div>
       )}
@@ -74,7 +81,7 @@ export default function LessonList({ lessons }: { lessons: LessonSummary[] }) {
           const cls = i === nextIndex ? 'next' : p === 0 ? 'todo' : '';
           return (
             <li key={l.id} className={cls}>
-              <a href={`/learn/${l.id}/`}>
+              <a href={link(`/learn/${l.id}/`)}>
                 <span className="lesson-glyph" lang="grc" aria-hidden="true">
                   {l.glyph}
                 </span>
@@ -85,7 +92,7 @@ export default function LessonList({ lessons }: { lessons: LessonSummary[] }) {
                   <span className="lesson-sub">{s.sub}</span>
                 </span>
                 <span className={`lesson-tag ${s.done ? 'done' : ''}`}>
-                  {s.tag || (i === nextIndex ? 'Start' : '')}
+                  {s.tag || (i === nextIndex ? t.start : '')}
                 </span>
               </a>
             </li>

@@ -140,3 +140,29 @@ update this file when that happens. Newest last.
   during a lesson (a close button leads back).
 - **Not yet**: visual fading of words (letters dropping, shadow state) is
   Phase 2. The canvas's token board defines the five stages to implement.
+
+## 2026-12-02 — Italian version (owner request)
+
+- **Two languages, English and Italian**, with an EN · IT switch in the header
+  that leads to the same page in the other language. This extends SPEC §1
+  ("UI in English"): code, docs and commits stay in English.
+- **URLs**: English stays at the root (`/learn/`), Italian lives under `/it/`
+  (`/it/learn/`). The language is part of the URL only: nothing is stored, no
+  cookie, no redirect based on the browser language (links stay shareable and
+  crawlable; `hreflang` alternates are in every page head). Lesson slugs are
+  the same in both languages.
+- **Pages**: one view per page in `src/views/` takes a `locale`; the route
+  files in `src/pages/` and `src/pages/it/` are one-line wrappers. The privacy
+  policy is written separately per language (legal prose, not UI strings).
+- **UI text** lives in `src/lib/i18n/messages.ts`; the Italian dictionary has
+  the type of the English one, so a missing key fails the typecheck. Islands
+  get `locale` as a prop.
+- **Course content** stays English in `/content`; translations live in
+  `/content/i18n/it/` and hold only the text, keyed by id (letter sounds,
+  glosses, lesson titles/objectives, exercise prompts, and answers when they
+  are meanings). Readings and letter answers are language-neutral and must not
+  be translated. `validate:content` (and a unit test) fail on a missing or
+  unknown translation. Progress is per item, so it is shared by both languages.
+- **Sign-in email** is written in the language of the page that asked for it,
+  read from the magic link's `callbackURL` (`/it/learn/` → Italian), and the
+  link brings the learner back to that language.

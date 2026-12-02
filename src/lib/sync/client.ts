@@ -7,6 +7,7 @@
  */
 import { MAX_EVENTS_PER_SYNC, type MeResponse } from '../api-schemas/index.ts';
 import { applyReview, type ReviewResult } from '../decay/model.ts';
+import type { Locale } from '../i18n/locales.ts';
 import type { Api } from './api.ts';
 import { keyOf, type CachedItem, type OutboxEvent, type StorageAdapter } from './storage.ts';
 
@@ -187,8 +188,8 @@ export class LearnerClient {
     await this.emit();
   }
 
-  async requestMagicLink(email: string): Promise<void> {
-    await this.api.requestMagicLink(email);
+  async requestMagicLink(email: string, locale: Locale): Promise<void> {
+    await this.api.requestMagicLink(email, locale);
   }
 
   /** Send what is pending, sign out, and wipe this device's copy. */

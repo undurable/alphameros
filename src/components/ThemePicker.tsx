@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import type { Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
 import { getTheme, setTheme, THEMES, type Theme } from '../lib/theme.ts';
 
-const LABELS: Record<Theme, string> = { system: 'System', light: 'Light', dark: 'Dark' };
-
 /** System / Light / Dark, as a radio group (arrow keys move the choice). */
-export function ThemePicker() {
+export function ThemePicker({ locale }: { locale: Locale }) {
+  const t = messages(locale).theme;
   const [theme, setState] = useState<Theme>('system');
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   useEffect(() => setState(getTheme()), []);
@@ -30,31 +31,31 @@ export function ThemePicker() {
 
   return (
     <section aria-labelledby="appearance">
-      <h2 id="appearance">Appearance</h2>
+      <h2 id="appearance">{t.title}</h2>
       <div
         className="segmented"
         role="radiogroup"
         aria-labelledby="appearance"
         onKeyDown={onKeyDown}
       >
-        {THEMES.map((t, i) => (
+        {THEMES.map((theme_, i) => (
           <button
-            key={t}
+            key={theme_}
             ref={(el) => {
               refs.current[i] = el;
             }}
             type="button"
             role="radio"
-            aria-checked={theme === t}
-            tabIndex={theme === t ? 0 : -1}
-            onClick={() => choose(t)}
+            aria-checked={theme === theme_}
+            tabIndex={theme === theme_ ? 0 : -1}
+            onClick={() => choose(theme_)}
           >
-            {LABELS[t]}
+            {t.labels[theme_]}
           </button>
         ))}
       </div>
       <p className="small" style={{ marginTop: '0.5rem' }}>
-        System follows your device. The choice is saved in this browser.
+        {t.hint}
       </p>
     </section>
   );

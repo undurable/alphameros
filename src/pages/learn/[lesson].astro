@@ -1,42 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import LessonPlayer from '../../components/LessonPlayer.tsx';
-import type { Lesson } from '../../lib/content/schemas.ts';
-import { siteContent } from '../../lib/content/site.ts';
-import { exerciseRefs, itemDataFor } from '../../lib/content/view.ts';
+import View from '../../views/Lesson.astro';
+import { lessonPaths } from '../../views/lesson-paths.ts';
 
-export function getStaticPaths() {
-  const { lessons } = siteContent();
-  return lessons.map((lesson, i) => {
-    const nextLesson = lessons[i + 1];
-    return {
-      params: { lesson: lesson.id },
-      props: { lesson, next: nextLesson && { id: nextLesson.id, title: nextLesson.title } },
-    };
-  });
-}
-
-interface Props {
-  lesson: Lesson;
-  next?: { id: string; title: string } | undefined;
-}
-const { lesson, next } = Astro.props;
-const refs = [
-  ...lesson.exercises.flatMap(exerciseRefs),
-  ...lesson.letterIds.map((itemId) => ({ itemType: 'letter' as const, itemId })),
-  ...lesson.lemmaIds.map((itemId) => ({ itemType: 'lemma' as const, itemId })),
-];
-const data = itemDataFor(refs, siteContent());
+export const getStaticPaths = () => lessonPaths('en');
 ---
 
-<Base title={lesson.title} immersive>
-  <h1 class="visually-hidden">
-    {lesson.order}. {lesson.title}
-  </h1>
-  <LessonPlayer client:only="react" lesson={lesson} data={data} next={next} />
-  <noscript>
-    <p>
-      The lessons need JavaScript. <a href="/learn/">Back to lessons</a>
-    </p>
-  </noscript>
-</Base>
+<View {...Astro.props} />

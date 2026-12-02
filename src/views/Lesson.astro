@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import LessonPlayer from '../components/LessonPlayer.tsx';
+import type { Lesson } from '../lib/content/schemas.ts';
+import { siteContent } from '../lib/content/site.ts';
+import { exerciseRefs, itemDataFor } from '../lib/content/view.ts';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
+
+interface Props {
+  locale: Locale;
+  lesson: Lesson;
+  next?: { id: string; title: string } | undefined;
+}
+const { locale, lesson, next } = Astro.props;
+const t = messages(locale).learn;
+const refs = [
+  ...lesson.exercises.flatMap(exerciseRefs),
+  ...lesson.letterIds.map((itemId) => ({ itemType: 'letter' as const, itemId })),
+  ...lesson.lemmaIds.map((itemId) => ({ itemType: 'lemma' as const, itemId })),
+];
+const data = itemDataFor(refs, siteContent(locale));
+---
+
+<Base locale={locale} title={lesson.title} immersive>
+  <h1 class="visually-hidden">
+    {lesson.order}. {lesson.title}
+  </h1>
+  <LessonPlayer client:only="react" locale={locale} lesson={lesson} data={data} next={next} />
+  <noscript>
+    <p>
+      {t.noScript} <a href={localePath(locale, '/learn/')}>{t.backToLessons}</a>
+    </p>
+  </noscript>
+</Base>

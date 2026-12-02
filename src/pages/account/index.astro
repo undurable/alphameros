@@ -1,9 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Account from '../../components/Account.tsx';
+import View from '../../views/Account.astro';
 ---
 
-<Base title="Account" current="account">
-  <h1>Account</h1>
-  <Account client:only="react" />
-</Base>
+<View locale="en" />

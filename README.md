@@ -6,7 +6,7 @@ _A Greek course that forgets, unless you remember it._
 "ephemeral"): the ephemeral alphabet. An online Ancient Greek course where
 knowledge decays unless practiced. Part of the [Undurable](https://undurable.com) lab.
 
-Status: **Phase 1** (alphabet, lessons, accounts), with the "Papyrus" visual design in light and dark. See [SPEC.md](SPEC.md) for the product and the plan.
+Status: **Phase 1** (alphabet, lessons, accounts), with the "Papyrus" visual design in light and dark, in English and Italian (`/it/`). See [SPEC.md](SPEC.md) for the product and the plan.
 
 ## Stack
 
@@ -43,9 +43,10 @@ Full stack in Docker: `docker compose up --build` → http://localhost:8080.
 ## Layout
 
 ```
-content/      course data (YAML), CC BY-SA 4.0
-src/lib/      pure shared code: greek, content, decay, srs, sync
-src/pages/    Astro pages
+content/      course data (YAML), CC BY-SA 4.0; translations in content/i18n
+src/lib/      pure shared code: greek, content, decay, srs, sync, i18n
+src/views/    page views, one per page, rendered in each language
+src/pages/    Astro routes (English at /, Italian at /it/)
 api/          Hono server, Drizzle schema and migrations
 deploy/       Dockerfile, Caddyfile
 docs/         decisions, transliteration, pronunciation, content guide, privacy, deploy

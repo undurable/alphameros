@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Account from '../components/Account.tsx';
+import type { Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = messages(locale).account;
+---
+
+<Base locale={locale} title={t.title} current="account">
+  <h1>{t.title}</h1>
+  <Account client:only="react" locale={locale} />
+</Base>

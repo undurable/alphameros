@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = messages(locale);
+const t = m.home;
+---
+
+<Base locale={locale} title="Alphameros">
+  <section class="hero">
+    <p class="greek-mark">
+      <span lang="grc">ἄλφα + ἐφήμερος</span> ·{' '}
+      <span lang="grc-Latn" class="translit">
+        alpha + ephēmeros
+      </span>
+    </p>
+    <h1>{m.site.tagline}</h1>
+    <p>{t.lead}</p>
+  </section>
+  <div class="sheet quote">
+    <p lang="grc" class="greek quote-greek">
+      μῆνιν ἄειδε θεά
+    </p>
+    <p lang="grc-Latn" class="translit">
+      mēnin aeide thea
+    </p>
+    <p class="small">{t.quote}</p>
+  </div>
+  <p>{t.start}</p>
+  <p class="actions">
+    <a class="button primary" href={localePath(locale, '/learn/alphabet/')}>
+      {t.startAlphabet}
+    </a>
+    <a class="button" href={localePath(locale, '/learn/')}>
+      {t.allLessons}
+    </a>
+  </p>
+</Base>

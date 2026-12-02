@@ -1,0 +1,30 @@
+# Italian: content/lessons/004-saying-and-seeing.yaml. License: CC BY-SA 4.0.
+id: saying-and-seeing
+title: Dire e vedere
+objectives:
+  - Imparare dieci verbi nella forma del dizionario (io …)
+  - Leggere brevi frasi con lui/lei (-ει, -ei)
+exercises:
+  saying-match-1: { prompt: Abbina ogni parola al suo significato }
+  saying-match-2: { prompt: Abbina ogni parola al suo significato }
+  saying-read-gignosko: { prompt: Come si legge questa parola? }
+  saying-sentence-1:
+    prompt: "-ει (-ei) indica che lui o lei fa qualcosa. Che cosa significa?"
+    answers: [L’uomo scrive.]
+    distractors: [L’uomo parla., Il dio scrive., Io scrivo.]
+  saying-sentence-2:
+    prompt: Che cosa significa?
+    answers: [L’amico parla.]
+    distractors: [L’amico ascolta., Il cavallo parla., Io parlo.]
+  saying-sentence-3:
+    prompt: Che cosa significa?
+    answers: [L’uomo vede il sole.]
+    distractors: [L’uomo vede il mare., Il sole vede l’uomo., Il dio ascolta il sole.]
+  saying-sentence-4:
+    prompt: Che cosa significa?
+    answers: [Non scrivo.]
+    distractors: [Scrivo., Non scrive., Non ascolto.]
+  saying-sentence-5:
+    prompt: Che cosa significa?
+    answers: [Il dio ascolta.]
+    distractors: [Il dio vede., L’amico ascolta., Io ascolto.]

@@ -1,0 +1,26 @@
+# Italian: content/lessons/001-alphabet.yaml. License: CC BY-SA 4.0.
+id: alphabet
+title: L’alfabeto
+objectives:
+  - Riconoscere le 24 lettere, minuscole e maiuscole
+  - Leggere ogni lettera con la sua traslitterazione latina
+  - Leggere le prime parole, con gli spiriti
+exercises:
+  alphabet-match-1: { prompt: Abbina ogni lettera al suo suono }
+  alphabet-match-2: { prompt: Abbina ogni lettera al suo suono }
+  alphabet-match-3: { prompt: Abbina ogni lettera al suo suono }
+  alphabet-match-4: { prompt: Abbina ogni lettera al suo suono }
+  alphabet-read-eta: { prompt: Che suono ha questa lettera? }
+  alphabet-read-rho: { prompt: Che suono ha questa lettera? }
+  alphabet-read-upsilon: { prompt: Che suono ha questa lettera? }
+  alphabet-read-xi: { prompt: Che suono ha questa lettera? }
+  alphabet-read-omega: { prompt: Che suono ha questa lettera? }
+  alphabet-match-names: { prompt: Abbina ogni lettera al suo nome }
+  alphabet-read-theos: { prompt: Come si legge questa parola? }
+  alphabet-read-psyche: { prompt: Come si legge questa parola? }
+  alphabet-read-homeros:
+    prompt: "Il segno ῾ sulla prima vocale è lo spirito aspro: si pronuncia h. Come si legge questo nome?"
+  alphabet-read-athenai:
+    prompt: "Il segno ᾿ è lo spirito dolce: non si pronuncia. Come si legge questo nome?"
+  alphabet-read-angelos:
+    prompt: "γ (g) davanti a γ, κ, ξ, χ (g, k, x, ch) si pronuncia n. Come si legge questa parola?"

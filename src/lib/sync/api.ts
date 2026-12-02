@@ -1,4 +1,5 @@
 /** Thin fetch wrappers for the API. Same origin; cookies are sent automatically. */
+import { localePath, type Locale } from '../i18n/locales.ts';
 import { MeResponse, StateResponse, SyncResponse, type SyncRequest } from '../api-schemas/index.ts';
 
 export class HttpError extends Error {
@@ -14,7 +15,8 @@ export interface Api {
   me(): Promise<MeResponse['user'] | null>;
   state(): Promise<StateResponse>;
   sync(body: SyncRequest): Promise<SyncResponse>;
-  requestMagicLink(email: string): Promise<void>;
+  /** The link leads back to the site in this language (and the email is written in it). */
+  requestMagicLink(email: string, locale: Locale): Promise<void>;
   signOut(): Promise<void>;
   deleteAccount(): Promise<void>;
 }
@@ -45,13 +47,13 @@ export const httpApi: Api = {
     if (res.status === 401) throw new HttpError(401, 'unauthorized');
     return SyncResponse.parse(await res.json());
   },
-  async requestMagicLink(email) {
+  async requestMagicLink(email, locale) {
     await call('/api/auth/sign-in/magic-link', {
       method: 'POST',
       body: JSON.stringify({
         email,
-        callbackURL: '/learn/',
-        errorCallbackURL: '/account/',
+        callbackURL: localePath(locale, '/learn/'),
+        errorCallbackURL: localePath(locale, '/account/'),
       }),
     });
   },
