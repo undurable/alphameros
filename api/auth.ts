@@ -38,7 +38,7 @@ export function createAuth({ db, env, mailer }: AuthDeps) {
     },
     advanced: {
       useSecureCookies: https,
-      // Caddy overwrites X-Forwarded-For with the real client address.
+      // Caddy sets X-Forwarded-For to exactly the real client address (deploy/Caddyfile).
       ipAddress: { ipAddressHeaders: ['x-forwarded-for'] },
     },
     rateLimit: {

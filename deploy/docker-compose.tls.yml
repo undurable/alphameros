@@ -1,0 +1,7 @@
+# Caddy terminates HTTPS itself (the server has nothing else on 80/443).
+# deploy.sh adds this file unless the server's .env says BEHIND_PROXY=true.
+services:
+  web:
+    ports:
+      - '443:443'
+      - '443:443/udp' # HTTP/3

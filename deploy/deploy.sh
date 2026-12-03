@@ -6,6 +6,12 @@
 #   deploy/deploy.sh user@server --rollback go back to the previous release
 #   deploy/deploy.sh user@server --logs     follow the API log (sign-in links in test mode)
 #
+# Two ways to reach the site, chosen on the first deploy and kept in the server's .env:
+#   - Caddy does HTTPS itself on ports 80/443 (the server runs nothing else there).
+#   - Behind a reverse proxy already on the server (e.g. Nginx serving other sites):
+#     Caddy listens on 127.0.0.1:$PROXY_PORT only and that proxy does HTTPS.
+#     Start the first deploy with BEHIND_PROXY=1; see deploy/nginx/alphameros.conf.
+#
 # What it does:
 #   1. Packs the committed code (git archive: no node_modules, no local .env, no data).
 #   2. Uploads it to $REMOTE_DIR/releases/<commit> on the server and points
@@ -21,6 +27,8 @@ set -euo pipefail
 
 DOMAIN="${DOMAIN:-alphameros.undurable.com}"
 REMOTE_DIR="${REMOTE_DIR:-alphameros}" # relative to the SSH user's home
+BEHIND_PROXY="${BEHIND_PROXY:-}"         # 1 = behind a reverse proxy on the server (first deploy)
+PROXY_PORT="${PROXY_PORT:-8090}"         # loopback port for that proxy (first deploy)
 PROJECT="alphameros"
 KEEP_RELEASES=5
 
@@ -29,7 +37,7 @@ step() { printf '\n▸ %s\n' "$*"; }
 ok() { printf '  ✓ %s\n' "$*"; }
 warn() { printf '  ! %s\n' "$*"; }
 
-usage() { sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
+usage() { sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
 
 [[ $# -ge 1 ]] || usage
 TARGET="$1"
@@ -42,13 +50,36 @@ cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 # Run a script on the server. Extra args become $1, $2… there.
 remote() { local script="$1"; shift; ssh -o BatchMode=yes "$TARGET" bash -s -- "$@" <<<"$script"; }
 
-compose_cmd="docker compose -p $PROJECT --env-file \"\$HOME/$REMOTE_DIR/.env\" -f docker-compose.yml -f deploy/docker-compose.prod.yml"
+# Evaluated on the server: 443 is published only when Caddy does HTTPS itself.
+compose_cmd="docker compose -p $PROJECT --env-file \"\$HOME/$REMOTE_DIR/.env\" -f docker-compose.yml -f deploy/docker-compose.prod.yml \$(grep -qx 'BEHIND_PROXY=true' \"\$HOME/$REMOTE_DIR/.env\" || echo '-f deploy/docker-compose.tls.yml')"
+
+# Settings already on the server win over the environment (they describe what runs).
+detect_mode() {
+  local saved
+  saved="$(remote "grep -E '^(BEHIND_PROXY|HTTP_PORT)=' \"\$HOME/$REMOTE_DIR/.env\" 2>/dev/null || true")"
+  if grep -qx 'BEHIND_PROXY=true' <<<"$saved"; then
+    BEHIND_PROXY=1
+    PROXY_PORT="$(sed -n 's/^HTTP_PORT=127\.0\.0\.1://p' <<<"$saved")"
+  elif grep -q '^HTTP_PORT=' <<<"$saved"; then
+    BEHIND_PROXY=""
+  fi
+  [[ "$BEHIND_PROXY" =~ ^(1|true|yes)$ ]] && BEHIND_PROXY=1 || BEHIND_PROXY=""
+  [[ "$PROXY_PORT" =~ ^[0-9]+$ ]] || die "PROXY_PORT must be a port number."
+}
 
 check_server() {
   step "Checking $TARGET"
   ssh -o BatchMode=yes -o ConnectTimeout=10 "$TARGET" true 2>/dev/null ||
     die "Cannot SSH to $TARGET without a password. Set up key login first: ssh-copy-id $TARGET"
   ok "SSH works"
+  detect_mode
+  local ports="80 443"
+  if [[ -n "$BEHIND_PROXY" ]]; then
+    ports="$PROXY_PORT"
+    ok "Mode: behind the server's reverse proxy, on 127.0.0.1:$PROXY_PORT"
+  else
+    ok "Mode: Caddy does HTTPS on ports 80/443"
+  fi
 
   local out
   out="$(remote '
@@ -57,13 +88,15 @@ check_server() {
     docker compose version >/dev/null 2>&1 || { echo "MISSING compose"; exit 0; }
     docker info >/dev/null 2>&1 || { echo "NOPERM"; exit 0; }
     echo "DOCKER $(docker --version | cut -d" " -f3 | tr -d ,) COMPOSE $(docker compose version --short)"
-    for p in 80 443; do
+    for p in "$@"; do
       if command -v ss >/dev/null && ss -ltnH "sport = :$p" | grep -q .; then
         if docker ps --format "{{.Names}} {{.Ports}}" | grep -q "^'"$PROJECT"'-web.*:$p->"; then :; else echo "PORT $p"; fi
       fi
     done
     echo "ARCH $(uname -m)"
-  ')" || die "Server check failed"
+    command -v nginx >/dev/null && echo "NGINX"
+    true
+  ' $ports)" || die "Server check failed"
 
   grep -q '^MISSING docker' <<<"$out" && die "Docker is not installed on the server. Install it: https://docs.docker.com/engine/install/"
   grep -q '^MISSING compose' <<<"$out" && die "The docker compose plugin is missing on the server (package docker-compose-plugin)."
@@ -72,16 +105,25 @@ check_server() {
   ok "Architecture: $(grep '^ARCH' <<<"$out" | cut -d' ' -f2)"
   if grep -q '^PORT' <<<"$out"; then
     warn "Port(s) $(grep '^PORT' <<<"$out" | cut -d' ' -f2 | xargs) already in use by something else on the server."
-    warn "Caddy needs 80 and 443 for HTTPS. Stop that service, or put Alphameros behind it."
+    if [[ -n "$BEHIND_PROXY" ]]; then
+      warn "Choose another loopback port: PROXY_PORT=<port> BEHIND_PROXY=1 deploy/deploy.sh $TARGET"
+    else
+      warn "Caddy needs 80 and 443 for HTTPS. If a web server (e.g. Nginx) already serves other"
+      warn "sites there, put Alphameros behind it: BEHIND_PROXY=1 deploy/deploy.sh $TARGET"
+    fi
     [[ "$MODE" == "--check" ]] || die "Ports busy."
   else
-    ok "Ports 80 and 443 are free (or already ours)"
+    ok "Port(s) $(xargs <<<"$ports") free (or already ours)"
+  fi
+  if [[ -n "$BEHIND_PROXY" ]] && ! grep -q '^NGINX' <<<"$out"; then
+    warn "No nginx on the server: whichever proxy you use must forward $DOMAIN to 127.0.0.1:$PROXY_PORT."
   fi
 
   local host ip_domain ip_server
   host="$(ssh -G "$TARGET" | awk '/^hostname /{print $2}')"
-  ip_server="$(getent ahostsv4 "$host" 2>/dev/null | awk 'NR==1{print $1}')"
-  ip_domain="$(getent ahostsv4 "$DOMAIN" 2>/dev/null | awk 'NR==1{print $1}')"
+  # getent fails when a name does not resolve: that is a warning below, not an error.
+  ip_server="$(getent ahostsv4 "$host" 2>/dev/null | awk 'NR==1{print $1}' || true)"
+  ip_domain="$(getent ahostsv4 "$DOMAIN" 2>/dev/null | awk 'NR==1{print $1}' || true)"
   if [[ -z "$ip_domain" ]]; then
     warn "$DOMAIN does not resolve yet. Add an A record pointing to ${ip_server:-the server}; HTTPS needs it."
   elif [[ -n "$ip_server" && "$ip_domain" != "$ip_server" ]]; then
@@ -114,12 +156,19 @@ ensure_env() {
   mail_from="${mail_from:-Alphameros <no-reply@undurable.com>}"
   [[ "$mail_from" != *"'"* ]] || die "The sender cannot contain a single quote (')."
   secret="$(openssl rand -base64 32)"
+  local site_address="$DOMAIN" http_port=80 trusted=127.0.0.1/32 behind=false
+  if [[ -n "$BEHIND_PROXY" ]]; then
+    # Plain HTTP on loopback; the server's proxy does HTTPS and sends X-Forwarded-For.
+    site_address=":80" http_port="127.0.0.1:$PROXY_PORT" trusted=private_ranges behind=true
+  fi
 
   ssh -o BatchMode=yes "$TARGET" "umask 077; mkdir -p \"\$HOME/$REMOTE_DIR\" && cat > \"\$HOME/$REMOTE_DIR/.env\"" <<ENV
 # Alphameros production settings. Written by deploy.sh on $(date -u +%F). Keep private.
-SITE_ADDRESS=$DOMAIN
+SITE_ADDRESS=$site_address
 PUBLIC_ORIGIN=https://$DOMAIN
-HTTP_PORT=80
+HTTP_PORT=$http_port
+BEHIND_PROXY=$behind
+TRUSTED_PROXIES=$trusted
 BETTER_AUTH_SECRET=$secret
 MAILER=$mailer
 SMTP_URL='$smtp_url'
@@ -159,6 +208,9 @@ start() {
   remote "cd \"\$HOME/$REMOTE_DIR/current\"; $compose_cmd ps"
   if curl -fsS --max-time 15 "https://$DOMAIN/api/health" >/dev/null 2>&1; then
     ok "Live at https://$DOMAIN"
+  elif [[ -n "$BEHIND_PROXY" ]]; then
+    warn "https://$DOMAIN is not reachable yet. Alphameros runs on the server at 127.0.0.1:$PROXY_PORT;"
+    warn "configure the reverse proxy for $DOMAIN (deploy/nginx/alphameros.conf, docs/deploy.md)."
   else
     warn "https://$DOMAIN is not reachable yet. If DNS was just set, Caddy retries the certificate; check: deploy.sh $TARGET --logs"
   fi

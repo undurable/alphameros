@@ -42,10 +42,41 @@ generated. Mail: SMTP, or **test mode** (`MAILER=console` +
 (`--logs`), so only the owner can sign in. Switch to SMTP before inviting
 anyone: edit `~/alphameros/.env`, then deploy again.
 
+### Behind an existing reverse proxy (e.g. Nginx serving other sites)
+
+When the server already runs a web server on 80/443 (the Undurable server:
+Nginx + certbot in front of MultivRSS), Alphameros goes behind it:
+
+```sh
+BEHIND_PROXY=1 deploy/deploy.sh user@server --check
+BEHIND_PROXY=1 deploy/deploy.sh user@server        # first deploy only
+deploy/deploy.sh user@server                       # later deploys: mode read from .env
+```
+
+Caddy then listens on `127.0.0.1:8090` only (`PROXY_PORT` to change it, e.g.
+if MultivRSS uses that port), in plain HTTP, and port 443 is not published. The
+first deploy writes `BEHIND_PROXY=true`, `HTTP_PORT=127.0.0.1:8090` and
+`TRUSTED_PROXIES=private_ranges` to the server's `.env`. Then configure Nginx
+with `deploy/nginx/alphameros.conf` (instructions in the file) and get the
+certificate with `certbot --nginx`. If Cloudflare proxies the domain (as for
+the other Undurable sites), Nginx must take the visitor address from
+`CF-Connecting-IP` (`real_ip_header` + Cloudflare ranges in
+`set_real_ip_from`); the Undurable server already does, in
+`/etc/nginx/conf.d/cloudflare-real-ip.conf`.
+
+Client address: Nginx sends `X-Forwarded-For: <client>`; Caddy trusts it only
+from private addresses (Docker's gateway, i.e. the host) and reads the chain
+right to left, then passes exactly one address to the API, which rate-limits
+sign-in links per client. Tested on 2026-12-03 with local Docker through a
+fake `ssh`: first deploy, redeploy keeps the mode, pages in both languages,
+per-client limit (6th request → 429, other client → 200, forged
+`X-Forwarded-For` does not escape the limit), Italian sign-in email.
+
 ### Server preparation (once)
 
 1. A Linux server with Docker Engine and the compose plugin
-   (https://docs.docker.com/engine/install/), and nothing else on ports 80/443.
+   (https://docs.docker.com/engine/install/), and nothing else on ports 80/443
+   (or see "Behind an existing reverse proxy" above).
 2. SSH key login for a user in the `docker` group
    (`ssh-copy-id user@server`; `sudo usermod -aG docker user`).
 3. DNS: an `A` (and `AAAA` if IPv6) record for the domain pointing to the

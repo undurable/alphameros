@@ -82,7 +82,8 @@ update this file when that happens. Newest last.
   use and stored hashed; 5 requests per 15 minutes per IP; sessions last 60
   days, refreshed daily. Session rows never store IP or user agent (database
   hook); the IP is used in memory for rate limiting only, read from
-  `X-Forwarded-For`, which Caddy overwrites with the client address.
+  `X-Forwarded-For`, which Caddy sets to exactly the client address (see the
+  2026-12-03 entry for deployments behind another proxy).
   Drizzle adapter runs with `transaction: false` (better-sqlite3 is sync).
 - **CSRF**: SameSite=Lax cookies, Better Auth's own origin checks, and for our
   routes any write carrying a cookie must have `Origin` = `PUBLIC_ORIGIN`.
@@ -180,3 +181,20 @@ update this file when that happens. Newest last.
   in the privacy policy with the SCC basis of its DPA. The owner accepts the DPA.
 - Test deployments can run without email (`ALLOW_CONSOLE_MAILER=true`: links
   only in the server log).
+
+## 2026-12-03 — Deploy behind an existing reverse proxy
+
+- **The production server already runs Nginx** (with certbot) on 80/443 for
+  other sites, so `deploy.sh` gained a proxy mode (`BEHIND_PROXY=1` on the
+  first deploy, then remembered in the server's `.env`): Caddy listens on
+  `127.0.0.1:8090` in plain HTTP and Nginx does HTTPS. The 443 mapping moved
+  to `deploy/docker-compose.tls.yml`, added only when Caddy does HTTPS itself.
+  Nginx template: `deploy/nginx/alphameros.conf`.
+- **Client address through two proxies**: Better Auth accepts an
+  `X-Forwarded-For` with exactly one address. Caddy now has
+  `trusted_proxies` (`TRUSTED_PROXIES`, default `127.0.0.1/32`, i.e. nobody;
+  `private_ranges` behind Nginx) with strict right-to-left parsing, and sends
+  the API `X-Forwarded-For: {client_ip}`. Without this every learner would
+  share one sign-in rate-limit bucket, or the limit could be dodged.
+- **Fixed**: `deploy.sh --check` exited silently when the domain did not
+  resolve yet (`getent` failing under `pipefail`) instead of warning.

@@ -1,5 +1,18 @@
 # SITE_ADDRESS: ":80" locally (plain HTTP); the real hostname in production,
-# e.g. "alphameros.undurable.com", which enables automatic HTTPS.
+# e.g. "alphameros.undurable.com", which enables automatic HTTPS. Behind another
+# reverse proxy (deploy.sh proxy mode) it stays ":80" and that proxy does HTTPS.
+#
+# TRUSTED_PROXIES: who may tell us the client address in X-Forwarded-For.
+# Default: nobody but localhost, so the client address is the TCP peer. Behind
+# a proxy on the same host: "private_ranges" (Docker's gateway address).
+{
+	servers {
+		trusted_proxies static {$TRUSTED_PROXIES:127.0.0.1/32}
+		# Read the chain right to left: a client cannot forge its own address.
+		trusted_proxies_strict
+	}
+}
+
 {$SITE_ADDRESS::80} {
 	encode zstd gzip
 
@@ -12,7 +25,10 @@
 	}
 
 	handle /api/* {
-		reverse_proxy api:8787
+		reverse_proxy api:8787 {
+			# Exactly one address, the real client: the API rate-limits sign-in by it.
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
 
 	handle {
