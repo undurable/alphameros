@@ -145,6 +145,6 @@ Decay:
 
 1. Auth library and which sign-in methods (magic link only, or also Google/GitHub).
 2. Email provider for magic links.
-3. Textbook basis for the curriculum: own sequence, or follow an open one (check licenses).
+3. ~~Textbook basis for the curriculum~~ Resolved: own sequence, see `docs/curriculum.md`.
 4. Erasmian vs reconstructed pronunciation, and audio later (TTS vs recordings).
 5. Minimum age for accounts and the exact privacy policy text.

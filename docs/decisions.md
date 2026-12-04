@@ -198,3 +198,15 @@ update this file when that happens. Newest last.
   share one sign-in rate-limit bucket, or the limit could be dodged.
 - **Fixed**: `deploy.sh --check` exited silently when the domain did not
   resolve yet (`getent` failing under `pipefail`) instead of warning.
+
+## 2026-12-03 — Curriculum: own sequence up to Attic prose
+
+- **Goal: reading Attic prose** (Xenophon, Lysias, Plato) with a dictionary,
+  with short bridges to Homer and the Koine. Answers SPEC §9.3.
+- **Own sequence**, in the topic order common to inductive textbooks
+  (_Athenaze_, JACT), with all sentences, stories and explanations written for
+  Alphameros. Eight stages, about 170 lessons and 1,500 lemmas, chosen by
+  frequency. Plan, lesson anatomy and workflow: `docs/curriculum.md`.
+- **New exercise types and a `pattern` item type are proposals** in that
+  document; each needs separate approval before it is built. Stages 0–1 can be
+  written with the current types.
