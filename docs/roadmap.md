@@ -1,0 +1,192 @@
+# Roadmap
+
+What comes after Phase 1, in order. It joins the product phases of
+[SPEC.md](../SPEC.md) §7, the content plan of [curriculum.md](curriculum.md),
+and two additions: an installable **progressive web app** and **audio** of the
+Greek. Each step still needs the owner's go-ahead, and new dependencies need
+approval (SPEC §3).
+
+## Where we are (December 2026)
+
+- **Done:** Phase 0 and Phase 1 (alphabet, 5 starter lessons, 51 lemmas,
+  accounts, sync, decay model), Papyrus design, dark mode, English and
+  Italian, deploy scripts. Curriculum written.
+- **Not yet:** visual fading, review sessions, fragments, shared lexicon, PWA,
+  audio. Content stops at stage 0.
+
+## Overview
+
+| #   | Step                                | Contents                                                                | Size              |
+| --- | ----------------------------------- | ----------------------------------------------------------------------- | ----------------- |
+| 0   | **Ready for real learners**         | Backups with a tested restore, server hardening, monitoring             | 1 week            |
+| 1   | **Content pilot**                   | Lessons 007–010; finish stage 0                                         | 2 weeks           |
+| 2   | **Phase 2: the fading**             | Fading render, review session, transliteration fading                   | 3 weeks           |
+| 3   | **PWA**                             | Installable app, offline lessons and reviews                            | 1 week            |
+| 4   | **Content model v2**                | Lemma fields, `pattern` items, `parse`, `fill-ending`                   | 2 weeks           |
+| 5   | **Stage 1 content**                 | Lessons 11–30 (~190 lemmas)                                             | 2 months          |
+| 6   | **Audio, first version**            | Pronunciation of letters, lemmas and sentences, generated at build time | 3 weeks           |
+| 7   | **Phase 3: fragments and readings** | `fill-lacuna`, fragment viewer, `reading` type; stage 2 content         | 1 month + content |
+| 8   | **Phase 4: shared lexicon**         | Community vitality, moderation, rate limiting                           | 3 weeks           |
+| 9   | **Stages 3–7 and recorded audio**   | ~2 months of content per stage; a human voice for the core vocabulary   | 12+ months        |
+
+Sizes are rough and assume one developer and part-time editorial work.
+Content (steps 5, 7, 9) runs in parallel with development once step 4 is done.
+
+## 0. Ready for real learners
+
+Required by SPEC §3 before anyone signs up for real.
+
+- Nightly consistent SQLite backup, encrypted, copied off the server; restore
+  tested once and documented in `deploy.md`.
+- Unattended security updates, firewall, no root SSH, fail2ban.
+- A health check watched from outside (uptime), and disk space alerts.
+
+## 1. Content pilot
+
+- Lessons 007 _Breathings and diphthongs_ and 008 _Accents and punctuation_
+  close stage 0. Lessons 009–010 test the lesson anatomy of
+  [curriculum.md](curriculum.md) §3 with the current exercise types.
+- Settle the open questions of curriculum.md §10 that affect writing:
+  θάλασσα or θάλαττα, the story premise, the DCC vocabulary license.
+
+## 2. Phase 2: the fading
+
+As in SPEC §7: fading render (letters drop, shadow state), tap-to-reveal,
+a review session that puts low-vitality items first, transliteration that
+fades with letter vitality. Reduced motion and accessibility checks.
+This is what makes the spaced repetition of the curriculum work, so it comes
+before most new content.
+
+## 3. Progressive web app
+
+**Feasible and small.** SPEC §2 already allows it ("offline use is a bonus").
+Much of the work exists: the client keeps an IndexedDB cache and an outbox of
+review events (`src/lib/sync`), so reviews made offline already reach the
+server when the connection returns.
+
+- **Web app manifest**: name, icons (from the favicon), Papyrus theme
+  colours for light and dark, `display: standalone`, start URL by language
+  (`/` and `/it/`).
+- **Service worker**, hand-written (about 100 lines, no dependency):
+  - precache the app shell (HTML, CSS, JS, fonts) at each release, with a
+    versioned cache name;
+  - cache lesson pages and, later, audio files the first time they are opened
+    ("stale while revalidate"), so lessons already seen work offline;
+  - never cache API responses for auth or account pages.
+- **Updates**: when a new version is waiting, a quiet "New version: reload"
+  notice; no forced reload in the middle of a lesson.
+- **Offline state**: a small indicator; the review outbox shows how many
+  events are waiting to sync.
+- **Security**: the service worker is same-origin and needs no change to the
+  CSP for scripts; add `worker-src 'self'` and `manifest-src 'self'`.
+  The e2e CSP checks cover it.
+- **Tests**: Playwright with the browser offline: open a lesson already seen,
+  answer, go online, check that the events reached the server.
+- **Not in this step**: push notifications. They need Web Push keys, a
+  subscription store and privacy-policy text, and they conflict with the "no
+  guilt" principle unless they are strictly opt-in and gentle (for example
+  "3 words are fading"). Decide later.
+
+## 4. Content model v2
+
+The extensions proposed in curriculum.md §7, in this order: lemma fields
+(`genitive`, `gender`, `principalParts`, `derivatives`, `freqRank`, `stage`),
+then the `pattern` item type with `content/patterns/`, then the `parse` and
+`fill-ending` exercises. One migration adds `pattern` to `review_events` and
+`learner_items`. Existing lessons keep working unchanged.
+
+## 5. Stage 1 content
+
+Lessons 11–30, about 190 new lemmas, the first story chapters, Italian
+translations, philological review; released together as one stage.
+
+## 6. Audio
+
+### Is it possible?
+
+**Yes, with one condition: no ready-made voice reads Ancient Greek
+correctly.** Modern Greek voices (in browsers and cloud services) read
+polytonic text with modern pronunciation: η, ι, υ, ει, οι all become "i", β is
+"v", and the pitch accent becomes stress. That contradicts what the course
+teaches. So the browser's `speechSynthesis` is ruled out.
+
+What works is to control the sounds ourselves:
+
+1. **Greek → IPA, by rule.** Erasmian pronunciation is a set of rules, like
+   the transliteration we already have. A pure function
+   `src/lib/greek/ipa.ts` turns normalized Greek into phonemes, tested like
+   `transliterate`. Example: λόγος → /ˈlo.ɡos/.
+2. **Phonemes → audio, generated at build time**, not in the browser:
+   - _Prototype_: **eSpeak NG**, open source (GPL, used only as an offline
+     tool, not shipped), which takes phonemes directly and even has an
+     Ancient Greek voice (`grc`). It is robotic but clear, good enough to
+     check the pipeline and for single letters.
+   - _Better quality_: an open-source neural voice that accepts phoneme
+     input (e.g. Piper), run locally. Each voice has its own license, to be
+     checked before use.
+   - Cloud TTS services that accept IPA through SSML would also work, but they
+     add a vendor and a cost; not needed.
+3. **Static files**: one Opus file per text, named by a hash of the text and
+   the voice, under `/audio/`. Generated by a script (`npm run audio:build`)
+   that only renders what changed. Served by Caddy like any static file:
+   no third-party requests at runtime, so nothing changes for privacy.
+4. **Human recordings later** (step 9) for the alphabet, the ~500 core lemmas
+   and the story readings. They replace the generated file for the same text;
+   the rest stays synthetic. That needs a speaker trained in the chosen
+   pronunciation and a recording license (CC BY-SA, like the content).
+
+**Size**: about 1,500 lemmas × ~8 KB plus ~3,000 sentences × ~25 KB ≈ 90 MB in
+total, loaded lesson by lesson and cached by the PWA. Fine for the VPS.
+
+### Decisions needed first (SPEC §9.4)
+
+- **Which Erasmian.** Audio makes the choice concrete. `pronunciation.md`
+  describes the English school tradition (θ as in _thin_, χ as in _loch_).
+  The Italian school reads θ as t and χ as k, with other small differences.
+  Options: one shared convention for both languages (simpler), or a voice per
+  language (closer to what each learner hears at school).
+- **Pitch accent.** Erasmian reads the accent as stress. Reconstructed Attic
+  pronunciation, with pitch, could be a second, optional voice later.
+
+### What learners get
+
+- A play button on letters, lemmas and Greek sentences (also in the word
+  list), always optional, with the text visible.
+- A new exercise, `listen`: hear a word or sentence, choose or type what was
+  said. Dictation comes later, once the audio is good enough to be fair.
+- The audio follows the fading: at low vitality the sound plays fully even
+  when letters are missing, as a hint.
+- Accessibility: never autoplay; a global audio on/off setting; works with
+  reduced motion.
+
+### Order of work
+
+1. Decide the convention; write `ipa.ts` with tests.
+2. Prototype with eSpeak NG on the alphabet and stage 0 lemmas; listen with a
+   Greek teacher.
+3. If the result is acceptable, a neural voice; script with cache; play
+   buttons.
+4. `listen` exercise.
+5. Human recordings for the core (step 9).
+
+## 7. Phase 3: fragments and readings
+
+As in SPEC §7: `fill-lacuna`, the fragment viewer with gloss popups, 10–15
+public-domain fragments with verified licenses. Add the `reading` content
+type from curriculum.md §7, which reuses the same viewer. Stage 2 content.
+
+## 8. Phase 4: shared lexicon
+
+As in SPEC §7: a scheduled job computes community vitality; a public
+read-only endpoint; community vitality shown on each word; owner
+moderation, rate limiting, abuse protection. This makes most sense once
+there are enough learners, which is why it comes after the content and the
+PWA.
+
+## 9. Stages 3–7 and recorded audio
+
+About two months of editorial work per stage (curriculum.md §8), released a
+stage at a time, each with its story chapters and final reading. The
+`inflect` and `principal-parts` exercises arrive before stages 2 and 4. Human
+recordings replace the synthetic voice for the core vocabulary and the
+readings.

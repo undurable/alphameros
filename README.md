@@ -49,7 +49,7 @@ src/views/    page views, one per page, rendered in each language
 src/pages/    Astro routes (English at /, Italian at /it/)
 api/          Hono server, Drizzle schema and migrations
 deploy/       Dockerfile, Caddyfile
-docs/         curriculum, decisions, transliteration, pronunciation, content guide, privacy, deploy
+docs/         roadmap, curriculum, decisions, transliteration, pronunciation, content guide, privacy, deploy
 e2e/          Playwright tests
 ```
 
