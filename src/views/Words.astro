@@ -13,7 +13,7 @@ const t = messages(locale).words;
 const { letters, lemmas } = siteContent(locale);
 ---
 
-<Base locale={locale} title={t.title} current="words">
+<Base locale={locale} title={t.title} current="words" noindex>
   <h1>{t.title}</h1>
   <p class="muted">{t.intro}</p>
   <WordList client:only="react" locale={locale} letters={letters} lemmas={lemmas} />

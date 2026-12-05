@@ -1,12 +1,20 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://alphameros.undurable.com',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [react()],
+  integrations: [
+    react(),
+    sitemap({
+      // Personal, app-only pages carry noindex: keep them out of the sitemap too.
+      filter: (page) => !/\/(account|words)\/$/.test(new URL(page).pathname),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', it: 'it' } },
+    }),
+  ],
   // No code blocks on the site; Shiki's inline styles would conflict with the CSP.
   markdown: { syntaxHighlight: false },
   security: {

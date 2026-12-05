@@ -20,9 +20,14 @@ const refs = [
   ...lesson.lemmaIds.map((itemId) => ({ itemType: 'lemma' as const, itemId })),
 ];
 const data = itemDataFor(refs, siteContent(locale));
+const description = t.lessonDescription(
+  lesson.order,
+  lesson.title,
+  lesson.objectives.map((o) => o.replace(/[.;]$/, '')).join('; '),
+);
 ---
 
-<Base locale={locale} title={lesson.title} immersive>
+<Base locale={locale} title={lesson.title} description={description} immersive>
   <h1 class="visually-hidden">
     {lesson.order}. {lesson.title}
   </h1>

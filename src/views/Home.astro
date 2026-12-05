@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
+import { siteContent } from '../lib/content/site.ts';
 
 interface Props {
   locale: Locale;
@@ -9,9 +10,49 @@ interface Props {
 const { locale } = Astro.props;
 const m = messages(locale);
 const t = m.home;
+const { lessons } = siteContent(locale);
+const url = (p: string) => new URL(localePath(locale, p), Astro.site).href;
+const undurable = { '@type': 'Organization', name: 'Undurable', url: 'https://undurable.com' };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${url('/')}#website`,
+      name: 'Alphameros',
+      url: url('/'),
+      inLanguage: locale,
+      publisher: undurable,
+    },
+    {
+      '@type': 'Course',
+      name: m.site.homeTitle.replace('Alphameros · ', 'Alphameros: '),
+      description: m.site.description,
+      url: url('/learn/'),
+      inLanguage: locale,
+      isAccessibleForFree: true,
+      educationalLevel: 'Beginner',
+      about: { '@type': 'Language', name: 'Ancient Greek', alternateName: 'grc' },
+      provider: undurable,
+      license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      hasPart: lessons.map((l) => ({
+        '@type': 'LearningResource',
+        name: l.title,
+        url: url(`/learn/${l.id}/`),
+        position: l.order,
+      })),
+    },
+  ],
+};
 ---
 
-<Base locale={locale} title="Alphameros" credits>
+<Base
+  locale={locale}
+  title={m.site.homeTitle}
+  description={m.site.description}
+  credits
+  jsonLd={jsonLd}
+>
   <section class="hero">
     <p class="greek-mark">
       <span lang="grc">ἄλφα + ἐφήμερος</span> ·{' '}

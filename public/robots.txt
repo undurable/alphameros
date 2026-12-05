@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://alphameros.undurable.com/sitemap-index.xml

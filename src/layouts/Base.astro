@@ -20,13 +20,28 @@ interface Props {
   immersive?: boolean;
   /** Home page: show the Undurable / trnq.eu credits block in the footer. */
   credits?: boolean;
+  /** Personal or app-only pages (account, your words): keep them out of search results. */
+  noindex?: boolean;
+  /** Structured data (schema.org) for this page, emitted as JSON-LD. */
+  jsonLd?: Record<string, unknown>;
 }
-const { locale, title, current, immersive = false, credits = false } = Astro.props;
+const {
+  locale,
+  title,
+  current,
+  immersive = false,
+  credits = false,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
 const t = messages(locale).site;
 const description = Astro.props.description ?? t.tagline;
 const path = Astro.url.pathname;
 const link = (p: string) => localePath(locale, p);
-const fullTitle = title === 'Alphameros' ? title : `${title} · Alphameros`;
+const fullTitle = title.startsWith('Alphameros') ? title : `${title} · Alphameros`;
+const canonical = new URL(path, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const OG_LOCALES: Record<Locale, string> = { en: 'en_GB', it: 'it_IT' };
 const tabs = [
   {
     id: 'learn',
@@ -67,7 +82,25 @@ const tabs = [
       type="font/woff2"
       crossorigin
     />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{fullTitle}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alphameros" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alphameros: ἄλφα + ἐφήμερος" />
+    <meta property="og:locale" content={OG_LOCALES[locale]} />
+    {LOCALES.filter((l) => l !== locale).map((l) => (
+      <meta property="og:locale:alternate" content={OG_LOCALES[l]} />
+    ))}
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {LOCALES.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(switchLocale(path, l), Astro.site)} />
     ))}

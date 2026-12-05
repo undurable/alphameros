@@ -8,6 +8,10 @@ import type { Locale } from './locales.ts';
 const en = {
   site: {
     tagline: 'A Greek course that forgets, unless you remember it.',
+    /** Search and sharing: the home page's <title> and description. */
+    homeTitle: 'Alphameros · Learn Ancient Greek, free',
+    description:
+      'A free Ancient Greek course for beginners: the alphabet, then Homeric words, with Erasmian pronunciation and transliteration. Words fade unless you review them. No account needed.',
     nav: 'Main',
     tabs: { learn: 'Learn', words: 'Words', account: 'Account' },
     language: 'Language',
@@ -30,6 +34,10 @@ const en = {
   },
   learn: {
     title: 'Lessons',
+    description:
+      'All the lessons of the Alphameros Ancient Greek course, from the alphabet to the first words of Homer. Short exercises, no account needed.',
+    lessonDescription: (order: number, title: string, objectives: string) =>
+      `Ancient Greek, lesson ${order}: ${title}. ${objectives}. A short, free interactive lesson.`,
     hello: 'hello',
     noScript: 'The lessons need JavaScript.',
     backToLessons: 'Back to lessons',
@@ -151,6 +159,9 @@ export type Messages = typeof en;
 const it: Messages = {
   site: {
     tagline: 'Un corso di greco che dimentica, se tu non lo ricordi.',
+    homeTitle: 'Alphameros · Impara il greco antico, gratis',
+    description:
+      'Un corso gratuito di greco antico per principianti: l’alfabeto, poi le parole di Omero, con pronuncia erasmiana e traslitterazione. Le parole sbiadiscono se non le ripassi. Nessun account richiesto.',
     nav: 'Principale',
     tabs: { learn: 'Impara', words: 'Parole', account: 'Account' },
     language: 'Lingua',
@@ -173,6 +184,10 @@ const it: Messages = {
   },
   learn: {
     title: 'Lezioni',
+    description:
+      'Tutte le lezioni del corso di greco antico Alphameros, dall’alfabeto alle prime parole di Omero. Esercizi brevi, senza account.',
+    lessonDescription: (order: number, title: string, objectives: string) =>
+      `Greco antico, lezione ${order}: ${title}. ${objectives}. Una lezione interattiva breve e gratuita.`,
     hello: 'salve',
     noScript: 'Le lezioni richiedono JavaScript.',
     backToLessons: 'Torna alle lezioni',
