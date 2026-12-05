@@ -8,6 +8,7 @@ import {
   type Locale,
 } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
+import Credits from '../components/Credits.astro';
 
 interface Props {
   locale: Locale;
@@ -17,8 +18,10 @@ interface Props {
   current?: 'learn' | 'words' | 'account';
   /** Lesson mode: no navigation, so nothing distracts from the exercise. */
   immersive?: boolean;
+  /** Home page: show the Undurable / trnq.eu credits block in the footer. */
+  credits?: boolean;
 }
-const { locale, title, current, immersive = false } = Astro.props;
+const { locale, title, current, immersive = false, credits = false } = Astro.props;
 const t = messages(locale).site;
 const description = Astro.props.description ?? t.tagline;
 const path = Astro.url.pathname;
@@ -121,11 +124,19 @@ const tabs = [
     </main>
     {!immersive && (
       <footer class="site-footer">
+        {credits && <Credits partOf={t.footer.partOf} madeBy={t.footer.madeBy} />}
         <p>
-          {t.footer.project[0]}
-          <a href="https://undurable.com">Undurable</a>
-          {t.footer.project[1]} · {t.footer.pronunciation} ·{' '}
-          <a href={link('/privacy/')}>{t.footer.privacy}</a> · {t.footer.licenses}
+          {!credits && (
+            <>
+              {t.footer.project[0]}
+              <a href="https://undurable.com">Undurable</a>
+              {t.footer.project[1]}
+              <a href="https://trnq.eu">trnq.eu</a>
+              {t.footer.project[2]} ·{' '}
+            </>
+          )}
+          {t.footer.pronunciation} · <a href={link('/privacy/')}>{t.footer.privacy}</a> ·{' '}
+          {t.footer.licenses}
         </p>
       </footer>
     )}

@@ -153,6 +153,71 @@ main {
   margin: 0;
 }
 
+/* Home footer credits: Undurable / trnq.eu */
+.credits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0.5rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.credit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.credit:first-child {
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--line);
+}
+.credit:last-child {
+  padding-left: 1.5rem;
+}
+.credit:hover,
+.credit:focus-visible {
+  color: var(--accent);
+}
+.credit-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.undurable-logo {
+  height: 28px;
+  width: auto;
+  align-self: flex-start;
+}
+.trnq-wordmark {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.trnq-dot {
+  color: var(--accent);
+}
+@media (max-width: 479px) {
+  .credits {
+    grid-template-columns: 1fr;
+  }
+  .credit:first-child {
+    padding-right: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .credit:last-child {
+    padding-left: 0;
+  }
+}
+
 .tabbar {
   display: flex;
   gap: 0.25rem;

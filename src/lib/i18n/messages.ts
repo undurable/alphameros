@@ -12,8 +12,10 @@ const en = {
     tabs: { learn: 'Learn', words: 'Words', account: 'Account' },
     language: 'Language',
     footer: {
-      project: ['An ', ' project'] as readonly [string, string],
+      project: ['An ', ' project by ', ''] as readonly [string, string, string],
       pronunciation: 'Erasmian pronunciation',
+      partOf: 'Part of',
+      madeBy: 'Made by',
       privacy: 'Privacy',
       licenses: 'Code MIT · Content CC BY-SA 4.0',
     },
@@ -153,8 +155,10 @@ const it: Messages = {
     tabs: { learn: 'Impara', words: 'Parole', account: 'Account' },
     language: 'Lingua',
     footer: {
-      project: ['Un progetto ', ''] as readonly [string, string],
+      project: ['Un progetto ', ' di ', ''] as readonly [string, string, string],
       pronunciation: 'Pronuncia erasmiana',
+      partOf: 'Parte di',
+      madeBy: 'Realizzato da',
       privacy: 'Privacy',
       licenses: 'Codice MIT · Contenuti CC BY-SA 4.0',
     },
