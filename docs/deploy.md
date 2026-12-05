@@ -89,22 +89,142 @@ sign-in link in the log). Not yet run against a real server.
 
 ## Server hardening (before any real user)
 
-- Unattended security updates (`unattended-upgrades` on Debian/Ubuntu).
-- Firewall: allow 22, 80, 443 only (`ufw` or nftables).
-- SSH: keys only, `PermitRootLogin no`, `PasswordAuthentication no`.
-- `fail2ban` (or equivalent) on SSH.
-- Docker log rotation (`/etc/docker/daemon.json`: `max-size`, `max-file`).
+A checklist to run by hand on the server (Debian/Ubuntu, as a sudo user).
+`deploy/deploy.sh user@server --check` verifies each item read-only and warns
+about what is missing; it changes nothing.
+
+The production server already runs Nginx and other sites: check each step
+against what is there before applying it, and keep a second SSH session open
+while changing SSH or the firewall.
+
+1. **Automatic security updates**
+
+   ```sh
+   sudo apt install unattended-upgrades
+   sudo dpkg-reconfigure -plow unattended-upgrades   # answer Yes
+   ```
+
+2. **Firewall**: SSH, HTTP and HTTPS only. Behind Nginx, the Alphameros port
+   (`127.0.0.1:8090`) is loopback only and needs no rule.
+
+   ```sh
+   sudo ufw allow OpenSSH
+   sudo ufw allow 80/tcp
+   sudo ufw allow 443/tcp
+   sudo ufw allow 443/udp          # HTTP/3, only if Caddy does HTTPS itself
+   sudo ufw enable
+   sudo ufw status verbose
+   ```
+
+   Docker publishes ports past ufw. That is why `docker-compose.yml` binds
+   the web port to `127.0.0.1` behind a proxy: check `ss -ltn` shows no
+   unexpected `0.0.0.0` listeners.
+
+3. **SSH: keys only, no root login.** In `/etc/ssh/sshd_config.d/10-hardening.conf`:
+
+   ```
+   PasswordAuthentication no
+   KbdInteractiveAuthentication no
+   PermitRootLogin no
+   ```
+
+   Then `sudo sshd -t && sudo systemctl reload ssh`, and test a new login from
+   another terminal before closing the current one.
+
+4. **fail2ban** on SSH (the Debian package enables the `sshd` jail by default):
+
+   ```sh
+   sudo apt install fail2ban
+   sudo fail2ban-client status sshd
+   ```
+
+5. **Docker log rotation**: already set per container in
+   `deploy/docker-compose.prod.yml` (10 MB × 5).
+
+6. **External monitoring**: a free uptime check on
+   `https://alphameros.undurable.com/api/health` (any uptime service), and the
+   backup heartbeat below. Neither receives learner data.
+
+Last checked on the production server: _not yet_.
 
 ## Backups (required before any real user)
 
-Plan, to be implemented and **tested** before launch:
+`deploy/backup.sh` runs nightly on the server. The API container writes a
+consistent copy of the database (`VACUUM INTO`, safe while the app runs) and
+checks it. The copy is streamed into [restic](https://restic.net), which
+encrypts it and stores it off the server in Cloudflare R2, the same account as
+the MultivRSS backups. Retention: 7 daily, 4 weekly, 6 monthly. Nothing is
+written unencrypted on the host. `deploy/restore.sh` restores, and runs drills
+that do not touch the live database.
 
-- Nightly consistent snapshot with SQLite's online backup
-  (`sqlite3 /data/alphameros.db ".backup /backup/alphameros-$(date +%F).db"`,
-  run in a one-off container sharing the `api-data` volume), or Litestream for
-  continuous replication.
-- Encrypt (`age` or `restic`) and copy off the server (object storage in the
-  EU or another host). Keep 7 daily + 4 weekly + 6 monthly.
-- Restore procedure: stop `api`, replace the database file in the volume,
-  remove stale `-wal`/`-shm` files, start `api`, check `/api/health`. Run a
-  restore drill and note the date here.
+### Setup (once)
+
+1. **R2 bucket**: in the Cloudflare dashboard create a bucket
+   `alphameros-backups` (EU jurisdiction if offered), then R2 → Manage API
+   tokens → a token with _Object Read & Write_ on that bucket only. Note the
+   access key, the secret and the account id.
+2. **restic on the server**: `sudo apt install restic`.
+3. **Settings**, readable only by the deploy user:
+
+   ```sh
+   sudo install -m 600 -o "$USER" /dev/null /etc/alphameros-backup.env
+   sudo editor /etc/alphameros-backup.env
+   ```
+
+   ```sh
+   RESTIC_REPOSITORY=s3:https://<account-id>.r2.cloudflarestorage.com/alphameros-backups
+   RESTIC_PASSWORD=<openssl rand -base64 32>
+   AWS_ACCESS_KEY_ID=<R2 access key>
+   AWS_SECRET_ACCESS_KEY=<R2 secret>
+   # Optional heartbeat (e.g. a healthchecks.io check, daily, 2 h grace):
+   HEALTHCHECK_URL=https://hc-ping.com/<uuid>
+   ```
+
+   **Store `RESTIC_PASSWORD` in a password manager as well.** The backups are
+   useless without it, and if the server is lost its copy is lost too.
+
+4. **Create the repository and take a first backup:**
+
+   ```sh
+   ~/alphameros/current/deploy/backup.sh --init
+   ~/alphameros/current/deploy/backup.sh
+   ```
+
+5. **Cron**, `/etc/cron.d/alphameros-backup` (replace `<user>`):
+
+   ```
+   30 3 * * * <user> /home/<user>/alphameros/current/deploy/backup.sh >> /home/<user>/alphameros/backup.log 2>&1
+   ```
+
+   `current` follows each deploy, so the script is always the deployed one.
+   Each success writes `~/alphameros/last-backup`; `deploy.sh --check` warns
+   when it is older than 26 hours. If `HEALTHCHECK_URL` is set, a missed or
+   failed backup also sends an alert.
+
+### Restore
+
+```sh
+deploy/restore.sh --list            # snapshots
+deploy/restore.sh --drill           # fetch latest, check it, live database untouched
+deploy/restore.sh                   # replace the live database with latest (asks to confirm)
+deploy/restore.sh <snapshot-id>     # a specific snapshot
+```
+
+A real restore checks the backup, stops the API, moves the current database
+to `pre-restore-<time>/` inside the volume, puts the backup in place, removes
+stale WAL files, starts the API and waits until it is healthy. Pending
+migrations run at startup, so an older backup works with newer code.
+
+If the server is gone, on any machine with restic and the same settings:
+`restic dump latest alphameros.db > alphameros.db`, then deploy to the new
+server and copy the file into the `alphameros_api-data` volume (or run
+`restore.sh` there).
+
+### Drills
+
+Run `restore.sh --drill` after the first backup and then every 3 months; note
+the date here.
+
+- 2026-12-05: full cycle tested locally against the Docker stack and a local
+  restic repository (init, backup, list, drill, real restore with data added
+  after the backup, failure exits). Not yet on the production server.

@@ -131,6 +131,41 @@ check_server() {
   else
     ok "$DOMAIN points to the server ($ip_domain)"
   fi
+  check_hardening
+}
+
+# Read-only checks of the checklist in docs/deploy.md. Warnings only: test
+# deploys work without them, real learners need them.
+check_hardening() {
+  step "Server hardening and backups (docs/deploy.md)"
+  local out line
+  out="$(remote '
+    say() { if eval "$2"; then echo "OK $1"; else echo "WARN $1"; fi; }
+    say "automatic security updates (unattended-upgrades)" \
+      "dpkg -s unattended-upgrades 2>/dev/null | grep -q \"^Status: install ok installed\""
+    say "firewall enabled (ufw or nftables)" \
+      "grep -qx \"ENABLED=yes\" /etc/ufw/ufw.conf 2>/dev/null || systemctl is-active --quiet nftables"
+    # First match wins in sshd; drop-ins are included before the main file on Debian/Ubuntu.
+    sshd_opt() { if out=$(sudo -n /usr/sbin/sshd -T 2>/dev/null); then grep -i "^$1 " <<<"$out" | awk "{print \$2}"; else
+      cat /etc/ssh/sshd_config.d/*.conf /etc/ssh/sshd_config 2>/dev/null | grep -iE "^[[:space:]]*$1[[:space:]]" | head -n1 | awk "{print \$2}"; fi; }
+    say "SSH password login off (PasswordAuthentication no)" "[ \"\$(sshd_opt passwordauthentication)\" = no ]"
+    say "SSH root login off (PermitRootLogin no)" "[ \"\$(sshd_opt permitrootlogin)\" = no ]"
+    say "fail2ban running" "systemctl is-active --quiet fail2ban"
+    say "restic installed" "command -v restic >/dev/null"
+    say "backup settings (/etc/alphameros-backup.env)" "[ -r /etc/alphameros-backup.env ]"
+    say "backup cron job (/etc/cron.d/alphameros-backup)" "[ -f /etc/cron.d/alphameros-backup ]"
+    last=$(cat "$HOME/'"$REMOTE_DIR"'/last-backup" 2>/dev/null || echo 0)
+    age=$(( ($(date -u +%s) - last) / 3600 ))
+    if [ "$last" = 0 ]; then echo "WARN no successful backup yet";
+    elif [ "$age" -gt 26 ]; then echo "WARN last successful backup ${age}h ago";
+    else echo "OK last successful backup ${age}h ago"; fi
+  ')" || { warn "Could not run the checks."; return; }
+  while IFS= read -r line; do
+    case "$line" in
+      OK\ *) ok "${line#OK }" ;;
+      WARN\ *) warn "${line#WARN }" ;;
+    esac
+  done <<<"$out"
 }
 
 ensure_env() {

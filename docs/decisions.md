@@ -210,3 +210,22 @@ update this file when that happens. Newest last.
 - **New exercise types and a `pattern` item type are proposals** in that
   document; each needs separate approval before it is built. Stages 0–1 can be
   written with the current types.
+
+## 2026-12-05 — Backups: restic to Cloudflare R2
+
+- **Destination: Cloudflare R2**, the account already used for the MultivRSS
+  backups, in a separate bucket with its own token (read/write on that bucket
+  only).
+- **restic** rather than the AWS CLI used by MultivRSS: it encrypts (SPEC §3
+  requires encrypted backups), deduplicates, and applies the 7 daily / 4
+  weekly / 6 monthly retention itself. A new package on the server, not an
+  npm dependency.
+- **Snapshot with `VACUUM INTO`** from inside the API container
+  (`api/db/snapshot.ts`), checked (`integrity_check` and the core tables)
+  before upload and after download. Streamed to restic: nothing unencrypted
+  on the host.
+- **Restore keeps the replaced database** in the volume (`pre-restore-<time>/`)
+  and has a drill mode that never touches the live database.
+- **Server hardening stays a manual checklist** (`docs/deploy.md`), verified
+  read-only by `deploy.sh --check`: the server also hosts other sites, so no
+  script changes its SSH, firewall or packages.
