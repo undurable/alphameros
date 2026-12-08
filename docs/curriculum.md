@@ -269,12 +269,23 @@ About **35 chapters** of graded text, one per reading/check lesson, plus the
 short opening readings of the standard lessons. Everything is written for
 Alphameros (CC BY-SA 4.0).
 
-**Premise (proposal; the owner decides).** Athens, 4th century BC. A young
-copyist (γραμματεύς) copies speeches and books for a living, while the texts
-around him are being lost. This mirrors the course's mechanics: the fading
-lexicon and the lacunae. Recurring characters: the copyist, his old teacher
-whose memory is failing, a merchant from the Piraeus, a priestess of
-Mnemosyne.
+**Premise (confirmed by the owner, 2026-12-08).** Athens, 4th century BC. A
+young copyist (γραμματεύς) copies speeches and books for a living, while the
+texts around him are being lost. This mirrors the course's mechanics: the
+fading lexicon and the lacunae.
+
+| Character                           | Name      | Reading    | Why this name                                                  |
+| ----------------------------------- | --------- | ---------- | -------------------------------------------------------------- |
+| The copyist                         | Μνησίθεος | Mnēsitheos | "Mindful of the god": μνήμη and θεός, both known from stage 0. |
+| His old teacher, whose memory fails | Θεόδωρος  | Theodōros  | "Gift of the god": θεός and δῶρον (stage 1).                   |
+| A merchant from the Piraeus         | Καλλίας   | Kallias    | From καλός; a masculine in -ας, a pattern of stage 1.          |
+| A priestess of Mnemosyne            | Μυρρίνη   | Myrrhinē   | Feminine in -η, the simplest pattern; practises ρρ → rrh.      |
+
+The names follow the declensions of stage 1 (two in -ος, one in -ας, one in
+-η), so the characters can appear in every case from the start. To check in
+the philological review: that each name is attested at Athens, and whether a
+priestess of Mnemosyne is plausible there (if not, she serves another god;
+the story does not change).
 
 | Stage | Story arc                                                                                   |
 | ----- | ------------------------------------------------------------------------------------------- |
@@ -319,10 +330,11 @@ Aesop, Heraclitus, Xenophon, Lysias, Plato.
   English and Italian derivatives; frequency rank; stage.
 - **Coverage targets:** about 80% of running words in Xenophon by the end of
   stage 4; about 90% by the end of stage 6.
-- **Spelling:** our own sentences use standard Attic prose forms. One case
-  must be settled: the existing lemma θάλασσα has σσ, which is normal in
-  Xenophon, while Plato and the orators write θάλαττα. Choose one spelling as
-  the lemma and show the other as a variant (open question, §10).
+- **Spelling:** our own sentences use the Attic forms of Plato and the
+  orators: **ττ, not σσ** (θάλαττα, γλῶττα), and likewise ρρ for ρσ. The σσ
+  spelling (Ionic, Thucydides, the Koine) is recorded on the lemma as a
+  variant form, so learners recognise it in authentic texts. Lemma ids do not
+  change with the spelling (`thalassa`, `glossa`): they key learner progress.
 
 ## 7. Proposed schema and exercise extensions
 
@@ -417,9 +429,8 @@ the current exercise types and check that the size and pace of §3 hold.
 
 ## 10. Open questions for the owner
 
-1. The story premise and the characters' names (§5).
-2. θάλασσα or θάλαττα as the lemma spelling, and the general σσ/ττ, ρσ/ρρ
-   policy (§6).
+1. ~~The story premise and the characters' names~~ Settled, see §5.
+2. ~~θάλασσα or θάλαττα~~ Settled: ττ, see §6.
 3. The license of the DCC Core Vocabulary and of the digital text
    repositories (§5, §6).
 4. Who does the philological review, and how it is credited.

@@ -73,3 +73,23 @@ ara: { gloss: (introduce una domanda a cui si risponde sì o no) }
 nai: { gloss: sì }
 alla: { gloss: ma }
 chaire: { gloss: salve; addio }
+# 08-the-copyist
+mnesitheos: { gloss: Mnesiteo (nome maschile) }
+theodoros: { gloss: Teodoro (nome maschile) }
+athenaios: { gloss: ateniese }
+grammateus: { gloss: 'scriba, copista' }
+didaskalos: { gloss: maestro }
+kalamos: { gloss: 'canna, penna di canna' }
+ponos: { gloss: 'lavoro, fatica' }
+didasko: { gloss: io insegno }
+lambano: { gloss: io prendo }
+phero: { gloss: 'io porto, io reco' }
+# 09-the-merchant
+kallias: { gloss: Callia (nome maschile) }
+emporos: { gloss: mercante }
+doulos: { gloss: schiavo }
+doron: { gloss: dono }
+polys: { gloss: molto; (plurale) molti }
+heko: { gloss: 'sono arrivato, sono qui' }
+ago: { gloss: 'io conduco, io porto' }
+chairo: { gloss: 'io gioisco, sono contento' }

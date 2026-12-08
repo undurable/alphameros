@@ -13,6 +13,12 @@ lemmas:
       - greek: ἐστίν
         translit: estin
         parse: pres. ind. 3sg. (before a vowel or at the end)
+      - greek: εἰσί
+        translit: eisi
+        parse: pres. ind. 3pl.
+      - greek: εἰσίν
+        translit: eisin
+        parse: pres. ind. 3pl. (before a vowel or at the end)
     tags:
       - lesson-4
   - id: lego

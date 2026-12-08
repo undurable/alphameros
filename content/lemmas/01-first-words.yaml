@@ -13,6 +13,12 @@ lemmas:
       - greek: τῷ
         translit: tōi
         parse: dat. sg. masc.
+      - greek: οἱ
+        translit: hoi
+        parse: nom. pl. masc.
+      - greek: τούς
+        translit: tous
+        parse: acc. pl. masc.
     tags:
       - lesson-2
   - id: he

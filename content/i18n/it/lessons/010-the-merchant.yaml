@@ -1,0 +1,66 @@
+# Italian: content/lessons/010-the-merchant.yaml. License: CC BY-SA 4.0.
+id: the-merchant
+title: Arriva il mercante
+objectives:
+  - "Leggere il plurale: -οι e -ους, con οἱ e τούς"
+  - "Leggere i verbi alla terza persona plurale: -ουσι(ν)"
+  - "Seguire la storia: Callia porta un dono"
+exercises:
+  merchant-match-1: { prompt: Abbina ogni parola al suo significato }
+  merchant-match-2: { prompt: Abbina ogni parola al suo significato }
+  merchant-read-kallias: { prompt: Un nuovo personaggio. Come si legge il suo nome? }
+  merchant-story-1:
+    prompt: Che cosa significa?
+    answers: [Callia è un mercante.]
+    distractors: [Callia è uno schiavo., Callia ha un mercante., Mnesiteo è un mercante.]
+  merchant-story-2:
+    prompt: Che cosa significa?
+    answers: [Ora Callia è arrivato.]
+    distractors: [Callia è sempre qui., Ora Callia è contento., Ora Callia scrive.]
+  merchant-pattern-1:
+    prompt: "Più di uno: -ος diventa -οι e ὁ diventa οἱ. Il verbo finisce in -ουσι: essi fanno qualcosa. Che cosa significa?"
+    answers: [Gli schiavi portano il vino.]
+    distractors: [Lo schiavo porta il vino., Gli schiavi prendono il vino., I mercanti portano il vino.]
+  merchant-pattern-2:
+    prompt: "Alla fine della frase, o davanti a vocale, -ουσι aggiunge una ν. Che cosa significa?"
+    answers: [I mercanti sono arrivati.]
+    distractors: [Il mercante è arrivato., Gli schiavi sono arrivati., I mercanti sono contenti.]
+  merchant-pattern-3:
+    prompt: "Più di uno, che subisce l’azione: -ους, con τούς. Che cosa significa?"
+    answers: [Il mercante conduce i cavalli.]
+    distractors: [Il mercante conduce il cavallo., I cavalli conducono il mercante., I mercanti conducono il cavallo.]
+  merchant-story-3:
+    prompt: Che cosa significa?
+    answers: [Callia porta un dono; e il dono è un libro.]
+    distractors:
+      - Callia prende un dono; e il dono è un libro.
+      - Callia porta un dono; e il dono è vino.
+      - Callia ha un libro, ma non un dono.
+  merchant-story-4:
+    prompt: Che cosa significa?
+    answers: [Mnesiteo prende il libro ed è contento.]
+    distractors: [Mnesiteo scrive il libro ed è contento., Callia prende il libro ed è contento., Mnesiteo prende il libro e parla.]
+  # The answers are Greek forms: the same in every language.
+  merchant-form-1:
+    prompt: "Completa la frase: «Gli schiavi portano il vino.»"
+    answers: [φέρουσι]
+    distractors: [φέρει, φέρω, φέρους]
+  merchant-form-2:
+    prompt: "Completa la frase: «I mercanti sono arrivati.»"
+    answers: [οἱ]
+    distractors: [ὁ, τόν, τούς]
+  merchant-story-5:
+    prompt: Che cosa significa?
+    answers: ["Molti uomini parlano, ma non scrivono."]
+    distractors: ["Molti uomini scrivono, ma non parlano.", "Molti uomini parlano e scrivono.", "L’uomo parla, ma non scrive."]
+  merchant-story-6:
+    prompt: "εἰσί(ν) (eisin) significa «sono» (essi). Che cosa significa?"
+    answers: [Gli uomini sono mortali; le parole invece sono immortali.]
+    distractors:
+      - Gli uomini sono immortali; le parole invece sono mortali.
+      - L’uomo è mortale; la parola invece è immortale.
+      - Gli uomini sono mortali; e le parole sono mortali.
+  merchant-motto:
+    prompt: "Un detto del filosofo Eraclito. ἦθος è «carattere», ἀνθρώπῳ «per l’uomo», δαίμων «destino». Che cosa significa?"
+    answers: [Il carattere di un uomo è il suo destino.]
+    distractors: [Il destino di un uomo è un dono., Il carattere è un dono per l’uomo., Gli uomini non hanno destino.]

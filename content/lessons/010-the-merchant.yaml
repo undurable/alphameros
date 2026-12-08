@@ -1,0 +1,162 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 2: Kallias the merchant arrives with a gift.
+# Closing line: Heraclitus, DK 22 B 119 (public domain; edition to record in review).
+id: the-merchant
+order: 10
+title: The merchant arrives
+objectives:
+  - "Read the plural: -οι and -ους, with οἱ and τούς"
+  - "Read verbs for “they”: -ουσι(ν)"
+  - "Follow the story: Kallias brings a gift"
+lemmaIds: [kallias, emporos, doulos, doron, polys, heko, ago, chairo]
+exercises:
+  - id: merchant-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: oinos }
+  - id: merchant-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: lambano }
+  - id: merchant-read-kallias
+    type: read-greek
+    prompt: A new character. How do you read his name?
+    greek: Καλλίας
+    answers: [Kallias]
+    distractors: [Kalias, Challias, Kallios]
+    itemRefs: [{ itemType: lemma, itemId: kallias }]
+  - id: merchant-story-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Καλλίας ἔμπορός ἐστιν.
+    answers: [Kallias is a merchant.]
+    distractors: [Kallias is a slave., Kallias has a merchant., Mnesitheos is a merchant.]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: eimi }
+  - id: merchant-story-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: νῦν ἥκει ὁ Καλλίας.
+    answers: [Now Kallias has come.]
+    distractors: [Kallias is always here., Now Kallias is glad., Now Kallias is writing.]
+    itemRefs:
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: kallias }
+  - id: merchant-pattern-1
+    type: read-greek
+    prompt: "More than one: -ος becomes -οι and ὁ becomes οἱ. The verb ends in -ουσι: they do something. What does this mean?"
+    greek: οἱ δοῦλοι φέρουσι τὸν οἶνον.
+    answers: [The slaves carry the wine.]
+    distractors: [The slave carries the wine., The slaves take the wine., The merchants carry the wine.]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: oinos }
+  - id: merchant-pattern-2
+    type: read-greek
+    prompt: "At the end of a sentence, or before a vowel, -ουσι adds a ν. What does this mean?"
+    greek: οἱ ἔμποροι ἥκουσιν.
+    answers: [The merchants have come.]
+    distractors: [The merchant has come., The slaves have come., The merchants are glad.]
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: heko }
+  - id: merchant-pattern-3
+    type: read-greek
+    prompt: "More than one, acted on: -ους, with τούς. What does this mean?"
+    greek: ὁ ἔμπορος ἄγει τοὺς ἵππους.
+    answers: [The merchant leads the horses.]
+    distractors: [The merchant leads the horse., The horses lead the merchant., The merchants lead the horse.]
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: lemma, itemId: hippos }
+  - id: merchant-story-3
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Καλλίας φέρει δῶρον· τὸ δὲ δῶρον βιβλίον ἐστίν.
+    answers: [Kallias brings a gift; and the gift is a book.]
+    distractors:
+      - Kallias takes a gift; and the gift is a book.
+      - Kallias brings a gift; and the gift is wine.
+      - Kallias has a book, but not a gift.
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: biblion }
+  - id: merchant-story-4
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Μνησίθεος λαμβάνει τὸ βιβλίον καὶ χαίρει.
+    answers: [Mnesitheos takes the book and is glad.]
+    distractors: [Mnesitheos writes the book and is glad., Kallias takes the book and is glad., Mnesitheos takes the book and speaks.]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: chairo }
+  - id: merchant-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The slaves carry the wine.”"
+    greek: οἱ δοῦλοι … τὸν οἶνον.
+    answers: [φέρουσι]
+    distractors: [φέρει, φέρω, φέρους]
+    itemRefs:
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: doulos }
+  - id: merchant-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The merchants have come.”"
+    greek: … ἔμποροι ἥκουσιν.
+    answers: [οἱ]
+    distractors: [ὁ, τόν, τούς]
+    itemRefs:
+      - { itemType: lemma, itemId: ho }
+      - { itemType: lemma, itemId: emporos }
+  - id: merchant-story-5
+    type: read-greek
+    prompt: What does this mean?
+    greek: πολλοὶ ἄνθρωποι λέγουσιν, ἀλλ’ οὐ γράφουσιν.
+    answers: ["Many people speak, but do not write."]
+    distractors: ["Many people write, but do not speak.", "Many people speak and write.", "The person speaks, but does not write."]
+    itemRefs:
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: grapho }
+  - id: merchant-story-6
+    type: read-greek
+    prompt: "εἰσί(ν) (eisin) is “they are”. What does this mean?"
+    greek: οἱ ἄνθρωποι θνητοί εἰσιν· οἱ δὲ λόγοι ἀθάνατοι.
+    answers: [People are mortal; but words are immortal.]
+    distractors:
+      - People are immortal; but words are mortal.
+      - The person is mortal; but the word is immortal.
+      - People are mortal; and words are mortal.
+    itemRefs:
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: thnetos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: athanatos }
+  - id: merchant-motto
+    type: read-greek
+    prompt: "A saying of the philosopher Heraclitus. ἦθος is “character”, ἀνθρώπῳ “for a person”, δαίμων “destiny”. What does it mean?"
+    greek: ἦθος ἀνθρώπῳ δαίμων.
+    answers: [A person’s character is their destiny.]
+    distractors: [A person’s destiny is a gift., Character is a gift for a person., People have no destiny.]
+    itemRefs: [{ itemType: lemma, itemId: anthropos }]

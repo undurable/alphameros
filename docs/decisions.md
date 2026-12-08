@@ -254,3 +254,13 @@ update this file when that happens. Newest last.
 - **Redone answers are recorded as ordinary reviews**, like an item that comes
   back later in the same lesson. The score on the end screen stays the one of
   the first pass.
+
+## 2026-12-08 — Story, names and Attic spelling
+
+- **The continuous story is the copyist's** (Athens, 4th century BC), with
+  the names Μνησίθεος (copyist), Θεόδωρος (teacher), Καλλίας (merchant) and
+  Μυρρίνη (priestess). Details and reasons: `docs/curriculum.md` §5.
+- **Attic ττ, not σσ**: θάλαττα and γλῶττα replace θάλασσα and γλῶσσα in
+  lessons 003 and 006; the σσ spelling stays on the lemma as a variant form.
+  The lemma ids (`thalassa`, `glossa`) are unchanged, so no learner progress
+  is lost.

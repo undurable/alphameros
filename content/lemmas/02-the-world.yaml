@@ -16,10 +16,14 @@ lemmas:
     tags:
       - lesson-3
   - id: thalassa
-    greek: θάλασσα
-    translit: thalassa
+    greek: θάλαττα
+    translit: thalatta
     gloss: sea
     pos: noun
+    forms:
+      - greek: θάλασσα
+        translit: thalassa
+        parse: variant spelling (Ionic, Thucydides, Koine)
     tags:
       - lesson-3
   - id: hemera

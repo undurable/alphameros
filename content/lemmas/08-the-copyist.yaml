@@ -1,0 +1,102 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: mnesitheos
+    greek: Μνησίθεος
+    translit: Mnēsitheos
+    gloss: Mnesitheos (a man's name)
+    pos: noun
+    forms:
+      - greek: Μνησίθεον
+        translit: Mnēsitheon
+        parse: acc. sg.
+    tags:
+      - lesson-9
+      - name
+  - id: theodoros
+    greek: Θεόδωρος
+    translit: Theodōros
+    gloss: Theodoros (a man's name)
+    pos: noun
+    tags:
+      - lesson-9
+      - name
+  - id: athenaios
+    greek: Ἀθηναῖος
+    translit: Athēnaios
+    gloss: Athenian
+    pos: adj
+    tags:
+      - lesson-9
+  - id: grammateus
+    greek: γραμματεύς
+    translit: grammateus
+    gloss: scribe, copyist
+    pos: noun
+    tags:
+      - lesson-9
+  - id: didaskalos
+    greek: διδάσκαλος
+    translit: didaskalos
+    gloss: teacher
+    pos: noun
+    forms:
+      - greek: διδάσκαλον
+        translit: didaskalon
+        parse: acc. sg.
+    tags:
+      - lesson-9
+  - id: kalamos
+    greek: κάλαμος
+    translit: kalamos
+    gloss: reed, reed pen
+    pos: noun
+    forms:
+      - greek: κάλαμον
+        translit: kalamon
+        parse: acc. sg.
+    tags:
+      - lesson-9
+  - id: ponos
+    greek: πόνος
+    translit: ponos
+    gloss: work, toil
+    pos: noun
+    tags:
+      - lesson-9
+  - id: didasko
+    greek: διδάσκω
+    translit: didaskō
+    gloss: I teach
+    pos: verb
+    forms:
+      - greek: διδάσκει
+        translit: didaskei
+        parse: pres. ind. 3sg.
+    tags:
+      - lesson-9
+  - id: lambano
+    greek: λαμβάνω
+    translit: lambanō
+    gloss: I take
+    pos: verb
+    forms:
+      - greek: λαμβάνει
+        translit: lambanei
+        parse: pres. ind. 3sg.
+    tags:
+      - lesson-9
+  - id: phero
+    greek: φέρω
+    translit: pherō
+    gloss: I carry, I bring
+    pos: verb
+    forms:
+      - greek: φέρει
+        translit: pherei
+        parse: pres. ind. 3sg.
+      - greek: φέρουσι
+        translit: pherousi
+        parse: pres. ind. 3pl.
+    tags:
+      - lesson-9

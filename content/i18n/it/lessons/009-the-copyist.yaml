@@ -1,0 +1,58 @@
+# Italian: content/lessons/009-the-copyist.yaml. License: CC BY-SA 4.0.
+id: the-copyist
+title: Il copista
+objectives:
+  - Conoscere Mnesiteo, il copista della nostra storia
+  - "Distinguere chi agisce (-ος, ὁ) da chi subisce l’azione (-ον, τόν)"
+  - Leggere frasi con qualsiasi ordine delle parole
+exercises:
+  copyist-match-1: { prompt: Abbina ogni parola al suo significato }
+  copyist-match-2: { prompt: Abbina ogni parola al suo significato }
+  copyist-read-mnesitheos:
+    prompt: Il protagonista della nostra storia è un giovane ateniese. Come si legge il suo nome?
+  copyist-read-theodoros: { prompt: Il suo maestro. Come si legge il nome? }
+  copyist-story-1:
+    prompt: "Comincia la storia. In greco il nome di una persona di solito ha l’articolo. Che cosa significa?"
+    answers: [Mnesiteo è ateniese.]
+    distractors: [Mnesiteo è un maestro., Teodoro è ateniese., Mnesiteo non è ateniese.]
+  copyist-story-2:
+    prompt: Che cosa significa?
+    answers: ["È giovane, ed è un copista."]
+    distractors: ["È vecchio, ed è un copista.", "È giovane, ed è un maestro.", "Non è un giovane copista."]
+  copyist-story-3:
+    prompt: Che cosa significa?
+    answers: [Teodoro invece è un maestro.]
+    distractors: [Teodoro invece è un copista., Mnesiteo invece è un maestro., Teodoro invece ha un maestro.]
+  copyist-story-4:
+    prompt: Che cosa significa?
+    answers: ["È sapiente, ma non giovane."]
+    distractors: ["È giovane, ma non sapiente.", "È sapiente e giovane.", "Non è sapiente, ma vecchio."]
+  copyist-pattern-1:
+    prompt: "Chi agisce finisce in -ος, con ὁ. Chi subisce l’azione finisce in -ον, con τόν. Che cosa significa?"
+    answers: [Teodoro insegna a Mnesiteo.]
+    distractors: [Mnesiteo insegna a Teodoro., Teodoro vede Mnesiteo., Teodoro e Mnesiteo insegnano.]
+  copyist-pattern-2:
+    prompt: "In greco l’ordine delle parole è libero: sono le desinenze a dire chi fa che cosa. Che cosa significa?"
+    answers: [Mnesiteo vede il maestro.]
+    distractors: [Il maestro vede Mnesiteo., Mnesiteo ascolta il maestro., Il maestro vede il copista.]
+  copyist-story-5:
+    prompt: Che cosa significa?
+    answers: [Mnesiteo prende la penna e scrive.]
+    distractors: [Mnesiteo porta la penna e scrive., Il maestro prende la penna e scrive., Mnesiteo prende la penna e parla.]
+  # The answers are Greek forms: the same in every language.
+  copyist-form-1:
+    prompt: "Completa la frase: «Il maestro porta la penna.»"
+    answers: [τὸν κάλαμον]
+    distractors: [ὁ κάλαμος, τὸν κάλαμος, ὁ κάλαμον]
+  copyist-form-2:
+    prompt: "Completa la frase: «Il maestro vede Mnesiteo.»"
+    answers: [ὁ διδάσκαλος]
+    distractors: [τὸν διδάσκαλον, ὁ διδάσκαλον, τὸν διδάσκαλος]
+  copyist-story-6:
+    prompt: Che cosa significa?
+    answers: ["Il lavoro è grande, ma bello."]
+    distractors: ["Il lavoro è piccolo, ma bello.", "Il lavoro è grande, ma cattivo.", "Il maestro è grande, ma vecchio."]
+  copyist-motto:
+    prompt: "Un verso del poeta Menandro. λύπης è «del dolore», ἰατρός «medico», ἀνθρώποις «per gli uomini». Che cosa significa?"
+    answers: ["Per gli uomini la parola è medico del dolore."]
+    distractors: ["Per gli uomini il dolore è medico delle parole.", "Un medico parla agli uomini nel dolore.", "Gli uomini non hanno parole per il dolore."]

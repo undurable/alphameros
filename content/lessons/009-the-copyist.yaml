@@ -1,0 +1,157 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 1: Mnesitheos the copyist and his teacher Theodoros.
+# Closing line: Menander, Monostichoi (public domain; locus to verify in review).
+id: the-copyist
+order: 9
+title: The copyist
+objectives:
+  - Meet Mnesitheos, the copyist of our story
+  - "Tell who acts (-ος, ὁ) from who is acted on (-ον, τόν)"
+  - Read sentences in any word order
+lemmaIds: [mnesitheos, theodoros, athenaios, grammateus, didaskalos, kalamos, ponos, didasko, lambano, phero]
+exercises:
+  - id: copyist-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: grammateus }
+      - { itemType: lemma, itemId: athenaios }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: ponos }
+  - id: copyist-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: didasko }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: blepo }
+  - id: copyist-read-mnesitheos
+    type: read-greek
+    prompt: The hero of our story is a young Athenian. How do you read his name?
+    greek: Μνησίθεος
+    answers: [Mnēsitheos]
+    distractors: [Mnesitheos, Mnēsiteos, Nēsitheos]
+    itemRefs: [{ itemType: lemma, itemId: mnesitheos }]
+  - id: copyist-read-theodoros
+    type: read-greek
+    prompt: His teacher. How do you read the name?
+    greek: Θεόδωρος
+    answers: [Theodōros]
+    distractors: [Teodōros, Theodoros, Thēodōros]
+    itemRefs: [{ itemType: lemma, itemId: theodoros }]
+  - id: copyist-story-1
+    type: read-greek
+    prompt: "The story begins. In Greek a person's name usually takes the article. What does this mean?"
+    greek: ὁ Μνησίθεος Ἀθηναῖός ἐστιν.
+    answers: [Mnesitheos is an Athenian.]
+    distractors: [Mnesitheos is a teacher., Theodoros is an Athenian., Mnesitheos is not an Athenian.]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: athenaios }
+      - { itemType: lemma, itemId: eimi }
+  - id: copyist-story-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: νέος ἐστὶ καὶ γραμματεύς.
+    answers: ["He is young, and a copyist."]
+    distractors: ["He is old, and a copyist.", "He is young, and a teacher.", "He is not a young copyist."]
+    itemRefs:
+      - { itemType: lemma, itemId: neos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: grammateus }
+  - id: copyist-story-3
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ δὲ Θεόδωρος διδάσκαλός ἐστιν.
+    answers: [And Theodoros is a teacher.]
+    distractors: [And Theodoros is a copyist., And Mnesitheos is a teacher., And Theodoros has a teacher.]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: eimi }
+  - id: copyist-story-4
+    type: read-greek
+    prompt: What does this mean?
+    greek: σοφός ἐστιν, ἀλλ’ οὐ νέος.
+    answers: ["He is wise, but not young."]
+    distractors: ["He is young, but not wise.", "He is wise and young.", "He is not wise, but old."]
+    itemRefs:
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: neos }
+  - id: copyist-pattern-1
+    type: read-greek
+    prompt: "The one who acts ends in -ος, with ὁ. The one acted on ends in -ον, with τόν. What does this mean?"
+    greek: ὁ Θεόδωρος διδάσκει τὸν Μνησίθεον.
+    answers: [Theodoros teaches Mnesitheos.]
+    distractors: [Mnesitheos teaches Theodoros., Theodoros sees Mnesitheos., Theodoros and Mnesitheos teach.]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: didasko }
+      - { itemType: lemma, itemId: mnesitheos }
+  - id: copyist-pattern-2
+    type: read-greek
+    prompt: "Word order is free in Greek: the endings tell who does what. What does this mean?"
+    greek: τὸν διδάσκαλον βλέπει ὁ Μνησίθεος.
+    answers: [Mnesitheos sees the teacher.]
+    distractors: [The teacher sees Mnesitheos., Mnesitheos hears the teacher., The teacher sees the copyist.]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: mnesitheos }
+  - id: copyist-story-5
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Μνησίθεος λαμβάνει τὸν κάλαμον καὶ γράφει.
+    answers: [Mnesitheos takes the pen and writes.]
+    distractors: [Mnesitheos carries the pen and writes., The teacher takes the pen and writes., Mnesitheos takes the pen and speaks.]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: grapho }
+  - id: copyist-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The teacher carries the pen.”"
+    greek: ὁ διδάσκαλος φέρει …
+    answers: [τὸν κάλαμον]
+    distractors: [ὁ κάλαμος, τὸν κάλαμος, ὁ κάλαμον]
+    itemRefs:
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: ho }
+  - id: copyist-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The teacher sees Mnesitheos.”"
+    greek: … βλέπει τὸν Μνησίθεον.
+    answers: [ὁ διδάσκαλος]
+    distractors: [τὸν διδάσκαλον, ὁ διδάσκαλον, τὸν διδάσκαλος]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: ho }
+  - id: copyist-story-6
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ πόνος μέγας ἐστίν, ἀλλὰ καλός.
+    answers: ["The work is great, but fine."]
+    distractors: ["The work is small, but fine.", "The work is great, but bad.", "The teacher is great, but old."]
+    itemRefs:
+      - { itemType: lemma, itemId: ponos }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: kalos }
+  - id: copyist-motto
+    type: read-greek
+    prompt: "A line of the poet Menander. λύπης is “of grief”, ἰατρός “a healer”, ἀνθρώποις “for people”. What does it mean?"
+    greek: λύπης ἰατρός ἐστιν ἀνθρώποις λόγος.
+    answers: ["For people, a word is a healer of grief."]
+    distractors: ["For people, grief is a healer of words.", "A healer speaks to people in grief.", "People have no word for grief."]
+    itemRefs:
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: eimi }

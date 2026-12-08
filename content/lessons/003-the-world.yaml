@@ -28,9 +28,9 @@ exercises:
   - id: the-world-read-thalassa
     type: read-greek
     prompt: How do you read this word?
-    greek: θάλασσα
-    answers: [thalassa]
-    distractors: [talassa, thalasa, phalassa]
+    greek: θάλαττα
+    answers: [thalatta]
+    distractors: [talatta, thalata, phalatta]
     itemRefs: [{ itemType: lemma, itemId: thalassa }]
   - id: the-world-mean-phos
     type: read-greek
@@ -53,7 +53,7 @@ exercises:
   - id: the-world-sentence-2
     type: read-greek
     prompt: What does this mean?
-    greek: ἡ γῆ καὶ ἡ θάλασσα
+    greek: ἡ γῆ καὶ ἡ θάλαττα
     answers: [the earth and the sea]
     distractors: [the earth and the water, the soul and the sea, the day and the sea]
     itemRefs:

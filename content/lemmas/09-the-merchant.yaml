@@ -1,0 +1,87 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: kallias
+    greek: Καλλίας
+    translit: Kallias
+    gloss: Kallias (a man's name)
+    pos: noun
+    tags:
+      - lesson-10
+      - name
+  - id: emporos
+    greek: ἔμπορος
+    translit: emporos
+    gloss: merchant
+    pos: noun
+    forms:
+      - greek: ἔμποροι
+        translit: emporoi
+        parse: nom. pl.
+    tags:
+      - lesson-10
+  - id: doulos
+    greek: δοῦλος
+    translit: doulos
+    gloss: slave
+    pos: noun
+    forms:
+      - greek: δοῦλοι
+        translit: douloi
+        parse: nom. pl.
+    tags:
+      - lesson-10
+  - id: doron
+    greek: δῶρον
+    translit: dōron
+    gloss: gift
+    pos: noun
+    tags:
+      - lesson-10
+  - id: polys
+    greek: πολύς
+    translit: polys
+    gloss: much; (plural) many
+    pos: adj
+    forms:
+      - greek: πολλοί
+        translit: polloi
+        parse: nom. pl. masc.
+    tags:
+      - lesson-10
+  - id: heko
+    greek: ἥκω
+    translit: hēkō
+    gloss: I have come, I am here
+    pos: verb
+    forms:
+      - greek: ἥκει
+        translit: hēkei
+        parse: pres. ind. 3sg.
+      - greek: ἥκουσι
+        translit: hēkousi
+        parse: pres. ind. 3pl.
+    tags:
+      - lesson-10
+  - id: ago
+    greek: ἄγω
+    translit: agō
+    gloss: I lead, I bring
+    pos: verb
+    forms:
+      - greek: ἄγει
+        translit: agei
+        parse: pres. ind. 3sg.
+    tags:
+      - lesson-10
+  - id: chairo
+    greek: χαίρω
+    translit: chairō
+    gloss: I rejoice, I am glad
+    pos: verb
+    forms:
+      - greek: χαίρει
+        translit: chairei
+        parse: pres. ind. 3sg.
+    tags:
+      - lesson-10

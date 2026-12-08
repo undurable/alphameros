@@ -16,14 +16,17 @@ lemmas:
     tags:
       - lesson-6
   - id: glossa
-    greek: γλῶσσα
-    translit: glōssa
+    greek: γλῶττα
+    translit: glōtta
     gloss: tongue, language
     pos: noun
     forms:
-      - greek: γλῶσσαν
-        translit: glōssan
+      - greek: γλῶτταν
+        translit: glōttan
         parse: acc. sg.
+      - greek: γλῶσσα
+        translit: glōssa
+        parse: variant spelling (Ionic, Thucydides, Koine)
     tags:
       - lesson-6
   - id: gramma

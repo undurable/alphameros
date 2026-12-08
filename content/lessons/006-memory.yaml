@@ -45,7 +45,7 @@ exercises:
   - id: memory-sentence-2
     type: read-greek
     prompt: What does this mean?
-    greek: νῦν μανθάνω τὴν γλῶσσαν.
+    greek: νῦν μανθάνω τὴν γλῶτταν.
     answers: [Now I am learning the language.]
     distractors: [Now I am writing the book., I always learn the language., Now I hear the language.]
     itemRefs:
