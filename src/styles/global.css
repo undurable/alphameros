@@ -646,6 +646,54 @@ input::placeholder {
   text-align: left;
 }
 
+/* Lesson intro (rendered at build time, before the exercises) */
+.lesson-intro h1 {
+  margin-top: 0.25rem;
+}
+.lesson-intro h2 {
+  font-size: 1rem;
+  margin: 1.25rem 0 0.4rem;
+}
+.objectives {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.intro-letters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+}
+.intro-letters li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--track);
+  border-radius: var(--radius);
+}
+.intro-letters .greek {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.intro-name {
+  font-size: 0.875rem;
+}
+.intro-sound {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.intro-words li {
+  padding: 0.55rem 0;
+}
+.intro-words .greek {
+  font-size: 1.35rem;
+}
+.intro-actions {
+  margin-top: 1.25rem;
+}
+
 /* Lessons list */
 .summary {
   display: flex;

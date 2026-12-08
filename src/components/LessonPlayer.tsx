@@ -11,7 +11,7 @@ import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 import type { ReviewInput } from '../lib/sync/client.ts';
 import { Icon } from './Icon.tsx';
-import { useLearner } from './learner.ts';
+import { getLearner, useSnapshot } from './learner.ts';
 import { MatchExercise } from './MatchExercise.tsx';
 import { ReadGreekExercise } from './ReadGreekExercise.tsx';
 
@@ -31,7 +31,8 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
   const m = messages(locale);
   const t = m.lesson;
   const link = (p: string) => localePath(locale, p);
-  const { client, snapshot } = useLearner();
+  const snapshot = useSnapshot();
+  const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState({ right: 0, total: 0 });
   const [weak, setWeak] = useState<Set<string>>(new Set());
@@ -49,9 +50,23 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
       for (const [k, ok] of entries) if (!ok) n.add(k);
       return n;
     });
-    await client.record(entries.map(([k, ok]) => toReview(k, ok)));
+    await getLearner().client.record(entries.map(([k, ok]) => toReview(k, ok)));
     setIndex((i) => i + 1);
     window.scrollTo({ top: 0 });
+  }
+
+  if (!started) {
+    return (
+      <LessonIntro
+        locale={locale}
+        lesson={lesson}
+        data={data}
+        onStart={() => {
+          setStarted(true);
+          window.scrollTo({ top: 0 });
+        }}
+      />
+    );
   }
 
   if (!exercise) {
@@ -66,6 +81,9 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
     const weakItems = items.filter((i) => weak.has(i.key));
     return (
       <section className="lesson-end" aria-live="polite">
+        <h1 className="visually-hidden">
+          {lesson.order}. {lesson.title}
+        </h1>
         <div className="glyph" lang="grc" aria-hidden="true">
           Ω
         </div>
@@ -116,6 +134,9 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
 
   return (
     <section className="lesson">
+      <h1 className="visually-hidden">
+        {lesson.order}. {lesson.title}
+      </h1>
       <div className="lesson-top">
         <a className="icon-link" href={link('/learn/')} aria-label={t.leave}>
           <Icon name="close" />
@@ -159,6 +180,82 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
             {t.skip}
           </button>
         </p>
+      )}
+    </section>
+  );
+}
+
+/**
+ * The lesson's first screen: title, objectives and the items it introduces.
+ * Rendered at build time too, so the page has real content without JavaScript;
+ * "Start" hands over to the exercises.
+ */
+function LessonIntro({
+  locale,
+  lesson,
+  data,
+  onStart,
+}: {
+  locale: Locale;
+  lesson: Lesson;
+  data: ItemData;
+  onStart: () => void;
+}) {
+  const t = messages(locale).lesson.intro;
+  const letters = lesson.letterIds.flatMap((id) => data.letters[id] ?? []);
+  const words = lesson.lemmaIds.flatMap((id) => data.lemmas[id] ?? []);
+  return (
+    <section className="lesson-intro">
+      <p className="eyebrow">{t.eyebrow(lesson.order, lesson.exercises.length)}</p>
+      <h1>{lesson.title}</h1>
+      <h2>{t.objectives}</h2>
+      <ul className="objectives">
+        {lesson.objectives.map((o) => (
+          <li key={o}>{o}</li>
+        ))}
+      </ul>
+      <p className="actions intro-actions">
+        <button type="button" className="button primary" onClick={onStart}>
+          {t.start}
+        </button>
+        <a className="button" href={localePath(locale, '/learn/')}>
+          {messages(locale).lesson.allLessons}
+        </a>
+      </p>
+      <h2>{t.meet}</h2>
+      {letters.length > 0 && (
+        <ul className="intro-letters" aria-label={t.letters}>
+          {letters.map((l) => (
+            <li key={l.id}>
+              <span lang="grc" className="greek">
+                {l.upper} {l.lower}
+              </span>
+              <span className="intro-name">
+                <span lang="grc-Latn">{l.name.translit}</span> · {l.translit}
+              </span>
+              <span className="intro-sound">{l.sound}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {words.length > 0 && (
+        <ul className="words intro-words" aria-label={t.words}>
+          {words.map((w) => (
+            <li key={w.id}>
+              <span className="word-main">
+                <span lang="grc" className="greek">
+                  {w.greek}
+                </span>
+                <span className="gloss">
+                  <span lang="grc-Latn" className="translit">
+                    {w.translit}
+                  </span>{' '}
+                  · {w.gloss}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );

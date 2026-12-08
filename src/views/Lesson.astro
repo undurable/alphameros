@@ -28,10 +28,7 @@ const description = t.lessonDescription(
 ---
 
 <Base locale={locale} title={lesson.title} description={description} immersive>
-  <h1 class="visually-hidden">
-    {lesson.order}. {lesson.title}
-  </h1>
-  <LessonPlayer client:only="react" locale={locale} lesson={lesson} data={data} next={next} />
+  <LessonPlayer client:load locale={locale} lesson={lesson} data={data} next={next} />
   <noscript>
     <p>
       {t.noScript} <a href={localePath(locale, '/learn/')}>{t.backToLessons}</a>

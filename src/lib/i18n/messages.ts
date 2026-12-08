@@ -39,7 +39,7 @@ const en = {
     lessonDescription: (order: number, title: string, objectives: string) =>
       `Ancient Greek, lesson ${order}: ${title}. ${objectives}. A short, free interactive lesson.`,
     hello: 'hello',
-    noScript: 'The lessons need JavaScript.',
+    noScript: 'The exercises need JavaScript.',
     backToLessons: 'Back to lessons',
   },
   words: {
@@ -83,6 +83,14 @@ const en = {
     next: (title: string) => `Next: ${title}`,
     yourWords: 'Your words',
     allLessons: 'All lessons',
+    intro: {
+      eyebrow: (order: number, exercises: number) => `Lesson ${order} · ${exercises} exercises`,
+      objectives: 'In this lesson',
+      meet: 'You will meet',
+      letters: 'Letters in this lesson',
+      words: 'Words in this lesson',
+      start: 'Start the lesson',
+    },
   },
   exercise: {
     continue: 'Continue',
@@ -189,7 +197,7 @@ const it: Messages = {
     lessonDescription: (order: number, title: string, objectives: string) =>
       `Greco antico, lezione ${order}: ${title}. ${objectives}. Una lezione interattiva breve e gratuita.`,
     hello: 'salve',
-    noScript: 'Le lezioni richiedono JavaScript.',
+    noScript: 'Gli esercizi richiedono JavaScript.',
     backToLessons: 'Torna alle lezioni',
   },
   words: {
@@ -232,6 +240,14 @@ const it: Messages = {
     next: (title: string) => `Prossima: ${title}`,
     yourWords: 'Le tue parole',
     allLessons: 'Tutte le lezioni',
+    intro: {
+      eyebrow: (order: number, exercises: number) => `Lezione ${order} · ${exercises} esercizi`,
+      objectives: 'In questa lezione',
+      meet: 'Incontrerai',
+      letters: 'Lettere di questa lezione',
+      words: 'Parole di questa lezione',
+      start: 'Inizia la lezione',
+    },
   },
   exercise: {
     continue: 'Continua',

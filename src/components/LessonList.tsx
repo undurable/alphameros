@@ -2,7 +2,7 @@ import { lessonItemKeys, lessonProgress } from '../lib/content/view.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
-import { useLearner } from './learner.ts';
+import { useSnapshot } from './learner.ts';
 
 export interface LessonSummary {
   id: string;
@@ -27,7 +27,7 @@ export default function LessonList({
 }) {
   const t = messages(locale).lessonList;
   const link = (p: string) => localePath(locale, p);
-  const { snapshot } = useLearner();
+  const snapshot = useSnapshot();
   const items = snapshot?.items ?? new Map();
   const now = snapshot?.now ?? 0;
   const progress = lessons.map((l) => lessonProgress(l, items));

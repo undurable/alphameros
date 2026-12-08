@@ -46,6 +46,7 @@ async function signIn(page: Page, email: string) {
 /** Play a lesson answering everything correctly, using the content as the answer key. */
 async function playAlphabet(page: Page) {
   await page.goto('/learn/alphabet/');
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
   for (const ex of alphabet.exercises) {
     await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
     if (ex.type === 'match') {
@@ -121,6 +122,8 @@ test('guest → account → second device → export → delete', async ({ page,
 
 test('lesson controls are reachable by keyboard', async ({ page }) => {
   await page.goto('/learn/alphabet/');
+  await page.getByRole('button', { name: 'Start the lesson' }).focus();
+  await page.keyboard.press('Enter');
   await expect(page.locator('[aria-label="Greek"] button').first()).toBeVisible();
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab');
@@ -175,6 +178,7 @@ test('Italian: switch language, play a lesson, sign in and come back in Italian'
   // Play a lesson in Italian, with the Italian content as the answer key.
   await page.getByRole('link', { name: `${lesson.order}. ${lesson.title}` }).click();
   await expect(page).toHaveURL(/\/it\/learn\/first-words\/$/);
+  await page.getByRole('button', { name: 'Inizia la lezione' }).click();
   for (const ex of lesson.exercises) {
     await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
     if (ex.type === 'match') {
@@ -204,6 +208,39 @@ test('Italian: switch language, play a lesson, sign in and come back in Italian'
   await page.getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL(/\/learn\/$/);
   await expect(page.locator('.lessons li').nth(1)).toContainText('Done');
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the lesson list links every lesson, and a lesson shows what it teaches', async ({
+    page,
+  }) => {
+    await page.goto('/learn/');
+    for (const l of content.lessons) {
+      await expect(page.getByRole('link', { name: `${l.order}. ${l.title}` })).toHaveAttribute(
+        'href',
+        `/learn/${l.id}/`,
+      );
+    }
+
+    const lesson = italian.lessons.find((l) => l.id === 'memory');
+    if (!lesson) throw new Error('memory lesson missing');
+    await page.goto('/it/learn/memory/');
+    await expect(page.getByRole('heading', { name: lesson.title, level: 1 })).toBeVisible();
+    for (const objective of lesson.objectives) {
+      await expect(page.getByText(objective, { exact: true })).toBeVisible();
+    }
+    const words = page.getByRole('list', { name: 'Parole di questa lezione' }).locator('li');
+    await expect(words).toHaveCount(lesson.lemmaIds.length);
+    await expect(words.first()).toContainText('μνήμη');
+    await expect(words.first()).toContainText('mnēmē');
+
+    await page.goto('/learn/alphabet/');
+    await expect(
+      page.getByRole('list', { name: 'Letters in this lesson' }).locator('li'),
+    ).toHaveCount(alphabet.letterIds.length);
+  });
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {

@@ -19,7 +19,7 @@ export function getLearner(): { client: LearnerClient; ready: Promise<Snapshot> 
   return { client, ready: ready as Promise<Snapshot> };
 }
 
-/** Current learner snapshot (null while loading). */
+/** Learner client and current snapshot (null while loading). Browser only: client:only islands. */
 export function useLearner(): { client: LearnerClient; snapshot: Snapshot | null } {
   const { client: c, ready: r } = getLearner();
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
@@ -33,4 +33,24 @@ export function useLearner(): { client: LearnerClient; snapshot: Snapshot | null
     };
   }, [c, r]);
   return { client: c, snapshot };
+}
+
+/**
+ * Current learner snapshot, safe to render on the server: the first render
+ * (server and client alike) has no snapshot, so islands hydrated with
+ * client:load render the same neutral state on both sides, then fill in.
+ */
+export function useSnapshot(): Snapshot | null {
+  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
+  useEffect(() => {
+    const { client: c, ready: r } = getLearner();
+    let alive = true;
+    void r.then((s) => alive && setSnapshot(s));
+    const off = c.subscribe((s) => alive && setSnapshot(s));
+    return () => {
+      alive = false;
+      off();
+    };
+  }, []);
+  return snapshot;
 }

@@ -35,5 +35,5 @@ const summaries = lessons.map(({ id, order, title, objectives, letterIds, lemmaI
     </span>
   </p>
   <h1>{t.title}</h1>
-  <LessonList client:only="react" locale={locale} lessons={summaries} />
+  <LessonList client:load locale={locale} lessons={summaries} />
 </Base>

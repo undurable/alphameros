@@ -229,3 +229,19 @@ update this file when that happens. Newest last.
 - **Server hardening stays a manual checklist** (`docs/deploy.md`), verified
   read-only by `deploy.sh --check`: the server also hosts other sites, so no
   script changes its SSH, firewall or packages.
+
+## 2026-12-05 — Lessons rendered at build time
+
+- **The lesson list and the lesson player are hydrated (`client:load`)**
+  instead of `client:only`: the HTML of `/learn/` has a real link to every
+  lesson, and each lesson page has its title, objectives, letters and words.
+  Exercises stay client-side.
+- **Lesson intro screen**: the player opens on "you will meet" (objectives,
+  then the items with transliteration and meaning) and starts on a button.
+  It is the content search engines index, and a short preview for learners.
+- **`useSnapshot()`** (`src/components/learner.ts`) touches the browser only
+  in an effect, so the first render is the same on the server and the
+  client (no learner state). Side effect: a returning learner sees the
+  neutral lesson list for a moment before their progress appears.
+- Covered by a Playwright test with JavaScript disabled; the all-pages test
+  fails on any hydration error.
