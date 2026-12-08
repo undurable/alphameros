@@ -1,0 +1,77 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: ouranos
+    greek: οὐρανός
+    translit: ouranos
+    gloss: sky, heaven
+    pos: noun
+    tags:
+      - lesson-7
+  - id: hyios
+    greek: υἱός
+    translit: hyios
+    gloss: son
+    pos: noun
+    tags:
+      - lesson-7
+  - id: eirene
+    greek: εἰρήνη
+    translit: eirēnē
+    gloss: peace
+    pos: noun
+    tags:
+      - lesson-7
+  - id: pais
+    greek: παῖς
+    translit: pais
+    gloss: child, boy, girl
+    pos: noun
+    tags:
+      - lesson-7
+  - id: oinos
+    greek: οἶνος
+    translit: oinos
+    gloss: wine
+    pos: noun
+    tags:
+      - lesson-7
+  - id: eu
+    greek: εὖ
+    translit: eu
+    gloss: well
+    pos: adv
+    tags:
+      - lesson-7
+  - id: naus
+    greek: ναῦς
+    translit: naus
+    gloss: ship
+    pos: noun
+    forms:
+      - greek: ναῦν
+        translit: naun
+        parse: acc. sg.
+    tags:
+      - lesson-7
+  - id: hodos
+    greek: ὁδός
+    translit: hodos
+    gloss: road, way, journey
+    pos: noun
+    tags:
+      - lesson-7
+  - id: rhetor
+    greek: ῥήτωρ
+    translit: rhētōr
+    gloss: speaker, orator
+    pos: noun
+    tags:
+      - lesson-7
+  - id: ode
+    greek: ᾠδή
+    translit: ōidē
+    gloss: song
+    pos: noun
+    tags:
+      - lesson-7

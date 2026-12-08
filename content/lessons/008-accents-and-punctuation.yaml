@@ -1,0 +1,144 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: accents-and-punctuation
+order: 8
+title: Accents and punctuation
+objectives:
+  - Recognize the three accents
+  - Read the Greek question mark and the raised dot
+  - Ask and answer simple questions
+lemmaIds: [tis, pou, ara, nai, alla, chaire]
+exercises:
+  - id: accents-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: tis }
+      - { itemType: lemma, itemId: pou }
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: nai }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: chaire }
+  - id: accents-mark-logos
+    type: read-greek
+    prompt: "Almost every Greek word has one accent: acute ´, grave ` or circumflex ῀. Which accent does this word have?"
+    greek: λόγος
+    answers: [acute]
+    distractors: [grave, circumflex, no accent]
+    itemRefs: [{ itemType: lemma, itemId: logos }]
+  - id: accents-mark-phos
+    type: read-greek
+    prompt: "The circumflex ῀ stands only on long vowels and diphthongs. Which accent does this word have?"
+    greek: φῶς
+    answers: [circumflex]
+    distractors: [acute, grave, no accent]
+    itemRefs: [{ itemType: lemma, itemId: phos }]
+  - id: accents-mark-theos
+    type: read-greek
+    prompt: "An acute on the last syllable becomes a grave ` when another word follows. Which accent does θεὸς have here?"
+    greek: ὁ θεὸς ἀκούει.
+    answers: [grave]
+    distractors: [acute, circumflex, no accent]
+    itemRefs: [{ itemType: lemma, itemId: theos }]
+  - id: accents-mark-anthropos
+    type: read-greek
+    prompt: "A first vowel can carry a breathing and an accent together. What is on the first letter of this word?"
+    greek: ἄνθρωπος
+    answers: [a smooth breathing and an acute]
+    distractors: [a rough breathing and an acute, a smooth breathing and a grave, only an acute]
+    itemRefs: [{ itemType: lemma, itemId: anthropos }]
+  - id: accents-mark-helios
+    type: read-greek
+    prompt: What is on the first letter of this word?
+    greek: ἥλιος
+    answers: [a rough breathing and an acute]
+    distractors: [a smooth breathing and an acute, a rough breathing and a circumflex, only a rough breathing]
+    itemRefs: [{ itemType: lemma, itemId: helios }]
+  - id: accents-read-chaire
+    type: read-greek
+    prompt: "When you read aloud, stress the accented syllable. Our Latin spelling leaves the accents out. How do you read this word?"
+    greek: χαῖρε
+    answers: [chaire]
+    distractors: [chairē, kaire, haire]
+    itemRefs: [{ itemType: lemma, itemId: chaire }]
+  - id: accents-read-pou
+    type: read-greek
+    prompt: How do you read this word?
+    greek: ποῦ
+    answers: [pou]
+    distractors: [poy, pō, hou]
+    itemRefs: [{ itemType: lemma, itemId: pou }]
+  - id: accents-question-tis
+    type: read-greek
+    prompt: "The Greek question mark looks like our semicolon. What does this mean?"
+    greek: τίς λέγει;
+    answers: [Who is speaking?]
+    distractors: [Someone is speaking., Who is writing?, Where is he speaking?]
+    itemRefs:
+      - { itemType: lemma, itemId: tis }
+      - { itemType: lemma, itemId: lego }
+  - id: accents-question-pou
+    type: read-greek
+    prompt: What does this mean?
+    greek: ποῦ ἐστιν ὁ παῖς;
+    answers: [Where is the child?]
+    distractors: [Who is the child?, Where is the friend?, The child is in the house.]
+    itemRefs:
+      - { itemType: lemma, itemId: pou }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: pais }
+  - id: accents-question-ara
+    type: read-greek
+    prompt: "ἆρα (ara) opens a question that expects yes or no. What does this mean?"
+    greek: ἆρα ὁ φίλος γράφει;
+    answers: [Is the friend writing?]
+    distractors: [The friend is writing., Where is the friend writing?, Is the friend speaking?]
+    itemRefs:
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: grapho }
+  - id: accents-answer-nai
+    type: read-greek
+    prompt: "The comma and the full stop are like ours. What does this mean?"
+    greek: ναί, γράφει.
+    answers: ["Yes, he is writing."]
+    distractors: ["No, he is not writing.", "Yes, he is speaking.", "Is he writing?"]
+    itemRefs:
+      - { itemType: lemma, itemId: nai }
+      - { itemType: lemma, itemId: grapho }
+  - id: accents-raised-dot
+    type: read-greek
+    prompt: "The raised dot · is a strong pause, like our semicolon or colon. What does this mean?"
+    greek: ὁ ἄνθρωπος θνητός ἐστιν· ὁ δὲ θεὸς ἀθάνατος.
+    answers: [The person is mortal; but the god is immortal.]
+    distractors:
+      - The person is immortal; but the god is mortal.
+      - Is the person mortal? The god is immortal.
+      - The friend is mortal; but the god is immortal.
+    itemRefs:
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: thnetos }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: athanatos }
+  - id: accents-sentence-alla
+    type: read-greek
+    prompt: What does this mean?
+    greek: οὐ θεός ἐστιν, ἀλλὰ ἄνθρωπος.
+    answers: ["He is not a god, but a person."]
+    distractors: ["He is a god, not a person.", "He is not a friend, but a god.", "He is a god and a person."]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: anthropos }
+  - id: accents-elision
+    type: read-greek
+    prompt: "Before a vowel, a final vowel often drops. The mark ’ shows it: ἀλλ’ (all’) for ἀλλά (alla). What does this mean?"
+    greek: οὐ γράφει, ἀλλ’ ἀκούει.
+    answers: ["He does not write, but listens."]
+    distractors: ["He writes, but does not listen.", "He does not speak, but listens.", "He writes and listens."]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: akouo }

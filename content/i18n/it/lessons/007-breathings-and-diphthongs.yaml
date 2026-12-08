@@ -1,0 +1,46 @@
+# Italian: content/lessons/007-breathings-and-diphthongs.yaml. License: CC BY-SA 4.0.
+id: breathings-and-diphthongs
+title: Spiriti e dittonghi
+objectives:
+  - Leggere due vocali come un solo suono
+  - Distinguere lo spirito aspro da quello dolce
+  - Leggere la piccola iota scritta sotto una vocale
+exercises:
+  sounds-match-1: { prompt: Abbina ogni parola al suo significato }
+  sounds-match-2: { prompt: Abbina ogni parola al suo significato }
+  sounds-read-pais:
+    prompt: "Due vocali possono unirsi in un solo suono, un dittongo: αι si legge ai. Come si legge questa parola?"
+  sounds-read-eirene:
+    prompt: "ει si legge ei. Su un dittongo lo spirito sta sulla seconda vocale. Come si legge questa parola?"
+  sounds-read-ouranos:
+    prompt: "ου si legge ou, un solo suono lungo. Come si legge questa parola?"
+  sounds-read-naus:
+    prompt: "Dopo α, ε, η e ο la lettera υ si legge u, non y. Come si legge questa parola?"
+  sounds-read-eu: { prompt: Come si legge questa parola? }
+  sounds-read-oinos:
+    prompt: "οι si legge oi. Lo spirito dolce ᾿ non si pronuncia. Come si legge questa parola?"
+  sounds-read-hodos:
+    prompt: "Lo spirito aspro ῾ aggiunge una h prima della vocale. Come si legge questa parola?"
+  sounds-read-hyios:
+    prompt: "Uno spirito aspro su un dittongo: la h viene prima delle due vocali. Come si legge questa parola?"
+  sounds-read-rhetor:
+    prompt: "ρ all’inizio di parola ha sempre lo spirito aspro: rh. Come si legge questa parola?"
+  sounds-read-ode:
+    prompt: "La piccola ι sotto una vocale è una iota sottoscritta. La scriviamo dopo la vocale: ῳ è ōi. Come si legge questa parola?"
+  sounds-read-en-toi-oikoi: { prompt: Due iota sottoscritte. Come si legge questa espressione? }
+  sounds-sentence-1:
+    prompt: Che cosa significa?
+    answers: [il cielo e la terra]
+    distractors: [il cielo e il mare, il sole e la terra, la notte e la terra]
+  sounds-sentence-2:
+    prompt: Che cosa significa?
+    answers: [La pace è bella.]
+    distractors: [Il canto è bello., La pace è cattiva., La strada è bella.]
+  sounds-sentence-3:
+    prompt: Che cosa significa?
+    answers: [L’oratore parla bene.]
+    distractors: [L’oratore scrive bene., Il figlio parla bene., L’oratore non parla.]
+  sounds-sentence-4:
+    prompt: Che cosa significa?
+    answers: [Il bambino vede la nave.]
+    distractors: [Il bambino vede la strada., Il figlio vede la nave., Il bambino ha una nave.]

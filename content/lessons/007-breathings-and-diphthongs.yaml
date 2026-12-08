@@ -1,0 +1,148 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: breathings-and-diphthongs
+order: 7
+title: Breathings and diphthongs
+objectives:
+  - Read two vowels as one sound
+  - Tell the rough breathing from the smooth one
+  - Read the small iota written under a vowel
+lemmaIds: [ouranos, hyios, eirene, pais, oinos, eu, naus, hodos, rhetor, ode]
+exercises:
+  - id: sounds-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: ouranos }
+      - { itemType: lemma, itemId: hyios }
+      - { itemType: lemma, itemId: eirene }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: oinos }
+  - id: sounds-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: eu }
+      - { itemType: lemma, itemId: naus }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: rhetor }
+      - { itemType: lemma, itemId: ode }
+  - id: sounds-read-pais
+    type: read-greek
+    prompt: "Two vowels can join into one sound, a diphthong: αι is ai. How do you read this word?"
+    greek: παῖς
+    answers: [pais]
+    distractors: [pes, peis, pas]
+    itemRefs: [{ itemType: lemma, itemId: pais }]
+  - id: sounds-read-eirene
+    type: read-greek
+    prompt: "ει is ei. On a diphthong the breathing sits on the second vowel. How do you read this word?"
+    greek: εἰρήνη
+    answers: [eirēnē]
+    distractors: [eirene, heirēnē, erēnē]
+    itemRefs: [{ itemType: lemma, itemId: eirene }]
+  - id: sounds-read-ouranos
+    type: read-greek
+    prompt: "ου is ou, one long sound. How do you read this word?"
+    greek: οὐρανός
+    answers: [ouranos]
+    distractors: [oyranos, houranos, ouranōs]
+    itemRefs: [{ itemType: lemma, itemId: ouranos }]
+  - id: sounds-read-naus
+    type: read-greek
+    prompt: "After α, ε, η and ο the letter υ is u, not y. How do you read this word?"
+    greek: ναῦς
+    answers: [naus]
+    distractors: [nays, nas, naous]
+    itemRefs: [{ itemType: lemma, itemId: naus }]
+  - id: sounds-read-eu
+    type: read-greek
+    prompt: How do you read this word?
+    greek: εὖ
+    answers: [eu]
+    distractors: [ey, heu, ē]
+    itemRefs: [{ itemType: lemma, itemId: eu }]
+  - id: sounds-read-oinos
+    type: read-greek
+    prompt: "οι is oi. The smooth breathing ᾿ is silent. How do you read this word?"
+    greek: οἶνος
+    answers: [oinos]
+    distractors: [hoinos, onios, oinōs]
+    itemRefs: [{ itemType: lemma, itemId: oinos }]
+  - id: sounds-read-hodos
+    type: read-greek
+    prompt: "The rough breathing ῾ adds an h before the vowel. How do you read this word?"
+    greek: ὁδός
+    answers: [hodos]
+    distractors: [odos, hōdos, hodous]
+    itemRefs: [{ itemType: lemma, itemId: hodos }]
+  - id: sounds-read-hyios
+    type: read-greek
+    prompt: "A rough breathing on a diphthong: the h comes before both vowels. How do you read this word?"
+    greek: υἱός
+    answers: [hyios]
+    distractors: [yios, yhios, hyos]
+    itemRefs: [{ itemType: lemma, itemId: hyios }]
+  - id: sounds-read-rhetor
+    type: read-greek
+    prompt: "ρ at the start of a word always has a rough breathing: rh. How do you read this word?"
+    greek: ῥήτωρ
+    answers: [rhētōr]
+    distractors: [rētōr, rhetor, hrētōr]
+    itemRefs: [{ itemType: lemma, itemId: rhetor }]
+  - id: sounds-read-ode
+    type: read-greek
+    prompt: "The small ι under a vowel is an iota subscript. We write it after the vowel: ῳ is ōi. How do you read this word?"
+    greek: ᾠδή
+    answers: [ōidē]
+    distractors: [ōdē, oidē, hōidē]
+    itemRefs: [{ itemType: lemma, itemId: ode }]
+  - id: sounds-read-en-toi-oikoi
+    type: read-greek
+    prompt: Two iota subscripts. How do you read this phrase?
+    greek: ἐν τῷ οἴκῳ
+    answers: [en tōi oikōi]
+    distractors: [en tō oikō, en toi oikoi, hen tōi oikōi]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: ho }
+      - { itemType: lemma, itemId: oikos }
+  - id: sounds-sentence-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ οὐρανὸς καὶ ἡ γῆ
+    answers: [the sky and the earth]
+    distractors: [the sky and the sea, the sun and the earth, the night and the earth]
+    itemRefs:
+      - { itemType: lemma, itemId: ouranos }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: ge }
+  - id: sounds-sentence-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἡ εἰρήνη καλή ἐστιν.
+    answers: [Peace is beautiful.]
+    distractors: [The song is beautiful., Peace is bad., The road is beautiful.]
+    itemRefs:
+      - { itemType: lemma, itemId: eirene }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: eimi }
+  - id: sounds-sentence-3
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ ῥήτωρ εὖ λέγει.
+    answers: [The orator speaks well.]
+    distractors: [The orator writes well., The son speaks well., The orator does not speak.]
+    itemRefs:
+      - { itemType: lemma, itemId: rhetor }
+      - { itemType: lemma, itemId: eu }
+      - { itemType: lemma, itemId: lego }
+  - id: sounds-sentence-4
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ παῖς βλέπει τὴν ναῦν.
+    answers: [The child sees the ship.]
+    distractors: [The child sees the road., The son sees the ship., The child has a ship.]
+    itemRefs:
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: naus }

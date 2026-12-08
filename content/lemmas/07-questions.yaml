@@ -1,0 +1,53 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: tis
+    greek: τίς
+    translit: tis
+    gloss: who? what?
+    pos: pron
+    forms:
+      - greek: τί
+        translit: ti
+        parse: nom./acc. sg. neut. (what?)
+    tags:
+      - lesson-8
+  - id: pou
+    greek: ποῦ
+    translit: pou
+    gloss: where?
+    pos: adv
+    tags:
+      - lesson-8
+  - id: ara
+    greek: ἆρα
+    translit: ara
+    gloss: (opens a yes-or-no question)
+    pos: particle
+    tags:
+      - lesson-8
+  - id: nai
+    greek: ναί
+    translit: nai
+    gloss: yes
+    pos: adv
+    tags:
+      - lesson-8
+  - id: alla
+    greek: ἀλλά
+    translit: alla
+    gloss: but
+    pos: conj
+    forms:
+      - greek: ἀλλ’
+        translit: all’
+        parse: before a vowel
+    tags:
+      - lesson-8
+  - id: chaire
+    greek: χαῖρε
+    translit: chaire
+    gloss: hello; farewell
+    pos: interj
+    tags:
+      - lesson-8

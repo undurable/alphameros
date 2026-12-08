@@ -1,0 +1,63 @@
+# Italian: content/lessons/008-accents-and-punctuation.yaml. License: CC BY-SA 4.0.
+id: accents-and-punctuation
+title: Accenti e punteggiatura
+objectives:
+  - Riconoscere i tre accenti
+  - Leggere il punto interrogativo greco e il punto in alto
+  - Fare domande semplici e rispondere
+exercises:
+  accents-match-1: { prompt: Abbina ogni parola al suo significato }
+  accents-mark-logos:
+    prompt: "Quasi ogni parola greca ha un accento: acuto ´, grave ` o circonflesso ῀. Che accento ha questa parola?"
+    answers: [acuto]
+    distractors: [grave, circonflesso, nessun accento]
+  accents-mark-phos:
+    prompt: "Il circonflesso ῀ sta solo su vocali lunghe e dittonghi. Che accento ha questa parola?"
+    answers: [circonflesso]
+    distractors: [acuto, grave, nessun accento]
+  accents-mark-theos:
+    prompt: "Un acuto sull’ultima sillaba diventa grave ` quando segue un’altra parola. Che accento ha qui θεὸς?"
+    answers: [grave]
+    distractors: [acuto, circonflesso, nessun accento]
+  accents-mark-anthropos:
+    prompt: "La prima vocale può portare insieme uno spirito e un accento. Che cosa c’è sulla prima lettera di questa parola?"
+    answers: [uno spirito dolce e un acuto]
+    distractors: [uno spirito aspro e un acuto, uno spirito dolce e un grave, solo un acuto]
+  accents-mark-helios:
+    prompt: Che cosa c’è sulla prima lettera di questa parola?
+    answers: [uno spirito aspro e un acuto]
+    distractors: [uno spirito dolce e un acuto, uno spirito aspro e un circonflesso, solo uno spirito aspro]
+  accents-read-chaire:
+    prompt: "Leggendo ad alta voce, fai cadere l’accento sulla sillaba accentata. La nostra scrittura latina non segna gli accenti. Come si legge questa parola?"
+  accents-read-pou: { prompt: Come si legge questa parola? }
+  accents-question-tis:
+    prompt: "Il punto interrogativo greco è uguale al nostro punto e virgola. Che cosa significa?"
+    answers: [Chi parla?]
+    distractors: [Qualcuno parla., Chi scrive?, Dove parla?]
+  accents-question-pou:
+    prompt: Che cosa significa?
+    answers: [Dov’è il bambino?]
+    distractors: [Chi è il bambino?, Dov’è l’amico?, Il bambino è in casa.]
+  accents-question-ara:
+    prompt: "ἆρα (ara) introduce una domanda a cui si risponde sì o no. Che cosa significa?"
+    answers: [L’amico scrive?]
+    distractors: [L’amico scrive., Dove scrive l’amico?, L’amico parla?]
+  accents-answer-nai:
+    prompt: "La virgola e il punto sono come i nostri. Che cosa significa?"
+    answers: ["Sì, scrive."]
+    distractors: ["No, non scrive.", "Sì, parla.", "Scrive?"]
+  accents-raised-dot:
+    prompt: "Il punto in alto · è una pausa forte, come il nostro punto e virgola o i due punti. Che cosa significa?"
+    answers: [L’uomo è mortale; il dio invece è immortale.]
+    distractors:
+      - L’uomo è immortale; il dio invece è mortale.
+      - L’uomo è mortale? Il dio è immortale.
+      - L’amico è mortale; il dio invece è immortale.
+  accents-sentence-alla:
+    prompt: Che cosa significa?
+    answers: ["Non è un dio, ma un uomo."]
+    distractors: ["È un dio, non un uomo.", "Non è un amico, ma un dio.", "È un dio e un uomo."]
+  accents-elision:
+    prompt: "Davanti a vocale, la vocale finale spesso cade. Il segno ’ lo indica: ἀλλ’ (all’) per ἀλλά (alla). Che cosa significa?"
+    answers: ["Non scrive, ma ascolta."]
+    distractors: ["Scrive, ma non ascolta.", "Non parla, ma ascolta.", "Scrive e ascolta."]

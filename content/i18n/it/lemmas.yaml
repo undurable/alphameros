@@ -55,3 +55,21 @@ aei: { gloss: sempre }
 nyn: { gloss: 'ora, adesso' }
 en: { gloss: in (+ dativo) }
 de: { gloss: 'e, ma' }
+# 06-sounds
+ouranos: { gloss: cielo }
+hyios: { gloss: figlio }
+eirene: { gloss: pace }
+pais: { gloss: 'bambino, ragazzo, ragazza' }
+oinos: { gloss: vino }
+eu: { gloss: bene }
+naus: { gloss: nave }
+hodos: { gloss: 'strada, via, viaggio' }
+rhetor: { gloss: oratore }
+ode: { gloss: canto }
+# 07-questions
+tis: { gloss: chi? che cosa? }
+pou: { gloss: dove? }
+ara: { gloss: (introduce una domanda a cui si risponde sì o no) }
+nai: { gloss: sì }
+alla: { gloss: ma }
+chaire: { gloss: salve; addio }
