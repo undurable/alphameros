@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import LessonList from '../components/LessonList.tsx';
 import { siteContent } from '../lib/content/site.ts';
+import { upcomingStages } from '../lib/content/view.ts';
 import { stripDiacritics } from '../lib/greek/normalize.ts';
 import type { Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
@@ -11,7 +12,8 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = messages(locale).learn;
-const { lessons, lemmas } = siteContent(locale);
+const { lessons, lemmas, stages } = siteContent(locale);
+const upcoming = upcomingStages(stages, lessons);
 const lemmaById = new Map(lemmas.map((l) => [l.id, l]));
 const summaries = lessons.map(({ id, order, title, objectives, letterIds, lemmaIds }) => {
   // The first real word of the lesson (skip articles and particles like ὁ).
@@ -36,4 +38,27 @@ const summaries = lessons.map(({ id, order, title, objectives, letterIds, lemmaI
   </p>
   <h1>{t.title}</h1>
   <LessonList client:load locale={locale} lessons={summaries} />
+  {upcoming.length > 0 && (
+    <section class="upcoming" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title">{t.upcoming.title}</h2>
+      <p class="small">{t.upcoming.hint}</p>
+      <ol class="stages">
+        {upcoming.map((s) => (
+          <li>
+            <span class="lesson-glyph" aria-hidden="true">
+              {s.number}
+            </span>
+            <span class="lesson-text">
+              <span class="lesson-title">{t.upcoming.stage(s.number, s.title)}</span>
+              <span class="lesson-sub">{s.topics.join(' · ')}</span>
+              <span class="lesson-sub">
+                {t.upcoming.reading}: {s.reading}
+              </span>
+            </span>
+            <span class="lesson-tag">{t.upcoming.lessons(s.lessons.from, s.lessons.to)}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
 </Base>

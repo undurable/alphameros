@@ -26,6 +26,8 @@ content/alphabet/letters.yaml   the 24 letters
 content/lemmas/*.yaml           { lemmas: [...] }, one file per group
 content/lessons/NNN-slug.yaml   one lesson per file
 content/fragments/*.yaml        one fragment per file (phase 3)
+content/stages.yaml             the stage map (curriculum.md §4); the lesson
+                                list shows the stages not written yet
 ```
 
 ## Translations
@@ -36,6 +38,7 @@ The English files above are the source. Each other language has a folder
 ```
 content/i18n/it/letters.yaml          <letter id>: { sound }
 content/i18n/it/lemmas.yaml           <lemma id>: { gloss }
+content/i18n/it/stages.yaml           <stage id>: { title, topics, reading }
 content/i18n/it/lessons/NNN-slug.yaml id, title, objectives,
                                       exercises: { <exercise id>: { prompt, answers?, distractors? } }
 ```

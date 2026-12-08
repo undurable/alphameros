@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Exercise } from './schemas.ts';
-import { asksForReading, lessonItemKeys, lessonProgress, shuffle } from './view.ts';
+import { asksForReading, lessonItemKeys, lessonProgress, shuffle, upcomingStages } from './view.ts';
 
 const lesson = { letterIds: ['alpha', 'beta'], lemmaIds: ['logos'] };
 
@@ -50,5 +50,33 @@ describe('shuffle', () => {
     const out = shuffle(xs, random);
     expect([...out].sort()).toEqual(xs);
     expect(xs).toEqual([1, 2, 3, 4, 5]);
+  });
+});
+
+describe('upcoming stages', () => {
+  const stage = (number: number, from: number, to: number) => ({
+    id: `s${number}`,
+    number,
+    title: `Stage ${number}`,
+    lessons: { from, to },
+    topics: ['topic'],
+    reading: 'reading',
+  });
+  const stages = [stage(0, 1, 8), stage(1, 9, 30), stage(2, 31, 52)];
+  const written = (n: number) => Array.from({ length: n }, (_, i) => ({ order: i + 1 }));
+
+  it('drops the stages that are fully written', () => {
+    expect(upcomingStages(stages, written(8)).map((s) => s.id)).toEqual(['s1', 's2']);
+  });
+
+  it('keeps only the missing lessons of a stage half written', () => {
+    const [first, second] = upcomingStages(stages, written(10));
+    expect(first?.lessons).toEqual({ from: 11, to: 30 });
+    expect(second?.lessons).toEqual({ from: 31, to: 52 });
+  });
+
+  it('shows every stage when nothing is written, and none when all is', () => {
+    expect(upcomingStages(stages, [])).toEqual(stages);
+    expect(upcomingStages(stages, written(52))).toEqual([]);
   });
 });

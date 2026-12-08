@@ -1,6 +1,6 @@
 /** Pure helpers that turn content + learner state into what the UI shows. */
 import { transliterate } from '../greek/transliterate.ts';
-import type { Exercise, ItemRef, Lemma, Lesson, Letter } from './schemas.ts';
+import type { Exercise, ItemRef, Lemma, Lesson, Letter, Stage } from './schemas.ts';
 
 export interface ItemLike {
   reviews: number;
@@ -77,4 +77,15 @@ export function shuffle<T>(xs: readonly T[], random: () => number = Math.random)
     [out[i], out[j]] = [out[j] as T, out[i] as T];
   }
   return out;
+}
+
+/**
+ * The stages that still have lessons to be written, each with the range that
+ * is left: a stage half written keeps only its missing lessons.
+ */
+export function upcomingStages(stages: Stage[], lessons: Pick<Lesson, 'order'>[]): Stage[] {
+  const last = Math.max(0, ...lessons.map((l) => l.order));
+  return stages
+    .filter((s) => s.lessons.to > last)
+    .map((s) => ({ ...s, lessons: { from: Math.max(s.lessons.from, last + 1), to: s.lessons.to } }));
 }
