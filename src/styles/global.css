@@ -642,6 +642,18 @@ input::placeholder {
 .breakdown .greek {
   font-size: 1.1rem;
 }
+.breakdown .translit {
+  font-size: 0.8125rem;
+}
+.recap {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.recap .greek {
+  font-size: 1.15rem;
+  color: var(--ink);
+}
 .breakdown span:last-child {
   font-size: 0.75rem;
   color: var(--muted);

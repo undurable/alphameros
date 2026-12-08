@@ -322,7 +322,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 test('transliteration stays hidden until the learner asks for it', async ({ page }) => {
   const lesson = content.lessons.find((l) => l.order === 2);
   if (!lesson) throw new Error('lesson 2 missing');
-  const translit = page.locator('.exercise [lang="grc-Latn"]:not(.option *)');
+  const translit = page.locator('.question [lang="grc-Latn"]');
   const toggle = page.getByTestId('translit-toggle');
   await page.goto(`/learn/${lesson.id}/`);
   await page.getByRole('button', { name: 'Start the lesson' }).click();
@@ -360,6 +360,8 @@ test('transliteration stays hidden until the learner asks for it', async ({ page
         await page.getByRole('button', { name: ex.answers[0], exact: true }).click();
         // Once answered, the transliteration is shown anyway.
         await expect(translit).toHaveCount(1);
+        // And the feedback recaps the word: Greek, reading, meaning.
+        await expect(page.locator('.feedback .recap [lang="grc-Latn"]')).toHaveCount(1);
         await page.getByRole('button', { name: 'Continue' }).click();
         return;
       }

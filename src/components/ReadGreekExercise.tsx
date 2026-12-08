@@ -85,12 +85,29 @@ export function ReadGreekExercise({ exercise, data, fragment, t, onDone }: Props
       {chosen !== null && (
         <div className={`feedback ${correct ? 'right' : 'wrong'}`} role="status">
           <p className="verdict">{correct ? t.right : t.notQuite(exercise.answers[0] ?? '')}</p>
+          {/* Recap: Greek, how it reads, what it means. */}
+          {words.length === 1 && words[0] && (
+            <p className="recap">
+              <span lang="grc" className="greek">
+                {words[0].greek}
+              </span>
+              {' · '}
+              <span lang="grc-Latn" className="translit">
+                {words[0].translit}
+              </span>
+              {' · '}
+              {words[0].gloss}
+            </p>
+          )}
           {words.length > 1 && (
             <ul className="breakdown" aria-label={t.breakdown}>
               {words.map((w) => (
                 <li key={w.id}>
                   <span lang="grc" className="greek">
                     {w.greek}
+                  </span>
+                  <span lang="grc-Latn" className="translit">
+                    {w.translit}
                   </span>
                   <span>{shortGloss(w.gloss)}</span>
                 </li>
