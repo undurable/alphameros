@@ -1,0 +1,76 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# The stage map of the course: docs/curriculum.md §4. The lesson list shows
+# the stages whose lessons are not written yet. Lesson ranges are targets.
+stages:
+  - id: script-and-sound
+    number: 0
+    title: Script and sound
+    lessons: { from: 1, to: 8 }
+    topics:
+      - Letters and sounds
+      - Breathings and diphthongs
+      - Accents and punctuation
+    reading: Short inscriptions; names of gods and places
+  - id: first-steps
+    number: 1
+    title: First steps
+    lessons: { from: 9, to: 30 }
+    topics:
+      - 'Subject and object: the cases'
+      - The present tense
+      - The article, in full
+    reading: An Aesop fable, adapted
+  - id: the-world-around
+    number: 2
+    title: The world around
+    lessons: { from: 31, to: 52 }
+    topics:
+      - Adjectives and agreement
+      - Prepositions and pronouns
+      - The imperfect
+    reading: A short Aesop fable in the original
+  - id: people-and-things
+    number: 3
+    title: People and things
+    lessons: { from: 53, to: 76 }
+    topics:
+      - The third declension
+      - Future and aorist
+      - Participles and infinitives
+    reading: Xenophon, Anabasis 1.1, adapted
+  - id: time-passing
+    number: 4
+    title: Time passing
+    lessons: { from: 77, to: 100 }
+    topics:
+      - The strong aorist and the perfect
+      - Comparison and numbers
+      - Relative clauses
+    reading: Heraclitus, selected fragments; Lysias, adapted
+  - id: moods-and-will
+    number: 5
+    title: Moods and will
+    lessons: { from: 101, to: 126 }
+    topics:
+      - Subjunctive and optative
+      - Conditions, purpose and time
+      - Verbs in -μι
+    reading: Xenophon, Anabasis, in the original with glosses
+  - id: the-attic-period
+    number: 6
+    title: The Attic period
+    lessons: { from: 127, to: 150 }
+    topics:
+      - Reported speech
+      - Particles
+      - The rules of the accent
+    reading: Lysias 1, On the Murder of Eratosthenes (excerpts)
+  - id: authentic-reading
+    number: 7
+    title: Authentic reading
+    lessons: { from: 151, to: 170 }
+    topics:
+      - Using a dictionary
+      - Reading in Greek word order
+      - Bridges to Homer and the Koine
+    reading: Plato, Apology and Crito (excerpts)

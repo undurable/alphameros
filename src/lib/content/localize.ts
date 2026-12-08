@@ -4,6 +4,7 @@
  *
  *   letters.yaml          { <letter id>: { sound } }
  *   lemmas.yaml           { <lemma id>: { gloss } }
+ *   stages.yaml           { <stage id>: { title, topics, reading } }
  *   lessons/NNN-slug.yaml { id, title, objectives, exercises: { <exercise id>: {
  *                             prompt, answers?, distractors? } } }
  *
@@ -24,6 +25,10 @@ const Text = z.string().min(1);
 
 export const LettersTranslation = z.record(Id, z.strictObject({ sound: Text }));
 export const LemmasTranslation = z.record(Id, z.strictObject({ gloss: Text }));
+export const StagesTranslation = z.record(
+  Id,
+  z.strictObject({ title: Text, topics: z.array(Text).min(1), reading: Text }),
+);
 export const ExerciseTranslation = z.strictObject({
   prompt: Text,
   answers: z.array(Text).min(1).optional(),
@@ -40,6 +45,7 @@ export interface Translation {
   letters: z.infer<typeof LettersTranslation>;
   lemmas: z.infer<typeof LemmasTranslation>;
   lessons: z.infer<typeof LessonTranslation>[];
+  stages: z.infer<typeof StagesTranslation>;
 }
 
 function parseFile<S extends z.ZodType>(file: string, schema: S, problems: string[]): z.infer<S> | undefined {
@@ -72,7 +78,13 @@ export function readTranslation(root: string, locale: Locale): { translation: Tr
     letters: parseFile(join(dir, 'letters.yaml'), LettersTranslation, problems) ?? {},
     lemmas: parseFile(join(dir, 'lemmas.yaml'), LemmasTranslation, problems) ?? {},
     lessons: [],
+    stages: {},
   };
+  // Optional, like content/stages.yaml: a stage left untranslated is reported by localize.
+  const stagesFile = join(dir, 'stages.yaml');
+  if (existsSync(stagesFile)) {
+    translation.stages = parseFile(stagesFile, StagesTranslation, problems) ?? {};
+  }
   const lessonsDir = join(dir, 'lessons');
   if (existsSync(lessonsDir)) {
     for (const f of readdirSync(lessonsDir).filter((f) => /\.ya?ml$/.test(f)).sort()) {
@@ -168,5 +180,19 @@ export function localize(content: Content, tr: Translation, locale: Locale): { c
   });
   extra(`${p} lessons`, new Set(content.lessons.map((l) => l.id)), [...byId.keys()], problems);
 
-  return { content: { ...content, letters, lemmas, lessons }, problems };
+  const stages = content.stages.map((stage) => {
+    const t = tr.stages[stage.id];
+    const where = `${p} stage ${stage.id}`;
+    if (!t) {
+      problems.push(`${where}: missing`);
+      return stage;
+    }
+    if (t.topics.length !== stage.topics.length) {
+      problems.push(`${where}: expected ${stage.topics.length} topic(s), got ${t.topics.length}`);
+    }
+    return { ...stage, title: t.title, topics: t.topics, reading: t.reading };
+  });
+  extra(`${p} stages`, new Set(content.stages.map((s) => s.id)), Object.keys(tr.stages), problems);
+
+  return { content: { ...content, letters, lemmas, lessons, stages }, problems };
 }

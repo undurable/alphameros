@@ -15,7 +15,7 @@ const alpha = {
 };
 
 function content(partial: Partial<Content>): Content {
-  return { letters: [alpha], lemmas: [], lessons: [], fragments: [], ...partial };
+  return { letters: [alpha], lemmas: [], lessons: [], fragments: [], stages: [], ...partial };
 }
 
 const logos = Lemma.parse({
@@ -66,6 +66,32 @@ describe('checkIntegrity', () => {
     expect(checkIntegrity(content({ lessons: [lesson] }))).toEqual([
       'lesson l1: unknown letter "beta"',
       'lesson l1 / exercise e1: unknown lemma "anthropos"',
+    ]);
+  });
+});
+
+describe('stages', () => {
+  const stage = (id: string, number: number, from: number, to: number) => ({
+    id,
+    number,
+    title: id,
+    lessons: { from, to },
+    topics: ['topic'],
+    reading: 'reading',
+  });
+
+  it('accepts ranges that follow each other from lesson 1', () => {
+    expect(checkIntegrity(content({ stages: [stage('a', 0, 1, 8), stage('b', 1, 9, 30)] }))).toEqual(
+      [],
+    );
+  });
+
+  it('reports gaps, overlaps and reversed ranges', () => {
+    const stages = [stage('a', 0, 2, 8), stage('b', 1, 8, 30), stage('c', 2, 31, 30)];
+    expect(checkIntegrity(content({ stages }))).toEqual([
+      'stage a: starts at lesson 2, expected 1',
+      'stage b: starts at lesson 8, expected 9',
+      'stage c: ends at lesson 30, before it starts',
     ]);
   });
 });

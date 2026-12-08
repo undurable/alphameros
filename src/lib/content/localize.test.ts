@@ -17,7 +17,7 @@ const lesson = Lesson.parse({
     { id: 'mean', type: 'read-greek', prompt: 'Mean it', greek: 'ἵππος', answers: ['horse'], distractors: ['house'], itemRefs: [{ itemType: 'lemma', itemId: 'hippos' }] },
   ],
 });
-const content: Content = { letters: [], lemmas: [hippos], lessons: [lesson], fragments: [] };
+const content: Content = { letters: [], lemmas: [hippos], lessons: [lesson], fragments: [], stages: [] };
 
 const good: Translation = {
   letters: {},
@@ -33,6 +33,16 @@ const good: Translation = {
       },
     },
   ],
+  stages: {},
+};
+
+const stage = {
+  id: 'first-steps',
+  number: 1,
+  title: 'First steps',
+  lessons: { from: 1, to: 2 },
+  topics: ['The cases', 'The present'],
+  reading: 'A fable',
 };
 
 describe('localize', () => {
@@ -64,6 +74,7 @@ describe('localize', () => {
           },
         },
       ],
+      stages: {},
     };
     expect(localize(content, bad, 'it').problems).toEqual([
       'it: lemma hippos: missing gloss',
@@ -72,6 +83,42 @@ describe('localize', () => {
       'it: lesson l1: unknown id "gone"',
       'it: lesson l1 / exercise read: answers are readings or letters and must not be translated',
       'it: lesson l1 / exercise mean: answers are meanings and must be translated',
+    ]);
+  });
+});
+
+describe('localize stages', () => {
+  const staged: Content = { ...content, stages: [stage] };
+
+  it('translates title, topics and reading', () => {
+    const tr: Translation = {
+      ...good,
+      stages: {
+        'first-steps': { title: 'Primi passi', topics: ['I casi', 'Il presente'], reading: 'Una favola' },
+      },
+    };
+    const { content: it_, problems } = localize(staged, tr, 'it');
+    expect(problems).toEqual([]);
+    expect(it_.stages[0]).toMatchObject({
+      title: 'Primi passi',
+      topics: ['I casi', 'Il presente'],
+      reading: 'Una favola',
+      lessons: { from: 1, to: 2 },
+    });
+  });
+
+  it('reports missing, short and unknown stages', () => {
+    expect(localize(staged, good, 'it').problems).toEqual(['it: stage first-steps: missing']);
+    const tr: Translation = {
+      ...good,
+      stages: {
+        'first-steps': { title: 'Primi passi', topics: ['I casi'], reading: 'Una favola' },
+        gone: { title: 'Via', topics: ['x'], reading: 'y' },
+      },
+    };
+    expect(localize(staged, tr, 'it').problems).toEqual([
+      'it: stage first-steps: expected 2 topic(s), got 1',
+      'it: stages: unknown id "gone"',
     ]);
   });
 });

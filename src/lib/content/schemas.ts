@@ -143,6 +143,21 @@ export const Lesson = z.object({
 });
 export type Lesson = z.infer<typeof Lesson>;
 
+/** A stage of the course (docs/curriculum.md §4). Its lessons may not be written yet. */
+export const Stage = z.object({
+  id: Id,
+  number: z.number().int().nonnegative(),
+  title: z.string().min(1),
+  /** First and last lesson order of the stage: targets, not limits. */
+  lessons: z.object({ from: z.number().int().positive(), to: z.number().int().positive() }),
+  topics: z.array(z.string().min(1)).min(1),
+  /** The text the stage ends with. */
+  reading: z.string().min(1),
+});
+export type Stage = z.infer<typeof Stage>;
+
+export const StagesFile = z.object({ stages: z.array(Stage).min(1) });
+
 /** Phase 3. Defined now so the content format is settled early. */
 export const Fragment = z.object({
   id: Id,

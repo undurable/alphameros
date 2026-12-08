@@ -39,6 +39,14 @@ const en = {
     lessonDescription: (order: number, title: string, objectives: string) =>
       `Ancient Greek, lesson ${order}: ${title}. ${objectives}. A short, free interactive lesson.`,
     hello: 'hello',
+    upcoming: {
+      title: 'Coming next',
+      hint: 'The course grows a stage at a time. These lessons are not written yet: this is where they lead.',
+      stage: (n: number, title: string) => `Stage ${n} · ${title}`,
+      lessons: (from: number, to: number) =>
+        from === to ? `Lesson ${from}` : `Lessons ${from}–${to}`,
+      reading: 'Final reading',
+    },
     noScript: 'The exercises need JavaScript.',
     backToLessons: 'Back to lessons',
   },
@@ -201,6 +209,14 @@ const it: Messages = {
     lessonDescription: (order: number, title: string, objectives: string) =>
       `Greco antico, lezione ${order}: ${title}. ${objectives}. Una lezione interattiva breve e gratuita.`,
     hello: 'salve',
+    upcoming: {
+      title: 'In arrivo',
+      hint: 'Il corso cresce uno stadio alla volta. Queste lezioni non sono ancora scritte: ecco dove portano.',
+      stage: (n: number, title: string) => `Stadio ${n} · ${title}`,
+      lessons: (from: number, to: number) =>
+        from === to ? `Lezione ${from}` : `Lezioni ${from}–${to}`,
+      reading: 'Lettura finale',
+    },
     noScript: 'Gli esercizi richiedono JavaScript.',
     backToLessons: 'Torna alle lezioni',
   },

@@ -26,6 +26,7 @@ if (problems.length) {
 
 console.log(
   `✓ content OK: ${content.letters.length} letters, ${content.lemmas.length} lemmas, ` +
-    `${content.lessons.length} lessons, ${content.fragments.length} fragments; ` +
+    `${content.lessons.length} lessons, ${content.fragments.length} fragments, ` +
+    `${content.stages.length} stages; ` +
     `translations: ${translated.join(', ')}`,
 );

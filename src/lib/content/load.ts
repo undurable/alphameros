@@ -10,8 +10,10 @@ import {
   LemmasFile,
   Lesson,
   LettersFile,
+  StagesFile,
   type Lemma,
   type Letter,
+  type Stage,
 } from './schemas.ts';
 
 export interface Content {
@@ -19,6 +21,7 @@ export interface Content {
   lemmas: Lemma[];
   lessons: Lesson[];
   fragments: Fragment[];
+  stages: Stage[];
 }
 
 function yamlFiles(dir: string): string[] {
@@ -54,7 +57,7 @@ function parseFile<S extends z.ZodType>(
 /** Read every content file and validate it against the schemas (no cross-references). */
 export function readContent(root: string): { content: Content; problems: string[] } {
   const problems: string[] = [];
-  const content: Content = { letters: [], lemmas: [], lessons: [], fragments: [] };
+  const content: Content = { letters: [], lemmas: [], lessons: [], fragments: [], stages: [] };
 
   const lettersFile = join(root, 'alphabet', 'letters.yaml');
   if (existsSync(lettersFile)) {
@@ -73,6 +76,11 @@ export function readContent(root: string): { content: Content; problems: string[
     const fragment = parseFile(f, Fragment, problems);
     if (fragment) content.fragments.push(fragment);
   }
+  const stagesFile = join(root, 'stages.yaml');
+  if (existsSync(stagesFile)) {
+    content.stages = parseFile(stagesFile, StagesFile, problems)?.stages ?? [];
+  }
+  content.stages.sort((a, b) => a.number - b.number);
   content.lessons.sort((a, b) => a.order - b.order);
   content.letters.sort((a, b) => a.order - b.order);
   return { content, problems };

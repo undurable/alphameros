@@ -1,0 +1,57 @@
+# Italian: content/stages.yaml. License: CC BY-SA 4.0.
+script-and-sound:
+  title: Scrittura e suono
+  topics:
+    - Lettere e suoni
+    - Spiriti e dittonghi
+    - Accenti e punteggiatura
+  reading: Brevi iscrizioni; nomi di dèi e di luoghi
+first-steps:
+  title: Primi passi
+  topics:
+    - 'Soggetto e oggetto: i casi'
+    - Il presente
+    - L’articolo completo
+  reading: Una favola di Esopo, adattata
+the-world-around:
+  title: Il mondo intorno
+  topics:
+    - Aggettivi e concordanza
+    - Preposizioni e pronomi
+    - L’imperfetto
+  reading: Una breve favola di Esopo nell’originale
+people-and-things:
+  title: Persone e cose
+  topics:
+    - La terza declinazione
+    - Futuro e aoristo
+    - Participi e infiniti
+  reading: Senofonte, Anabasi 1.1, adattata
+time-passing:
+  title: Il tempo che passa
+  topics:
+    - Aoristo forte e perfetto
+    - Comparativi e numerali
+    - Le proposizioni relative
+  reading: Eraclito, frammenti scelti; Lisia, adattato
+moods-and-will:
+  title: Modi e volontà
+  topics:
+    - Congiuntivo e ottativo
+    - Periodo ipotetico, finali e temporali
+    - I verbi in -μι
+  reading: Senofonte, Anabasi, nell’originale con glosse
+the-attic-period:
+  title: Il periodo attico
+  topics:
+    - Il discorso indiretto
+    - Le particelle
+    - Le regole dell’accento
+  reading: Lisia 1, Per l’uccisione di Eratostene (estratti)
+authentic-reading:
+  title: Leggere gli autori
+  topics:
+    - Usare il dizionario
+    - Leggere nell’ordine delle parole greco
+    - Ponti verso Omero e la koinè
+  reading: Platone, Apologia e Critone (estratti)

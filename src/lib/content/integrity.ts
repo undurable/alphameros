@@ -24,6 +24,8 @@ export function checkIntegrity(content: Content): string[] {
     ['lesson', content.lessons.map((l) => l.id)],
     ['lesson order', content.lessons.map((l) => String(l.order))],
     ['fragment', content.fragments.map((f) => f.id)],
+    ['stage', content.stages.map((s) => s.id)],
+    ['stage number', content.stages.map((s) => String(s.number))],
     ['exercise', content.lessons.flatMap((l) => l.exercises.map((e) => e.id))],
   ];
   for (const [kind, ids] of dupChecks) {
@@ -63,6 +65,15 @@ export function checkIntegrity(content: Content): string[] {
       const refs = ex.type === 'match' ? ex.pairs : ex.itemRefs;
       for (const ref of refs) checkRef(`${where} / exercise ${ex.id}`, ref);
     }
+  }
+
+  // Stages cover the lesson numbers from 1 on, with no gaps or overlaps.
+  let next = 1;
+  for (const stage of [...content.stages].sort((a, b) => a.number - b.number)) {
+    const { from, to } = stage.lessons;
+    if (from !== next) problems.push(`stage ${stage.id}: starts at lesson ${from}, expected ${next}`);
+    if (to < from) problems.push(`stage ${stage.id}: ends at lesson ${to}, before it starts`);
+    next = to + 1;
   }
 
   return problems;
