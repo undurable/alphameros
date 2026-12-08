@@ -245,3 +245,12 @@ update this file when that happens. Newest last.
   neutral lesson list for a moment before their progress appears.
 - Covered by a Playwright test with JavaScript disabled; the all-pages test
   fails on any hydration error.
+
+## 2026-12-08 — Redoing mistakes
+
+- **The end of a lesson offers the exercises answered wrong** (any item of
+  the exercise missed), in lesson order, as many rounds as needed. An exercise
+  leaves the list when it is redone without a mistake.
+- **Redone answers are recorded as ordinary reviews**, like an item that comes
+  back later in the same lesson. The score on the end screen stays the one of
+  the first pass.

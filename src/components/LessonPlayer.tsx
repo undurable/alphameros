@@ -35,21 +35,29 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
   const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState({ right: 0, total: 0 });
-  const [weak, setWeak] = useState<Set<string>>(new Set());
-  const exercise = lesson.exercises[index];
-  const total = lesson.exercises.length;
+  /** The exercises being played: the whole lesson, then only the ones to redo. */
+  const [queue, setQueue] = useState(lesson.exercises);
+  const [retrying, setRetrying] = useState(false);
+  /** Item keys missed in the latest attempt at each exercise, by exercise id. */
+  const [missed, setMissed] = useState<Record<string, string[]>>({});
+  const exercise = queue[index];
+  const total = queue.length;
+  const weak = new Set(Object.values(missed).flat());
+  const toRedo = lesson.exercises.filter((e) => missed[e.id]?.length);
 
-  async function finish(results: Record<string, boolean>) {
+  async function finish(exerciseId: string, results: Record<string, boolean>) {
     const entries = Object.entries(results);
-    setScore((s) => ({
-      right: s.right + entries.filter(([, ok]) => ok).length,
-      total: s.total + entries.length,
+    // The score is the first pass; redoing an exercise only clears its mistakes.
+    if (!retrying) {
+      setScore((s) => ({
+        right: s.right + entries.filter(([, ok]) => ok).length,
+        total: s.total + entries.length,
+      }));
+    }
+    setMissed((w) => ({
+      ...w,
+      [exerciseId]: entries.filter(([, ok]) => !ok).map(([k]) => k),
     }));
-    setWeak((w) => {
-      const n = new Set(w);
-      for (const [k, ok] of entries) if (!ok) n.add(k);
-      return n;
-    });
     await getLearner().client.record(entries.map(([k, ok]) => toReview(k, ok)));
     setIndex((i) => i + 1);
     window.scrollTo({ top: 0 });
@@ -99,6 +107,22 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
         {weakItems.length > 0 && (
           <p className="small">
             {weakItems.map((i) => i.greek).join(', ')} {t.weak(weakItems.length)}
+          </p>
+        )}
+        {toRedo.length > 0 && (
+          <p>
+            <button
+              type="button"
+              className="button primary"
+              onClick={() => {
+                setQueue(toRedo);
+                setRetrying(true);
+                setIndex(0);
+                window.scrollTo({ top: 0 });
+              }}
+            >
+              {t.redo(toRedo.length)}
+            </button>
           </p>
         )}
         {snapshot && !snapshot.user && (
@@ -155,14 +179,16 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
           {index + 1}/{total}
         </span>
       </div>
-      <p className="eyebrow">{t.eyebrow(lesson.order, lesson.title)}</p>
+      <p className="eyebrow">
+        {retrying ? t.redoEyebrow(lesson.order) : t.eyebrow(lesson.order, lesson.title)}
+      </p>
       {exercise.type === 'match' ? (
         <MatchExercise
           key={exercise.id}
           exercise={exercise}
           data={data}
           t={m.exercise}
-          onDone={finish}
+          onDone={(results) => void finish(exercise.id, results)}
         />
       ) : exercise.type === 'read-greek' ? (
         <ReadGreekExercise
@@ -170,8 +196,8 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
           exercise={exercise}
           data={data}
           t={m.exercise}
-          fragment={`fr. ${lesson.order}.${index + 1}`}
-          onDone={(ok) => void finish(refsResult(ok))}
+          fragment={`fr. ${lesson.order}.${lesson.exercises.indexOf(exercise) + 1}`}
+          onDone={(ok) => void finish(exercise.id, refsResult(ok))}
         />
       ) : (
         <p>

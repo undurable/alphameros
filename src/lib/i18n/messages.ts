@@ -76,6 +76,9 @@ const en = {
       n === 1
         ? 'needs another look: it will fade first.'
         : 'need another look: they will fade first.',
+    redo: (n: number): string =>
+      n === 1 ? 'Redo the exercise you got wrong' : `Redo the ${n} exercises you got wrong`,
+    redoEyebrow: (order: number) => `Lesson ${order} · Your mistakes, again`,
     keepTitle: 'Keep what you learned',
     keepText:
       'Right now your progress lives only in this browser. A free account keeps it, on any device. Just an email: no password.',
@@ -233,6 +236,9 @@ const it: Messages = {
     items: 'Elementi di questa lezione',
     weak: (n: number) =>
       n === 1 ? 'va rivisto: sbiadirà per primo.' : 'vanno rivisti: sbiadiranno per primi.',
+    redo: (n: number) =>
+      n === 1 ? 'Rifai l’esercizio sbagliato' : `Rifai i ${n} esercizi sbagliati`,
+    redoEyebrow: (order: number) => `Lezione ${order} · Di nuovo i tuoi errori`,
     keepTitle: 'Conserva ciò che hai imparato',
     keepText:
       'Per ora i tuoi progressi vivono solo in questo browser. Un account gratuito li conserva, su qualsiasi dispositivo. Basta un’email: nessuna password.',

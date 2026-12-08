@@ -120,6 +120,47 @@ test('guest → account → second device → export → delete', async ({ page,
   expect(consoleErrors.filter((e) => !e.includes('401'))).toEqual([]);
 });
 
+test('exercises answered wrong can be redone at the end of the lesson', async ({ page }) => {
+  const [first, second] = alphabet.exercises.filter((ex) => ex.type === 'read-greek');
+  if (!first || !second) throw new Error('alphabet needs two read-greek exercises');
+  const missed = [first, second];
+  const answer = async (ex: (typeof alphabet.exercises)[number], right: boolean) => {
+    await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
+    if (ex.type === 'match') {
+      for (const pair of ex.pairs) {
+        const key = `${pair.itemType}:${pair.itemId}`;
+        await page.locator(`[data-column="greek"] [data-key="${key}"]`).click();
+        await page.locator(`[data-column="matches"] [data-key="${key}"]`).click();
+      }
+    } else if (ex.type === 'read-greek') {
+      const choice = right ? ex.answers[0] : ex.distractors[0];
+      await page.getByRole('button', { name: choice, exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'Continue' }).click();
+  };
+
+  await page.goto('/learn/alphabet/');
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+  for (const ex of alphabet.exercises) await answer(ex, !missed.includes(ex));
+  await expect(page.getByRole('heading', { name: /complete$/ })).toBeVisible();
+  const score = await page.getByText('answers right', { exact: false }).textContent();
+
+  // Only the two missed exercises come back; one is missed again.
+  await page.getByRole('button', { name: 'Redo the 2 exercises you got wrong' }).click();
+  await expect(page.locator('.progress-count')).toHaveText('1/2');
+  await answer(first, true);
+  await answer(second, false);
+  await expect(page.getByRole('heading', { name: /complete$/ })).toBeVisible();
+  await expect(page.getByText('answers right', { exact: false })).toHaveText(score ?? '');
+
+  await page.getByRole('button', { name: 'Redo the exercise you got wrong' }).click();
+  await expect(page.locator('.progress-count')).toHaveText('1/1');
+  await answer(second, true);
+  await expect(page.getByRole('heading', { name: /complete$/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Redo/ })).toHaveCount(0);
+  await expect(page.locator('.lesson-end .weak')).toHaveCount(0);
+});
+
 test('lesson controls are reachable by keyboard', async ({ page }) => {
   await page.goto('/learn/alphabet/');
   await page.getByRole('button', { name: 'Start the lesson' }).focus();
