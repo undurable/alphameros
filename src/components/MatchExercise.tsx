@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { Exercise } from '../lib/content/schemas.ts';
 import { describeItem, matchShows, refKey, shuffle, type ItemData } from '../lib/content/view.ts';
 import type { Messages } from '../lib/i18n/messages.ts';
-import { Greek } from './Greek.tsx';
+import { Greek, TranslitToggle } from './Greek.tsx';
 
 type Match = Extract<Exercise, { type: 'match' }>;
 
@@ -29,6 +29,10 @@ export function MatchExercise({ exercise, data, t, onDone }: Props) {
   const right = useMemo(() => shuffle(rows), [rows]);
   const latinAnswers = show !== 'gloss';
 
+  // Transliteration is help the learner asks for, and only where it is not
+  // the answer being matched.
+  const canHelp = show === 'gloss';
+  const [help, setHelp] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [matched, setMatched] = useState<Set<string>>(new Set());
   const [mistakes, setMistakes] = useState<Set<string>>(new Set());
@@ -64,6 +68,11 @@ export function MatchExercise({ exercise, data, t, onDone }: Props) {
           {t.matchHint}
         </p>
       </div>
+      {canHelp && (
+        <div className="helps">
+          <TranslitToggle shown={help} label={t.showTranslit} onToggle={() => setHelp(!help)} />
+        </div>
+      )}
       <div className="match">
         <div role="group" aria-label={t.greek} data-column="greek">
           {left.map((r) => (
@@ -79,7 +88,7 @@ export function MatchExercise({ exercise, data, t, onDone }: Props) {
                 setWrong(null);
               }}
             >
-              <Greek text={r.greek} translit={show === 'gloss'} />
+              <Greek text={r.greek} translit={canHelp && help} />
             </button>
           ))}
         </div>

@@ -316,10 +316,43 @@ main {
   font-size: 0.85em;
 }
 .greek-large .greek {
-  font-size: 1.9rem;
+  font-size: 2.4rem;
 }
 .greek-large .translit {
-  font-size: 1rem;
+  font-size: 1.1rem;
+}
+.translit.lacuna {
+  letter-spacing: 0.2em;
+}
+
+/* Help the learner asks for: round icon buttons (transliteration; later, sound). */
+.helps {
+  display: flex;
+  gap: 0.5rem;
+}
+.question .helps {
+  margin-top: 0.75rem;
+}
+.exercise > .helps {
+  margin-bottom: 1rem;
+}
+.help {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 24px;
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+.help[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.help-abc {
+  font-family: var(--font-greek);
+  font-style: italic;
+  line-height: 1;
 }
 
 /* Controls */

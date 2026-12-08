@@ -318,3 +318,54 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await context.close();
   });
 }
+
+test('transliteration stays hidden until the learner asks for it', async ({ page }) => {
+  const lesson = content.lessons.find((l) => l.order === 2);
+  if (!lesson) throw new Error('lesson 2 missing');
+  const translit = page.locator('.exercise [lang="grc-Latn"]:not(.option *)');
+  const toggle = page.getByTestId('translit-toggle');
+  await page.goto(`/learn/${lesson.id}/`);
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+  let sawMatch = false;
+  for (const ex of lesson.exercises) {
+    await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
+    if (ex.type === 'match') {
+      if (!sawMatch) {
+        // Greek only on the tiles; the toggle reveals the transliteration.
+        await expect(page.locator('[aria-label="Greek"] [lang="grc-Latn"]')).toHaveCount(0);
+        await toggle.click();
+        await expect(page.locator('[aria-label="Greek"] [lang="grc-Latn"]')).toHaveCount(
+          ex.pairs.length,
+        );
+        await toggle.click();
+        await expect(page.locator('[aria-label="Greek"] [lang="grc-Latn"]')).toHaveCount(0);
+        sawMatch = true;
+      }
+      for (const pair of ex.pairs) {
+        const key = `${pair.itemType}:${pair.itemId}`;
+        await page.locator(`[aria-label="Greek"] [data-key="${key}"]`).click();
+        await page.locator(`[aria-label="Matches"] [data-key="${key}"]`).click();
+      }
+    } else if (ex.type === 'read-greek') {
+      if (ex.prompt === 'How do you read this word?') {
+        // The reading is the answer: no help on offer.
+        await expect(toggle).toHaveCount(0);
+      } else {
+        await expect(translit).toHaveCount(0);
+        await toggle.click();
+        await expect(translit).toHaveCount(1);
+        await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+        await toggle.click();
+        await expect(translit).toHaveCount(0);
+        await page.getByRole('button', { name: ex.answers[0], exact: true }).click();
+        // Once answered, the transliteration is shown anyway.
+        await expect(translit).toHaveCount(1);
+        await page.getByRole('button', { name: 'Continue' }).click();
+        return;
+      }
+      await page.getByRole('button', { name: ex.answers[0], exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  throw new Error('no meaning exercise found');
+});

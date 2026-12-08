@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { Exercise } from '../lib/content/schemas.ts';
 import { asksForReading, describeItem, shuffle, type ItemData } from '../lib/content/view.ts';
 import type { Messages } from '../lib/i18n/messages.ts';
-import { Greek } from './Greek.tsx';
+import { Greek, TranslitToggle } from './Greek.tsx';
 import { Icon } from './Icon.tsx';
 
 type ReadGreek = Extract<Exercise, { type: 'read-greek' }>;
@@ -29,6 +29,7 @@ export function ReadGreekExercise({ exercise, data, fragment, t, onDone }: Props
     .filter((r) => r.itemType === 'lemma')
     .map((r) => ({ id: r.itemId, ...describeItem(r, data) }));
   const [chosen, setChosen] = useState<string | null>(null);
+  const [help, setHelp] = useState(false);
   const correct = chosen !== null && exercise.answers.includes(chosen);
 
   return (
@@ -40,7 +41,24 @@ export function ReadGreekExercise({ exercise, data, fragment, t, onDone }: Props
         <span className="frag" aria-hidden="true">
           {fragment}
         </span>
-        <Greek text={exercise.greek} translit={!reading} size="large" />
+        {/* Greek first: the transliteration is help the learner asks for, and
+            it is shown anyway once they have answered. When the reading is
+            the question, there is no help to give. */}
+        <Greek
+          text={exercise.greek}
+          translit={!reading && (help || chosen !== null)}
+          lacuna={!reading}
+          size="large"
+        />
+        {!reading && (
+          <div className="helps">
+            <TranslitToggle
+              shown={help || chosen !== null}
+              label={t.showTranslit}
+              onToggle={() => setHelp(!help)}
+            />
+          </div>
+        )}
       </div>
       <div className="options" role="group" aria-label={t.answers}>
         {options.map((o) => {

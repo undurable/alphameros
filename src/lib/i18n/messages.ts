@@ -109,6 +109,7 @@ const en = {
     right: 'Right.',
     notQuite: (answer: string) => `Not quite: ${answer}`,
     breakdown: 'Words in this sentence',
+    showTranslit: 'Show transliteration',
   },
   wordList: {
     filter: 'Filter',
@@ -269,6 +270,7 @@ const it: Messages = {
     right: 'Giusto.',
     notQuite: (answer: string) => `Non proprio: ${answer}`,
     breakdown: 'Parole di questa frase',
+    showTranslit: 'Mostra la traslitterazione',
   },
   wordList: {
     filter: 'Filtro',
