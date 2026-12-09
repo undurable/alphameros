@@ -68,10 +68,19 @@ test('guest → account → second device → export → delete', async ({ page,
   page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
   const email = `learner-${Date.now()}@example.com`;
 
-  // 1. Guest learns the alphabet.
+  // 1. Guest learns the alphabet. The home page first invites to start, then to resume.
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Start with the alphabet' })).toBeVisible();
   await playAlphabet(page);
   await expect(page.getByText('answers right', { exact: false })).toBeVisible();
   await expect(page.getByTestId('save-progress')).toBeVisible();
+
+  const next = [...content.lessons].sort((a, b) => a.order - b.order)[1];
+  if (!next) throw new Error('a second lesson is needed');
+  await page.goto('/');
+  const resume = page.getByRole('link', { name: `Resume: lesson ${next.order} · ${next.title}` });
+  await expect(resume).toHaveAttribute('href', `/learn/${next.id}/`);
+  await expect(page.getByRole('link', { name: 'Start with the alphabet' })).toHaveCount(0);
 
   await page.goto('/words/');
   await expect(page.locator('li[data-key="letter:alpha"]')).toContainText('100%');

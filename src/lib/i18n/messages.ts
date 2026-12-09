@@ -31,6 +31,11 @@ const en = {
       'Start with the alphabet, no account needed. Pronunciation follows the Erasmian convention, and every Greek word comes with a Latin transliteration.',
     startAlphabet: 'Start with the alphabet',
     allLessons: 'See all lessons',
+    welcomeBack: 'Welcome back. Your words are waiting where you left them.',
+    resume: (order: number, title: string) => `Resume: lesson ${order} · ${title}`,
+    allDone:
+      'You have finished every lesson written so far. Keep your words alive while the next ones arrive.',
+    reviewWords: 'Review your words',
   },
   learn: {
     title: 'Lessons',
@@ -201,6 +206,11 @@ const it: Messages = {
       'Comincia dall’alfabeto, senza bisogno di un account. La pronuncia segue la convenzione erasmiana e ogni parola greca è accompagnata dalla traslitterazione latina.',
     startAlphabet: 'Comincia dall’alfabeto',
     allLessons: 'Vedi tutte le lezioni',
+    welcomeBack: 'Rieccoti. Le tue parole ti aspettano dove le hai lasciate.',
+    resume: (order: number, title: string) => `Riprendi: lezione ${order} · ${title}`,
+    allDone:
+      'Hai finito tutte le lezioni scritte finora. Tieni vive le tue parole mentre arrivano le prossime.',
+    reviewWords: 'Ripassa le tue parole',
   },
   learn: {
     title: 'Lezioni',

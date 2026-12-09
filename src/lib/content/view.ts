@@ -23,6 +23,19 @@ export function lessonProgress(
   return keys.filter((k) => (items.get(k)?.reviews ?? 0) > 0).length / keys.length;
 }
 
+/**
+ * Where a returning learner picks up: null if nothing has been started yet,
+ * 'done' if every lesson is complete, otherwise the first lesson not complete.
+ */
+export function resumeLesson<L extends Pick<Lesson, 'letterIds' | 'lemmaIds'>>(
+  lessons: readonly L[],
+  items: ReadonlyMap<string, ItemLike>,
+): L | 'done' | null {
+  const progress = lessons.map((l) => lessonProgress(l, items));
+  if (!progress.some((p) => p > 0)) return null;
+  return lessons[progress.findIndex((p) => p < 1)] ?? 'done';
+}
+
 /** Items an exercise reviews. */
 export function exerciseRefs(ex: Exercise): ItemRef[] {
   return ex.type === 'match' ? ex.pairs : ex.itemRefs;

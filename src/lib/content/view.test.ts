@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { Exercise } from './schemas.ts';
-import { asksForReading, lessonItemKeys, lessonProgress, shuffle, upcomingStages } from './view.ts';
+import {
+  asksForReading,
+  lessonItemKeys,
+  lessonProgress,
+  resumeLesson,
+  shuffle,
+  upcomingStages,
+} from './view.ts';
 
 const lesson = { letterIds: ['alpha', 'beta'], lemmaIds: ['logos'] };
 
@@ -17,6 +24,28 @@ describe('lesson progress', () => {
     expect(lessonProgress(lesson, items)).toBeCloseTo(2 / 3);
     expect(lessonProgress(lesson, new Map())).toBe(0);
     expect(lessonProgress({ letterIds: [], lemmaIds: [] }, items)).toBe(0);
+  });
+});
+
+describe('resumeLesson', () => {
+  const a = { id: 'a', letterIds: ['alpha'], lemmaIds: [] };
+  const b = { id: 'b', letterIds: [], lemmaIds: ['logos', 'theos'] };
+  const seen = (...keys: string[]) => new Map(keys.map((k) => [k, { reviews: 1 }]));
+
+  it('is null before anything is started', () => {
+    expect(resumeLesson([a, b], new Map())).toBeNull();
+  });
+
+  it('picks the lesson in progress', () => {
+    expect(resumeLesson([a, b], seen('letter:alpha', 'lemma:logos'))).toBe(b);
+  });
+
+  it('picks the next lesson after a finished one', () => {
+    expect(resumeLesson([a, b], seen('letter:alpha'))).toBe(b);
+  });
+
+  it('is done when every lesson is complete', () => {
+    expect(resumeLesson([a, b], seen('letter:alpha', 'lemma:logos', 'lemma:theos'))).toBe('done');
   });
 });
 

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HomeActions from '../components/HomeActions.tsx';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 import { siteContent } from '../lib/content/site.ts';
@@ -72,13 +73,15 @@ const jsonLd = {
     </p>
     <p class="small">{t.quote}</p>
   </div>
-  <p>{t.start}</p>
-  <p class="actions">
-    <a class="button primary" href={localePath(locale, '/learn/alphabet/')}>
-      {t.startAlphabet}
-    </a>
-    <a class="button" href={localePath(locale, '/learn/')}>
-      {t.allLessons}
-    </a>
-  </p>
+  <HomeActions
+    client:load
+    locale={locale}
+    lessons={lessons.map(({ id, order, title, letterIds, lemmaIds }) => ({
+      id,
+      order,
+      title,
+      letterIds,
+      lemmaIds,
+    }))}
+  />
 </Base>
