@@ -49,3 +49,12 @@ export const FADE = {
   strokesKept: 0.3,
 } as const;
 export type FadeConfig = typeof FADE;
+
+/** Fading scaffolding (SPEC §1.3): help that recedes as the letters are learned. */
+export const SCAFFOLD = {
+  /**
+   * Outside exercises, a word's transliteration is shown unasked while any of
+   * its letters is below this vitality, and offered on request once all are.
+   */
+  translitKnown: 0.7,
+} as const;

@@ -5,6 +5,8 @@ import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 import { FADING, SESSION_SIZE } from '../lib/srs/review.ts';
 import { FadingWord } from './FadingWord.tsx';
+import { TranslitReveal } from './TranslitReveal.tsx';
+import { translitNeeded } from '../lib/content/scaffold.ts';
 import { useLearner } from './learner.ts';
 
 interface Props {
@@ -26,6 +28,7 @@ export default function WordList({ locale, letters, lemmas }: Props) {
   const [filter, setFilter] = useState<Filter>('all');
   if (!snapshot) return <p className="muted">{m.loading}</p>;
   const { items, now } = snapshot;
+  const letterVitality = (id: string) => vitalityAt(items.get(`letter:${id}`), now);
 
   const all = [
     ...letters.map((l) => ({
@@ -33,12 +36,14 @@ export default function WordList({ locale, letters, lemmas }: Props) {
       kind: 'letters' as const,
       greek: `${l.upper} ${l.lower}`,
       gloss: `${t.letter} · ${l.name.translit}`,
+      translit: null as string | null,
     })),
     ...lemmas.map((w) => ({
       key: `lemma:${w.id}`,
       kind: 'words' as const,
       greek: w.greek,
-      gloss: `${w.gloss} · ${w.translit}`,
+      gloss: w.gloss,
+      translit: w.translit as string | null,
     })),
   ]
     .filter((r) => items.has(r.key))
@@ -96,7 +101,19 @@ export default function WordList({ locale, letters, lemmas }: Props) {
               <li key={r.key} data-key={r.key}>
                 <span className="word-main">
                   <FadingWord id={r.key} text={r.greek} vitality={r.vitality} hint={t.hold} />
-                  <span className="gloss">{r.gloss}</span>
+                  <span className="gloss">
+                    {r.gloss}
+                    {r.translit && (
+                      <>
+                        {' · '}
+                        <TranslitReveal
+                          text={r.translit}
+                          shown={translitNeeded(r.greek, letters, letterVitality)}
+                          label={m.exercise.showTranslit}
+                        />
+                      </>
+                    )}
+                  </span>
                 </span>
                 <span className={`vitality ${level(r.vitality)}`}>
                   <span className="pct">

@@ -1042,3 +1042,21 @@ input::placeholder {
 .greeting {
   margin: 0;
 }
+
+/* A transliteration that recedes once the letters are known */
+.translit-reveal {
+  font: inherit;
+  font-family: var(--font-greek);
+  font-style: italic;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  padding: 0 0.15rem;
+  min-height: 0;
+  display: inline;
+  cursor: pointer;
+}
+.translit-reveal:hover {
+  color: var(--ink);
+}

@@ -445,3 +445,24 @@ test('review: the faintest items first, then they are alive again', async ({ pag
   await expect(page.locator('.words li', { hasText: '100%' })).toHaveCount(10);
   await expect(page.getByTestId('review-cta')).toContainText('14 items are fading');
 });
+
+test('the transliteration recedes once the letters are known, and comes back on request', async ({
+  page,
+}) => {
+  // A beginner sees it unasked.
+  await page.goto('/learn/first-words/');
+  const words = page.getByRole('list', { name: 'Words in this lesson' });
+  await expect(words.locator('li').first()).toContainText('ho');
+  await expect(words.getByTestId('translit-reveal')).toHaveCount(0);
+
+  // After the alphabet every letter is alive: the words show a lacuna instead.
+  await playAlphabet(page);
+  await page.goto('/learn/first-words/');
+  const reveal = words.getByTestId('translit-reveal');
+  await expect(reveal.first()).toBeVisible();
+  const n = await reveal.count();
+  expect(n).toBeGreaterThan(0);
+  await reveal.first().click();
+  await expect(reveal).toHaveCount(n - 1);
+  await expect(words.locator('li').first().locator('.translit')).toBeVisible();
+});

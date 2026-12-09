@@ -264,3 +264,26 @@ update this file when that happens. Newest last.
   lessons 003 and 006; the σσ spelling stays on the lemma as a variant form.
   The lemma ids (`thalassa`, `glossa`) are unchanged, so no learner progress
   is lost.
+
+## 2026-12-09 — Phase 2: fading, review, receding transliteration
+
+- **Fading render** (`src/lib/decay/fade.ts`): the five stages of the design
+  canvas's token board, thresholds in `FADE` (`config.ts`): whole ≥ 70%, pale
+  letters 40–70%, lost letters 15–40%, a few strokes 5–15%, shadow below 5%.
+  Letters fade in a fixed order per item (FNV-1a + mulberry32, seeded by the
+  item key), one grapheme at a time; at least one letter survives until the
+  shadow. Shown in the word list; touch and hold (or Enter) reads the word
+  whole, and screen readers always get it. SPEC's "letters, then syllables"
+  is simplified to letters: the design has no syllable stage, so
+  `syllabify` stays unwritten.
+- **Review sessions** (`src/lib/srs/review.ts`, `/review/`): the ten faintest
+  items below 60%, one exercise each (meaning for words, sound for letters,
+  distractors from the course, same part of speech first), played by the
+  lesson player in a review mode. Built once per visit, so answering does not
+  reshuffle the session.
+- **Receding transliteration** (`src/lib/content/scaffold.ts`), outside
+  exercises only (owner's choice; in exercises it stays hidden until asked):
+  in lesson intros and the word list a word's transliteration is shown while
+  any of its letters is below 70% (`SCAFFOLD.translitKnown`), otherwise a
+  small lacuna reveals it on request. With no learner state (first visit,
+  server render) it is shown.

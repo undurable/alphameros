@@ -9,11 +9,14 @@ import {
 } from '../lib/content/view.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
-import type { ReviewInput } from '../lib/sync/client.ts';
+import type { ReviewInput, Snapshot } from '../lib/sync/client.ts';
+import { translitNeeded } from '../lib/content/scaffold.ts';
+import { vitalityAt } from '../lib/decay/model.ts';
 import { Icon } from './Icon.tsx';
 import { getLearner, useSnapshot } from './learner.ts';
 import { MatchExercise } from './MatchExercise.tsx';
 import { ReadGreekExercise } from './ReadGreekExercise.tsx';
+import { TranslitReveal } from './TranslitReveal.tsx';
 
 interface Props {
   locale: Locale;
@@ -72,6 +75,7 @@ export default function LessonPlayer({ locale, lesson, data, next, review = fals
         locale={locale}
         lesson={lesson}
         data={data}
+        snapshot={snapshot}
         onStart={() => {
           setStarted(true);
           window.scrollTo({ top: 0 });
@@ -229,14 +233,20 @@ function LessonIntro({
   locale,
   lesson,
   data,
+  snapshot,
   onStart,
 }: {
   locale: Locale;
   lesson: Lesson;
   data: ItemData;
+  snapshot: Snapshot | null;
   onStart: () => void;
 }) {
   const t = messages(locale).lesson.intro;
+  const allLetters = Object.values(data.letters);
+  // No learner state yet (first render, server render): show the transliteration.
+  const letterVitality = (id: string) =>
+    snapshot ? vitalityAt(snapshot.items.get(`letter:${id}`), snapshot.now) : 0;
   const letters = lesson.letterIds.flatMap((id) => data.letters[id] ?? []);
   const words = lesson.lemmaIds.flatMap((id) => data.lemmas[id] ?? []);
   return (
@@ -282,9 +292,11 @@ function LessonIntro({
                   {w.greek}
                 </span>
                 <span className="gloss">
-                  <span lang="grc-Latn" className="translit">
-                    {w.translit}
-                  </span>{' '}
+                  <TranslitReveal
+                    text={w.translit}
+                    shown={translitNeeded(w.greek, allLetters, letterVitality)}
+                    label={messages(locale).exercise.showTranslit}
+                  />{' '}
                   · {w.gloss}
                 </span>
               </span>
