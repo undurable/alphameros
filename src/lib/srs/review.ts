@@ -1,0 +1,111 @@
+/**
+ * Review sessions: which items to review, and the exercises that review them.
+ * Pure functions; time and randomness are passed in.
+ */
+import type { Exercise, Lemma, Lesson, Letter } from '../content/schemas.ts';
+import { vitalityAt, type ItemState } from '../decay/model.ts';
+
+/** Vitality below this counts as "fading" (same threshold as the lesson list and word list). */
+export const FADING = 0.6;
+/** Items in one review session: about five minutes. */
+export const SESSION_SIZE = 10;
+
+/** Item keys to review, faintest first: only items already met and below the fading threshold. */
+export function pickForReview(
+  items: ReadonlyMap<string, ItemState>,
+  now: number,
+  limit = SESSION_SIZE,
+  below = FADING,
+): string[] {
+  return [...items.entries()]
+    .map(([key, state]) => ({ key, v: vitalityAt(state, now) }))
+    .filter((x) => x.v < below)
+    .sort((a, b) => a.v - b.v || a.key.localeCompare(b.key))
+    .slice(0, limit)
+    .map((x) => x.key);
+}
+
+export interface ReviewPrompts {
+  title: string;
+  objective: string;
+  /** Prompt for "what does this word mean?" */
+  meaning: string;
+  /** Prompt for "which sound is this letter?" */
+  sound: string;
+}
+
+/** Up to `n` distinct values from `pool`, other than `exclude`, in random order. */
+function pick(pool: string[], exclude: string, n: number, random: () => number): string[] {
+  const unique = [...new Set(pool)].filter((x) => x !== exclude);
+  for (let i = unique.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [unique[i], unique[j]] = [unique[j] as string, unique[i] as string];
+  }
+  return unique.slice(0, n);
+}
+
+/**
+ * A lesson-shaped review session for `keys`, one exercise per item, in the
+ * given order (faintest first). Meanings for words, sounds for letters;
+ * distractors come from the rest of the course, words of the same part of
+ * speech first.
+ */
+export function buildReviewSession(
+  keys: readonly string[],
+  content: { letters: readonly Letter[]; lemmas: readonly Lemma[] },
+  prompts: ReviewPrompts,
+  random: () => number = Math.random,
+): Lesson {
+  const letters = new Map(content.letters.map((l) => [l.id, l]));
+  const lemmas = new Map(content.lemmas.map((l) => [l.id, l]));
+  const exercises: Exercise[] = [];
+
+  for (const key of keys) {
+    const [itemType, itemId] = key.split(':') as [string, string];
+    if (itemType === 'lemma') {
+      const w = lemmas.get(itemId);
+      if (!w) continue;
+      const others = content.lemmas.filter((o) => o.id !== w.id);
+      const samePos = others.filter((o) => o.pos === w.pos).map((o) => o.gloss);
+      let distractors = pick(samePos, w.gloss, 3, random);
+      if (distractors.length < 3) {
+        const rest = others.map((o) => o.gloss).filter((g) => !distractors.includes(g));
+        distractors = [...distractors, ...pick(rest, w.gloss, 3 - distractors.length, random)];
+      }
+      exercises.push({
+        id: `review-${itemId}`,
+        type: 'read-greek',
+        prompt: prompts.meaning,
+        greek: w.greek,
+        answers: [w.gloss],
+        distractors,
+        itemRefs: [{ itemType: 'lemma', itemId }],
+      });
+    } else if (itemType === 'letter') {
+      const l = letters.get(itemId);
+      if (!l) continue;
+      const pool = content.letters.map((o) => o.translit);
+      exercises.push({
+        id: `review-${itemId}`,
+        type: 'read-greek',
+        prompt: prompts.sound,
+        greek: l.lower,
+        answers: [l.translit],
+        distractors: pick(pool, l.translit, 3, random),
+        itemRefs: [{ itemType: 'letter', itemId }],
+      });
+    }
+  }
+
+  const ids = (type: string) =>
+    keys.filter((k) => k.startsWith(`${type}:`)).map((k) => k.slice(type.length + 1));
+  return {
+    id: 'review',
+    order: 0,
+    title: prompts.title,
+    objectives: [prompts.objective],
+    letterIds: ids('letter').filter((id) => letters.has(id)),
+    lemmaIds: ids('lemma').filter((id) => lemmas.has(id)),
+    exercises,
+  };
+}

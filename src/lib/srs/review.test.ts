@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest';
+import type { Lemma, Letter } from '../content/schemas.ts';
+import { applyReview, type ItemState } from '../decay/model.ts';
+import { buildReviewSession, pickForReview } from './review.ts';
+
+const DAY = 86_400_000;
+const T0 = Date.UTC(2027, 0, 1);
+const learned = (at: number): ItemState => applyReview(null, { result: 'correct', at });
+
+const lemma = (id: string, gloss: string, pos: Lemma['pos'] = 'noun'): Lemma => ({
+  id,
+  greek: 'λόγος',
+  translit: 'logos',
+  gloss,
+  pos,
+  forms: [],
+  tags: [],
+});
+const letter = (id: string, lower: string, translit: string): Letter => ({
+  id,
+  order: 1,
+  upper: lower.toUpperCase(),
+  lower,
+  name: { greek: lower, translit: id },
+  sound: translit,
+  translit,
+});
+
+const content = {
+  letters: [
+    letter('alpha', 'α', 'a'),
+    letter('beta', 'β', 'b'),
+    letter('gamma', 'γ', 'g'),
+    letter('delta', 'δ', 'd'),
+  ],
+  lemmas: [
+    lemma('logos', 'word'),
+    lemma('theos', 'god'),
+    lemma('oikos', 'house'),
+    lemma('hippos', 'horse'),
+    lemma('lego', 'I say', 'verb'),
+  ],
+};
+const prompts = {
+  title: 'Review',
+  objective: 'Bring back what is fading',
+  meaning: 'Meaning?',
+  sound: 'Sound?',
+};
+
+describe('pickForReview', () => {
+  const items = new Map<string, ItemState>([
+    ['lemma:logos', learned(T0 - 3 * DAY)], // ≈ 5%
+    ['lemma:theos', learned(T0 - DAY)], // ≈ 37%
+    ['lemma:oikos', learned(T0)], // 100%: not fading
+    ['letter:alpha', learned(T0 - 2 * DAY)], // ≈ 14%
+  ]);
+
+  it('takes fading items only, faintest first', () => {
+    expect(pickForReview(items, T0)).toEqual(['lemma:logos', 'letter:alpha', 'lemma:theos']);
+  });
+  it('respects the session size', () => {
+    expect(pickForReview(items, T0, 2)).toEqual(['lemma:logos', 'letter:alpha']);
+  });
+  it('is empty when nothing is fading', () => {
+    expect(pickForReview(new Map([['lemma:oikos', learned(T0)]]), T0)).toEqual([]);
+  });
+});
+
+describe('buildReviewSession', () => {
+  const seq = () => {
+    let i = 0;
+    return () => (i = (i * 9301 + 49297) % 233280) / 233280;
+  };
+
+  it('asks the meaning of words and the sound of letters, in order', () => {
+    const s = buildReviewSession(['lemma:logos', 'letter:beta'], content, prompts, seq());
+    expect(s.exercises.map((e) => e.id)).toEqual(['review-logos', 'review-beta']);
+    const [word, sound] = s.exercises;
+    expect(word).toMatchObject({ type: 'read-greek', prompt: 'Meaning?', answers: ['word'] });
+    expect(sound).toMatchObject({ prompt: 'Sound?', greek: 'β', answers: ['b'] });
+    expect(s.lemmaIds).toEqual(['logos']);
+    expect(s.letterIds).toEqual(['beta']);
+  });
+
+  it('draws three distinct distractors, never the answer, same part of speech first', () => {
+    const s = buildReviewSession(['lemma:logos'], content, prompts, seq());
+    const ex = s.exercises[0];
+    if (ex?.type !== 'read-greek') throw new Error('expected read-greek');
+    expect(ex.distractors).toHaveLength(3);
+    expect(new Set(ex.distractors).size).toBe(3);
+    expect(ex.distractors).not.toContain('word');
+    expect(ex.distractors).not.toContain('I say'); // three nouns are available
+  });
+
+  it('fills up from other parts of speech when needed', () => {
+    const s = buildReviewSession(['lemma:lego'], content, prompts, seq());
+    const ex = s.exercises[0];
+    if (ex?.type !== 'read-greek') throw new Error('expected read-greek');
+    expect(ex.distractors).toHaveLength(3);
+  });
+
+  it('skips items that are no longer in the course', () => {
+    const s = buildReviewSession(['lemma:gone', 'letter:alpha'], content, prompts, seq());
+    expect(s.exercises.map((e) => e.id)).toEqual(['review-alpha']);
+    expect(s.lemmaIds).toEqual([]);
+  });
+});

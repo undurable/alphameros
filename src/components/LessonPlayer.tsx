@@ -20,6 +20,8 @@ interface Props {
   lesson: Lesson;
   data: ItemData;
   next?: { id: string; title: string } | undefined;
+  /** Review session: no intro, no "next lesson", review wording. */
+  review?: boolean;
 }
 
 function toReview(key: string, correct: boolean): ReviewInput {
@@ -27,12 +29,12 @@ function toReview(key: string, correct: boolean): ReviewInput {
   return { itemType, itemId, result: correct ? 'correct' : 'incorrect' };
 }
 
-export default function LessonPlayer({ locale, lesson, data, next }: Props) {
+export default function LessonPlayer({ locale, lesson, data, next, review = false }: Props) {
   const m = messages(locale);
   const t = m.lesson;
   const link = (p: string) => localePath(locale, p);
   const snapshot = useSnapshot();
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(review);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState({ right: 0, total: 0 });
   /** The exercises being played: the whole lesson, then only the ones to redo. */
@@ -44,6 +46,7 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
   const total = queue.length;
   const weak = new Set(Object.values(missed).flat());
   const toRedo = lesson.exercises.filter((e) => missed[e.id]?.length);
+  const heading = review ? lesson.title : `${lesson.order}. ${lesson.title}`;
 
   async function finish(exerciseId: string, results: Record<string, boolean>) {
     const entries = Object.entries(results);
@@ -89,9 +92,7 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
     const weakItems = items.filter((i) => weak.has(i.key));
     return (
       <section className="lesson-end" aria-live="polite">
-        <h1 className="visually-hidden">
-          {lesson.order}. {lesson.title}
-        </h1>
+        <h1 className="visually-hidden">{heading}</h1>
         <div className="glyph" lang="grc" aria-hidden="true">
           Ω
         </div>
@@ -158,9 +159,7 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
 
   return (
     <section className="lesson">
-      <h1 className="visually-hidden">
-        {lesson.order}. {lesson.title}
-      </h1>
+      <h1 className="visually-hidden">{heading}</h1>
       <div className="lesson-top">
         <a className="icon-link" href={link('/learn/')} aria-label={t.leave}>
           <Icon name="close" />
@@ -180,7 +179,13 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
         </span>
       </div>
       <p className="eyebrow">
-        {retrying ? t.redoEyebrow(lesson.order) : t.eyebrow(lesson.order, lesson.title)}
+        {review
+          ? retrying
+            ? m.review.redoEyebrow
+            : m.review.eyebrow
+          : retrying
+            ? t.redoEyebrow(lesson.order)
+            : t.eyebrow(lesson.order, lesson.title)}
       </p>
       {exercise.type === 'match' ? (
         <MatchExercise
@@ -196,7 +201,11 @@ export default function LessonPlayer({ locale, lesson, data, next }: Props) {
           exercise={exercise}
           data={data}
           t={m.exercise}
-          fragment={`fr. ${lesson.order}.${lesson.exercises.indexOf(exercise) + 1}`}
+          fragment={
+            review
+              ? `rev. ${lesson.exercises.indexOf(exercise) + 1}`
+              : `fr. ${lesson.order}.${lesson.exercises.indexOf(exercise) + 1}`
+          }
           onDone={(ok) => void finish(exercise.id, refsResult(ok))}
         />
       ) : (

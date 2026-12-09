@@ -26,3 +26,26 @@ export const DECAY = {
 } as const;
 
 export type DecayConfig = typeof DECAY;
+
+/**
+ * Fading render thresholds (design canvas, "Fading, by vitality").
+ * A word is drawn whole at or above `pale`, then its letters pale, are lost,
+ * and finally only a shadow is left below `shadow`.
+ */
+export const FADE = {
+  /** Below this vitality some letters turn pale. */
+  pale: 0.7,
+  /** Below this, some letters are lost (shown as a dot). */
+  lost: 0.4,
+  /** Below this, only a few faint strokes are left. */
+  strokes: 0.15,
+  /** Below this, the word is a blurred shadow. */
+  shadow: 0.05,
+  /** Share of letters pale at the bottom of the "pale" band. */
+  maxPale: 0.5,
+  /** Share of letters lost at the bottom of the "lost" band. */
+  maxLost: 0.6,
+  /** Share of letters still visible as strokes. */
+  strokesKept: 0.3,
+} as const;
+export type FadeConfig = typeof FADE;

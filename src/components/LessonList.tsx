@@ -2,6 +2,7 @@ import { lessonItemKeys, lessonProgress } from '../lib/content/view.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
+import { FADING } from '../lib/srs/review.ts';
 import { useSnapshot } from './learner.ts';
 
 export interface LessonSummary {
@@ -14,9 +15,6 @@ export interface LessonSummary {
   /** A Greek letter that stands for the lesson. */
   glyph: string;
 }
-
-/** Vitality below this counts as "fading" in summaries. */
-const FADING = 0.6;
 
 export default function LessonList({
   locale,
@@ -62,7 +60,7 @@ export default function LessonList({
             </p>
             <p className="small">{t.fadingHint}</p>
           </div>
-          <a className="button primary" href={link('/words/')}>
+          <a className="button primary" href={link('/review/')}>
             {t.seeThem}
           </a>
         </div>

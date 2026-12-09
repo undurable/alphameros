@@ -58,7 +58,7 @@ const en = {
   words: {
     title: 'Your words',
     intro:
-      'Every letter and word you have met, faintest first. Vitality is 100% right after a review and fades with time. Fading is not failure, only information.',
+      'Every letter and word you have met, faintest first. Vitality is 100% right after a review and fades with time, and so do the letters. Touch and hold a faded word to read it whole. Fading is not failure, only information.',
   },
   loading: 'Loading…',
   lessonList: {
@@ -70,7 +70,7 @@ const en = {
     start: 'Start',
     fading: (n: number) => `${n} ${n === 1 ? 'item is' : 'items are'} fading`,
     fadingHint: 'Go back to them before they are gone.',
-    seeThem: 'See them',
+    seeThem: 'Review them',
     guest: 'You are learning as a guest: progress is kept only in this browser.',
     createAccount: 'Create an account',
     toKeepIt: 'to keep it.',
@@ -108,6 +108,22 @@ const en = {
       start: 'Start the lesson',
     },
   },
+  review: {
+    title: 'Review',
+    description: 'Bring back the words that are fading.',
+    objective: 'Bring back what is fading',
+    eyebrow: 'Review · faintest first',
+    redoEyebrow: 'Review · Your mistakes, again',
+    meaning: 'What does this word mean?',
+    sound: 'Which sound is this letter?',
+    nothingTitle: 'Nothing is fading',
+    nothing:
+      'Every word you have met is still alive. Come back in a day or two, or learn something new.',
+    empty: 'You have not met any words yet.',
+    start: 'Start the first lesson',
+    cta: (n: number) => `Review ${n}`,
+    ctaText: 'Five minutes brings them back.',
+  },
   exercise: {
     continue: 'Continue',
     matchHint: 'Choose a Greek item, then its match.',
@@ -125,6 +141,7 @@ const en = {
     showTranslit: 'Show transliteration',
   },
   wordList: {
+    hold: 'faded: touch and hold, or press Enter, to read it',
     filter: 'Filter',
     filters: { all: 'All', fading: 'Fading', letters: 'Letters', words: 'Words' },
     letter: 'letter',
@@ -233,7 +250,7 @@ const it: Messages = {
   words: {
     title: 'Le tue parole',
     intro:
-      'Ogni lettera e parola che hai incontrato, dalla più sbiadita. La vitalità è al 100% subito dopo un ripasso e cala col tempo. Sbiadire non è un fallimento, è solo un’informazione.',
+      'Ogni lettera e parola che hai incontrato, dalla più sbiadita. La vitalità è al 100% subito dopo un ripasso e cala col tempo, e con lei le lettere. Tieni premuta una parola sbiadita per leggerla intera. Sbiadire non è un fallimento, è solo un’informazione.',
   },
   loading: 'Caricamento…',
   lessonList: {
@@ -246,7 +263,7 @@ const it: Messages = {
     fading: (n: number) =>
       n === 1 ? '1 elemento sta sbiadendo' : `${n} elementi stanno sbiadendo`,
     fadingHint: 'Ripassali prima che scompaiano.',
-    seeThem: 'Vedili',
+    seeThem: 'Ripassali',
     guest: 'Stai imparando come ospite: i progressi restano solo in questo browser.',
     createAccount: 'Crea un account',
     toKeepIt: 'per conservarli.',
@@ -282,6 +299,22 @@ const it: Messages = {
       start: 'Inizia la lezione',
     },
   },
+  review: {
+    title: 'Ripasso',
+    description: 'Riporta in vita le parole che stanno sbiadendo.',
+    objective: 'Riportare in vita ciò che sbiadisce',
+    eyebrow: 'Ripasso · dalla più sbiadita',
+    redoEyebrow: 'Ripasso · Di nuovo i tuoi errori',
+    meaning: 'Che cosa significa questa parola?',
+    sound: 'Che suono ha questa lettera?',
+    nothingTitle: 'Niente sta sbiadendo',
+    nothing:
+      'Ogni parola che hai incontrato è ancora viva. Torna fra un giorno o due, oppure impara qualcosa di nuovo.',
+    empty: 'Non hai ancora incontrato nessuna parola.',
+    start: 'Inizia la prima lezione',
+    cta: (n: number) => `Ripassa ${n}`,
+    ctaText: 'Cinque minuti le riportano in vita.',
+  },
   exercise: {
     continue: 'Continua',
     matchHint: 'Scegli un elemento greco, poi il suo abbinamento.',
@@ -299,6 +332,7 @@ const it: Messages = {
     showTranslit: 'Mostra la traslitterazione',
   },
   wordList: {
+    hold: 'sbiadita: tieni premuto, o premi Invio, per leggerla',
     filter: 'Filtro',
     filters: { all: 'Tutte', fading: 'Sbiadite', letters: 'Lettere', words: 'Parole' },
     letter: 'lettera',

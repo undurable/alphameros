@@ -3,6 +3,8 @@ import type { Lemma, Letter } from '../lib/content/schemas.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
+import { FADING, SESSION_SIZE } from '../lib/srs/review.ts';
+import { FadingWord } from './FadingWord.tsx';
 import { useLearner } from './learner.ts';
 
 interface Props {
@@ -12,7 +14,6 @@ interface Props {
 }
 
 type Filter = 'all' | 'fading' | 'letters' | 'words';
-const FADING = 0.6;
 
 function level(v: number): string {
   return v >= FADING ? 'v-high' : v >= 0.2 ? 'v-mid' : 'v-low';
@@ -65,6 +66,19 @@ export default function WordList({ locale, letters, lemmas }: Props) {
 
   return (
     <>
+      {counts.fading > 0 && (
+        <div className="sheet summary" data-testid="review-cta">
+          <div>
+            <p>
+              <strong>{m.lessonList.fading(counts.fading)}</strong>
+            </p>
+            <p className="small">{m.review.ctaText}</p>
+          </div>
+          <a className="button primary" href={localePath(locale, '/review/')}>
+            {m.review.cta(Math.min(counts.fading, SESSION_SIZE))}
+          </a>
+        </div>
+      )}
       <div className="chips" role="group" aria-label={t.filter}>
         {(Object.keys(labels) as Filter[]).map((f) => (
           <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
@@ -81,9 +95,7 @@ export default function WordList({ locale, letters, lemmas }: Props) {
             return (
               <li key={r.key} data-key={r.key}>
                 <span className="word-main">
-                  <span lang="grc" className="greek">
-                    {r.greek}
-                  </span>
+                  <FadingWord id={r.key} text={r.greek} vitality={r.vitality} hint={t.hold} />
                   <span className="gloss">{r.gloss}</span>
                 </span>
                 <span className={`vitality ${level(r.vitality)}`}>

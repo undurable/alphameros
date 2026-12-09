@@ -295,7 +295,7 @@ test.describe('without JavaScript', () => {
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`every page renders without CSP or script errors (${colorScheme})`, async ({ browser }) => {
-    test.slow(); // 14 pages, each waiting for network idle
+    test.slow(); // 16 pages, each waiting for network idle
     const context = await browser.newContext({ colorScheme });
     const page = await context.newPage();
     const errors: string[] = [];
@@ -310,6 +310,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/learn/alphabet/',
       '/learn/memory/',
       '/words/',
+      '/review/',
       '/account/',
       '/privacy/',
       '/it/',
@@ -317,6 +318,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/it/learn/alphabet/',
       '/it/learn/memory/',
       '/it/words/',
+      '/it/review/',
       '/it/account/',
       '/it/privacy/',
     ]) {
@@ -379,4 +381,67 @@ test('transliteration stays hidden until the learner asks for it', async ({ page
     await page.getByRole('button', { name: 'Continue' }).click();
   }
   throw new Error('no meaning exercise found');
+});
+
+test('a word left alone fades, and touch and hold reads it whole', async ({ page }) => {
+  const T0 = Date.UTC(2027, 0, 1, 8);
+  await page.clock.install({ time: T0 });
+  await playAlphabet(page);
+
+  // A day and a half later (τ = 1 day after one review): vitality ≈ 22%, letters lost.
+  await page.clock.setSystemTime(T0 + 36 * 3_600_000);
+  await page.goto('/words/');
+  const omega = page.locator('li[data-key="letter:omega"]');
+  await expect(omega).toContainText('22%');
+  const word = omega.locator('.fading-word');
+  await expect(word).toHaveClass(/fade-lost/);
+  await expect(word).toHaveAttribute('aria-label', /^Ω ω, faded/);
+  await expect(word.locator('.glyph-lost')).toHaveCount(1);
+
+  await word.hover();
+  await page.mouse.down();
+  await expect(word).toHaveAttribute('aria-pressed', 'true');
+  await expect(word).toHaveText('Ω ω');
+  await page.mouse.up();
+  await expect(word).toHaveAttribute('aria-pressed', 'false');
+
+  // Keyboard: Enter toggles.
+  await word.focus();
+  await page.keyboard.press('Enter');
+  await expect(word).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('review: the faintest items first, then they are alive again', async ({ page }) => {
+  const T0 = Date.UTC(2027, 0, 1, 8);
+  await page.clock.install({ time: T0 });
+
+  // Nothing met yet.
+  await page.goto('/review/');
+  await expect(page.getByText('You have not met any words yet.')).toBeVisible();
+
+  await playAlphabet(page);
+  await page.goto('/review/');
+  await expect(page.getByRole('heading', { name: 'Nothing is fading' })).toBeVisible();
+
+  // A day and a half later all 24 letters are fading: the word list offers a session of 10.
+  await page.clock.setSystemTime(T0 + 36 * 3_600_000);
+  await page.goto('/words/');
+  await page.getByTestId('review-cta').getByRole('link', { name: 'Review 10' }).click();
+  await expect(page).toHaveURL(/\/review\/$/);
+
+  const sound = new Map(content.letters.map((l) => [l.lower, l.translit]));
+  for (let i = 0; i < 10; i++) {
+    // Every question has the same prompt: wait for the counter to move on.
+    await expect(page.locator('.progress-count')).toHaveText(`${i + 1}/10`);
+    await expect(page.getByText('Which sound is this letter?', { exact: true })).toBeVisible();
+    const shown = (await page.locator('section.lesson [lang="grc"]').first().textContent()) ?? '';
+    await page.getByRole('button', { name: sound.get(shown.trim()), exact: true }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  await expect(page.getByRole('heading', { name: 'Review, complete' })).toBeVisible();
+  await expect(page.getByText('10 of 10 answers right', { exact: false })).toBeVisible();
+
+  await page.goto('/words/');
+  await expect(page.locator('.words li', { hasText: '100%' })).toHaveCount(10);
+  await expect(page.getByTestId('review-cta')).toContainText('14 items are fading');
 });

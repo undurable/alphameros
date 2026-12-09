@@ -896,6 +896,57 @@ input::placeholder {
   font-size: 0.8125rem;
   color: var(--muted);
 }
+/* Fading words (design canvas, "Fading, by vitality") */
+.fading-word {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  padding: 0;
+  margin: 0;
+  display: inline-block;
+  align-self: flex-start;
+  min-height: 0;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.fading-word span {
+  transition:
+    opacity 0.3s ease,
+    filter 0.3s ease;
+}
+.glyph-pale {
+  opacity: 0.38;
+}
+.glyph-lost {
+  opacity: 0.2;
+}
+.fade-strokes .glyph-pale {
+  opacity: 0.35;
+}
+.fade-strokes .glyph-lost {
+  opacity: 0.15;
+}
+.fade-shadow .greek {
+  opacity: 0.2;
+  filter: blur(1.5px);
+}
+.fading-word.revealed .greek {
+  opacity: 1;
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fading-word span {
+    transition: none;
+  }
+}
+
 .vitality {
   display: flex;
   flex-direction: column;

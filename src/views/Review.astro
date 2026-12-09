@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Review from '../components/Review.tsx';
+import { siteContent } from '../lib/content/site.ts';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = messages(locale);
+const { letters, lemmas } = siteContent(locale);
+---
+
+<Base locale={locale} title={m.review.title} description={m.review.description} immersive noindex>
+  <Review client:only="react" locale={locale} letters={letters} lemmas={lemmas} />
+  <noscript>
+    <p>
+      {m.learn.noScript} <a href={localePath(locale, '/learn/')}>{m.learn.backToLessons}</a>
+    </p>
+  </noscript>
+</Base>
