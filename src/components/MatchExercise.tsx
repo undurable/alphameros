@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { Exercise } from '../lib/content/schemas.ts';
 import { describeItem, matchShows, refKey, shuffle, type ItemData } from '../lib/content/view.ts';
 import type { Messages } from '../lib/i18n/messages.ts';
+import { playCorrect, playWrong } from '../lib/sound.ts';
 import { Greek, TranslitToggle } from './Greek.tsx';
 
 type Match = Extract<Exercise, { type: 'match' }>;
@@ -45,9 +46,11 @@ export function MatchExercise({ exercise, data, t, onDone }: Props) {
     if (answerKey === selected) {
       setMatched(new Set(matched).add(selected));
       setWrong(null);
+      playCorrect();
     } else {
       setMistakes(new Set(mistakes).add(selected).add(answerKey));
       setWrong({ left: selected, right: answerKey });
+      playWrong();
     }
     setSelected(null);
   }

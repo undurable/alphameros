@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Lesson } from '../lib/content/schemas.ts';
 import {
   describeItem,
@@ -9,6 +9,7 @@ import {
 } from '../lib/content/view.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
+import { playComplete } from '../lib/sound.ts';
 import type { ReviewInput, Snapshot } from '../lib/sync/client.ts';
 import { translitNeeded } from '../lib/content/scaffold.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
@@ -50,6 +51,11 @@ export default function LessonPlayer({ locale, lesson, data, next, review = fals
   const weak = new Set(Object.values(missed).flat());
   const toRedo = lesson.exercises.filter((e) => missed[e.id]?.length);
   const heading = review ? lesson.title : `${lesson.order}. ${lesson.title}`;
+
+  const ended = started && !exercise;
+  useEffect(() => {
+    if (ended) playComplete();
+  }, [ended]);
 
   async function finish(exerciseId: string, results: Record<string, boolean>) {
     const entries = Object.entries(results);

@@ -3,6 +3,7 @@ import type { Exercise } from '../lib/content/schemas.ts';
 import { asksForReading, describeItem, shuffle, type ItemData } from '../lib/content/view.ts';
 import type { Messages } from '../lib/i18n/messages.ts';
 import { Greek, TranslitToggle } from './Greek.tsx';
+import { playCorrect, playWrong } from '../lib/sound.ts';
 import { Icon } from './Icon.tsx';
 
 type ReadGreek = Extract<Exercise, { type: 'read-greek' }>;
@@ -71,7 +72,11 @@ export function ReadGreekExercise({ exercise, data, fragment, t, onDone }: Props
               className={`option ${state}`}
               disabled={chosen !== null}
               aria-pressed={chosen === o}
-              onClick={() => setChosen(o)}
+              onClick={() => {
+                setChosen(o);
+                if (isAnswer) playCorrect();
+                else playWrong();
+              }}
             >
               <span className={reading ? 'translit' : ''} lang={reading ? 'grc-Latn' : undefined}>
                 {o}

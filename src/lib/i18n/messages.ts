@@ -156,6 +156,12 @@ const en = {
     labels: { system: 'System', light: 'Light', dark: 'Dark' },
     hint: 'System follows your device. The choice is saved in this browser.',
   },
+  sound: {
+    title: 'Sounds',
+    on: 'On',
+    off: 'Off',
+    hint: 'A soft chime for right answers, a low tone for wrong ones. Saved in this browser.',
+  },
   account: {
     title: 'Account',
     errors: {
@@ -346,6 +352,12 @@ const it: Messages = {
     title: 'Aspetto',
     labels: { system: 'Sistema', light: 'Chiaro', dark: 'Scuro' },
     hint: 'Sistema segue il tuo dispositivo. La scelta è salvata in questo browser.',
+  },
+  sound: {
+    title: 'Suoni',
+    on: 'Attivi',
+    off: 'Disattivati',
+    hint: 'Un suono leggero per le risposte giuste, un tono basso per quelle sbagliate. Salvato in questo browser.',
   },
   account: {
     title: 'Account',

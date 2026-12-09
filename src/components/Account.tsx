@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 import { useLearner } from './learner.ts';
+import { SoundPicker } from './SoundPicker.tsx';
 import { ThemePicker } from './ThemePicker.tsx';
 
 function Pronunciation({ locale }: { locale: Locale }) {
@@ -81,6 +82,7 @@ export default function Account({ locale }: { locale: Locale }) {
           )}
         </section>
         <ThemePicker locale={locale} />
+        <SoundPicker locale={locale} />
         <Pronunciation locale={locale} />
         <p className="small" style={{ marginTop: '1.5rem' }}>
           {t.weKeep} <a href={localePath(locale, '/privacy/')}>{t.privacy}</a>
@@ -116,6 +118,7 @@ export default function Account({ locale }: { locale: Locale }) {
         </div>
       </section>
       <ThemePicker locale={locale} />
+      <SoundPicker locale={locale} />
       <Pronunciation locale={locale} />
 
       <details className="danger-zone">
