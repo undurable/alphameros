@@ -277,7 +277,7 @@ update this file when that happens. Newest last.
   is simplified to letters: the design has no syllable stage, so
   `syllabify` stays unwritten.
 - **Review sessions** (`src/lib/srs/review.ts`, `/review/`): the ten faintest
-  items below 60%, one exercise each (meaning for words, sound for letters,
+  items below 70% (see below), one exercise each (meaning for words, sound for letters,
   distractors from the course, same part of speech first), played by the
   lesson player in a review mode. Built once per visit, so answering does not
   reshuffle the session.
@@ -287,3 +287,15 @@ update this file when that happens. Newest last.
   any of its letters is below 70% (`SCAFFOLD.translitKnown`), otherwise a
   small lacuna reveals it on request. With no learner state (first visit,
   server render) it is shown.
+
+## 2026-12-10 — Vitality in words, not percentages (owner request)
+
+- **The word list no longer shows a percentage.** Vitality is an internal
+  number; a learner reads a state and a time instead. States follow the
+  fading bands (`vitalityState` in `fade.ts`): vivid ≥ 70%, fading 40–70%,
+  faint 15–40%, almost gone below. The time is "starts fading in …" for a
+  vivid word (`fadesAt` in `model.ts`: lastSeen + τ · ln(v0 / threshold)) and
+  "reviewed …" otherwise, via `Intl.RelativeTimeFormat` (`src/lib/i18n/time.ts`).
+- **One fading threshold**: `FADING = FADE.pale` (70%) for the lesson list
+  banner, the word list filter and review sessions, so a word counts as
+  fading exactly when it starts to pale on screen (it was 60%).

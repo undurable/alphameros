@@ -953,9 +953,14 @@ input::placeholder {
   align-items: flex-end;
   gap: 0.3rem;
 }
-.vitality .pct {
+.vitality .state {
   font-size: 0.875rem;
   font-weight: 600;
+}
+.vitality .when {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: right;
 }
 .vitality .bar {
   width: 48px;

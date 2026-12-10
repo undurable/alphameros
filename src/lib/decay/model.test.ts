@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DECAY } from './config.ts';
-import { applyReview, replay, vitalityAt, type ItemState, type Review } from './model.ts';
+import { applyReview, fadesAt, replay, vitalityAt, type ItemState, type Review } from './model.ts';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -141,5 +141,18 @@ describe('ordering and merging', () => {
   it('replay is deterministic', () => {
     const reviews = [ok(T0), ko(T0 + HOUR), ok(T0 + DAY), ok(T0 + 5 * DAY)];
     expect(replay(reviews)).toEqual(replay([...reviews]));
+  });
+});
+
+describe('fadesAt', () => {
+  it('is when vitality crosses the threshold', () => {
+    const s = applyReview(null, ok(T0));
+    const t = fadesAt(s, 0.7);
+    expect(t).toBeCloseTo(T0 + DECAY.initialTau * Math.log(1 / 0.7), 0);
+    expect(vitalityAt(s, t)).toBeCloseTo(0.7, 9);
+  });
+  it('is lastSeen when vitality started at or below the threshold', () => {
+    const s = applyReview(null, ko(T0));
+    expect(fadesAt(s, 0.7)).toBe(T0);
   });
 });

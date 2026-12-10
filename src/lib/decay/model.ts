@@ -35,6 +35,15 @@ export function vitalityAt(state: ItemState | null | undefined, now: number): nu
   return clamp(v, 0, 1);
 }
 
+/**
+ * When vitality drops below `threshold`: lastSeen + tau · ln(v0 / threshold).
+ * If it started at or below the threshold, that is lastSeen itself.
+ */
+export function fadesAt(state: ItemState, threshold: number): number {
+  if (state.vitality <= threshold) return state.lastSeen;
+  return state.lastSeen + state.tau * Math.log(state.vitality / threshold);
+}
+
 /** State after one review. `state` is null for the first review of an item. */
 export function applyReview(
   state: ItemState | null,

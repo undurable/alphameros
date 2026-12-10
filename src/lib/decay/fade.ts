@@ -29,6 +29,16 @@ export function fadeStage(vitality: number, config: FadeConfig = FADE): FadeStag
   return 'shadow';
 }
 
+/** How a learner reads vitality, in words: the same bands as the fading render. */
+export type VitalityState = 'vivid' | 'fading' | 'faint' | 'almost-gone';
+
+export function vitalityState(vitality: number, config: FadeConfig = FADE): VitalityState {
+  if (vitality >= config.pale) return 'vivid';
+  if (vitality >= config.lost) return 'fading';
+  if (vitality >= config.strokes) return 'faint';
+  return 'almost-gone';
+}
+
 /** 32-bit FNV-1a hash of a string. */
 function hash(s: string): number {
   let h = 0x811c9dc5;

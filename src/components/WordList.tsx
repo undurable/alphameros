@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import type { Lemma, Letter } from '../lib/content/schemas.ts';
-import { vitalityAt } from '../lib/decay/model.ts';
+import { vitalityState, type VitalityState } from '../lib/decay/fade.ts';
+import { fadesAt, vitalityAt } from '../lib/decay/model.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
+import { relativeTime } from '../lib/i18n/time.ts';
 import { FADING, SESSION_SIZE } from '../lib/srs/review.ts';
 import { FadingWord } from './FadingWord.tsx';
 import { TranslitReveal } from './TranslitReveal.tsx';
@@ -17,9 +19,12 @@ interface Props {
 
 type Filter = 'all' | 'fading' | 'letters' | 'words';
 
-function level(v: number): string {
-  return v >= FADING ? 'v-high' : v >= 0.2 ? 'v-mid' : 'v-low';
-}
+const LEVEL: Record<VitalityState, string> = {
+  vivid: 'v-high',
+  fading: 'v-mid',
+  faint: 'v-low',
+  'almost-gone': 'v-low',
+};
 
 export default function WordList({ locale, letters, lemmas }: Props) {
   const m = messages(locale);
@@ -97,6 +102,13 @@ export default function WordList({ locale, letters, lemmas }: Props) {
         <ul className="words" aria-label={t.list}>
           {shown.map((r) => {
             const pct = Math.round(r.vitality * 100);
+            const state = vitalityState(r.vitality);
+            const item = items.get(r.key);
+            const when = item
+              ? state === 'vivid'
+                ? t.fadesIn(relativeTime(fadesAt(item, FADING) - now, locale))
+                : t.reviewed(relativeTime(item.lastSeen - now, locale))
+              : '';
             return (
               <li key={r.key} data-key={r.key}>
                 <span className="word-main">
@@ -115,10 +127,9 @@ export default function WordList({ locale, letters, lemmas }: Props) {
                     )}
                   </span>
                 </span>
-                <span className={`vitality ${level(r.vitality)}`}>
-                  <span className="pct">
-                    {pct}%<span className="visually-hidden"> {t.alive}</span>
-                  </span>
+                <span className={`vitality ${LEVEL[state]}`}>
+                  <span className="state">{t.states[state]}</span>
+                  {when && <span className="when">{when}</span>}
                   <span className="bar" aria-hidden="true">
                     <span style={{ width: `${pct}%` }} />
                   </span>

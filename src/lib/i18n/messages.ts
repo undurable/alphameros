@@ -60,7 +60,7 @@ const en = {
   words: {
     title: 'Your words',
     intro:
-      'Every letter and word you have met, faintest first. Vitality is 100% right after a review and fades with time, and so do the letters. Touch and hold a faded word to read it whole. Fading is not failure, only information.',
+      'Every letter and word you have met, faintest first. A word stays vivid for a while after you review it, then starts to fade, and so do its letters. Reviewing it brings it back, and each time it lasts longer. Touch and hold a faded word to read it whole.',
   },
   loading: 'Loading…',
   lessonList: {
@@ -149,9 +149,11 @@ const en = {
     letter: 'letter',
     empty: 'No words yet.',
     startFirst: 'Start the first lesson',
-    nothing: 'Nothing here: everything is alive.',
+    nothing: 'Nothing here: everything is vivid.',
     list: 'Your words, faintest first',
-    alive: 'alive',
+    states: { vivid: 'Vivid', fading: 'Fading', faint: 'Faint', 'almost-gone': 'Almost gone' },
+    reviewed: (when: string) => `reviewed ${when}`,
+    fadesIn: (when: string) => `starts fading ${when}`,
   },
   theme: {
     title: 'Appearance',
@@ -260,7 +262,7 @@ const it: Messages = {
   words: {
     title: 'Le tue parole',
     intro:
-      'Ogni lettera e parola che hai incontrato, dalla più sbiadita. La vitalità è al 100% subito dopo un ripasso e cala col tempo, e con lei le lettere. Tieni premuta una parola sbiadita per leggerla intera. Sbiadire non è un fallimento, è solo un’informazione.',
+      'Ogni lettera e parola che hai incontrato, dalla più sbiadita. Dopo un ripasso una parola resta vivida per un po’, poi comincia a sbiadire, e con lei le sue lettere. Ripassarla la riporta indietro, e ogni volta dura di più. Tieni premuta una parola sbiadita per leggerla intera.',
   },
   loading: 'Caricamento…',
   lessonList: {
@@ -348,9 +350,16 @@ const it: Messages = {
     letter: 'lettera',
     empty: 'Ancora nessuna parola.',
     startFirst: 'Inizia la prima lezione',
-    nothing: 'Niente qui: è tutto vivo.',
+    nothing: 'Niente qui: è tutto vivido.',
     list: 'Le tue parole, dalla più sbiadita',
-    alive: 'viva',
+    states: {
+      vivid: 'Vivida',
+      fading: 'Sbiadisce',
+      faint: 'Sbiadita',
+      'almost-gone': 'Quasi persa',
+    },
+    reviewed: (when: string) => `ripassata ${when}`,
+    fadesIn: (when: string) => `comincia a sbiadire ${when}`,
   },
   theme: {
     title: 'Aspetto',

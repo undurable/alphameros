@@ -3,10 +3,14 @@
  * Pure functions; time and randomness are passed in.
  */
 import type { Exercise, Lemma, Lesson, Letter } from '../content/schemas.ts';
+import { FADE } from '../decay/config.ts';
 import { vitalityAt, type ItemState } from '../decay/model.ts';
 
-/** Vitality below this counts as "fading" (same threshold as the lesson list and word list). */
-export const FADING = 0.6;
+/**
+ * Vitality below this counts as "fading" (lesson list, word list, review):
+ * the same point where a word starts to pale on screen.
+ */
+export const FADING = FADE.pale;
 /** Items in one review session: about five minutes. */
 export const SESSION_SIZE = 10;
 

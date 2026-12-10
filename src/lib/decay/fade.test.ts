@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FADE } from './config.ts';
-import { fadeOrder, fadeStage, fadeWord, type GlyphState } from './fade.ts';
+import { fadeOrder, fadeStage, fadeWord, vitalityState, type GlyphState } from './fade.ts';
 
 const states = (id: string, text: string, v: number): GlyphState[] =>
   fadeWord(id, text, v).glyphs.map((g) => g.state);
@@ -88,5 +88,18 @@ describe('fadeWord', () => {
 
   it('is deterministic', () => {
     expect(fadeWord('psyche', 'ψυχή', 0.3)).toEqual(fadeWord('psyche', 'ψυχή', 0.3));
+  });
+});
+
+describe('vitalityState', () => {
+  it('follows the fading bands', () => {
+    expect(vitalityState(1)).toBe('vivid');
+    expect(vitalityState(FADE.pale)).toBe('vivid');
+    expect(vitalityState(0.69)).toBe('fading');
+    expect(vitalityState(FADE.lost)).toBe('fading');
+    expect(vitalityState(0.39)).toBe('faint');
+    expect(vitalityState(FADE.strokes)).toBe('faint');
+    expect(vitalityState(0.14)).toBe('almost-gone');
+    expect(vitalityState(0)).toBe('almost-gone');
   });
 });

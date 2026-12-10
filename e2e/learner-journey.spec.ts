@@ -83,7 +83,9 @@ test('guest → account → second device → export → delete', async ({ page,
   await expect(page.getByRole('link', { name: 'Start with the alphabet' })).toHaveCount(0);
 
   await page.goto('/words/');
-  await expect(page.locator('li[data-key="letter:alpha"]')).toContainText('100%');
+  const alpha = page.locator('li[data-key="letter:alpha"]');
+  await expect(alpha).toContainText('Vivid');
+  await expect(alpha).toContainText(/starts fading in \d+ hours/);
 
   // 2. Create an account: guest progress is merged.
   await page.getByRole('link', { name: 'Account' }).click();
@@ -388,11 +390,12 @@ test('a word left alone fades, and touch and hold reads it whole', async ({ page
   await page.clock.install({ time: T0 });
   await playAlphabet(page);
 
-  // A day and a half later (τ = 1 day after one review): vitality ≈ 22%, letters lost.
+  // A day and a half later (τ = 1 day after one review): vitality ≈ 22%, faint, letters lost.
   await page.clock.setSystemTime(T0 + 36 * 3_600_000);
   await page.goto('/words/');
   const omega = page.locator('li[data-key="letter:omega"]');
-  await expect(omega).toContainText('22%');
+  await expect(omega).toContainText('Faint');
+  await expect(omega).toContainText(/reviewed (yesterday|2 days ago)/);
   const word = omega.locator('.fading-word');
   await expect(word).toHaveClass(/fade-lost/);
   await expect(word).toHaveAttribute('aria-label', /^Ω ω, faded/);
@@ -442,7 +445,7 @@ test('review: the faintest items first, then they are alive again', async ({ pag
   await expect(page.getByText('10 of 10 answers right', { exact: false })).toBeVisible();
 
   await page.goto('/words/');
-  await expect(page.locator('.words li', { hasText: '100%' })).toHaveCount(10);
+  await expect(page.locator('.words li', { hasText: 'Vivid' })).toHaveCount(10);
   await expect(page.getByTestId('review-cta')).toContainText('14 items are fading');
 });
 
