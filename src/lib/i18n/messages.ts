@@ -36,6 +36,8 @@ const en = {
     allDone:
       'You have finished every lesson written so far. Keep your words alive while the next ones arrive.',
     reviewWords: 'Review your words',
+    disclaimer:
+      'Alphameros is a personal, experimental project with no academic pretensions: an introduction to Ancient Greek rather than a certified course. It does not replace a real course of study.',
   },
   learn: {
     title: 'Lessons',
@@ -234,6 +236,8 @@ const it: Messages = {
     allDone:
       'Hai finito tutte le lezioni scritte finora. Tieni vive le tue parole mentre arrivano le prossime.',
     reviewWords: 'Ripassa le tue parole',
+    disclaimer:
+      'Alphameros è un progetto personale e sperimentale, senza pretese accademiche, pensato per chi cerca un’introduzione al greco antico. Non sostituisce un vero percorso di studi.',
   },
   learn: {
     title: 'Lezioni',
