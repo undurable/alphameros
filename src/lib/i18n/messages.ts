@@ -127,6 +127,11 @@ const en = {
     cta: (n: number) => `Review ${n}`,
     ctaText: 'Five minutes brings them back.',
   },
+  pwa: {
+    offline: 'Offline. Your answers are saved here and sync later.',
+    update: 'A new version of Alphameros is ready.',
+    reload: 'Reload',
+  },
   exercise: {
     continue: 'Continue',
     matchHint: 'Choose a Greek item, then its match.',
@@ -328,6 +333,11 @@ const it: Messages = {
     start: 'Inizia la prima lezione',
     cta: (n: number) => `Ripassa ${n}`,
     ctaText: 'Cinque minuti le riportano in vita.',
+  },
+  pwa: {
+    offline: 'Sei offline. Le risposte restano salvate qui e si sincronizzano dopo.',
+    update: 'È pronta una nuova versione di Alphameros.',
+    reload: 'Ricarica',
   },
   exercise: {
     continue: 'Continua',

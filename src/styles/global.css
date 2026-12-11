@@ -1071,3 +1071,43 @@ button.icon-link {
 .translit-reveal:hover {
   color: var(--ink);
 }
+
+/* PWA notices: offline, new version (src/pwa/client.ts) */
+.pwa-notice {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(0.75rem + env(safe-area-inset-top));
+  z-index: 50;
+  width: min(32rem, calc(100% - 1.5rem));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.875rem;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+}
+.pwa-notice[hidden] {
+  display: none;
+}
+.pwa-offline {
+  position: static;
+  transform: none;
+  margin: calc(0.5rem + env(safe-area-inset-top)) auto 0;
+  box-shadow: none;
+}
+.pwa-notice p {
+  margin: 0;
+  flex: 1;
+}
+.pwa-notice .button {
+  min-height: 40px;
+}
+.pwa-update {
+  top: auto;
+  bottom: calc(var(--nav-h, 0px) + 0.75rem + env(safe-area-inset-bottom));
+}

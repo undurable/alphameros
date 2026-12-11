@@ -83,6 +83,7 @@ const tabs = [
       crossorigin
     />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href={locale === 'it' ? '/it/manifest.json' : '/manifest.json'} />
     <title>{fullTitle}</title>
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
@@ -173,5 +174,9 @@ const tabs = [
         </p>
       </footer>
     )}
+    <script>
+      import { startPwa } from '../pwa/client.ts';
+      startPwa();
+    </script>
   </body>
 </html>

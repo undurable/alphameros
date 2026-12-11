@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { swIntegration } from './src/pwa/integration.mjs';
 
 export default defineConfig({
   site: 'https://alphameros.undurable.com',
@@ -14,6 +15,8 @@ export default defineConfig({
       filter: (page) => !/\/(account|words|review)\/$/.test(new URL(page).pathname),
       i18n: { defaultLocale: 'en', locales: { en: 'en', it: 'it' } },
     }),
+    // Writes dist/sw.js (offline support) after the build.
+    swIntegration(),
   ],
   // No code blocks on the site; Shiki's inline styles would conflict with the CSP.
   markdown: { syntaxHighlight: false },
@@ -24,6 +27,8 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "connect-src 'self'",
+        "worker-src 'self'",
+        "manifest-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",

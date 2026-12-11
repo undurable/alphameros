@@ -299,3 +299,28 @@ update this file when that happens. Newest last.
 - **One fading threshold**: `FADING = FADE.pale` (70%) for the lesson list
   banner, the word list filter and review sessions, so a word counts as
   fading exactly when it starts to pale on screen (it was 60%).
+
+## 2026-12-10 — Progressive web app
+
+- **Hand-written service worker, no dependency**: `src/pwa/sw.js` is a
+  template; `src/pwa/integration.mjs` (an Astro integration) writes
+  `dist/sw.js` after the build, with a version hashed from the whole build
+  and the precache list (scripts, styles, fonts, icons, manifests, and the
+  home, lessons, words, review and account pages in both languages, ~1 MB).
+- **Strategies**: pages network first (always fresh online; any page opened
+  once opens offline, lesson pages included); assets cache first; `/api/`
+  never touched (the learner client's outbox already keeps answers offline).
+  A page never opened gets a short "you are offline" page. Caches are per
+  release; old ones are deleted when a new release activates.
+- **Updates never interrupt a lesson**: a new release waits; a notice offers
+  "Reload", and only that click makes it take over.
+- **Offline notice**: a banner at the top of the page while offline. It does
+  not count pending answers: a guest's answers stay local until sign-up, so a
+  count would mislead.
+- **Manifests per language** (`/manifest.json`, `/it/manifest.json`) with
+  start URLs `/learn/` and `/it/learn/`; icons rendered from the favicon
+  design by `scripts/make-icons.mjs` (Playwright's Chromium, Noto Serif α).
+- **No push notifications** (roadmap §3): they need Web Push keys and policy
+  text, and would sit badly with "no guilt". Not decided yet.
+- Caddy sends `Cache-Control: no-cache` for `sw.js` and the manifests; CSP
+  gains `worker-src 'self'` and `manifest-src 'self'`.

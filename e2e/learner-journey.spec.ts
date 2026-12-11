@@ -469,3 +469,63 @@ test('the transliteration recedes once the letters are known, and comes back on 
   await expect(reveal).toHaveCount(n - 1);
   await expect(words.locator('li').first().locator('.translit')).toBeVisible();
 });
+
+test('offline: a lesson opened once works without a connection', async ({ page, context }) => {
+  const world = content.lessons.find((l) => l.id === 'the-world');
+  if (!world) throw new Error('the-world lesson missing');
+  await page.goto('/learn/the-world/');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  // The first visit came before the service worker: open the page again so it is saved.
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: world.title, level: 1 })).toBeVisible();
+  await expect(page.getByTestId('offline-notice')).toBeVisible();
+
+  // The lesson plays: the first exercise is a match.
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+  const first = world.exercises[0];
+  if (first?.type !== 'match') throw new Error('expected a match first');
+  for (const pair of first.pairs) {
+    const key = `${pair.itemType}:${pair.itemId}`;
+    await page.locator(`[aria-label="Greek"] [data-key="${key}"]`).click();
+    await page.locator(`[aria-label="Matches"] [data-key="${key}"]`).click();
+  }
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.locator('.progress-count')).toHaveText(`2/${world.exercises.length}`);
+
+  // Pages saved at install open too; a page never opened says so.
+  await page.goto('/it/learn/');
+  await expect(page.getByRole('heading', { name: 'Lezioni', level: 1 })).toBeVisible();
+  await page.goto('/learn/memory/');
+  await expect(page.getByRole('heading', { name: 'You are offline' })).toBeVisible();
+
+  await context.setOffline(false);
+  await page.goto('/learn/');
+  await expect(page.getByTestId('offline-notice')).toBeHidden();
+});
+
+test('installable: each language links its manifest, and the icons exist', async ({
+  page,
+  request,
+}) => {
+  for (const [path, manifest, start] of [
+    ['/learn/', '/manifest.json', '/learn/'],
+    ['/it/learn/', '/it/manifest.json', '/it/learn/'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', manifest);
+    const m = (await (await request.get(manifest)).json()) as {
+      start_url: string;
+      display: string;
+      icons: { src: string; purpose: string }[];
+    };
+    expect(m.start_url).toBe(start);
+    expect(m.display).toBe('standalone');
+    expect(m.icons.some((i) => i.purpose === 'maskable')).toBe(true);
+    for (const icon of m.icons) expect((await request.get(icon.src)).ok()).toBe(true);
+  }
+  expect((await request.get('/sw.js')).ok()).toBe(true);
+});

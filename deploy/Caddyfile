@@ -37,5 +37,9 @@
 		file_server
 		@assets path /_astro/*
 		header @assets Cache-Control "public, max-age=31536000, immutable"
+		# The service worker and manifests must be checked on every visit, or a
+		# new release would wait for the browser's HTTP cache to expire.
+		@pwa path /sw.js /manifest.json /it/manifest.json
+		header @pwa Cache-Control "no-cache"
 	}
 }
