@@ -17,6 +17,7 @@ import { Icon } from './Icon.tsx';
 import { getLearner, useSnapshot } from './learner.ts';
 import { MatchExercise } from './MatchExercise.tsx';
 import { ReadGreekExercise } from './ReadGreekExercise.tsx';
+import { SoundToggle } from './SoundPicker.tsx';
 import { TranslitReveal } from './TranslitReveal.tsx';
 
 interface Props {
@@ -187,6 +188,7 @@ export default function LessonPlayer({ locale, lesson, data, next, review = fals
         <span className="progress-count">
           {index + 1}/{total}
         </span>
+        <SoundToggle label={t.mute} />
       </div>
       <p className="eyebrow">
         {review

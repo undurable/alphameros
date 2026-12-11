@@ -1,6 +1,8 @@
 const PATHS = {
   close: 'M6 6l12 12M18 6L6 18',
   check: 'M5 12l5 5 9-10',
+  sound: 'M4 9.5h3l5-4v13l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11',
+  muted: 'M4 9.5h3l5-4v13l-5-4H4zM16 9.5l5 5M21 9.5l-5 5',
 } as const;
 
 interface Props {

@@ -80,6 +80,7 @@ const en = {
   lesson: {
     leave: 'Leave lesson',
     progress: 'Lesson progress',
+    mute: 'Mute sounds',
     eyebrow: (order: number, title: string) => `Lesson ${order} · ${title}`,
     unavailable: 'This exercise type is not available yet.',
     skip: 'Skip',
@@ -283,6 +284,7 @@ const it: Messages = {
   lesson: {
     leave: 'Esci dalla lezione',
     progress: 'Avanzamento della lezione',
+    mute: 'Disattiva i suoni',
     eyebrow: (order: number, title: string) => `Lezione ${order} · ${title}`,
     unavailable: 'Questo tipo di esercizio non è ancora disponibile.',
     skip: 'Salta',

@@ -487,6 +487,12 @@ input::placeholder {
   border-radius: 10px;
   flex-shrink: 0;
 }
+button.icon-link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
 .progress-track {
   flex: 1;
   height: 6px;

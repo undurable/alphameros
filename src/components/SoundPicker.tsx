@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 import { getSoundEnabled, playCorrect, setSoundEnabled } from '../lib/sound.ts';
+import { Icon } from './Icon.tsx';
 
 /** Answer sounds on/off, as a two-option radio group. */
 export function SoundPicker({ locale }: { locale: Locale }) {
@@ -47,5 +48,29 @@ export function SoundPicker({ locale }: { locale: Locale }) {
         {t.hint}
       </p>
     </section>
+  );
+}
+
+/**
+ * Mute button for the lesson bar. A toggle with a fixed label: pressed means
+ * muted. Shares the stored choice with the picker in Account.
+ */
+export function SoundToggle({ label }: { label: string }) {
+  const [on, setOn] = useState(true);
+  useEffect(() => setOn(getSoundEnabled()), []);
+  return (
+    <button
+      type="button"
+      className="icon-link"
+      aria-label={label}
+      aria-pressed={!on}
+      onClick={() => {
+        setSoundEnabled(!on);
+        setOn(!on);
+        if (!on) playCorrect();
+      }}
+    >
+      <Icon name={on ? 'sound' : 'muted'} />
+    </button>
   );
 }
