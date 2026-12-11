@@ -79,11 +79,17 @@ export function playCorrect(): void {
   ]);
 }
 
-/** Two low, soft falling notes (E4 → C4): a nudge, not a buzzer. */
+/**
+ * Two soft falling notes (G4 → E♭4): a nudge, not a buzzer. Each note carries
+ * a quieter octave partial, so small laptop and phone speakers, which barely
+ * reproduce the low fundamentals, still play it clearly.
+ */
 export function playWrong(): void {
   play([
-    { freq: 329.63, at: 0, length: 0.22, gain: 0.06, type: 'triangle' },
-    { freq: 261.63, at: 0.12, length: 0.35, gain: 0.06, type: 'triangle' },
+    { freq: 392.0, at: 0, length: 0.3, gain: 0.1 },
+    { freq: 784.0, at: 0, length: 0.2, gain: 0.035 },
+    { freq: 311.13, at: 0.14, length: 0.45, gain: 0.1 },
+    { freq: 622.25, at: 0.14, length: 0.3, gain: 0.035 },
   ]);
 }
 
