@@ -24,6 +24,9 @@ const logos = Lemma.parse({
   translit: 'logos',
   gloss: 'word',
   pos: 'noun',
+  genitive: 'λόγου',
+  gender: 'm',
+  stage: 0,
 });
 
 describe('checkIntegrity', () => {
@@ -92,6 +95,63 @@ describe('stages', () => {
       'stage a: starts at lesson 2, expected 1',
       'stage b: starts at lesson 8, expected 9',
       'stage c: ends at lesson 30, before it starts',
+    ]);
+  });
+});
+
+describe('lemma fields', () => {
+  const base = { id: 'x', greek: 'λέγω', translit: 'legō', gloss: 'say', stage: 0 };
+  const errors = (raw: object) => {
+    const r = Lemma.safeParse(raw);
+    return r.success ? [] : r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
+  };
+
+  it('requires genitive and gender on nouns, and only on nouns', () => {
+    expect(errors({ ...base, pos: 'noun' })).toEqual([
+      'genitive: nouns need a genitive',
+      'gender: nouns need a gender',
+    ]);
+    expect(errors({ ...base, pos: 'verb', genitive: 'λόγου', gender: 'm' })).toEqual([
+      'genitive: only nouns have a genitive',
+      'gender: only nouns have a gender',
+    ]);
+  });
+
+  it('accepts partial principal parts on verbs, starting from the lemma', () => {
+    expect(errors({ ...base, pos: 'verb', principalParts: { present: 'λέγω', future: 'λέξω' } })).toEqual([]);
+    expect(errors({ ...base, pos: 'verb', principalParts: { present: 'γράφω' } })).toEqual([
+      'principalParts: the present must be the lemma itself',
+    ]);
+    expect(errors({ ...base, pos: 'adv', principalParts: {} })).toEqual([
+      'principalParts: only verbs have principal parts',
+    ]);
+    expect(errors({ ...base, pos: 'verb', principalParts: { pluperfect: 'x' } })).not.toEqual([]);
+  });
+
+  it('checks the stage against the lesson that introduces the lemma', () => {
+    const stages = [
+      { id: 'a', number: 0, title: 'a', lessons: { from: 1, to: 8 }, topics: ['t'], reading: 'r' },
+      { id: 'b', number: 1, title: 'b', lessons: { from: 9, to: 30 }, topics: ['t'], reading: 'r' },
+    ];
+    const lesson = (order: number) =>
+      Lesson.parse({
+        id: `l${order}`,
+        order,
+        title: 'L',
+        objectives: ['x'],
+        lemmaIds: ['logos'],
+        exercises: [{ id: `e${order}`, type: 'match', prompt: 'M', pairs: [
+          { itemType: 'letter', itemId: 'alpha' },
+          { itemType: 'lemma', itemId: 'logos' },
+        ] }],
+      });
+    // Reviewed again in lesson 9, introduced in lesson 2: stage 0.
+    expect(checkIntegrity(content({ stages, lemmas: [logos], lessons: [lesson(9), lesson(2)] }))).toEqual([]);
+    expect(checkIntegrity(content({ stages, lemmas: [logos], lessons: [lesson(9)] }))).toEqual([
+      'lemma logos: stage 0, but lesson 9 introduces it in stage 1',
+    ]);
+    expect(checkIntegrity(content({ stages, lemmas: [{ ...logos, stage: 5 }] }))).toEqual([
+      'lemma logos: unknown stage 5',
     ]);
   });
 });

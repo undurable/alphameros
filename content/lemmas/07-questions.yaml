@@ -6,6 +6,7 @@ lemmas:
     translit: tis
     gloss: who? what?
     pos: pron
+    stage: 0
     forms:
       - greek: τί
         translit: ti
@@ -17,6 +18,7 @@ lemmas:
     translit: pou
     gloss: where?
     pos: adv
+    stage: 0
     tags:
       - lesson-8
   - id: ara
@@ -24,6 +26,7 @@ lemmas:
     translit: ara
     gloss: (opens a yes-or-no question)
     pos: particle
+    stage: 0
     tags:
       - lesson-8
   - id: nai
@@ -31,6 +34,7 @@ lemmas:
     translit: nai
     gloss: yes
     pos: adv
+    stage: 0
     tags:
       - lesson-8
   - id: alla
@@ -38,6 +42,7 @@ lemmas:
     translit: alla
     gloss: but
     pos: conj
+    stage: 0
     forms:
       - greek: ἀλλ’
         translit: all’
@@ -49,5 +54,6 @@ lemmas:
     translit: chaire
     gloss: hello; farewell
     pos: interj
+    stage: 0
     tags:
       - lesson-8

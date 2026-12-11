@@ -81,7 +81,7 @@ Defaults (the owner can override; record them in `docs/decisions.md`):
 
 Content (static files):
 - `Letter`: id, upper, lower, name (Greek + translit), erasmian sound, translit.
-- `Lemma`: id, greek, translit, gloss, pos, forms[], tags[].
+- `Lemma`: id, greek, translit, gloss, pos, genitive and gender (nouns), principalParts (verbs), derivatives[], freqRank, stage, forms[], tags[].
 - `Lesson`: id, order, title, objectives, lemmaIds[], letterIds[], exercises[].
 - `Exercise`: id, type (`match`, `read-greek`, `type-translit`, `translate`, `order-words`, `fill-lacuna`), prompt, answers, distractors.
 - `Fragment`: id, author, work, edition, license, text with lacuna markup, glosses.

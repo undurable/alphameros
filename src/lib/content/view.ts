@@ -1,6 +1,6 @@
 /** Pure helpers that turn content + learner state into what the UI shows. */
 import { transliterate } from '../greek/transliterate.ts';
-import type { Exercise, ItemRef, Lemma, Lesson, Letter, Stage } from './schemas.ts';
+import type { Exercise, Gender, ItemRef, Lemma, Lesson, Letter, Stage } from './schemas.ts';
 
 export interface ItemLike {
   reviews: number;
@@ -71,6 +71,14 @@ export function describeItem(ref: ItemRef, data: ItemData): { greek: string; tra
   const w = data.lemmas[ref.itemId];
   if (!w) throw new Error(`unknown lemma ${ref.itemId}`);
   return { greek: w.greek, translit: w.translit, name: w.translit, gloss: w.gloss };
+}
+
+const ARTICLE: Record<Gender, string> = { m: 'ὁ', f: 'ἡ', n: 'τό', mf: 'ὁ/ἡ' };
+
+/** The rest of a noun's dictionary entry after the lemma ("λόγου, ὁ"), or null for other words. */
+export function dictionaryTail(lemma: Pick<Lemma, 'genitive' | 'gender'>): string | null {
+  if (!lemma.genitive || !lemma.gender) return null;
+  return `${lemma.genitive}, ${ARTICLE[lemma.gender]}`;
 }
 
 /** Pick only the letters and lemmas a lesson needs (to keep page payloads small). */

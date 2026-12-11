@@ -6,6 +6,10 @@ lemmas:
     translit: psychē
     gloss: soul, life, breath
     pos: noun
+    genitive: ψυχῆς
+    gender: f
+    derivatives: [psychology]
+    stage: 0
     tags:
       - lesson-3
   - id: ge
@@ -13,6 +17,10 @@ lemmas:
     translit: gē
     gloss: earth, land
     pos: noun
+    genitive: γῆς
+    gender: f
+    derivatives: [geography, geology]
+    stage: 0
     tags:
       - lesson-3
   - id: thalassa
@@ -20,6 +28,10 @@ lemmas:
     translit: thalatta
     gloss: sea
     pos: noun
+    genitive: θαλάττης
+    gender: f
+    derivatives: [thalassotherapy]
+    stage: 0
     forms:
       - greek: θάλασσα
         translit: thalassa
@@ -31,6 +43,9 @@ lemmas:
     translit: hēmera
     gloss: day
     pos: noun
+    genitive: ἡμέρας
+    gender: f
+    stage: 0
     tags:
       - lesson-3
   - id: nyx
@@ -38,6 +53,9 @@ lemmas:
     translit: nyx
     gloss: night
     pos: noun
+    genitive: νυκτός
+    gender: f
+    stage: 0
     tags:
       - lesson-3
   - id: helios
@@ -45,6 +63,10 @@ lemmas:
     translit: hēlios
     gloss: sun
     pos: noun
+    genitive: ἡλίου
+    gender: m
+    derivatives: [helium, heliocentric]
+    stage: 0
     forms:
       - greek: ἥλιον
         translit: hēlion
@@ -56,6 +78,10 @@ lemmas:
     translit: hydōr
     gloss: water
     pos: noun
+    genitive: ὕδατος
+    gender: n
+    derivatives: [hydrogen, hydraulic]
+    stage: 0
     tags:
       - lesson-3
   - id: dendron
@@ -63,6 +89,10 @@ lemmas:
     translit: dendron
     gloss: tree
     pos: noun
+    genitive: δένδρου
+    gender: n
+    derivatives: [rhododendron]
+    stage: 0
     tags:
       - lesson-3
   - id: bios
@@ -70,6 +100,10 @@ lemmas:
     translit: bios
     gloss: life, way of life
     pos: noun
+    genitive: βίου
+    gender: m
+    derivatives: [biology, biography]
+    stage: 0
     tags:
       - lesson-3
   - id: phos
@@ -77,5 +111,9 @@ lemmas:
     translit: phōs
     gloss: light
     pos: noun
+    genitive: φωτός
+    gender: n
+    derivatives: [photograph]
+    stage: 0
     tags:
       - lesson-3

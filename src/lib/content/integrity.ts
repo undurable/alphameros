@@ -67,6 +67,26 @@ export function checkIntegrity(content: Content): string[] {
     }
   }
 
+  // A lemma's stage is the one of the first lesson that introduces it.
+  const stageNumbers = new Set(content.stages.map((s) => s.number));
+  const stageOfLesson = (order: number) =>
+    content.stages.find((s) => s.lessons.from <= order && order <= s.lessons.to)?.number;
+  const firstLesson = new Map<string, number>();
+  for (const lesson of [...content.lessons].sort((a, b) => b.order - a.order)) {
+    for (const id of lesson.lemmaIds) firstLesson.set(id, lesson.order);
+  }
+  for (const l of content.lemmas) {
+    if (content.stages.length && !stageNumbers.has(l.stage)) {
+      problems.push(`lemma ${l.id}: unknown stage ${l.stage}`);
+      continue;
+    }
+    const order = firstLesson.get(l.id);
+    const expected = order === undefined ? undefined : stageOfLesson(order);
+    if (expected !== undefined && expected !== l.stage) {
+      problems.push(`lemma ${l.id}: stage ${l.stage}, but lesson ${order} introduces it in stage ${expected}`);
+    }
+  }
+
   // Stages cover the lesson numbers from 1 on, with no gaps or overlaps.
   let next = 1;
   for (const stage of [...content.stages].sort((a, b) => a.number - b.number)) {

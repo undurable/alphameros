@@ -6,6 +6,7 @@ lemmas:
     translit: ho
     gloss: the (masculine)
     pos: article
+    stage: 0
     forms:
       - greek: τόν
         translit: ton
@@ -26,6 +27,7 @@ lemmas:
     translit: hē
     gloss: the (feminine)
     pos: article
+    stage: 0
     forms:
       - greek: τήν
         translit: tēn
@@ -37,6 +39,7 @@ lemmas:
     translit: to
     gloss: the (neuter)
     pos: article
+    stage: 0
     tags:
       - lesson-2
   - id: kai
@@ -44,6 +47,7 @@ lemmas:
     translit: kai
     gloss: and; also
     pos: conj
+    stage: 0
     tags:
       - lesson-2
   - id: logos
@@ -51,6 +55,10 @@ lemmas:
     translit: logos
     gloss: word, speech, reason
     pos: noun
+    genitive: λόγου
+    gender: m
+    derivatives: [logic, -logy]
+    stage: 0
     tags:
       - lesson-2
   - id: anthropos
@@ -58,6 +66,10 @@ lemmas:
     translit: anthrōpos
     gloss: human being, person
     pos: noun
+    genitive: ἀνθρώπου
+    gender: mf
+    derivatives: [anthropology, misanthrope]
+    stage: 0
     tags:
       - lesson-2
   - id: theos
@@ -65,6 +77,10 @@ lemmas:
     translit: theos
     gloss: god
     pos: noun
+    genitive: θεοῦ
+    gender: mf
+    derivatives: [theology, atheist]
+    stage: 0
     tags:
       - lesson-2
   - id: hippos
@@ -72,6 +88,10 @@ lemmas:
     translit: hippos
     gloss: horse
     pos: noun
+    genitive: ἵππου
+    gender: mf
+    derivatives: [hippodrome, hippopotamus]
+    stage: 0
     tags:
       - lesson-2
   - id: oikos
@@ -79,6 +99,10 @@ lemmas:
     translit: oikos
     gloss: house, household
     pos: noun
+    genitive: οἴκου
+    gender: m
+    derivatives: [economy, ecology]
+    stage: 0
     forms:
       - greek: οἴκῳ
         translit: oikōi
@@ -90,5 +114,9 @@ lemmas:
     translit: philos
     gloss: friend; dear
     pos: noun
+    genitive: φίλου
+    gender: m
+    derivatives: [philosophy, bibliophile]
+    stage: 0
     tags:
       - lesson-2

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Exercise } from './schemas.ts';
 import {
+  dictionaryTail,
   asksForReading,
   lessonItemKeys,
   lessonProgress,
@@ -107,5 +108,16 @@ describe('upcoming stages', () => {
   it('shows every stage when nothing is written, and none when all is', () => {
     expect(upcomingStages(stages, [])).toEqual(stages);
     expect(upcomingStages(stages, written(52))).toEqual([]);
+  });
+});
+
+describe('dictionaryTail', () => {
+  it('gives the genitive and the article of a noun', () => {
+    expect(dictionaryTail({ genitive: 'λόγου', gender: 'm' })).toBe('λόγου, ὁ');
+    expect(dictionaryTail({ genitive: 'παιδός', gender: 'mf' })).toBe('παιδός, ὁ/ἡ');
+  });
+
+  it('is null for words that are not nouns', () => {
+    expect(dictionaryTail({})).toBeNull();
   });
 });

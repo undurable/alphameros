@@ -30,6 +30,33 @@ content/stages.yaml             the stage map (curriculum.md §4); the lesson
                                 list shows the stages not written yet
 ```
 
+## Lemma fields
+
+```yaml
+- id: logos # keys learner progress: never changes
+  greek: λόγος
+  translit: logos # checked against the scheme
+  gloss: word, speech, reason
+  pos: noun
+  genitive: λόγου # nouns: required
+  gender: m # nouns: required; m, f, n, or mf (ὁ/ἡ παῖς)
+  derivatives: [logic, -logy] # English words from it; optional
+  stage: 0 # the stage of the first lesson that lists it in lemmaIds
+  freqRank: 12 # optional; rank in the frequency list (curriculum §6)
+  principalParts: # verbs only, optional; add parts as the tenses are taught
+    present: λέγω # if given, must be the lemma itself
+    future: λέξω # also: aorist, perfect, perfectMiddle, aoristPassive
+  forms: [] # notable forms and variant spellings
+  tags: [lesson-2]
+```
+
+Validation rejects a noun without genitive or gender, those fields on other
+parts of speech, principal parts on a non-verb, and a `stage` that differs
+from the stage of the first lesson introducing the lemma. The lesson intro
+shows nouns as a dictionary entry (λόγος, λόγου, ὁ) and the derivatives in
+the learner's language. The word list does not, since the genitive would
+give away the letters of a fading word.
+
 ## Translations
 
 The English files above are the source. Each other language has a folder
@@ -37,13 +64,15 @@ The English files above are the source. Each other language has a folder
 
 ```
 content/i18n/it/letters.yaml          <letter id>: { sound }
-content/i18n/it/lemmas.yaml           <lemma id>: { gloss }
+content/i18n/it/lemmas.yaml           <lemma id>: { gloss, derivatives? }
 content/i18n/it/stages.yaml           <stage id>: { title, topics, reading }
 content/i18n/it/lessons/NNN-slug.yaml id, title, objectives,
                                       exercises: { <exercise id>: { prompt, answers?, distractors? } }
 ```
 
 - Greek, transliterations and references are never translated.
+- `derivatives` are not translated but written for each language: Italian
+  words that come from the lemma. A lemma with none in a language shows none.
 - Translate `answers` and `distractors` only when they are meanings (same
   number of distractors as the source). When an exercise asks how to read the
   Greek, or for a letter's sound, its answers are Latin letters: leave them

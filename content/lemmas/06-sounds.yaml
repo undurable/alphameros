@@ -6,6 +6,10 @@ lemmas:
     translit: ouranos
     gloss: sky, heaven
     pos: noun
+    genitive: οὐρανοῦ
+    gender: m
+    derivatives: [Uranus]
+    stage: 0
     tags:
       - lesson-7
   - id: hyios
@@ -13,6 +17,9 @@ lemmas:
     translit: hyios
     gloss: son
     pos: noun
+    genitive: υἱοῦ
+    gender: m
+    stage: 0
     tags:
       - lesson-7
   - id: eirene
@@ -20,6 +27,10 @@ lemmas:
     translit: eirēnē
     gloss: peace
     pos: noun
+    genitive: εἰρήνης
+    gender: f
+    derivatives: [Irene]
+    stage: 0
     tags:
       - lesson-7
   - id: pais
@@ -27,6 +38,10 @@ lemmas:
     translit: pais
     gloss: child, boy, girl
     pos: noun
+    genitive: παιδός
+    gender: mf
+    derivatives: [pediatrics, pedagogy]
+    stage: 0
     tags:
       - lesson-7
   - id: oinos
@@ -34,6 +49,10 @@ lemmas:
     translit: oinos
     gloss: wine
     pos: noun
+    genitive: οἴνου
+    gender: m
+    derivatives: [oenology]
+    stage: 0
     tags:
       - lesson-7
   - id: eu
@@ -41,6 +60,8 @@ lemmas:
     translit: eu
     gloss: well
     pos: adv
+    derivatives: [euphoria, euthanasia]
+    stage: 0
     tags:
       - lesson-7
   - id: naus
@@ -48,6 +69,10 @@ lemmas:
     translit: naus
     gloss: ship
     pos: noun
+    genitive: νεώς
+    gender: f
+    derivatives: [nausea, nautical]
+    stage: 0
     forms:
       - greek: ναῦν
         translit: naun
@@ -59,6 +84,10 @@ lemmas:
     translit: hodos
     gloss: road, way, journey
     pos: noun
+    genitive: ὁδοῦ
+    gender: f
+    derivatives: [method, exodus]
+    stage: 0
     tags:
       - lesson-7
   - id: rhetor
@@ -66,6 +95,10 @@ lemmas:
     translit: rhētōr
     gloss: speaker, orator
     pos: noun
+    genitive: ῥήτορος
+    gender: m
+    derivatives: [rhetoric]
+    stage: 0
     tags:
       - lesson-7
   - id: ode
@@ -73,5 +106,9 @@ lemmas:
     translit: ōidē
     gloss: song
     pos: noun
+    genitive: ᾠδῆς
+    gender: f
+    derivatives: [ode, parody]
+    stage: 0
     tags:
       - lesson-7

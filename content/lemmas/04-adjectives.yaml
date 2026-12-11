@@ -6,6 +6,8 @@ lemmas:
     translit: agathos
     gloss: good
     pos: adj
+    derivatives: [Agatha]
+    stage: 0
     tags:
       - lesson-5
   - id: kalos
@@ -13,6 +15,8 @@ lemmas:
     translit: kalos
     gloss: beautiful, fine
     pos: adj
+    derivatives: [calligraphy, kaleidoscope]
+    stage: 0
     forms:
       - greek: καλή
         translit: kalē
@@ -24,6 +28,8 @@ lemmas:
     translit: kakos
     gloss: bad
     pos: adj
+    derivatives: [cacophony]
+    stage: 0
     tags:
       - lesson-5
   - id: megas
@@ -31,6 +37,8 @@ lemmas:
     translit: megas
     gloss: big, great
     pos: adj
+    derivatives: [megaphone, megalith]
+    stage: 0
     tags:
       - lesson-5
   - id: mikros
@@ -38,6 +46,8 @@ lemmas:
     translit: mikros
     gloss: small
     pos: adj
+    derivatives: [microscope]
+    stage: 0
     tags:
       - lesson-5
   - id: sophos
@@ -45,6 +55,8 @@ lemmas:
     translit: sophos
     gloss: wise
     pos: adj
+    derivatives: [sophist, philosophy]
+    stage: 0
     tags:
       - lesson-5
   - id: neos
@@ -52,6 +64,8 @@ lemmas:
     translit: neos
     gloss: new, young
     pos: adj
+    derivatives: [neon, neologism]
+    stage: 0
     tags:
       - lesson-5
   - id: palaios
@@ -59,6 +73,8 @@ lemmas:
     translit: palaios
     gloss: old, ancient
     pos: adj
+    derivatives: [paleontology, Paleolithic]
+    stage: 0
     tags:
       - lesson-5
   - id: thnetos
@@ -66,6 +82,7 @@ lemmas:
     translit: thnētos
     gloss: mortal
     pos: adj
+    stage: 0
     tags:
       - lesson-5
   - id: athanatos
@@ -73,6 +90,7 @@ lemmas:
     translit: athanatos
     gloss: immortal
     pos: adj
+    stage: 0
     tags:
       - lesson-5
   - id: ephemeros
@@ -80,5 +98,7 @@ lemmas:
     translit: ephēmeros
     gloss: lasting a day, short-lived
     pos: adj
+    derivatives: [ephemeral]
+    stage: 0
     tags:
       - lesson-5

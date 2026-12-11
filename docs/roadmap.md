@@ -8,12 +8,16 @@ approval (SPEC §3).
 
 ## Where we are (December 2026)
 
-- **Done:** Phase 0 and Phase 1 (alphabet, 5 starter lessons, 51 lemmas,
-  accounts, sync, decay model), Papyrus design, dark mode, English and
-  Italian, deploy scripts, SEO basics (sitemap, Open Graph, JSON-LD).
-  Curriculum written.
-- **Not yet:** visual fading, review sessions, fragments, shared lexicon, PWA,
-  audio. Content stops at stage 0.
+- **Done:** steps 0–4 below. Phase 0, Phase 1 and Phase 2 (alphabet,
+  lessons 001–010, 85 lemmas, accounts, sync, decay model, fading, review
+  sessions, transliteration fading), Papyrus design, dark mode, English and
+  Italian, deploy scripts with backups and hardening, SEO basics, lessons
+  rendered on the server, answer sounds, installable offline PWA.
+  Curriculum written; stage 0 complete, stage 1 started.
+- **Now:** step 5, content model v2. Lemma fields done (genitive, gender,
+  principal parts, derivatives, frequency rank, stage); next the `pattern` item.
+- **Not yet:** `pattern` items, `parse` and `fill-ending`, stage 1 content
+  beyond lesson 010, audio, fragments, shared lexicon.
 
 ## Overview
 

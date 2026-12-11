@@ -3,12 +3,14 @@
  * source; /content/i18n/<locale>/ holds only the translatable text, keyed by id:
  *
  *   letters.yaml          { <letter id>: { sound } }
- *   lemmas.yaml           { <lemma id>: { gloss } }
+ *   lemmas.yaml           { <lemma id>: { gloss, derivatives? } }
  *   stages.yaml           { <stage id>: { title, topics, reading } }
  *   lessons/NNN-slug.yaml { id, title, objectives, exercises: { <exercise id>: {
  *                             prompt, answers?, distractors? } } }
  *
- * Greek, transliterations and references are never translated. Answers are
+ * Greek, transliterations and references are never translated. Derivatives
+ * are words of the learner's language, so they are not translated but
+ * replaced: a lemma with none in that language shows none. Answers are
  * translated only when they are meanings; when an exercise asks for the
  * reading or a letter's sound (Latin letters) they must be left alone.
  */
@@ -24,7 +26,10 @@ import { asksForReading } from './view.ts';
 const Text = z.string().min(1);
 
 export const LettersTranslation = z.record(Id, z.strictObject({ sound: Text }));
-export const LemmasTranslation = z.record(Id, z.strictObject({ gloss: Text }));
+export const LemmasTranslation = z.record(
+  Id,
+  z.strictObject({ gloss: Text, derivatives: z.array(Text).optional() }),
+);
 export const StagesTranslation = z.record(
   Id,
   z.strictObject({ title: Text, topics: z.array(Text).min(1), reading: Text }),
@@ -153,7 +158,7 @@ export function localize(content: Content, tr: Translation, locale: Locale): { c
   const lemmas = content.lemmas.map((l) => {
     const t = tr.lemmas[l.id];
     if (!t) problems.push(`${p} lemma ${l.id}: missing gloss`);
-    return t ? { ...l, gloss: t.gloss } : l;
+    return t ? { ...l, gloss: t.gloss, derivatives: t.derivatives ?? [] } : l;
   });
   extra(`${p} lemmas`, new Set(content.lemmas.map((l) => l.id)), Object.keys(tr.lemmas), problems);
 

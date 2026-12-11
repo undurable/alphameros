@@ -741,6 +741,15 @@ button.icon-link {
 .intro-words .greek {
   font-size: 1.35rem;
 }
+.intro-words .dict-tail {
+  font-size: 1rem;
+  color: var(--muted);
+}
+.intro-words .derivatives {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
 .intro-actions {
   margin-top: 1.25rem;
 }

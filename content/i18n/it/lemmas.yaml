@@ -4,68 +4,68 @@ ho: { gloss: il (maschile) }
 he: { gloss: la (femminile) }
 to: { gloss: il (neutro) }
 kai: { gloss: e; anche }
-logos: { gloss: 'parola, discorso, ragione' }
-anthropos: { gloss: 'uomo, essere umano' }
-theos: { gloss: dio }
-hippos: { gloss: cavallo }
-oikos: { gloss: 'casa, famiglia' }
-philos: { gloss: amico; caro }
+logos: { gloss: 'parola, discorso, ragione', derivatives: [logica, -logia] }
+anthropos: { gloss: 'uomo, essere umano', derivatives: [antropologia, misantropo] }
+theos: { gloss: dio, derivatives: [teologia, ateo] }
+hippos: { gloss: cavallo, derivatives: [ippodromo, ippopotamo] }
+oikos: { gloss: 'casa, famiglia', derivatives: [economia, ecologia] }
+philos: { gloss: amico; caro, derivatives: [filosofia, bibliofilo] }
 # 02-the-world
-psyche: { gloss: 'anima, vita, respiro' }
-ge: { gloss: terra }
-thalassa: { gloss: mare }
+psyche: { gloss: 'anima, vita, respiro', derivatives: [psicologia] }
+ge: { gloss: terra, derivatives: [geografia, geologia] }
+thalassa: { gloss: mare, derivatives: [talassoterapia] }
 hemera: { gloss: giorno }
 nyx: { gloss: notte }
-helios: { gloss: sole }
-hydor: { gloss: acqua }
-dendron: { gloss: albero }
-bios: { gloss: 'vita, modo di vivere' }
-phos: { gloss: luce }
+helios: { gloss: sole, derivatives: [elio, eliocentrico] }
+hydor: { gloss: acqua, derivatives: [idrogeno, idraulico] }
+dendron: { gloss: albero, derivatives: [rododendro] }
+bios: { gloss: 'vita, modo di vivere', derivatives: [biologia, biografia] }
+phos: { gloss: luce, derivatives: [fotografia] }
 # 03-verbs
 eimi: { gloss: io sono }
-lego: { gloss: 'io dico, io parlo' }
-grapho: { gloss: io scrivo }
+lego: { gloss: 'io dico, io parlo', derivatives: [lessico] }
+grapho: { gloss: io scrivo, derivatives: [grafico, autografo] }
 echo: { gloss: 'io ho, io tengo' }
 blepo: { gloss: 'io vedo, io guardo' }
-akouo: { gloss: 'io sento, io ascolto' }
-gignosko: { gloss: 'io conosco, io riconosco' }
+akouo: { gloss: 'io sento, io ascolto', derivatives: [acustica] }
+gignosko: { gloss: 'io conosco, io riconosco', derivatives: [diagnosi, agnostico] }
 phileo: { gloss: 'io amo, io ho caro' }
-manthano: { gloss: io imparo }
+manthano: { gloss: io imparo, derivatives: [matematica] }
 ou: { gloss: non }
 # 04-adjectives
-agathos: { gloss: buono }
-kalos: { gloss: 'bello, nobile' }
-kakos: { gloss: cattivo }
-megas: { gloss: grande }
-mikros: { gloss: piccolo }
-sophos: { gloss: saggio }
-neos: { gloss: 'nuovo, giovane' }
-palaios: { gloss: 'vecchio, antico' }
+agathos: { gloss: buono, derivatives: [Agata] }
+kalos: { gloss: 'bello, nobile', derivatives: [calligrafia, caleidoscopio] }
+kakos: { gloss: cattivo, derivatives: [cacofonia] }
+megas: { gloss: grande, derivatives: [megafono, megalite] }
+mikros: { gloss: piccolo, derivatives: [microscopio] }
+sophos: { gloss: saggio, derivatives: [sofista, filosofia] }
+neos: { gloss: 'nuovo, giovane', derivatives: [neon, neologismo] }
+palaios: { gloss: 'vecchio, antico', derivatives: [paleontologia, paleolitico] }
 thnetos: { gloss: mortale }
 athanatos: { gloss: immortale }
-ephemeros: { gloss: 'che dura un giorno, effimero' }
+ephemeros: { gloss: 'che dura un giorno, effimero', derivatives: [effimero] }
 # 05-memory
-mneme: { gloss: memoria }
-lethe: { gloss: 'dimenticanza, oblio' }
-glossa: { gloss: lingua }
-gramma: { gloss: 'lettera (dell’alfabeto), scrittura' }
-biblion: { gloss: libro }
-chronos: { gloss: tempo }
+mneme: { gloss: memoria, derivatives: [mnemonico] }
+lethe: { gloss: 'dimenticanza, oblio', derivatives: [letargo] }
+glossa: { gloss: lingua, derivatives: [glossario, poliglotta] }
+gramma: { gloss: 'lettera (dell’alfabeto), scrittura', derivatives: [grammatica, telegramma] }
+biblion: { gloss: libro, derivatives: [bibliografia, Bibbia] }
+chronos: { gloss: tempo, derivatives: [cronologia, cronico] }
 aei: { gloss: sempre }
 nyn: { gloss: 'ora, adesso' }
 en: { gloss: in (+ dativo) }
 de: { gloss: 'e, ma' }
 # 06-sounds
-ouranos: { gloss: cielo }
+ouranos: { gloss: cielo, derivatives: [Urano] }
 hyios: { gloss: figlio }
-eirene: { gloss: pace }
-pais: { gloss: 'bambino, ragazzo, ragazza' }
-oinos: { gloss: vino }
-eu: { gloss: bene }
-naus: { gloss: nave }
-hodos: { gloss: 'strada, via, viaggio' }
-rhetor: { gloss: oratore }
-ode: { gloss: canto }
+eirene: { gloss: pace, derivatives: [Irene] }
+pais: { gloss: 'bambino, ragazzo, ragazza', derivatives: [pediatria, pedagogia] }
+oinos: { gloss: vino, derivatives: [enologia] }
+eu: { gloss: bene, derivatives: [euforia, eutanasia] }
+naus: { gloss: nave, derivatives: [nausea, nautico] }
+hodos: { gloss: 'strada, via, viaggio', derivatives: [metodo, esodo] }
+rhetor: { gloss: oratore, derivatives: [retorica] }
+ode: { gloss: canto, derivatives: [ode, parodia] }
 # 07-questions
 tis: { gloss: chi? che cosa? }
 pou: { gloss: dove? }
@@ -81,15 +81,15 @@ grammateus: { gloss: 'scriba, copista' }
 didaskalos: { gloss: maestro }
 kalamos: { gloss: 'canna, penna di canna' }
 ponos: { gloss: 'lavoro, fatica' }
-didasko: { gloss: io insegno }
-lambano: { gloss: io prendo }
-phero: { gloss: 'io porto, io reco' }
+didasko: { gloss: io insegno, derivatives: [didattico] }
+lambano: { gloss: io prendo, derivatives: [sillaba, epilessia] }
+phero: { gloss: 'io porto, io reco', derivatives: [metafora, fosforo] }
 # 09-the-merchant
 kallias: { gloss: Callia (nome maschile) }
-emporos: { gloss: mercante }
+emporos: { gloss: mercante, derivatives: [emporio] }
 doulos: { gloss: schiavo }
-doron: { gloss: dono }
-polys: { gloss: molto; (plurale) molti }
+doron: { gloss: dono, derivatives: [Dorotea, Teodoro] }
+polys: { gloss: molto; (plurale) molti, derivatives: [poligono, politeismo] }
 heko: { gloss: 'sono arrivato, sono qui' }
-ago: { gloss: 'io conduco, io porto' }
+ago: { gloss: 'io conduco, io porto', derivatives: [pedagogo, demagogo] }
 chairo: { gloss: 'io gioisco, sono contento' }

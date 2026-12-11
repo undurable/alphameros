@@ -6,6 +6,9 @@ lemmas:
     translit: Kallias
     gloss: Kallias (a man's name)
     pos: noun
+    genitive: Καλλίου
+    gender: m
+    stage: 1
     tags:
       - lesson-10
       - name
@@ -14,6 +17,10 @@ lemmas:
     translit: emporos
     gloss: merchant
     pos: noun
+    genitive: ἐμπόρου
+    gender: m
+    derivatives: [emporium]
+    stage: 1
     forms:
       - greek: ἔμποροι
         translit: emporoi
@@ -25,6 +32,9 @@ lemmas:
     translit: doulos
     gloss: slave
     pos: noun
+    genitive: δούλου
+    gender: m
+    stage: 1
     forms:
       - greek: δοῦλοι
         translit: douloi
@@ -36,6 +46,10 @@ lemmas:
     translit: dōron
     gloss: gift
     pos: noun
+    genitive: δώρου
+    gender: n
+    derivatives: [Dorothy, Theodore]
+    stage: 1
     tags:
       - lesson-10
   - id: polys
@@ -43,6 +57,8 @@ lemmas:
     translit: polys
     gloss: much; (plural) many
     pos: adj
+    derivatives: [polygon, polytheism]
+    stage: 1
     forms:
       - greek: πολλοί
         translit: polloi
@@ -54,6 +70,7 @@ lemmas:
     translit: hēkō
     gloss: I have come, I am here
     pos: verb
+    stage: 1
     forms:
       - greek: ἥκει
         translit: hēkei
@@ -68,6 +85,8 @@ lemmas:
     translit: agō
     gloss: I lead, I bring
     pos: verb
+    derivatives: [pedagogue, demagogue]
+    stage: 1
     forms:
       - greek: ἄγει
         translit: agei
@@ -79,6 +98,7 @@ lemmas:
     translit: chairō
     gloss: I rejoice, I am glad
     pos: verb
+    stage: 1
     forms:
       - greek: χαίρει
         translit: chairei

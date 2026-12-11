@@ -13,6 +13,8 @@ const lemma = (id: string, gloss: string, pos: Lemma['pos'] = 'noun'): Lemma => 
   translit: 'logos',
   gloss,
   pos,
+  derivatives: [],
+  stage: 0,
   forms: [],
   tags: [],
 });

@@ -6,6 +6,10 @@ lemmas:
     translit: mnēmē
     gloss: memory
     pos: noun
+    genitive: μνήμης
+    gender: f
+    derivatives: [mnemonic]
+    stage: 0
     tags:
       - lesson-6
   - id: lethe
@@ -13,6 +17,10 @@ lemmas:
     translit: lēthē
     gloss: forgetting, oblivion
     pos: noun
+    genitive: λήθης
+    gender: f
+    derivatives: [lethargy]
+    stage: 0
     tags:
       - lesson-6
   - id: glossa
@@ -20,6 +28,10 @@ lemmas:
     translit: glōtta
     gloss: tongue, language
     pos: noun
+    genitive: γλώττης
+    gender: f
+    derivatives: [glossary, polyglot]
+    stage: 0
     forms:
       - greek: γλῶτταν
         translit: glōttan
@@ -34,6 +46,10 @@ lemmas:
     translit: gramma
     gloss: letter (of the alphabet), writing
     pos: noun
+    genitive: γράμματος
+    gender: n
+    derivatives: [grammar, telegram]
+    stage: 0
     tags:
       - lesson-6
   - id: biblion
@@ -41,6 +57,10 @@ lemmas:
     translit: biblion
     gloss: book
     pos: noun
+    genitive: βιβλίου
+    gender: n
+    derivatives: [bibliography, Bible]
+    stage: 0
     tags:
       - lesson-6
   - id: chronos
@@ -48,6 +68,10 @@ lemmas:
     translit: chronos
     gloss: time
     pos: noun
+    genitive: χρόνου
+    gender: m
+    derivatives: [chronology, chronic]
+    stage: 0
     tags:
       - lesson-6
   - id: aei
@@ -55,6 +79,7 @@ lemmas:
     translit: aei
     gloss: always
     pos: adv
+    stage: 0
     tags:
       - lesson-6
   - id: nyn
@@ -62,6 +87,7 @@ lemmas:
     translit: nyn
     gloss: now
     pos: adv
+    stage: 0
     tags:
       - lesson-6
   - id: en
@@ -69,6 +95,7 @@ lemmas:
     translit: en
     gloss: in (+ dative)
     pos: prep
+    stage: 0
     tags:
       - lesson-6
   - id: de
@@ -76,5 +103,6 @@ lemmas:
     translit: de
     gloss: and, but
     pos: particle
+    stage: 0
     tags:
       - lesson-6

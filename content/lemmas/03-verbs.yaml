@@ -6,6 +6,7 @@ lemmas:
     translit: eimi
     gloss: I am
     pos: verb
+    stage: 0
     forms:
       - greek: ἐστί
         translit: esti
@@ -26,6 +27,8 @@ lemmas:
     translit: legō
     gloss: I say, I speak
     pos: verb
+    derivatives: [lexicon]
+    stage: 0
     forms:
       - greek: λέγει
         translit: legei
@@ -37,6 +40,8 @@ lemmas:
     translit: graphō
     gloss: I write
     pos: verb
+    derivatives: [graphic, autograph]
+    stage: 0
     forms:
       - greek: γράφει
         translit: graphei
@@ -48,6 +53,7 @@ lemmas:
     translit: echō
     gloss: I have, I hold
     pos: verb
+    stage: 0
     forms:
       - greek: ἔχει
         translit: echei
@@ -59,6 +65,7 @@ lemmas:
     translit: blepō
     gloss: I see, I look
     pos: verb
+    stage: 0
     forms:
       - greek: βλέπει
         translit: blepei
@@ -70,6 +77,8 @@ lemmas:
     translit: akouō
     gloss: I hear
     pos: verb
+    derivatives: [acoustic]
+    stage: 0
     forms:
       - greek: ἀκούει
         translit: akouei
@@ -81,6 +90,8 @@ lemmas:
     translit: gignōskō
     gloss: I know, I recognize
     pos: verb
+    derivatives: [diagnosis, agnostic]
+    stage: 0
     tags:
       - lesson-4
   - id: phileo
@@ -88,6 +99,7 @@ lemmas:
     translit: phileō
     gloss: I love, I like
     pos: verb
+    stage: 0
     tags:
       - lesson-4
   - id: manthano
@@ -95,6 +107,8 @@ lemmas:
     translit: manthanō
     gloss: I learn
     pos: verb
+    derivatives: [mathematics]
+    stage: 0
     tags:
       - lesson-4
   - id: ou
@@ -102,6 +116,7 @@ lemmas:
     translit: ou
     gloss: not
     pos: adv
+    stage: 0
     forms:
       - greek: οὐκ
         translit: ouk

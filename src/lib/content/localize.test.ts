@@ -5,7 +5,7 @@ import { readContent } from './load.ts';
 import { localize, readTranslation, type Translation } from './localize.ts';
 import { Lemma, Lesson } from './schemas.ts';
 
-const hippos = Lemma.parse({ id: 'hippos', greek: 'ἵππος', translit: 'hippos', gloss: 'horse', pos: 'noun' });
+const hippos = Lemma.parse({ id: 'hippos', greek: 'ἵππος', translit: 'hippos', gloss: 'horse', pos: 'noun', genitive: 'ἵππου', gender: 'mf', derivatives: ['hippodrome'], stage: 0 });
 const lesson = Lesson.parse({
   id: 'l1',
   order: 1,
@@ -21,7 +21,7 @@ const content: Content = { letters: [], lemmas: [hippos], lessons: [lesson], fra
 
 const good: Translation = {
   letters: {},
-  lemmas: { hippos: { gloss: 'cavallo' } },
+  lemmas: { hippos: { gloss: 'cavallo', derivatives: ['ippodromo'] } },
   lessons: [
     {
       id: 'l1',
@@ -51,11 +51,17 @@ describe('localize', () => {
     expect(problems).toEqual([]);
     expect(it_.lemmas[0]?.gloss).toBe('cavallo');
     expect(it_.lemmas[0]?.greek).toBe('ἵππος');
+    expect(it_.lemmas[0]?.derivatives).toEqual(['ippodromo']);
     const [read, mean] = it_.lessons[0]?.exercises ?? [];
     expect(read).toMatchObject({ prompt: 'Leggilo', answers: ['hippos'], distractors: ['ippos'] });
     expect(mean).toMatchObject({ answers: ['cavallo'], distractors: ['casa'] });
     expect(it_.lessons[0]?.title).toBe('Uno');
     expect(content.lessons[0]?.title).toBe('One'); // the source is not mutated
+  });
+
+  it('shows no English derivatives when the translation has none', () => {
+    const { content: it_ } = localize(content, { ...good, lemmas: { hippos: { gloss: 'cavallo' } } }, 'it');
+    expect(it_.lemmas[0]?.derivatives).toEqual([]);
   });
 
   it('reports missing, unknown and misplaced translations', () => {

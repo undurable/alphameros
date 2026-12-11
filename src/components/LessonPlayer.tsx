@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Lesson } from '../lib/content/schemas.ts';
 import {
   describeItem,
+  dictionaryTail,
   exerciseRefs,
   lessonItemKeys,
   refKey,
@@ -298,6 +299,7 @@ function LessonIntro({
               <span className="word-main">
                 <span lang="grc" className="greek">
                   {w.greek}
+                  {dictionaryTail(w) && <span className="dict-tail">, {dictionaryTail(w)}</span>}
                 </span>
                 <span className="gloss">
                   <TranslitReveal
@@ -307,6 +309,11 @@ function LessonIntro({
                   />{' '}
                   · {w.gloss}
                 </span>
+                {w.derivatives.length > 0 && (
+                  <span className="derivatives">
+                    {t.derivatives}: {w.derivatives.join(', ')}
+                  </span>
+                )}
               </span>
             </li>
           ))}

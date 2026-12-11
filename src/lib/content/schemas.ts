@@ -62,15 +62,70 @@ export const LemmaForm = z.object({
   parse: z.string().min(1),
 });
 
-export const Lemma = z.object({
-  id: Id,
-  greek: Greek,
-  translit: z.string().min(1),
-  gloss: z.string().min(1),
-  pos: PartOfSpeech,
-  forms: z.array(LemmaForm).default([]),
-  tags: z.array(z.string()).default([]),
+/** Grammatical gender of a noun. `mf`: common gender (ὁ/ἡ παῖς). */
+export const Gender = z.enum(['m', 'f', 'n', 'mf']);
+export type Gender = z.infer<typeof Gender>;
+
+/**
+ * The six principal parts of a verb, added as the tenses are taught
+ * (docs/curriculum.md §6). A part a verb lacks, or not taught yet, is left out.
+ */
+export const PrincipalParts = z.strictObject({
+  present: Greek.optional(),
+  future: Greek.optional(),
+  aorist: Greek.optional(),
+  perfect: Greek.optional(),
+  perfectMiddle: Greek.optional(),
+  aoristPassive: Greek.optional(),
 });
+export type PrincipalParts = z.infer<typeof PrincipalParts>;
+export const PRINCIPAL_PARTS = [
+  'present',
+  'future',
+  'aorist',
+  'perfect',
+  'perfectMiddle',
+  'aoristPassive',
+] as const satisfies readonly (keyof PrincipalParts)[];
+
+export const Lemma = z
+  .object({
+    id: Id,
+    greek: Greek,
+    translit: z.string().min(1),
+    gloss: z.string().min(1),
+    pos: PartOfSpeech,
+    /** Nouns: the genitive singular, the second half of the dictionary entry. */
+    genitive: Greek.optional(),
+    /** Nouns only. */
+    gender: Gender.optional(),
+    /** Verbs only. */
+    principalParts: PrincipalParts.optional(),
+    /** English words that come from this lemma (Italian ones live in content/i18n/it). */
+    derivatives: z.array(z.string().min(1)).default([]),
+    /** Rank in the frequency list the vocabulary is chosen from (curriculum §6); 1 is the most frequent. */
+    freqRank: z.number().int().positive().optional(),
+    /** The stage (Stage.number) where the lemma is introduced. */
+    stage: z.number().int().nonnegative(),
+    forms: z.array(LemmaForm).default([]),
+    tags: z.array(z.string()).default([]),
+  })
+  .superRefine((l, ctx) => {
+    const issue = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
+    if (l.pos === 'noun') {
+      if (!l.genitive) issue('genitive', 'nouns need a genitive');
+      if (!l.gender) issue('gender', 'nouns need a gender');
+    } else {
+      if (l.genitive) issue('genitive', 'only nouns have a genitive');
+      if (l.gender) issue('gender', 'only nouns have a gender');
+    }
+    if (l.principalParts) {
+      if (l.pos !== 'verb') issue('principalParts', 'only verbs have principal parts');
+      else if (l.principalParts.present && l.principalParts.present !== l.greek) {
+        issue('principalParts', 'the present must be the lemma itself');
+      }
+    }
+  });
 export type Lemma = z.infer<typeof Lemma>;
 
 export const LemmasFile = z.object({ lemmas: z.array(Lemma).min(1) });
