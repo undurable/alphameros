@@ -9,6 +9,7 @@ objectives:
   - "Tell who acts (-ος, ὁ) from who is acted on (-ον, τόν)"
   - Read sentences in any word order
 lemmaIds: [mnesitheos, theodoros, athenaios, grammateus, didaskalos, kalamos, ponos, didasko, lambano, phero]
+patternIds: [nominative-and-accusative]
 exercises:
   - id: copyist-match-1
     type: match
@@ -94,6 +95,7 @@ exercises:
       - { itemType: lemma, itemId: theodoros }
       - { itemType: lemma, itemId: didasko }
       - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: pattern, itemId: nominative-and-accusative }
   - id: copyist-pattern-2
     type: read-greek
     prompt: "Word order is free in Greek: the endings tell who does what. What does this mean?"
@@ -104,6 +106,7 @@ exercises:
       - { itemType: lemma, itemId: didaskalos }
       - { itemType: lemma, itemId: blepo }
       - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: pattern, itemId: nominative-and-accusative }
   - id: copyist-story-5
     type: read-greek
     prompt: What does this mean?
@@ -125,6 +128,7 @@ exercises:
       - { itemType: lemma, itemId: phero }
       - { itemType: lemma, itemId: kalamos }
       - { itemType: lemma, itemId: ho }
+      - { itemType: pattern, itemId: nominative-and-accusative }
   - id: copyist-form-2
     type: read-greek
     prompt: "Complete the sentence: “The teacher sees Mnesitheos.”"
@@ -134,6 +138,7 @@ exercises:
     itemRefs:
       - { itemType: lemma, itemId: didaskalos }
       - { itemType: lemma, itemId: ho }
+      - { itemType: pattern, itemId: nominative-and-accusative }
   - id: copyist-story-6
     type: read-greek
     prompt: What does this mean?

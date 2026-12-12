@@ -18,6 +18,7 @@ const refs = [
   ...lesson.exercises.flatMap(exerciseRefs),
   ...lesson.letterIds.map((itemId) => ({ itemType: 'letter' as const, itemId })),
   ...lesson.lemmaIds.map((itemId) => ({ itemType: 'lemma' as const, itemId })),
+  ...lesson.patternIds.map((itemId) => ({ itemType: 'pattern' as const, itemId })),
   // All letters (24, small): the intro judges from letter vitality whether a word needs its transliteration.
   ...siteContent(locale).letters.map((l) => ({ itemType: 'letter' as const, itemId: l.id })),
 ];

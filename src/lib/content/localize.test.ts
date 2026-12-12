@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Content } from './load.ts';
 import { readContent } from './load.ts';
 import { localize, readTranslation, type Translation } from './localize.ts';
-import { Lemma, Lesson } from './schemas.ts';
+import { Lemma, Lesson, Pattern } from './schemas.ts';
 
 const hippos = Lemma.parse({ id: 'hippos', greek: 'ἵππος', translit: 'hippos', gloss: 'horse', pos: 'noun', genitive: 'ἵππου', gender: 'mf', derivatives: ['hippodrome'], stage: 0 });
 const lesson = Lesson.parse({
@@ -17,7 +17,24 @@ const lesson = Lesson.parse({
     { id: 'mean', type: 'read-greek', prompt: 'Mean it', greek: 'ἵππος', answers: ['horse'], distractors: ['house'], itemRefs: [{ itemType: 'lemma', itemId: 'hippos' }] },
   ],
 });
-const content: Content = { letters: [], lemmas: [hippos], lessons: [lesson], fragments: [], stages: [] };
+const pattern = Pattern.parse({
+  id: 'declension',
+  stage: 1,
+  title: 'Declension',
+  explanation: 'Endings change.',
+  table: {
+    columns: ['singular', 'plural'],
+    rows: [{ label: 'nominative', forms: ['λόγος', 'λόγοι'] }],
+  },
+});
+const content: Content = {
+  letters: [],
+  lemmas: [hippos],
+  lessons: [lesson],
+  patterns: [pattern],
+  fragments: [],
+  stages: [],
+};
 
 const good: Translation = {
   letters: {},
@@ -34,6 +51,14 @@ const good: Translation = {
     },
   ],
   stages: {},
+  patterns: {
+    declension: {
+      title: 'Declinazione',
+      explanation: 'Le desinenze cambiano.',
+      columns: ['singolare', 'plurale'],
+      rows: ['nominativo'],
+    },
+  },
 };
 
 const stage = {
@@ -59,6 +84,15 @@ describe('localize', () => {
     expect(content.lessons[0]?.title).toBe('One'); // the source is not mutated
   });
 
+  it('translates a pattern and keeps its forms', () => {
+    const p = localize(content, good, 'it').content.patterns[0];
+    expect(p?.title).toBe('Declinazione');
+    expect(p?.table).toEqual({
+      columns: ['singolare', 'plurale'],
+      rows: [{ label: 'nominativo', forms: ['λόγος', 'λόγοι'] }],
+    });
+  });
+
   it('shows no English derivatives when the translation has none', () => {
     const { content: it_ } = localize(content, { ...good, lemmas: { hippos: { gloss: 'cavallo' } } }, 'it');
     expect(it_.lemmas[0]?.derivatives).toEqual([]);
@@ -81,6 +115,10 @@ describe('localize', () => {
         },
       ],
       stages: {},
+      patterns: {
+        declension: { title: 'D', explanation: 'E', columns: ['singolare'], rows: ['nominativo', 'x'] },
+        extra: { title: 'D', explanation: 'E', columns: ['a'], rows: ['b'] },
+      },
     };
     expect(localize(content, bad, 'it').problems).toEqual([
       'it: lemma hippos: missing gloss',
@@ -89,6 +127,9 @@ describe('localize', () => {
       'it: lesson l1: unknown id "gone"',
       'it: lesson l1 / exercise read: answers are readings or letters and must not be translated',
       'it: lesson l1 / exercise mean: answers are meanings and must be translated',
+      'it: pattern declension: expected 2 column(s), got 1',
+      'it: pattern declension: expected 1 row label(s), got 2',
+      'it: patterns: unknown id "extra"',
     ]);
   });
 });

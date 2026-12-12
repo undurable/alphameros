@@ -109,6 +109,7 @@ const en = {
       letters: 'Letters in this lesson',
       words: 'Words in this lesson',
       derivatives: 'In English',
+      patterns: 'Grammar in this lesson',
       start: 'Start the lesson',
     },
   },
@@ -120,6 +121,7 @@ const en = {
     redoEyebrow: 'Review · Your mistakes, again',
     meaning: 'What does this word mean?',
     sound: 'Which sound is this letter?',
+    form: (title: string) => `${title}: which form is this?`,
     nothingTitle: 'Nothing is fading',
     nothing:
       'Every word you have met is still alive. Come back in a day or two, or learn something new.',
@@ -152,7 +154,13 @@ const en = {
   wordList: {
     hold: 'faded: touch and hold, or press Enter, to read it',
     filter: 'Filter',
-    filters: { all: 'All', fading: 'Fading', letters: 'Letters', words: 'Words' },
+    filters: {
+      all: 'All',
+      fading: 'Fading',
+      letters: 'Letters',
+      words: 'Words',
+      patterns: 'Grammar',
+    },
     letter: 'letter',
     empty: 'No words yet.',
     startFirst: 'Start the first lesson',
@@ -317,6 +325,7 @@ const it: Messages = {
       letters: 'Lettere di questa lezione',
       words: 'Parole di questa lezione',
       derivatives: 'In italiano',
+      patterns: 'Grammatica di questa lezione',
       start: 'Inizia la lezione',
     },
   },
@@ -328,6 +337,7 @@ const it: Messages = {
     redoEyebrow: 'Ripasso · Di nuovo i tuoi errori',
     meaning: 'Che cosa significa questa parola?',
     sound: 'Che suono ha questa lettera?',
+    form: (title: string) => `${title}: che forma è questa?`,
     nothingTitle: 'Niente sta sbiadendo',
     nothing:
       'Ogni parola che hai incontrato è ancora viva. Torna fra un giorno o due, oppure impara qualcosa di nuovo.',
@@ -360,7 +370,13 @@ const it: Messages = {
   wordList: {
     hold: 'sbiadita: tieni premuto, o premi Invio, per leggerla',
     filter: 'Filtro',
-    filters: { all: 'Tutte', fading: 'Sbiadite', letters: 'Lettere', words: 'Parole' },
+    filters: {
+      all: 'Tutte',
+      fading: 'Sbiadite',
+      letters: 'Lettere',
+      words: 'Parole',
+      patterns: 'Grammatica',
+    },
     letter: 'lettera',
     empty: 'Ancora nessuna parola.',
     startFirst: 'Inizia la prima lezione',

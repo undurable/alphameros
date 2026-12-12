@@ -15,16 +15,18 @@ const t = messages(locale).learn;
 const { lessons, lemmas, stages } = siteContent(locale);
 const upcoming = upcomingStages(stages, lessons);
 const lemmaById = new Map(lemmas.map((l) => [l.id, l]));
-const summaries = lessons.map(({ id, order, title, objectives, letterIds, lemmaIds }) => {
-  // The first real word of the lesson (skip articles and particles like ὁ).
-  const firstLemma = lemmaIds
-    .map((lid) => lemmaById.get(lid))
-    .find((l) => l && Array.from(stripDiacritics(l.greek)).length > 2);
-  const glyph = letterIds.length
-    ? 'α'
-    : (Array.from(stripDiacritics(firstLemma?.greek ?? 'α'))[0] ?? 'α');
-  return { id, order, title, objectives, letterIds, lemmaIds, glyph };
-});
+const summaries = lessons.map(
+  ({ id, order, title, objectives, letterIds, lemmaIds, patternIds }) => {
+    // The first real word of the lesson (skip articles and particles like ὁ).
+    const firstLemma = lemmaIds
+      .map((lid) => lemmaById.get(lid))
+      .find((l) => l && Array.from(stripDiacritics(l.greek)).length > 2);
+    const glyph = letterIds.length
+      ? 'α'
+      : (Array.from(stripDiacritics(firstLemma?.greek ?? 'α'))[0] ?? 'α');
+    return { id, order, title, objectives, letterIds, lemmaIds, patternIds, glyph };
+  },
+);
 ---
 
 <Base locale={locale} title={t.title} description={t.description} current="learn">

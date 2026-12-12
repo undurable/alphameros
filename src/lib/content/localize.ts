@@ -5,6 +5,8 @@
  *   letters.yaml          { <letter id>: { sound } }
  *   lemmas.yaml           { <lemma id>: { gloss, derivatives? } }
  *   stages.yaml           { <stage id>: { title, topics, reading } }
+ *   patterns.yaml         { <pattern id>: { title, explanation, columns, rows } }
+ *                           (rows: the row labels, in order)
  *   lessons/NNN-slug.yaml { id, title, objectives, exercises: { <exercise id>: {
  *                             prompt, answers?, distractors? } } }
  *
@@ -34,6 +36,15 @@ export const StagesTranslation = z.record(
   Id,
   z.strictObject({ title: Text, topics: z.array(Text).min(1), reading: Text }),
 );
+export const PatternsTranslation = z.record(
+  Id,
+  z.strictObject({
+    title: Text,
+    explanation: Text,
+    columns: z.array(Text).min(1),
+    rows: z.array(Text).min(1),
+  }),
+);
 export const ExerciseTranslation = z.strictObject({
   prompt: Text,
   answers: z.array(Text).min(1).optional(),
@@ -51,6 +62,7 @@ export interface Translation {
   lemmas: z.infer<typeof LemmasTranslation>;
   lessons: z.infer<typeof LessonTranslation>[];
   stages: z.infer<typeof StagesTranslation>;
+  patterns: z.infer<typeof PatternsTranslation>;
 }
 
 function parseFile<S extends z.ZodType>(file: string, schema: S, problems: string[]): z.infer<S> | undefined {
@@ -84,11 +96,17 @@ export function readTranslation(root: string, locale: Locale): { translation: Tr
     lemmas: parseFile(join(dir, 'lemmas.yaml'), LemmasTranslation, problems) ?? {},
     lessons: [],
     stages: {},
+    patterns: {},
   };
   // Optional, like content/stages.yaml: a stage left untranslated is reported by localize.
   const stagesFile = join(dir, 'stages.yaml');
   if (existsSync(stagesFile)) {
     translation.stages = parseFile(stagesFile, StagesTranslation, problems) ?? {};
+  }
+  // Optional while there are no patterns: a pattern left untranslated is reported by localize.
+  const patternsFile = join(dir, 'patterns.yaml');
+  if (existsSync(patternsFile)) {
+    translation.patterns = parseFile(patternsFile, PatternsTranslation, problems) ?? {};
   }
   const lessonsDir = join(dir, 'lessons');
   if (existsSync(lessonsDir)) {
@@ -199,5 +217,31 @@ export function localize(content: Content, tr: Translation, locale: Locale): { c
   });
   extra(`${p} stages`, new Set(content.stages.map((s) => s.id)), Object.keys(tr.stages), problems);
 
-  return { content: { ...content, letters, lemmas, lessons, stages }, problems };
+  const patterns = content.patterns.map((pattern) => {
+    const t = tr.patterns[pattern.id];
+    const where = `${p} pattern ${pattern.id}`;
+    if (!t) {
+      problems.push(`${where}: missing`);
+      return pattern;
+    }
+    const { columns, rows } = pattern.table;
+    if (t.columns.length !== columns.length) {
+      problems.push(`${where}: expected ${columns.length} column(s), got ${t.columns.length}`);
+    }
+    if (t.rows.length !== rows.length) {
+      problems.push(`${where}: expected ${rows.length} row label(s), got ${t.rows.length}`);
+    }
+    return {
+      ...pattern,
+      title: t.title,
+      explanation: t.explanation,
+      table: {
+        columns: columns.map((c, i) => t.columns[i] ?? c),
+        rows: rows.map((r, i) => ({ ...r, label: t.rows[i] ?? r.label })),
+      },
+    };
+  });
+  extra(`${p} patterns`, new Set(content.patterns.map((x) => x.id)), Object.keys(tr.patterns), problems);
+
+  return { content: { ...content, letters, lemmas, lessons, stages, patterns }, problems };
 }

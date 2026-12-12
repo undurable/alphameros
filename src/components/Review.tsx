@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Lemma, Lesson, Letter } from '../lib/content/schemas.ts';
+import type { Lemma, Lesson, Letter, Pattern } from '../lib/content/schemas.ts';
 import type { ItemData } from '../lib/content/view.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
@@ -11,6 +11,7 @@ interface Props {
   locale: Locale;
   letters: Letter[];
   lemmas: Lemma[];
+  patterns: Pattern[];
 }
 
 /**
@@ -18,7 +19,7 @@ interface Props {
  * built once, from the first snapshot: answers update vitality, but the
  * session in progress does not change under the learner.
  */
-export default function Review({ locale, letters, lemmas }: Props) {
+export default function Review({ locale, letters, lemmas, patterns }: Props) {
   const m = messages(locale);
   const t = m.review;
   const link = (p: string) => localePath(locale, p);
@@ -30,8 +31,8 @@ export default function Review({ locale, letters, lemmas }: Props) {
     if (!snapshot || session) return;
     setMet(snapshot.items.size);
     const keys = pickForReview(snapshot.items, snapshot.now);
-    setSession(buildReviewSession(keys, { letters, lemmas }, t));
-  }, [snapshot, session, letters, lemmas, t]);
+    setSession(buildReviewSession(keys, { letters, lemmas, patterns }, t));
+  }, [snapshot, session, letters, lemmas, patterns, t]);
 
   if (!session) return <p className="muted">{m.loading}</p>;
 
@@ -57,6 +58,7 @@ export default function Review({ locale, letters, lemmas }: Props) {
   const data: ItemData = {
     letters: Object.fromEntries(letters.map((l) => [l.id, l])),
     lemmas: Object.fromEntries(lemmas.map((l) => [l.id, l])),
+    patterns: Object.fromEntries(patterns.map((p) => [p.id, p])),
   };
   return <LessonPlayer locale={locale} lesson={session} data={data} review />;
 }

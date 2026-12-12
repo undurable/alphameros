@@ -16,12 +16,14 @@ export function checkIntegrity(content: Content): string[] {
   const problems: string[] = [];
   const letterIds = new Set(content.letters.map((l) => l.id));
   const lemmaIds = new Set(content.lemmas.map((l) => l.id));
+  const patternIds = new Set(content.patterns.map((p) => p.id));
 
   const dupChecks: [string, string[]][] = [
     ['letter', content.letters.map((l) => l.id)],
     ['letter order', content.letters.map((l) => String(l.order))],
     ['lemma', content.lemmas.map((l) => l.id)],
     ['lesson', content.lessons.map((l) => l.id)],
+    ['pattern', content.patterns.map((p) => p.id)],
     ['lesson order', content.lessons.map((l) => String(l.order))],
     ['fragment', content.fragments.map((f) => f.id)],
     ['stage', content.stages.map((s) => s.id)],
@@ -53,7 +55,7 @@ export function checkIntegrity(content: Content): string[] {
   }
 
   const checkRef = (where: string, ref: ItemRef): void => {
-    const known = ref.itemType === 'letter' ? letterIds : lemmaIds;
+    const known = { letter: letterIds, lemma: lemmaIds, pattern: patternIds }[ref.itemType];
     if (!known.has(ref.itemId)) problems.push(`${where}: unknown ${ref.itemType} "${ref.itemId}"`);
   };
 
@@ -61,29 +63,46 @@ export function checkIntegrity(content: Content): string[] {
     const where = `lesson ${lesson.id}`;
     for (const id of lesson.letterIds) checkRef(where, { itemType: 'letter', itemId: id });
     for (const id of lesson.lemmaIds) checkRef(where, { itemType: 'lemma', itemId: id });
+    for (const id of lesson.patternIds) checkRef(where, { itemType: 'pattern', itemId: id });
     for (const ex of lesson.exercises) {
       const refs = ex.type === 'match' ? ex.pairs : ex.itemRefs;
       for (const ref of refs) checkRef(`${where} / exercise ${ex.id}`, ref);
+      // A match shows each item in Greek next to its meaning: a pattern has neither.
+      if (ex.type === 'match' && ex.pairs.some((p) => p.itemType === 'pattern')) {
+        problems.push(`${where} / exercise ${ex.id}: a match cannot pair patterns`);
+      }
     }
   }
 
-  // A lemma's stage is the one of the first lesson that introduces it.
+  for (const p of content.patterns) {
+    for (const id of p.related) {
+      if (!patternIds.has(id)) problems.push(`pattern ${p.id}: unknown related pattern "${id}"`);
+      if (id === p.id) problems.push(`pattern ${p.id}: related to itself`);
+    }
+  }
+
+  // A lemma's or pattern's stage is the one of the first lesson that introduces it.
   const stageNumbers = new Set(content.stages.map((s) => s.number));
   const stageOfLesson = (order: number) =>
     content.stages.find((s) => s.lessons.from <= order && order <= s.lessons.to)?.number;
   const firstLesson = new Map<string, number>();
   for (const lesson of [...content.lessons].sort((a, b) => b.order - a.order)) {
-    for (const id of lesson.lemmaIds) firstLesson.set(id, lesson.order);
+    for (const id of lesson.lemmaIds) firstLesson.set(`lemma:${id}`, lesson.order);
+    for (const id of lesson.patternIds) firstLesson.set(`pattern:${id}`, lesson.order);
   }
-  for (const l of content.lemmas) {
-    if (content.stages.length && !stageNumbers.has(l.stage)) {
-      problems.push(`lemma ${l.id}: unknown stage ${l.stage}`);
+  const staged = [
+    ...content.lemmas.map((l) => ({ kind: 'lemma', id: l.id, stage: l.stage })),
+    ...content.patterns.map((p) => ({ kind: 'pattern', id: p.id, stage: p.stage })),
+  ];
+  for (const { kind, id, stage } of staged) {
+    if (content.stages.length && !stageNumbers.has(stage)) {
+      problems.push(`${kind} ${id}: unknown stage ${stage}`);
       continue;
     }
-    const order = firstLesson.get(l.id);
+    const order = firstLesson.get(`${kind}:${id}`);
     const expected = order === undefined ? undefined : stageOfLesson(order);
-    if (expected !== undefined && expected !== l.stage) {
-      problems.push(`lemma ${l.id}: stage ${l.stage}, but lesson ${order} introduces it in stage ${expected}`);
+    if (expected !== undefined && expected !== stage) {
+      problems.push(`${kind} ${id}: stage ${stage}, but lesson ${order} introduces it in stage ${expected}`);
     }
   }
 

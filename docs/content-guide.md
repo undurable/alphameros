@@ -25,6 +25,7 @@ Course content is data in `/content`, validated by `npm run validate:content`
 content/alphabet/letters.yaml   the 24 letters
 content/lemmas/*.yaml           { lemmas: [...] }, one file per group
 content/lessons/NNN-slug.yaml   one lesson per file
+content/patterns/<id>.yaml      one grammar pattern per file
 content/fragments/*.yaml        one fragment per file (phase 3)
 content/stages.yaml             the stage map (curriculum.md §4); the lesson
                                 list shows the stages not written yet
@@ -57,6 +58,38 @@ shows nouns as a dictionary entry (λόγος, λόγου, ὁ) and the derivati
 the learner's language. The word list does not, since the genitive would
 give away the letters of a fading word.
 
+## Patterns
+
+A pattern is a piece of grammar that is reviewed and fades like a word: a
+title, a short explanation and a table of forms.
+
+```yaml
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: second-declension-masculine # keys learner progress: never changes
+stage: 1 # the stage of the first lesson that lists it in patternIds
+title: Second declension, masculine
+explanation: >-
+  Nouns like λόγος. In the plural, -ος becomes -οι (with οἱ) and -ον becomes
+  -ους (with τούς).
+table:
+  columns: [singular, plural]
+  rows: # one form per column
+    - { label: nominative, forms: [ὁ λόγος, οἱ λόγοι] }
+    - { label: accusative, forms: [τὸν λόγον, τοὺς λόγους] }
+related: [nominative-and-accusative]
+```
+
+- A lesson introduces patterns with `patternIds`; its intro shows each table.
+- Exercises that practise a pattern list it in `itemRefs`
+  (`{ itemType: pattern, itemId: … }`), so the answer counts for the pattern
+  too. A `match` cannot pair patterns.
+- Review asks "which form is this?" about one cell, with the other cells as
+  options. The answer is the row label, plus the column heading when there is
+  more than one column ("accusative plural"), so write labels that read well
+  that way. Forms that appear in more than one cell are never asked.
+- Rows can be added when a later lesson extends the pattern (the genitive,
+  the dative); keep the id.
+
 ## Translations
 
 The English files above are the source. Each other language has a folder
@@ -66,6 +99,8 @@ The English files above are the source. Each other language has a folder
 content/i18n/it/letters.yaml          <letter id>: { sound }
 content/i18n/it/lemmas.yaml           <lemma id>: { gloss, derivatives? }
 content/i18n/it/stages.yaml           <stage id>: { title, topics, reading }
+content/i18n/it/patterns.yaml         <pattern id>: { title, explanation, columns, rows }
+                                      (rows: the row labels, in order)
 content/i18n/it/lessons/NNN-slug.yaml id, title, objectives,
                                       exercises: { <exercise id>: { prompt, answers?, distractors? } }
 ```

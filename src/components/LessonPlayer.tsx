@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Lesson } from '../lib/content/schemas.ts';
+import type { ItemType, Lesson } from '../lib/content/schemas.ts';
 import {
   describeItem,
   dictionaryTail,
@@ -17,6 +17,7 @@ import { vitalityAt } from '../lib/decay/model.ts';
 import { Icon } from './Icon.tsx';
 import { getLearner, useSnapshot } from './learner.ts';
 import { MatchExercise } from './MatchExercise.tsx';
+import { PatternTable } from './PatternTable.tsx';
 import { ReadGreekExercise } from './ReadGreekExercise.tsx';
 import { SoundToggle } from './SoundPicker.tsx';
 import { TranslitReveal } from './TranslitReveal.tsx';
@@ -31,7 +32,7 @@ interface Props {
 }
 
 function toReview(key: string, correct: boolean): ReviewInput {
-  const [itemType, itemId] = key.split(':') as ['letter' | 'lemma', string];
+  const [itemType, itemId] = key.split(':') as [ItemType, string];
   return { itemType, itemId, result: correct ? 'correct' : 'incorrect' };
 }
 
@@ -94,7 +95,7 @@ export default function LessonPlayer({ locale, lesson, data, next, review = fals
 
   if (!exercise) {
     const items = lessonItemKeys(lesson).map((key) => {
-      const [itemType, itemId] = key.split(':') as ['letter' | 'lemma', string];
+      const [itemType, itemId] = key.split(':') as [ItemType, string];
       const d = describeItem({ itemType, itemId }, data);
       return {
         key,
@@ -258,6 +259,7 @@ function LessonIntro({
     snapshot ? vitalityAt(snapshot.items.get(`letter:${id}`), snapshot.now) : 0;
   const letters = lesson.letterIds.flatMap((id) => data.letters[id] ?? []);
   const words = lesson.lemmaIds.flatMap((id) => data.lemmas[id] ?? []);
+  const patterns = lesson.patternIds.flatMap((id) => data.patterns[id] ?? []);
   return (
     <section className="lesson-intro">
       <p className="eyebrow">{t.eyebrow(lesson.order, lesson.exercises.length)}</p>
@@ -318,6 +320,13 @@ function LessonIntro({
             </li>
           ))}
         </ul>
+      )}
+      {patterns.length > 0 && (
+        <div className="intro-patterns" aria-label={t.patterns}>
+          {patterns.map((p) => (
+            <PatternTable key={p.id} pattern={p} />
+          ))}
+        </div>
       )}
     </section>
   );

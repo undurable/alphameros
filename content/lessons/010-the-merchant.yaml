@@ -9,6 +9,7 @@ objectives:
   - "Read verbs for “they”: -ουσι(ν)"
   - "Follow the story: Kallias brings a gift"
 lemmaIds: [kallias, emporos, doulos, doron, polys, heko, ago, chairo]
+patternIds: [second-declension-masculine]
 exercises:
   - id: merchant-match-1
     type: match
@@ -65,6 +66,7 @@ exercises:
       - { itemType: lemma, itemId: doulos }
       - { itemType: lemma, itemId: phero }
       - { itemType: lemma, itemId: oinos }
+      - { itemType: pattern, itemId: second-declension-masculine }
   - id: merchant-pattern-2
     type: read-greek
     prompt: "At the end of a sentence, or before a vowel, -ουσι adds a ν. What does this mean?"
@@ -84,6 +86,7 @@ exercises:
       - { itemType: lemma, itemId: emporos }
       - { itemType: lemma, itemId: ago }
       - { itemType: lemma, itemId: hippos }
+      - { itemType: pattern, itemId: second-declension-masculine }
   - id: merchant-story-3
     type: read-greek
     prompt: What does this mean?
@@ -127,6 +130,7 @@ exercises:
     itemRefs:
       - { itemType: lemma, itemId: ho }
       - { itemType: lemma, itemId: emporos }
+      - { itemType: pattern, itemId: second-declension-masculine }
   - id: merchant-story-5
     type: read-greek
     prompt: What does this mean?

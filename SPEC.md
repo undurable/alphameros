@@ -82,13 +82,14 @@ Defaults (the owner can override; record them in `docs/decisions.md`):
 Content (static files):
 - `Letter`: id, upper, lower, name (Greek + translit), erasmian sound, translit.
 - `Lemma`: id, greek, translit, gloss, pos, genitive and gender (nouns), principalParts (verbs), derivatives[], freqRank, stage, forms[], tags[].
-- `Lesson`: id, order, title, objectives, lemmaIds[], letterIds[], exercises[].
+- `Lesson`: id, order, title, objectives, lemmaIds[], letterIds[], patternIds[], exercises[].
+- `Pattern`: id, stage, title, explanation, table (columns, rows of label + forms), related[].
 - `Exercise`: id, type (`match`, `read-greek`, `type-translit`, `translate`, `order-words`, `fill-lacuna`), prompt, answers, distractors.
 - `Fragment`: id, author, work, edition, license, text with lacuna markup, glosses.
 
 Database (SQLite):
 - `users` (id, email, display_name, created_at), `sessions`, auth tables per the chosen library.
-- `review_events` (user_id, item_type `lemma|letter`, item_id, result, at) — append-only.
+- `review_events` (user_id, item_type `lemma|letter|pattern`, item_id, result, at) — append-only.
 - `learner_items` (user_id, item_type, item_id, vitality, tau, last_seen, reviews) — derived state.
 - `lexicon_stats` (lemma_id, active_learners, community_vitality, updated_at) — aggregate only, no user identifiers; computed periodically.
 - Migrations versioned; every schema change is a migration.

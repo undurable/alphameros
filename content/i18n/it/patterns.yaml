@@ -1,0 +1,17 @@
+# Italian: content/patterns/*.yaml. License: CC BY-SA 4.0.
+# rows: the row labels, in the order of the source table.
+nominative-and-accusative:
+  title: Chi agisce, chi subisce
+  explanation: >-
+    Chi compie l'azione è al nominativo: -ος, con ὁ. Chi la subisce è
+    all'accusativo: -ον, con τόν. Sono le desinenze, non l'ordine delle
+    parole, a dire chi fa che cosa.
+  columns: [singolare]
+  rows: [nominativo, accusativo]
+second-declension-masculine:
+  title: Seconda declinazione, maschile
+  explanation: >-
+    I nomi come λόγος. Al plurale -ος diventa -οι (con οἱ) e -ον diventa -ους
+    (con τούς).
+  columns: [singolare, plurale]
+  rows: [nominativo, accusativo]

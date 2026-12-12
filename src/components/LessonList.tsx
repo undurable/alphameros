@@ -12,6 +12,7 @@ export interface LessonSummary {
   objectives: string[];
   letterIds: string[];
   lemmaIds: string[];
+  patternIds: string[];
   /** A Greek letter that stands for the lesson. */
   glyph: string;
 }
@@ -38,7 +39,8 @@ export default function LessonList({
       const alive = keys.reduce((sum, k) => sum + vitalityAt(items.get(k), now), 0) / keys.length;
       const noun = l.letterIds.length ? t.letters : t.words;
       return {
-        sub: `${keys.length} ${noun} · ${t.alive(Math.round(alive * 100))}`,
+        // Patterns count towards progress and vitality, not in the number of words.
+        sub: `${l.letterIds.length + l.lemmaIds.length} ${noun} · ${t.alive(Math.round(alive * 100))}`,
         tag: t.done,
         done: true,
       };

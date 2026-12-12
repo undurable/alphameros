@@ -2,7 +2,8 @@
  * Review sessions: which items to review, and the exercises that review them.
  * Pure functions; time and randomness are passed in.
  */
-import type { Exercise, Lemma, Lesson, Letter } from '../content/schemas.ts';
+import type { Exercise, Lemma, Lesson, Letter, Pattern } from '../content/schemas.ts';
+import { patternCells } from '../content/view.ts';
 import { FADE } from '../decay/config.ts';
 import { vitalityAt, type ItemState } from '../decay/model.ts';
 
@@ -36,6 +37,8 @@ export interface ReviewPrompts {
   meaning: string;
   /** Prompt for "which sound is this letter?" */
   sound: string;
+  /** Prompt for "which form is this?" (patterns), given the pattern's title. */
+  form: (title: string) => string;
 }
 
 /** Up to `n` distinct values from `pool`, other than `exclude`, in random order. */
@@ -50,18 +53,20 @@ function pick(pool: string[], exclude: string, n: number, random: () => number):
 
 /**
  * A lesson-shaped review session for `keys`, one exercise per item, in the
- * given order (faintest first). Meanings for words, sounds for letters;
- * distractors come from the rest of the course, words of the same part of
- * speech first.
+ * given order (faintest first). Meanings for words, sounds for letters,
+ * the name of a form for patterns; distractors come from the rest of the
+ * course (words of the same part of speech first), or from the other cells
+ * of the pattern.
  */
 export function buildReviewSession(
   keys: readonly string[],
-  content: { letters: readonly Letter[]; lemmas: readonly Lemma[] },
+  content: { letters: readonly Letter[]; lemmas: readonly Lemma[]; patterns: readonly Pattern[] },
   prompts: ReviewPrompts,
   random: () => number = Math.random,
 ): Lesson {
   const letters = new Map(content.letters.map((l) => [l.id, l]));
   const lemmas = new Map(content.lemmas.map((l) => [l.id, l]));
+  const patterns = new Map(content.patterns.map((p) => [p.id, p]));
   const exercises: Exercise[] = [];
 
   for (const key of keys) {
@@ -84,6 +89,25 @@ export function buildReviewSession(
         answers: [w.gloss],
         distractors,
         itemRefs: [{ itemType: 'lemma', itemId }],
+      });
+    } else if (itemType === 'pattern') {
+      const p = patterns.get(itemId);
+      const cells = p ? patternCells(p) : [];
+      if (!p || cells.length < 2) continue;
+      const cell = cells[Math.floor(random() * cells.length)] as (typeof cells)[number];
+      exercises.push({
+        id: `review-${itemId}`,
+        type: 'read-greek',
+        prompt: prompts.form(p.title),
+        greek: cell.form,
+        answers: [cell.label],
+        distractors: pick(
+          cells.map((c) => c.label),
+          cell.label,
+          3,
+          random,
+        ),
+        itemRefs: [{ itemType: 'pattern', itemId }],
       });
     } else if (itemType === 'letter') {
       const l = letters.get(itemId);
@@ -110,6 +134,7 @@ export function buildReviewSession(
     objectives: [prompts.objective],
     letterIds: ids('letter').filter((id) => letters.has(id)),
     lemmaIds: ids('lemma').filter((id) => lemmas.has(id)),
+    patternIds: ids('pattern').filter((id) => patterns.has(id)),
     exercises,
   };
 }

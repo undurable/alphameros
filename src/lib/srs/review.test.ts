@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Lemma, Letter } from '../content/schemas.ts';
+import { Pattern, type Lemma, type Letter } from '../content/schemas.ts';
 import { applyReview, type ItemState } from '../decay/model.ts';
 import { buildReviewSession, pickForReview } from './review.ts';
 
@@ -28,7 +28,21 @@ const letter = (id: string, lower: string, translit: string): Letter => ({
   translit,
 });
 
+const declension = Pattern.parse({
+  id: 'second-declension',
+  stage: 1,
+  title: 'Second declension',
+  explanation: 'Nouns like λόγος.',
+  table: {
+    columns: ['singular', 'plural'],
+    rows: [
+      { label: 'nom.', forms: ['λόγος', 'λόγοι'] },
+      { label: 'acc.', forms: ['λόγον', 'λόγους'] },
+    ],
+  },
+});
 const content = {
+  patterns: [declension],
   letters: [
     letter('alpha', 'α', 'a'),
     letter('beta', 'β', 'b'),
@@ -48,6 +62,7 @@ const prompts = {
   objective: 'Bring back what is fading',
   meaning: 'Meaning?',
   sound: 'Sound?',
+  form: (title: string) => `${title}: form?`,
 };
 
 describe('pickForReview', () => {
@@ -100,6 +115,23 @@ describe('buildReviewSession', () => {
     const ex = s.exercises[0];
     if (ex?.type !== 'read-greek') throw new Error('expected read-greek');
     expect(ex.distractors).toHaveLength(3);
+  });
+
+  it('asks which form a cell of a pattern is, with the other cells as distractors', () => {
+    const s = buildReviewSession(['pattern:second-declension'], content, prompts, seq());
+    const ex = s.exercises[0];
+    if (ex?.type !== 'read-greek') throw new Error('expected read-greek');
+    expect(ex.prompt).toBe('Second declension: form?');
+    const cells: Record<string, string> = {
+      λόγος: 'nom. singular',
+      λόγοι: 'nom. plural',
+      λόγον: 'acc. singular',
+      λόγους: 'acc. plural',
+    };
+    expect(ex.answers).toEqual([cells[ex.greek]]);
+    expect(new Set([...ex.answers, ...ex.distractors])).toEqual(new Set(Object.values(cells)));
+    expect(ex.itemRefs).toEqual([{ itemType: 'pattern', itemId: 'second-declension' }]);
+    expect(s.patternIds).toEqual(['second-declension']);
   });
 
   it('skips items that are no longer in the course', () => {

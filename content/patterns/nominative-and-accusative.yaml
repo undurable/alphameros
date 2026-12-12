@@ -1,0 +1,14 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: nominative-and-accusative
+stage: 1
+title: Who acts, who is acted on
+explanation: >-
+  The one who acts is in the nominative: -ος, with ὁ. The one acted on is in
+  the accusative: -ον, with τόν. The endings, not the word order, tell who
+  does what.
+table:
+  columns: [singular]
+  rows:
+    - { label: nominative, forms: [ὁ λόγος] }
+    - { label: accusative, forms: [τὸν λόγον] }
+related: [second-declension-masculine]

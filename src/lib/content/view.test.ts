@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { Exercise } from './schemas.ts';
+import { Exercise, Pattern } from './schemas.ts';
 import {
   dictionaryTail,
+  patternCells,
   asksForReading,
   lessonItemKeys,
   lessonProgress,
@@ -119,5 +120,38 @@ describe('dictionaryTail', () => {
 
   it('is null for words that are not nouns', () => {
     expect(dictionaryTail({})).toBeNull();
+  });
+});
+
+describe('patterns', () => {
+  const pattern = (columns: string[], rows: { label: string; forms: string[] }[]) =>
+    Pattern.parse({ id: 'p', stage: 1, title: 'P', explanation: 'x', table: { columns, rows } });
+
+  it('names each cell by row and column, or by row alone with one column', () => {
+    expect(patternCells(pattern(['singular'], [{ label: 'nom.', forms: ['λόγος'] }]))).toEqual([
+      { form: 'λόγος', label: 'nom.' },
+    ]);
+    expect(
+      patternCells(pattern(['singular', 'plural'], [{ label: 'nom.', forms: ['λόγος', 'λόγοι'] }])),
+    ).toEqual([
+      { form: 'λόγος', label: 'nom. singular' },
+      { form: 'λόγοι', label: 'nom. plural' },
+    ]);
+  });
+
+  it('leaves out forms found in more than one cell', () => {
+    const neuter = pattern(['singular'], [
+      { label: 'nom.', forms: ['δῶρον'] },
+      { label: 'acc.', forms: ['δῶρον'] },
+      { label: 'gen.', forms: ['δώρου'] },
+    ]);
+    expect(patternCells(neuter)).toEqual([{ form: 'δώρου', label: 'gen.' }]);
+  });
+
+  it('counts patterns among the items of a lesson', () => {
+    expect(lessonItemKeys({ letterIds: [], lemmaIds: ['logos'], patternIds: ['p'] })).toEqual([
+      'lemma:logos',
+      'pattern:p',
+    ]);
   });
 });

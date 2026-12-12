@@ -6,6 +6,7 @@ import { and, asc, eq } from 'drizzle-orm';
 import { replay } from '../src/lib/decay/model.ts';
 import type { ItemStateOut, ReviewEventIn, SyncResponse } from '../src/lib/api-schemas/index.ts';
 import type { Db } from './db/client.ts';
+import type { ItemType } from '../src/lib/content/schemas.ts';
 import { learnerItems, reviewEvents } from './db/schema.ts';
 
 /** Known item keys, e.g. "letter:alpha", "lemma:logos". */
@@ -32,12 +33,7 @@ export function getState(db: Db, userId: string): ItemStateOut[] {
     .all();
 }
 
-function recompute(
-  db: Db | Tx,
-  userId: string,
-  itemType: 'letter' | 'lemma',
-  itemId: string,
-): void {
+function recompute(db: Db | Tx, userId: string, itemType: ItemType, itemId: string): void {
   const history = db
     .select({ result: reviewEvents.result, at: reviewEvents.at })
     .from(reviewEvents)
@@ -77,7 +73,7 @@ export function syncEvents(
   const rejected: SyncResponse['rejected'] = [];
 
   db.transaction((tx) => {
-    const touched = new Map<string, { itemType: 'letter' | 'lemma'; itemId: string }>();
+    const touched = new Map<string, { itemType: ItemType; itemId: string }>();
     for (const e of events) {
       const key = itemKey(e.itemType, e.itemId);
       if (!catalog.has(key)) {

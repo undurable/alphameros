@@ -338,8 +338,8 @@ Aesop, Heraclitus, Xenophon, Lysias, Plato.
 
 ## 7. Proposed schema and exercise extensions
 
-These are proposals; the lemma fields are built (December 2026, see
-`docs/content-guide.md`), the rest not yet. Each needs its own change to
+These are proposals; the lemma fields and the `pattern` item type are built
+(December 2026, see `docs/content-guide.md`), the rest not yet. Each needs its own change to
 `src/lib/content/schemas.ts`, the lesson player and tests, approved
 separately.
 

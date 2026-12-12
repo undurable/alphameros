@@ -19,7 +19,7 @@ const GreekLetterForm = z
   .length(1)
   .refine((s) => s === s.normalize('NFC'), 'must be NFC');
 
-export const ItemType = z.enum(['letter', 'lemma']);
+export const ItemType = z.enum(['letter', 'lemma', 'pattern']);
 export type ItemType = z.infer<typeof ItemType>;
 
 export const ItemRef = z.object({ itemType: ItemType, itemId: Id });
@@ -187,6 +187,41 @@ export const Exercise = z.discriminatedUnion('type', [
 ]);
 export type Exercise = z.infer<typeof Exercise>;
 
+/**
+ * A grammar pattern (docs/curriculum.md §7): a table of forms with a short
+ * explanation. Reviewed and faded like a word. One file per pattern in
+ * content/patterns/. Rows may be added as later lessons extend the pattern;
+ * the id keys learner progress and never changes.
+ */
+export const Pattern = z
+  .object({
+    id: Id,
+    /** The stage (Stage.number) where the pattern is introduced. */
+    stage: z.number().int().nonnegative(),
+    title: z.string().min(1),
+    explanation: z.string().min(1),
+    table: z.object({
+      /** Column headings, e.g. [singular, plural]. */
+      columns: z.array(z.string().min(1)).min(1),
+      /** One row per case (or person…): a short label and one form per column. */
+      rows: z.array(z.object({ label: z.string().min(1), forms: z.array(Greek).min(1) })).min(1),
+    }),
+    /** Patterns to look at together with this one. */
+    related: z.array(Id).default([]),
+  })
+  .superRefine((p, ctx) => {
+    p.table.rows.forEach((row, i) => {
+      if (row.forms.length !== p.table.columns.length) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['table', 'rows', i, 'forms'],
+          message: `expected ${p.table.columns.length} form(s), one per column`,
+        });
+      }
+    });
+  });
+export type Pattern = z.infer<typeof Pattern>;
+
 export const Lesson = z.object({
   id: Id,
   order: z.number().int().positive(),
@@ -194,6 +229,7 @@ export const Lesson = z.object({
   objectives: z.array(z.string().min(1)).min(1),
   letterIds: z.array(Id).default([]),
   lemmaIds: z.array(Id).default([]),
+  patternIds: z.array(Id).default([]),
   exercises: z.array(Exercise).min(1),
 });
 export type Lesson = z.infer<typeof Lesson>;

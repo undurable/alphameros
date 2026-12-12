@@ -18,7 +18,7 @@ export interface TestApp {
 }
 
 export function createTestApp(
-  catalog: Iterable<string> = ['letter:alpha', 'letter:beta', 'lemma:logos'],
+  catalog: Iterable<string> = ['letter:alpha', 'letter:beta', 'lemma:logos', 'pattern:declension'],
 ): TestApp {
   const db = openDb(':memory:');
   runMigrations(db);

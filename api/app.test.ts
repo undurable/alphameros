@@ -164,6 +164,14 @@ describe('sync', () => {
     expect(body.accepted).toEqual([good.id]);
   });
 
+  it('accepts reviews of grammar patterns', async () => {
+    const cookie = await t.signIn('a@example.com');
+    const e = ev('declension', 'correct', 'pattern');
+    const body = (await (await postSync(cookie, [e])).json()) as SyncResponse;
+    expect(body.accepted).toEqual([e.id]);
+    expect(body.items.map((i) => `${i.itemType}:${i.itemId}`)).toContain('pattern:declension');
+  });
+
   it('validates the payload', async () => {
     const cookie = await t.signIn('a@example.com');
     expect((await postSync(cookie, [{ id: 'not-a-uuid' }])).status).toBe(400);

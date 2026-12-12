@@ -76,12 +76,13 @@ const jsonLd = {
   <HomeActions
     client:load
     locale={locale}
-    lessons={lessons.map(({ id, order, title, letterIds, lemmaIds }) => ({
+    lessons={lessons.map(({ id, order, title, letterIds, lemmaIds, patternIds }) => ({
       id,
       order,
       title,
       letterIds,
       lemmaIds,
+      patternIds,
     }))}
   />
   <p class="small">{t.disclaimer}</p>

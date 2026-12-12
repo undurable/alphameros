@@ -9,6 +9,7 @@ export interface HomeLesson {
   title: string;
   letterIds: string[];
   lemmaIds: string[];
+  patternIds: string[];
 }
 
 /**

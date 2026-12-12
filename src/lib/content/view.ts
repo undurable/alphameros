@@ -1,6 +1,6 @@
 /** Pure helpers that turn content + learner state into what the UI shows. */
 import { transliterate } from '../greek/transliterate.ts';
-import type { Exercise, Gender, ItemRef, Lemma, Lesson, Letter, Stage } from './schemas.ts';
+import type { Exercise, Gender, ItemRef, Lemma, Lesson, Letter, Pattern, Stage } from './schemas.ts';
 
 export interface ItemLike {
   reviews: number;
@@ -8,14 +8,20 @@ export interface ItemLike {
 
 export const refKey = (r: ItemRef): string => `${r.itemType}:${r.itemId}`;
 
+type LessonItems = Pick<Lesson, 'letterIds' | 'lemmaIds'> & Partial<Pick<Lesson, 'patternIds'>>;
+
 /** Every item a lesson teaches. */
-export function lessonItemKeys(lesson: Pick<Lesson, 'letterIds' | 'lemmaIds'>): string[] {
-  return [...lesson.letterIds.map((id) => `letter:${id}`), ...lesson.lemmaIds.map((id) => `lemma:${id}`)];
+export function lessonItemKeys(lesson: LessonItems): string[] {
+  return [
+    ...lesson.letterIds.map((id) => `letter:${id}`),
+    ...lesson.lemmaIds.map((id) => `lemma:${id}`),
+    ...(lesson.patternIds ?? []).map((id) => `pattern:${id}`),
+  ];
 }
 
 /** Share of a lesson's items reviewed at least once, in [0, 1]. */
 export function lessonProgress(
-  lesson: Pick<Lesson, 'letterIds' | 'lemmaIds'>,
+  lesson: LessonItems,
   items: ReadonlyMap<string, ItemLike>,
 ): number {
   const keys = lessonItemKeys(lesson);
@@ -27,7 +33,7 @@ export function lessonProgress(
  * Where a returning learner picks up: null if nothing has been started yet,
  * 'done' if every lesson is complete, otherwise the first lesson not complete.
  */
-export function resumeLesson<L extends Pick<Lesson, 'letterIds' | 'lemmaIds'>>(
+export function resumeLesson<L extends LessonItems>(
   lessons: readonly L[],
   items: ReadonlyMap<string, ItemLike>,
 ): L | 'done' | null {
@@ -59,7 +65,11 @@ export function asksForReading(ex: Exercise): boolean {
   return false;
 }
 
-export type ItemData = { letters: Record<string, Letter>; lemmas: Record<string, Lemma> };
+export type ItemData = {
+  letters: Record<string, Letter>;
+  lemmas: Record<string, Lemma>;
+  patterns: Record<string, Pattern>;
+};
 
 /** Greek, transliteration and meaning for any item. */
 export function describeItem(ref: ItemRef, data: ItemData): { greek: string; translit: string; name: string; gloss: string } {
@@ -67,6 +77,13 @@ export function describeItem(ref: ItemRef, data: ItemData): { greek: string; tra
     const l = data.letters[ref.itemId];
     if (!l) throw new Error(`unknown letter ${ref.itemId}`);
     return { greek: `${l.upper} ${l.lower}`, translit: l.translit, name: l.name.translit, gloss: l.sound };
+  }
+  if (ref.itemType === 'pattern') {
+    const p = data.patterns[ref.itemId];
+    if (!p) throw new Error(`unknown pattern ${ref.itemId}`);
+    const greek = patternSample(p);
+    const translit = transliterate(greek);
+    return { greek, translit, name: p.title, gloss: p.title };
   }
   const w = data.lemmas[ref.itemId];
   if (!w) throw new Error(`unknown lemma ${ref.itemId}`);
@@ -81,12 +98,41 @@ export function dictionaryTail(lemma: Pick<Lemma, 'genitive' | 'gender'>): strin
   return `${lemma.genitive}, ${ARTICLE[lemma.gender]}`;
 }
 
-/** Pick only the letters and lemmas a lesson needs (to keep page payloads small). */
-export function itemDataFor(refs: readonly ItemRef[], all: { letters: Letter[]; lemmas: Lemma[] }): ItemData {
+/** The form that stands for a pattern (word list, feedback): its first cell. */
+export function patternSample(p: Pattern): string {
+  return p.table.rows[0]?.forms[0] ?? p.title;
+}
+
+/**
+ * The cells of a pattern's table with the label that names each one
+ * ("acc. plural", or just "acc." with one column). Forms found in more than
+ * one cell are left out: they cannot be asked about.
+ */
+export function patternCells(p: Pattern): { form: string; label: string }[] {
+  const { columns, rows } = p.table;
+  const cells = rows.flatMap((row) =>
+    row.forms.map((form, i) => ({
+      form,
+      label: columns.length > 1 ? `${row.label} ${columns[i] ?? ''}`.trim() : row.label,
+    })),
+  );
+  const count = new Map<string, number>();
+  for (const c of cells) count.set(c.form, (count.get(c.form) ?? 0) + 1);
+  return cells.filter((c) => count.get(c.form) === 1);
+}
+
+/** Pick only the items a lesson needs (to keep page payloads small). */
+export function itemDataFor(
+  refs: readonly ItemRef[],
+  all: { letters: Letter[]; lemmas: Lemma[]; patterns: Pattern[] },
+): ItemData {
   const want = new Set(refs.map(refKey));
+  const only = <T extends { id: string }>(type: string, xs: T[]) =>
+    Object.fromEntries(xs.filter((x) => want.has(`${type}:${x.id}`)).map((x) => [x.id, x]));
   return {
-    letters: Object.fromEntries(all.letters.filter((l) => want.has(`letter:${l.id}`)).map((l) => [l.id, l])),
-    lemmas: Object.fromEntries(all.lemmas.filter((l) => want.has(`lemma:${l.id}`)).map((l) => [l.id, l])),
+    letters: only('letter', all.letters),
+    lemmas: only('lemma', all.lemmas),
+    patterns: only('pattern', all.patterns),
   };
 }
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { checkIntegrity } from './integrity.ts';
 import { readContent, type Content } from './load.ts';
-import { Lemma, Lesson } from './schemas.ts';
+import { Lemma, Lesson, Pattern } from './schemas.ts';
 
 const alpha = {
   id: 'alpha',
@@ -15,7 +15,7 @@ const alpha = {
 };
 
 function content(partial: Partial<Content>): Content {
-  return { letters: [alpha], lemmas: [], lessons: [], fragments: [], stages: [], ...partial };
+  return { letters: [alpha], lemmas: [], lessons: [], patterns: [], fragments: [], stages: [], ...partial };
 }
 
 const logos = Lemma.parse({
@@ -152,6 +152,69 @@ describe('lemma fields', () => {
     ]);
     expect(checkIntegrity(content({ stages, lemmas: [{ ...logos, stage: 5 }] }))).toEqual([
       'lemma logos: unknown stage 5',
+    ]);
+  });
+});
+
+describe('patterns', () => {
+  const pattern = (id: string, related: string[] = []) =>
+    Pattern.parse({
+      id,
+      stage: 0,
+      title: id,
+      explanation: 'x',
+      table: { columns: ['singular'], rows: [{ label: 'nom.', forms: ['λόγος'] }] },
+      related,
+    });
+
+  it('needs one form per column in every row', () => {
+    const r = Pattern.safeParse({
+      id: 'p',
+      stage: 0,
+      title: 'P',
+      explanation: 'x',
+      table: { columns: ['singular', 'plural'], rows: [{ label: 'nom.', forms: ['λόγος'] }] },
+    });
+    expect(r.success ? [] : r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`)).toEqual([
+      'table.rows.0.forms: expected 2 form(s), one per column',
+    ]);
+  });
+
+  it('checks related patterns and pattern references', () => {
+    const lesson = Lesson.parse({
+      id: 'l1',
+      order: 1,
+      title: 'One',
+      objectives: ['x'],
+      patternIds: ['a', 'missing'],
+      exercises: [
+        {
+          id: 'e1',
+          type: 'read-greek',
+          prompt: 'Read',
+          greek: 'λόγος',
+          answers: ['logos'],
+          itemRefs: [{ itemType: 'pattern', itemId: 'a' }],
+        },
+        {
+          id: 'e2',
+          type: 'match',
+          prompt: 'Match',
+          pairs: [
+            { itemType: 'pattern', itemId: 'a' },
+            { itemType: 'letter', itemId: 'alpha' },
+          ],
+        },
+      ],
+    });
+    expect(
+      checkIntegrity(content({ patterns: [pattern('a', ['b', 'a']), pattern('a')], lessons: [lesson] })),
+    ).toEqual([
+      'duplicate pattern id: a',
+      'lesson l1: unknown pattern "missing"',
+      'lesson l1 / exercise e2: a match cannot pair patterns',
+      'pattern a: unknown related pattern "b"',
+      'pattern a: related to itself',
     ]);
   });
 });

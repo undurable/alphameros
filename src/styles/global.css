@@ -753,6 +753,33 @@ button.icon-link {
 .intro-actions {
   margin-top: 1.25rem;
 }
+.pattern {
+  margin-top: 1.5rem;
+}
+.pattern h3 {
+  margin-bottom: 0.25rem;
+}
+.pattern-explanation {
+  font-size: 0.9375rem;
+}
+.pattern-table {
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+.pattern-table th,
+.pattern-table td {
+  padding: 0.35rem 1rem 0.35rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.pattern-table th {
+  font-size: 0.8125rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+.pattern-table td.greek {
+  font-size: 1.2rem;
+}
 
 /* Lessons list */
 .summary {

@@ -14,9 +14,11 @@ approval (SPEC §3).
   Italian, deploy scripts with backups and hardening, SEO basics, lessons
   rendered on the server, answer sounds, installable offline PWA.
   Curriculum written; stage 0 complete, stage 1 started.
-- **Now:** step 5, content model v2. Lemma fields done (genitive, gender,
-  principal parts, derivatives, frequency rank, stage); next the `pattern` item.
-- **Not yet:** `pattern` items, `parse` and `fill-ending`, stage 1 content
+- **Now:** step 5, content model v2. Done: lemma fields (genitive, gender,
+  principal parts, derivatives, frequency rank, stage) and the `pattern` item
+  type (first two patterns in lessons 009–010). Next: `parse` and
+  `fill-ending`.
+- **Not yet:** `parse` and `fill-ending`, stage 1 content
   beyond lesson 010, audio, fragments, shared lexicon.
 
 ## Overview
@@ -128,8 +130,10 @@ server when the connection returns.
 The extensions proposed in curriculum.md §7, in this order: lemma fields
 (`genitive`, `gender`, `principalParts`, `derivatives`, `freqRank`, `stage`),
 then the `pattern` item type with `content/patterns/`, then the `parse` and
-`fill-ending` exercises. One migration adds `pattern` to `review_events` and
-`learner_items`. Existing lessons keep working unchanged.
+`fill-ending` exercises. Adding `pattern` to `review_events` and
+`learner_items` needed no SQL migration: `item_type` is plain text in SQLite,
+and the allowed values are checked by the API. Existing lessons keep working
+unchanged.
 
 ## 6. Stage 1 content
 

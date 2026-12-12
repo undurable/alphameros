@@ -11,5 +11,6 @@ export function loadCatalog(contentDir: string): Catalog {
   return new Set([
     ...content.letters.map((l) => itemKey('letter', l.id)),
     ...content.lemmas.map((l) => itemKey('lemma', l.id)),
+    ...content.patterns.map((p) => itemKey('pattern', p.id)),
   ]);
 }

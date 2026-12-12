@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import type { Lemma, Letter } from '../lib/content/schemas.ts';
+import type { Lemma, Letter, Pattern } from '../lib/content/schemas.ts';
+import { patternSample } from '../lib/content/view.ts';
 import { vitalityState, type VitalityState } from '../lib/decay/fade.ts';
 import { fadesAt, vitalityAt } from '../lib/decay/model.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
@@ -15,9 +16,10 @@ interface Props {
   locale: Locale;
   letters: Letter[];
   lemmas: Lemma[];
+  patterns: Pattern[];
 }
 
-type Filter = 'all' | 'fading' | 'letters' | 'words';
+type Filter = 'all' | 'fading' | 'letters' | 'words' | 'patterns';
 
 const LEVEL: Record<VitalityState, string> = {
   vivid: 'v-high',
@@ -26,7 +28,7 @@ const LEVEL: Record<VitalityState, string> = {
   'almost-gone': 'v-low',
 };
 
-export default function WordList({ locale, letters, lemmas }: Props) {
+export default function WordList({ locale, letters, lemmas, patterns }: Props) {
   const m = messages(locale);
   const t = m.wordList;
   const { snapshot } = useLearner();
@@ -50,6 +52,13 @@ export default function WordList({ locale, letters, lemmas }: Props) {
       gloss: w.gloss,
       translit: w.translit as string | null,
     })),
+    ...patterns.map((p) => ({
+      key: `pattern:${p.id}`,
+      kind: 'patterns' as const,
+      greek: patternSample(p),
+      gloss: p.title,
+      translit: null as string | null,
+    })),
   ]
     .filter((r) => items.has(r.key))
     .map((r) => ({ ...r, vitality: vitalityAt(items.get(r.key), now) }))
@@ -68,11 +77,16 @@ export default function WordList({ locale, letters, lemmas }: Props) {
     fading: all.filter((r) => r.vitality < FADING).length,
     letters: all.filter((r) => r.kind === 'letters').length,
     words: all.filter((r) => r.kind === 'words').length,
+    patterns: all.filter((r) => r.kind === 'patterns').length,
   };
   const shown = all.filter((r) =>
     filter === 'all' ? true : filter === 'fading' ? r.vitality < FADING : r.kind === filter,
   );
   const labels: Record<Filter, string> = t.filters;
+  // Show the grammar filter only once a pattern has been met.
+  const filters = (Object.keys(labels) as Filter[]).filter(
+    (f) => f !== 'patterns' || counts.patterns > 0,
+  );
 
   return (
     <>
@@ -90,7 +104,7 @@ export default function WordList({ locale, letters, lemmas }: Props) {
         </div>
       )}
       <div className="chips" role="group" aria-label={t.filter}>
-        {(Object.keys(labels) as Filter[]).map((f) => (
+        {filters.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
             {labels[f]} · {counts[f]}
           </button>
