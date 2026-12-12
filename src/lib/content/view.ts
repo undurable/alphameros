@@ -1,6 +1,19 @@
 /** Pure helpers that turn content + learner state into what the UI shows. */
 import { transliterate } from '../greek/transliterate.ts';
-import type { Exercise, Gender, ItemRef, Lemma, Lesson, Letter, Pattern, Stage } from './schemas.ts';
+import {
+  PARSE_DIMENSIONS,
+  PARSE_ORDER,
+  type Exercise,
+  type Gender,
+  type ItemRef,
+  type Lemma,
+  type Lesson,
+  type Letter,
+  type ParseAnswer,
+  type ParseDimension,
+  type Pattern,
+  type Stage,
+} from './schemas.ts';
 
 export interface ItemLike {
   reviews: number;
@@ -155,4 +168,24 @@ export function upcomingStages(stages: Stage[], lessons: Pick<Lesson, 'order'>[]
   return stages
     .filter((s) => s.lessons.to > last)
     .map((s) => ({ ...s, lessons: { from: Math.max(s.lessons.from, last + 1), to: s.lessons.to } }));
+}
+
+/** The dimensions a parse exercise asks about, in grammar order, with the values offered. */
+export function parseQuestions(
+  ex: Extract<Exercise, { type: 'parse' }>,
+): { dimension: ParseDimension; values: readonly string[]; answer: string }[] {
+  return PARSE_ORDER.flatMap((dimension) => {
+    const answer = ex.answer[dimension];
+    if (answer === undefined) return [];
+    const values = (ex.choices[dimension] as readonly string[] | undefined) ?? PARSE_DIMENSIONS[dimension];
+    return [{ dimension, values, answer }];
+  });
+}
+
+/** A parse answer in words, in grammar order: "accusative singular". */
+export function parseLabel(answer: ParseAnswer, values: Record<string, string>): string {
+  return PARSE_ORDER.flatMap((d) => {
+    const v = answer[d];
+    return v === undefined ? [] : [values[v] ?? v];
+  }).join(' ');
 }

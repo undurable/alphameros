@@ -150,6 +150,35 @@ exercises:
       - { itemType: lemma, itemId: megas }
       - { itemType: lemma, itemId: alla }
       - { itemType: lemma, itemId: kalos }
+  - id: copyist-parse-1
+    type: parse
+    prompt: Who is acted on? Name the case of the marked words.
+    greek: ὁ Θεόδωρος διδάσκει τὸν Μνησίθεον.
+    form: τὸν Μνησίθεον
+    answer: { case: acc }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+  - id: copyist-parse-2
+    type: parse
+    prompt: The word order is turned around. Name the case of the marked words.
+    greek: τὸν κάλαμον λαμβάνει ὁ γραμματεύς.
+    form: ὁ γραμματεύς
+    answer: { case: nom }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: grammateus }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+  - id: copyist-fill-1
+    type: fill-ending
+    prompt: "Complete the word: the pen is what the teacher sees."
+    text: ὁ διδάσκαλος βλέπει τὸν κάλαμ[[ον]].
+    distractors: [ος]
+    translation: The teacher sees the pen.
+    itemRefs:
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: pattern, itemId: nominative-and-accusative }
   - id: copyist-motto
     type: read-greek
     prompt: "A line of the poet Menander. λύπης is “of grief”, ἰατρός “a healer”, ἀνθρώποις “for people”. What does it mean?"

@@ -529,3 +529,69 @@ test('installable: each language links its manifest, and the icons exist', async
   }
   expect((await request.get('/sw.js')).ok()).toBe(true);
 });
+
+test('grammar: parse a form, complete an ending, and the pattern joins your words', async ({
+  page,
+}) => {
+  const lesson = content.lessons.find((l) => l.id === 'the-merchant');
+  if (!lesson) throw new Error('lesson the-merchant missing');
+  const labels: Record<string, string> = {
+    case: 'Case',
+    number: 'Number',
+    nom: 'nominative',
+    acc: 'accusative',
+    sg: 'singular',
+    pl: 'plural',
+  };
+  await page.goto(`/learn/${lesson.id}/`);
+  // The intro shows the pattern's table, even before the player starts.
+  await expect(page.getByRole('heading', { name: 'Second declension, masculine' })).toBeVisible();
+  await expect(page.locator('.pattern-table td', { hasText: 'τοὺς λόγους' })).toBeVisible();
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+
+  const total = lesson.exercises.length;
+  let parsed = 0;
+  let filled = 0;
+  for (const [i, ex] of lesson.exercises.entries()) {
+    await expect(page.locator('.progress-count')).toHaveText(`${i + 1}/${total}`);
+    await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
+    if (ex.type === 'match') {
+      for (const pair of ex.pairs) {
+        const key = `${pair.itemType}:${pair.itemId}`;
+        await page.locator(`[aria-label="Greek"] [data-key="${key}"]`).click();
+        await page.locator(`[aria-label="Matches"] [data-key="${key}"]`).click();
+      }
+    } else if (ex.type === 'read-greek') {
+      await page.getByRole('button', { name: ex.answers[0], exact: true }).click();
+    } else if (ex.type === 'parse') {
+      const check = page.getByRole('button', { name: 'Check' });
+      await expect(check).toBeDisabled();
+      for (const [dimension, value] of Object.entries(ex.answer)) {
+        await page
+          .getByRole('group', { name: labels[dimension] })
+          .getByRole('button', { name: labels[value], exact: true })
+          .click();
+      }
+      await check.click();
+      await expect(page.locator('.feedback .verdict')).toHaveText('Right.');
+      parsed++;
+    } else if (ex.type === 'fill-ending') {
+      const ending = ex.text.match(/\[\[(.+?)\]\]/)?.[1];
+      await page.getByRole('button', { name: `-${ending}`, exact: true }).click();
+      await expect(page.locator('.feedback .verdict')).toHaveText('Right.');
+      if (ex.translation)
+        await expect(page.locator('.feedback .recap')).toContainText(ex.translation);
+      filled++;
+    }
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  expect(parsed).toBeGreaterThan(0);
+  expect(filled).toBeGreaterThan(0);
+  // Every answer right (the score counts each item an exercise reviews).
+  await expect(page.getByText(/^(\d+) of \1 answers right/)).toBeVisible();
+
+  await page.goto('/words/');
+  await page.getByRole('button', { name: 'Grammar · 1' }).click();
+  await expect(page.locator('.words li')).toHaveCount(1);
+  await expect(page.locator('.words li')).toContainText('Second declension, masculine');
+});

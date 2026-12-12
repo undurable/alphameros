@@ -567,6 +567,46 @@ button.icon-link {
 .option.dim {
   color: var(--muted);
 }
+
+/* Parse: one row of choices per dimension */
+.parse-row {
+  border: 0;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+.parse-row legend {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.parse-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.parse-choices .option {
+  width: auto;
+  min-height: 44px;
+  gap: 0.4rem;
+}
+/* The form to parse, and a filled-in ending */
+.question mark {
+  background: transparent;
+  color: inherit;
+  border-bottom: 2px solid var(--accent);
+}
+.question mark.right {
+  border-color: var(--right);
+  color: var(--right);
+}
+.question mark.wrong {
+  border-color: var(--wrong);
+  color: var(--wrong);
+}
+.question .gap {
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
 .option svg {
   width: 18px;
   height: 18px;

@@ -157,6 +157,45 @@ exercises:
       - { itemType: lemma, itemId: eimi }
       - { itemType: lemma, itemId: logos }
       - { itemType: lemma, itemId: athanatos }
+  - id: merchant-parse-1
+    type: parse
+    prompt: What form are the marked words?
+    greek: ὁ ἔμπορος ἄγει τοὺς ἵππους.
+    form: τοὺς ἵππους
+    answer: { case: acc, number: pl }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: merchant-parse-2
+    type: parse
+    prompt: What form are the marked words?
+    greek: οἱ δοῦλοι φέρουσι τὸν οἶνον.
+    form: οἱ δοῦλοι
+    answer: { case: nom, number: pl }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: merchant-fill-1
+    type: fill-ending
+    prompt: "Complete the word: more than one slave, and they act."
+    text: οἱ δοῦλ[[οι]] φέρουσι τὸν οἶνον.
+    distractors: [ος, ον, ους]
+    translation: The slaves carry the wine.
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: merchant-fill-2
+    type: fill-ending
+    prompt: "Complete the word: more than one horse, and they are led."
+    text: ὁ Καλλίας ἄγει τοὺς ἵππ[[ους]].
+    distractors: [οι, ος, ον]
+    translation: Kallias leads the horses.
+    itemRefs:
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: pattern, itemId: second-declension-masculine }
   - id: merchant-motto
     type: read-greek
     prompt: "A saying of the philosopher Heraclitus. ἦθος is “character”, ἀνθρώπῳ “for a person”, δαίμων “destiny”. What does it mean?"

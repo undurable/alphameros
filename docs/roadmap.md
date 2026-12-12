@@ -14,11 +14,11 @@ approval (SPEC §3).
   Italian, deploy scripts with backups and hardening, SEO basics, lessons
   rendered on the server, answer sounds, installable offline PWA.
   Curriculum written; stage 0 complete, stage 1 started.
-- **Now:** step 5, content model v2. Done: lemma fields (genitive, gender,
-  principal parts, derivatives, frequency rank, stage) and the `pattern` item
-  type (first two patterns in lessons 009–010). Next: `parse` and
-  `fill-ending`.
-- **Not yet:** `parse` and `fill-ending`, stage 1 content
+- **Now:** step 5, content model v2, is done: lemma fields (genitive,
+  gender, principal parts, derivatives, frequency rank, stage), the `pattern`
+  item type and the `parse` and `fill-ending` exercises, with first uses in
+  lessons 009–010. Next: step 6, stage 1 content.
+- **Not yet:** stage 1 content
   beyond lesson 010, audio, fragments, shared lexicon.
 
 ## Overview

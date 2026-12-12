@@ -84,7 +84,7 @@ Content (static files):
 - `Lemma`: id, greek, translit, gloss, pos, genitive and gender (nouns), principalParts (verbs), derivatives[], freqRank, stage, forms[], tags[].
 - `Lesson`: id, order, title, objectives, lemmaIds[], letterIds[], patternIds[], exercises[].
 - `Pattern`: id, stage, title, explanation, table (columns, rows of label + forms), related[].
-- `Exercise`: id, type (`match`, `read-greek`, `type-translit`, `translate`, `order-words`, `fill-lacuna`), prompt, answers, distractors.
+- `Exercise`: id, type (`match`, `read-greek`, `type-translit`, `translate`, `order-words`, `parse`, `fill-ending`, `fill-lacuna`), prompt, answers, distractors.
 - `Fragment`: id, author, work, edition, license, text with lacuna markup, glosses.
 
 Database (SQLite):

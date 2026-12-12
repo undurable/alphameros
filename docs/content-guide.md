@@ -90,6 +90,44 @@ related: [nominative-and-accusative]
 - Rows can be added when a later lesson extends the pattern (the genitive,
   the dative); keep the id.
 
+## Grammar exercises
+
+**`parse`**: the learner names a form, one row of choices per dimension
+(case, number, gender, person, tense, mood, voice), then checks. Values are
+codes (`nom gen dat acc voc`, `sg pl`, `m f n`, `1 2 3`,
+`pres impf fut aor perf plpf`, `ind subj opt imp inf part`, `act mid pass`);
+the UI names them in each language, so only the prompt is translated.
+
+```yaml
+- id: merchant-parse-1
+  type: parse
+  prompt: What form are the marked words?
+  greek: ὁ ἔμπορος ἄγει τοὺς ἵππους.
+  form: τοὺς ἵππους # optional: the part of `greek` to parse, highlighted
+  answer: { case: acc, number: pl } # only the dimensions asked about
+  choices: { case: [nom, acc] } # optional: offer only what has been taught
+  itemRefs: [...]
+```
+
+**`fill-ending`**: one missing ending, chosen among a few. The gap is
+`[[ending]]` at the end of a word, after its stem; the distractors are other
+endings, written without the hyphen.
+
+```yaml
+- id: merchant-fill-1
+  type: fill-ending
+  prompt: 'Complete the word: more than one slave, and they act.'
+  text: οἱ δοῦλ[[οι]] φέρουσι τὸν οἶνον.
+  distractors: [ος, ον, ους]
+  translation: The slaves carry the wine. # optional, shown once answered
+  itemRefs: [...]
+```
+
+Validation checks the answer against the choices, that `form` is in the
+Greek, that there is exactly one gap and it ends a word, that the filled text
+is normalized Greek, and that the distractors differ from the answer and from
+each other. List the pattern the exercise practises in `itemRefs`.
+
 ## Translations
 
 The English files above are the source. Each other language has a folder
@@ -102,7 +140,7 @@ content/i18n/it/stages.yaml           <stage id>: { title, topics, reading }
 content/i18n/it/patterns.yaml         <pattern id>: { title, explanation, columns, rows }
                                       (rows: the row labels, in order)
 content/i18n/it/lessons/NNN-slug.yaml id, title, objectives,
-                                      exercises: { <exercise id>: { prompt, answers?, distractors? } }
+                                      exercises: { <exercise id>: { prompt, answers?, distractors?, translation? } }
 ```
 
 - Greek, transliterations and references are never translated.

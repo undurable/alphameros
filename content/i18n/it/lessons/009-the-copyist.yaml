@@ -52,6 +52,13 @@ exercises:
     prompt: Che cosa significa?
     answers: ["Il lavoro è grande, ma bello."]
     distractors: ["Il lavoro è piccolo, ma bello.", "Il lavoro è grande, ma cattivo.", "Il maestro è grande, ma vecchio."]
+  copyist-parse-1:
+    prompt: Chi subisce l’azione? Indica il caso delle parole evidenziate.
+  copyist-parse-2:
+    prompt: L’ordine delle parole è rovesciato. Indica il caso delle parole evidenziate.
+  copyist-fill-1:
+    prompt: "Completa la parola: la penna è ciò che il maestro vede."
+    translation: Il maestro vede la penna.
   copyist-motto:
     prompt: "Un verso del poeta Menandro. λύπης è «del dolore», ἰατρός «medico», ἀνθρώποις «per gli uomini». Che cosa significa?"
     answers: ["Per gli uomini la parola è medico del dolore."]

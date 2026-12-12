@@ -49,6 +49,8 @@ export const ExerciseTranslation = z.strictObject({
   prompt: Text,
   answers: z.array(Text).min(1).optional(),
   distractors: z.array(Text).optional(),
+  /** The meaning of the sentence (fill-ending, order-words). */
+  translation: Text.optional(),
 });
 export const LessonTranslation = z.strictObject({
   id: Id,
@@ -128,7 +130,14 @@ function localizeExercise(
     problems.push(`${where}: missing`);
     return ex;
   }
-  const out = { ...ex, prompt: tr.prompt };
+  const out = { ...ex, prompt: tr.prompt } as Exercise;
+  const source = 'translation' in ex ? ex.translation : undefined;
+  if (source !== undefined) {
+    if (tr.translation) Object.assign(out, { translation: tr.translation });
+    else problems.push(`${where}: missing translation`);
+  } else if (tr.translation) {
+    problems.push(`${where}: has no translation`);
+  }
   const hasAnswers = 'answers' in ex;
   // Readings and letter exercises have Latin-letter answers: the same in every language.
   const neutral =
@@ -151,7 +160,11 @@ function localizeExercise(
   }
   const options = [...tr.answers, ...(tr.distractors ?? [])];
   if (new Set(options).size !== options.length) problems.push(`${where}: answers and distractors must differ`);
-  return { ...out, answers: tr.answers, ...('distractors' in ex ? { distractors: tr.distractors ?? [] } : {}) } as Exercise;
+  return {
+    ...out,
+    answers: tr.answers,
+    ...('distractors' in ex ? { distractors: tr.distractors ?? [] } : {}),
+  } as Exercise;
 }
 
 function extra(kind: string, known: Set<string>, ids: string[], problems: string[]): void {

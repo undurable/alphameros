@@ -4,6 +4,7 @@
  */
 import { z } from 'zod';
 import { isNormalizedGreek } from '../greek/normalize.ts';
+import { fillGap, gapProblems, splitGap } from './gap.ts';
 
 export const Id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'kebab-case id');
 
@@ -130,6 +131,43 @@ export type Lemma = z.infer<typeof Lemma>;
 
 export const LemmasFile = z.object({ lemmas: z.array(Lemma).min(1) });
 
+/**
+ * What a `parse` exercise can ask about, and the values of each dimension.
+ * The labels are in the UI messages, so content never translates them.
+ */
+export const PARSE_DIMENSIONS = {
+  case: ['nom', 'gen', 'dat', 'acc', 'voc'],
+  number: ['sg', 'pl'],
+  gender: ['m', 'f', 'n'],
+  person: ['1', '2', '3'],
+  tense: ['pres', 'impf', 'fut', 'aor', 'perf', 'plpf'],
+  mood: ['ind', 'subj', 'opt', 'imp', 'inf', 'part'],
+  voice: ['act', 'mid', 'pass'],
+} as const;
+export type ParseDimension = keyof typeof PARSE_DIMENSIONS;
+export const PARSE_ORDER = Object.keys(PARSE_DIMENSIONS) as ParseDimension[];
+
+const parseValues = <D extends ParseDimension>(d: D) => z.enum(PARSE_DIMENSIONS[d]);
+const ParseAnswer = z.strictObject({
+  case: parseValues('case').optional(),
+  number: parseValues('number').optional(),
+  gender: parseValues('gender').optional(),
+  person: parseValues('person').optional(),
+  tense: parseValues('tense').optional(),
+  mood: parseValues('mood').optional(),
+  voice: parseValues('voice').optional(),
+});
+export type ParseAnswer = z.infer<typeof ParseAnswer>;
+const ParseChoices = z.strictObject({
+  case: z.array(parseValues('case')).min(2).optional(),
+  number: z.array(parseValues('number')).min(2).optional(),
+  gender: z.array(parseValues('gender')).min(2).optional(),
+  person: z.array(parseValues('person')).min(2).optional(),
+  tense: z.array(parseValues('tense')).min(2).optional(),
+  mood: z.array(parseValues('mood')).min(2).optional(),
+  voice: z.array(parseValues('voice')).min(2).optional(),
+});
+
 const exerciseBase = {
   id: Id,
   prompt: z.string().min(1),
@@ -183,6 +221,57 @@ export const Exercise = z.discriminatedUnion('type', [
     translation: z.string().min(1),
     itemRefs,
   }),
+  z
+    .object({
+      ...exerciseBase,
+      type: z.literal('parse'),
+      /** The Greek shown: the form alone, or a sentence that contains it. */
+      greek: Greek,
+      /** In a sentence, the form to parse (highlighted). */
+      form: Greek.optional(),
+      /** The right value of each dimension asked about, e.g. { case: acc, number: sg }. */
+      answer: ParseAnswer,
+      /** Values offered per dimension, to keep to what has been taught. Default: all. */
+      choices: ParseChoices.default({}),
+      itemRefs,
+    })
+    .superRefine((ex, ctx) => {
+      const issue = (path: (string | number)[], message: string) =>
+        ctx.addIssue({ code: 'custom', path, message });
+      const asked = PARSE_ORDER.filter((d) => ex.answer[d] !== undefined);
+      if (!asked.length) issue(['answer'], 'ask about at least one dimension');
+      for (const d of PARSE_ORDER) {
+        const offered = ex.choices[d] as readonly string[] | undefined;
+        if (!offered) continue;
+        if (ex.answer[d] === undefined) issue(['choices', d], `${d} is not asked about`);
+        else if (!offered.includes(ex.answer[d])) issue(['choices', d], `must include the answer, ${ex.answer[d]}`);
+      }
+      if (ex.form && !ex.greek.includes(ex.form)) issue(['form'], 'must appear in the Greek');
+    }),
+  z
+    .object({
+      ...exerciseBase,
+      type: z.literal('fill-ending'),
+      /** Greek with one missing ending: `τὸν λόγ[[ον]] βλέπει.` */
+      text: z.string().min(1),
+      /** Wrong endings offered with the right one. */
+      distractors: z.array(Greek).min(1),
+      /** Meaning of the whole sentence, shown once answered. */
+      translation: z.string().min(1).optional(),
+      itemRefs,
+    })
+    .superRefine((ex, ctx) => {
+      const issue = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
+      const gap = splitGap(ex.text);
+      if (!gap) {
+        issue('text', 'needs exactly one gap, [[ending]]');
+        return;
+      }
+      for (const p of gapProblems(gap)) issue('text', p);
+      if (!isNormalizedGreek(fillGap(gap))) issue('text', 'Greek text must be normalized (run normalizeGreek)');
+      if (ex.distractors.includes(gap.ending)) issue('distractors', 'must not include the answer');
+      if (new Set(ex.distractors).size !== ex.distractors.length) issue('distractors', 'must differ');
+    }),
   // 'fill-lacuna' arrives in phase 3.
 ]);
 export type Exercise = z.infer<typeof Exercise>;

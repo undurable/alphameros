@@ -93,6 +93,33 @@ describe('localize', () => {
     });
   });
 
+  it('translates the meaning of a fill-ending sentence, and requires it', () => {
+    const fill = Lesson.parse({
+      ...lesson,
+      exercises: [
+        {
+          id: 'fill',
+          type: 'fill-ending',
+          prompt: 'Fill',
+          text: 'ὁ ἵππ[[ος]].',
+          distractors: ['ον'],
+          translation: 'The horse.',
+          itemRefs: [{ itemType: 'lemma', itemId: 'hippos' }],
+        },
+      ],
+    });
+    const lessonTr = (exercises: Translation['lessons'][number]['exercises']) => ({
+      ...good,
+      lessons: [{ id: 'l1', title: 'Uno', objectives: ['Imparare una parola'], exercises }],
+    });
+    const ok = localize({ ...content, lessons: [fill] }, lessonTr({ fill: { prompt: 'Completa', translation: 'Il cavallo.' } }), 'it');
+    expect(ok.problems).toEqual([]);
+    expect(ok.content.lessons[0]?.exercises[0]).toMatchObject({ prompt: 'Completa', translation: 'Il cavallo.' });
+    expect(localize({ ...content, lessons: [fill] }, lessonTr({ fill: { prompt: 'Completa' } }), 'it').problems).toEqual([
+      'it: lesson l1 / exercise fill: missing translation',
+    ]);
+  });
+
   it('shows no English derivatives when the translation has none', () => {
     const { content: it_ } = localize(content, { ...good, lemmas: { hippos: { gloss: 'cavallo' } } }, 'it');
     expect(it_.lemmas[0]?.derivatives).toEqual([]);

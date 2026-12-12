@@ -16,7 +16,9 @@ import { translitNeeded } from '../lib/content/scaffold.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
 import { Icon } from './Icon.tsx';
 import { getLearner, useSnapshot } from './learner.ts';
+import { FillEndingExercise } from './FillEndingExercise.tsx';
 import { MatchExercise } from './MatchExercise.tsx';
+import { ParseExercise } from './ParseExercise.tsx';
 import { PatternTable } from './PatternTable.tsx';
 import { ReadGreekExercise } from './ReadGreekExercise.tsx';
 import { SoundToggle } from './SoundPicker.tsx';
@@ -169,6 +171,9 @@ export default function LessonPlayer({ locale, lesson, data, next, review = fals
 
   const refsResult = (correct: boolean) =>
     Object.fromEntries(exerciseRefs(exercise).map((r) => [refKey(r), correct]));
+  const fragment = review
+    ? `rev. ${lesson.exercises.indexOf(exercise) + 1}`
+    : `fr. ${lesson.order}.${lesson.exercises.indexOf(exercise) + 1}`;
 
   return (
     <section className="lesson">
@@ -215,11 +220,23 @@ export default function LessonPlayer({ locale, lesson, data, next, review = fals
           exercise={exercise}
           data={data}
           t={m.exercise}
-          fragment={
-            review
-              ? `rev. ${lesson.exercises.indexOf(exercise) + 1}`
-              : `fr. ${lesson.order}.${lesson.exercises.indexOf(exercise) + 1}`
-          }
+          fragment={fragment}
+          onDone={(ok) => void finish(exercise.id, refsResult(ok))}
+        />
+      ) : exercise.type === 'parse' ? (
+        <ParseExercise
+          key={exercise.id}
+          exercise={exercise}
+          t={m.exercise}
+          fragment={fragment}
+          onDone={(ok) => void finish(exercise.id, refsResult(ok))}
+        />
+      ) : exercise.type === 'fill-ending' ? (
+        <FillEndingExercise
+          key={exercise.id}
+          exercise={exercise}
+          t={m.exercise}
+          fragment={fragment}
           onDone={(ok) => void finish(exercise.id, refsResult(ok))}
         />
       ) : (

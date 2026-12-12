@@ -60,6 +60,16 @@ exercises:
       - Gli uomini sono immortali; le parole invece sono mortali.
       - L’uomo è mortale; la parola invece è immortale.
       - Gli uomini sono mortali; e le parole sono mortali.
+  merchant-parse-1:
+    prompt: Che forma sono le parole evidenziate?
+  merchant-parse-2:
+    prompt: Che forma sono le parole evidenziate?
+  merchant-fill-1:
+    prompt: "Completa la parola: più di uno schiavo, e sono loro ad agire."
+    translation: Gli schiavi portano il vino.
+  merchant-fill-2:
+    prompt: "Completa la parola: più di un cavallo, e sono condotti."
+    translation: Callia conduce i cavalli.
   merchant-motto:
     prompt: "Un detto del filosofo Eraclito. ἦθος è «carattere», ἀνθρώπῳ «per l’uomo», δαίμων «destino». Che cosa significa?"
     answers: [Il carattere di un uomo è il suo destino.]
