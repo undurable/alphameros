@@ -8,7 +8,8 @@ explanation: >-
   does what.
 table:
   columns: [singular]
+  columnParse: [{ number: sg }]
   rows:
-    - { label: nominative, forms: [ὁ λόγος] }
-    - { label: accusative, forms: [τὸν λόγον] }
+    - { label: nominative, parse: { case: nom }, forms: [ὁ λόγος] }
+    - { label: accusative, parse: { case: acc }, forms: [τὸν λόγον] }
 related: [second-declension-masculine]

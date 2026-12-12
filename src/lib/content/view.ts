@@ -111,6 +111,39 @@ export function dictionaryTail(lemma: Pick<Lemma, 'genitive' | 'gender'>): strin
   return `${lemma.genitive}, ${ARTICLE[lemma.gender]}`;
 }
 
+export interface PatternCell {
+  form: string;
+  /** "accusative plural": row label, and column heading when there are several. */
+  label: string;
+  /** The cell's parse codes, when the pattern gives them. */
+  parse?: ParseAnswer;
+}
+
+/**
+ * A `parse` question about one cell, asking only what varies in the table
+ * and offering only the values found there; null when the table's codes
+ * cannot tell every cell apart (then review falls back to the labels).
+ */
+export function cellParse(
+  cells: readonly PatternCell[],
+  cell: PatternCell,
+): { answer: ParseAnswer; choices: Partial<Record<ParseDimension, string[]>> } | null {
+  const codes = cells.map((c) => c.parse);
+  if (!cell.parse || codes.some((c) => !c)) return null;
+  const parses = codes as ParseAnswer[];
+  const varying = PARSE_ORDER.filter((d) => new Set(parses.map((c) => c[d])).size > 1);
+  if (!varying.length || varying.some((d) => parses.some((c) => c[d] === undefined))) return null;
+  const key = (c: ParseAnswer) => varying.map((d) => c[d]).join('|');
+  if (new Set(parses.map(key)).size !== parses.length) return null;
+  const answer: Record<string, string> = {};
+  const choices: Partial<Record<ParseDimension, string[]>> = {};
+  for (const d of varying) {
+    answer[d] = cell.parse[d] as string;
+    choices[d] = PARSE_DIMENSIONS[d].filter((v) => parses.some((c) => c[d] === v));
+  }
+  return { answer: answer as ParseAnswer, choices };
+}
+
 /** The form that stands for a pattern (word list, feedback): its first cell. */
 export function patternSample(p: Pattern): string {
   return p.table.rows[0]?.forms[0] ?? p.title;
@@ -121,12 +154,14 @@ export function patternSample(p: Pattern): string {
  * ("acc. plural", or just "acc." with one column). Forms found in more than
  * one cell are left out: they cannot be asked about.
  */
-export function patternCells(p: Pattern): { form: string; label: string }[] {
-  const { columns, rows } = p.table;
+export function patternCells(p: Pattern): PatternCell[] {
+  const { columns, columnParse, rows } = p.table;
   const cells = rows.flatMap((row) =>
     row.forms.map((form, i) => ({
       form,
       label: columns.length > 1 ? `${row.label} ${columns[i] ?? ''}`.trim() : row.label,
+      // Row and column codes together; none when the rows have none.
+      ...(row.parse ? { parse: { ...row.parse, ...columnParse?.[i] } } : {}),
     })),
   );
   const count = new Map<string, number>();

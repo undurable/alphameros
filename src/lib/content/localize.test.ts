@@ -120,6 +120,20 @@ describe('localize', () => {
     ]);
   });
 
+  it('keeps the parse codes of a translated pattern', () => {
+    const coded = Pattern.parse({
+      ...pattern,
+      table: {
+        columns: ['singular', 'plural'],
+        columnParse: [{ number: 'sg' }, { number: 'pl' }],
+        rows: [{ label: 'nominative', parse: { case: 'nom' }, forms: ['λόγος', 'λόγοι'] }],
+      },
+    });
+    const table = localize({ ...content, patterns: [coded] }, good, 'it').content.patterns[0]?.table;
+    expect(table?.columnParse).toEqual([{ number: 'sg' }, { number: 'pl' }]);
+    expect(table?.rows[0]).toEqual({ label: 'nominativo', parse: { case: 'nom' }, forms: ['λόγος', 'λόγοι'] });
+  });
+
   it('shows no English derivatives when the translation has none', () => {
     const { content: it_ } = localize(content, { ...good, lemmas: { hippos: { gloss: 'cavallo' } } }, 'it');
     expect(it_.lemmas[0]?.derivatives).toEqual([]);

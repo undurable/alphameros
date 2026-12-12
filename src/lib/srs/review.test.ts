@@ -134,6 +134,38 @@ describe('buildReviewSession', () => {
     expect(s.patternIds).toEqual(['second-declension']);
   });
 
+  it('asks a parse of the cell when the pattern gives parse codes, offering only its values', () => {
+    const coded = Pattern.parse({
+      ...declension,
+      id: 'coded',
+      table: {
+        columns: ['singular', 'plural'],
+        columnParse: [{ number: 'sg' }, { number: 'pl' }],
+        rows: [
+          { label: 'nom.', parse: { case: 'nom' }, forms: ['λόγος', 'λόγοι'] },
+          { label: 'acc.', parse: { case: 'acc' }, forms: ['λόγον', 'λόγους'] },
+        ],
+      },
+    });
+    const s = buildReviewSession(
+      ['pattern:coded'],
+      { ...content, patterns: [coded] },
+      prompts,
+      seq(),
+    );
+    const ex = s.exercises[0];
+    if (ex?.type !== 'parse') throw new Error('expected parse');
+    const answers: Record<string, object> = {
+      λόγος: { case: 'nom', number: 'sg' },
+      λόγοι: { case: 'nom', number: 'pl' },
+      λόγον: { case: 'acc', number: 'sg' },
+      λόγους: { case: 'acc', number: 'pl' },
+    };
+    expect(ex.answer).toEqual(answers[ex.greek]);
+    expect(ex.choices).toEqual({ case: ['nom', 'acc'], number: ['sg', 'pl'] });
+    expect(ex.prompt).toBe('Second declension: form?');
+  });
+
   it('skips items that are no longer in the course', () => {
     const s = buildReviewSession(['lemma:gone', 'letter:alpha'], content, prompts, seq());
     expect(s.exercises.map((e) => e.id)).toEqual(['review-alpha']);

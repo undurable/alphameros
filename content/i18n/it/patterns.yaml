@@ -15,3 +15,11 @@ second-declension-masculine:
     (con τούς).
   columns: [singolare, plurale]
   rows: [nominativo, accusativo]
+present-third-person:
+  title: 'Il presente: lui, lei, loro'
+  explanation: >-
+    La desinenza del verbo dice chi compie l'azione. -ει è una persona (lui,
+    lei, esso); -ουσι è più di una (loro). In fine di frase, o davanti a
+    vocale, -ουσι aggiunge un ν: λέγουσιν.
+  columns: [singolare, plurale]
+  rows: [3ª persona]

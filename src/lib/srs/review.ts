@@ -3,7 +3,7 @@
  * Pure functions; time and randomness are passed in.
  */
 import type { Exercise, Lemma, Lesson, Letter, Pattern } from '../content/schemas.ts';
-import { patternCells } from '../content/view.ts';
+import { cellParse, patternCells } from '../content/view.ts';
 import { FADE } from '../decay/config.ts';
 import { vitalityAt, type ItemState } from '../decay/model.ts';
 
@@ -54,9 +54,9 @@ function pick(pool: string[], exclude: string, n: number, random: () => number):
 /**
  * A lesson-shaped review session for `keys`, one exercise per item, in the
  * given order (faintest first). Meanings for words, sounds for letters,
- * the name of a form for patterns; distractors come from the rest of the
- * course (words of the same part of speech first), or from the other cells
- * of the pattern.
+ * the form of a cell for patterns (a `parse` when the table gives parse
+ * codes, otherwise its label among the other cells' labels); distractors come
+ * from the rest of the course, words of the same part of speech first.
  */
 export function buildReviewSession(
   keys: readonly string[],
@@ -95,6 +95,20 @@ export function buildReviewSession(
       const cells = p ? patternCells(p) : [];
       if (!p || cells.length < 2) continue;
       const cell = cells[Math.floor(random() * cells.length)] as (typeof cells)[number];
+      // Name the form by its parts (case, number…) when the table says what they are.
+      const parse = cellParse(cells, cell);
+      if (parse) {
+        exercises.push({
+          id: `review-${itemId}`,
+          type: 'parse',
+          prompt: prompts.form(p.title),
+          greek: cell.form,
+          answer: parse.answer,
+          choices: parse.choices as Extract<Exercise, { type: 'parse' }>['choices'],
+          itemRefs: [{ itemType: 'pattern', itemId }],
+        });
+        continue;
+      }
       exercises.push({
         id: `review-${itemId}`,
         type: 'read-greek',

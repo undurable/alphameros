@@ -70,6 +70,11 @@ exercises:
   merchant-fill-2:
     prompt: "Completa la parola: più di un cavallo, e sono condotti."
     translation: Callia conduce i cavalli.
+  merchant-parse-3:
+    prompt: Chi è arrivato? Indica persona e numero del verbo evidenziato.
+  merchant-fill-3:
+    prompt: "Completa il verbo: una sola persona porta il dono."
+    translation: Callia porta un dono.
   merchant-motto:
     prompt: "Un detto del filosofo Eraclito. ἦθος è «carattere», ἀνθρώπῳ «per l’uomo», δαίμων «destino». Che cosa significa?"
     answers: [Il carattere di un uomo è il suo destino.]

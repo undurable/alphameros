@@ -538,6 +538,9 @@ test('grammar: parse a form, complete an ending, and the pattern joins your word
   const labels: Record<string, string> = {
     case: 'Case',
     number: 'Number',
+    person: 'Person',
+    '1': '1st person',
+    '3': '3rd person',
     nom: 'nominative',
     acc: 'accusative',
     sg: 'singular',
@@ -591,7 +594,9 @@ test('grammar: parse a form, complete an ending, and the pattern joins your word
   await expect(page.getByText(/^(\d+) of \1 answers right/)).toBeVisible();
 
   await page.goto('/words/');
-  await page.getByRole('button', { name: 'Grammar · 1' }).click();
-  await expect(page.locator('.words li')).toHaveCount(1);
-  await expect(page.locator('.words li')).toContainText('Second declension, masculine');
+  // Both patterns of the lesson: the nouns and the verbs.
+  await page.getByRole('button', { name: 'Grammar · 2' }).click();
+  await expect(page.locator('.words li')).toHaveCount(2);
+  await expect(page.locator('.words')).toContainText('Second declension, masculine');
+  await expect(page.locator('.words')).toContainText('The present: he, she, they');
 });

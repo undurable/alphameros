@@ -8,7 +8,8 @@ explanation: >-
   -ους (with τούς).
 table:
   columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
   rows:
-    - { label: nominative, forms: [ὁ λόγος, οἱ λόγοι] }
-    - { label: accusative, forms: [τὸν λόγον, τοὺς λόγους] }
+    - { label: nominative, parse: { case: nom }, forms: [ὁ λόγος, οἱ λόγοι] }
+    - { label: accusative, parse: { case: acc }, forms: [τὸν λόγον, τοὺς λόγους] }
 related: [nominative-and-accusative]

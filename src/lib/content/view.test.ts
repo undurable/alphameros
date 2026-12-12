@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Exercise, Pattern } from './schemas.ts';
 import {
+  cellParse,
   dictionaryTail,
   patternCells,
   asksForReading,
@@ -153,5 +154,22 @@ describe('patterns', () => {
       'lemma:logos',
       'pattern:p',
     ]);
+  });
+});
+
+describe('cellParse', () => {
+  const cell = (form: string, parse?: object) => ({ form, label: form, ...(parse ? { parse } : {}) });
+
+  it('asks only the dimensions that vary, with the values found in the table', () => {
+    const plural = cell('λέγουσι(ν)', { person: '3', number: 'pl' });
+    const cells = [cell('λέγει', { person: '3', number: 'sg' }), plural];
+    expect(cellParse(cells, plural)).toEqual({ answer: { number: 'pl' }, choices: { number: ['sg', 'pl'] } });
+  });
+
+  it('gives up when codes are missing or two cells share them', () => {
+    const a = cell('λόγος', { case: 'nom' });
+    expect(cellParse([a, cell('λόγον')], a)).toBeNull();
+    expect(cellParse([a, cell('λόγοι', { case: 'nom' })], a)).toBeNull();
+    expect(cellParse([a, cell('λόγοι', { case: 'nom' }), cell('λόγον', { case: 'acc' })], a)).toBeNull();
   });
 });

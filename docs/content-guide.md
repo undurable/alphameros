@@ -73,9 +73,10 @@ explanation: >-
   -ους (with τούς).
 table:
   columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }] # optional, see below
   rows: # one form per column
-    - { label: nominative, forms: [ὁ λόγος, οἱ λόγοι] }
-    - { label: accusative, forms: [τὸν λόγον, τοὺς λόγους] }
+    - { label: nominative, parse: { case: nom }, forms: [ὁ λόγος, οἱ λόγοι] }
+    - { label: accusative, parse: { case: acc }, forms: [τὸν λόγον, τοὺς λόγους] }
 related: [nominative-and-accusative]
 ```
 
@@ -83,10 +84,16 @@ related: [nominative-and-accusative]
 - Exercises that practise a pattern list it in `itemRefs`
   (`{ itemType: pattern, itemId: … }`), so the answer counts for the pattern
   too. A `match` cannot pair patterns.
-- Review asks "which form is this?" about one cell, with the other cells as
-  options. The answer is the row label, plus the column heading when there is
-  more than one column ("accusative plural"), so write labels that read well
-  that way. Forms that appear in more than one cell are never asked.
+- Review asks "which form is this?" about one cell. With **parse codes**
+  (`parse` on every row, `columnParse` per column, using the codes of the
+  `parse` exercise below) it is a `parse` exercise: it asks only the
+  dimensions that vary in the table and offers only the values found there,
+  so a stage 1 table of nominative and accusative never offers the dative.
+  Without codes, or when two cells would get the same codes, the learner
+  picks the cell's label among the others: the row label, plus the column
+  heading when there is more than one column ("accusative plural"), so write
+  labels that read well that way. Forms that appear in more than one cell are
+  never asked.
 - Rows can be added when a later lesson extends the pattern (the genitive,
   the dative); keep the id.
 

@@ -292,22 +292,43 @@ export const Pattern = z
     table: z.object({
       /** Column headings, e.g. [singular, plural]. */
       columns: z.array(z.string().min(1)).min(1),
-      /** One row per case (or person…): a short label and one form per column. */
-      rows: z.array(z.object({ label: z.string().min(1), forms: z.array(Greek).min(1) })).min(1),
+      /** What each column is, as parse codes ([{ number: sg }, { number: pl }]). Lets review use `parse`. */
+      columnParse: z.array(ParseAnswer).optional(),
+      /** One row per case (or person…): a short label, its parse codes, and one form per column. */
+      rows: z
+        .array(
+          z.object({
+            label: z.string().min(1),
+            parse: ParseAnswer.optional(),
+            forms: z.array(Greek).min(1),
+          }),
+        )
+        .min(1),
     }),
     /** Patterns to look at together with this one. */
     related: z.array(Id).default([]),
   })
   .superRefine((p, ctx) => {
-    p.table.rows.forEach((row, i) => {
-      if (row.forms.length !== p.table.columns.length) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['table', 'rows', i, 'forms'],
-          message: `expected ${p.table.columns.length} form(s), one per column`,
-        });
+    const { columns, columnParse, rows } = p.table;
+    const issue = (path: (string | number)[], message: string) =>
+      ctx.addIssue({ code: 'custom', path: ['table', ...path], message });
+    rows.forEach((row, i) => {
+      if (row.forms.length !== columns.length) {
+        issue(['rows', i, 'forms'], `expected ${columns.length} form(s), one per column`);
       }
     });
+    if (columnParse && columnParse.length !== columns.length) {
+      issue(['columnParse'], `expected ${columns.length} entr(ies), one per column`);
+    }
+    // Parse codes are all or nothing for the rows, and a row and a column never say the same thing.
+    const coded = rows.filter((r) => r.parse).length;
+    if (coded && coded !== rows.length) issue(['rows'], 'give parse codes to every row or to none');
+    rows.forEach((row, i) =>
+      columnParse?.forEach((col, j) => {
+        const both = PARSE_ORDER.filter((d) => row.parse?.[d] !== undefined && col[d] !== undefined);
+        if (both.length) issue(['rows', i, 'parse'], `${both.join(', ')} also set by column ${j + 1}`);
+      }),
+    );
   });
 export type Pattern = z.infer<typeof Pattern>;
 

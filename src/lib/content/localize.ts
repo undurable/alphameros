@@ -249,6 +249,7 @@ export function localize(content: Content, tr: Translation, locale: Locale): { c
       title: t.title,
       explanation: t.explanation,
       table: {
+        ...pattern.table,
         columns: columns.map((c, i) => t.columns[i] ?? c),
         rows: rows.map((r, i) => ({ ...r, label: t.rows[i] ?? r.label })),
       },

@@ -180,6 +180,28 @@ describe('patterns', () => {
     ]);
   });
 
+  it('checks parse codes: one per column, all rows or none, no overlap', () => {
+    const r = Pattern.safeParse({
+      id: 'p',
+      stage: 0,
+      title: 'P',
+      explanation: 'x',
+      table: {
+        columns: ['singular', 'plural'],
+        columnParse: [{ number: 'sg' }],
+        rows: [
+          { label: 'nom.', parse: { case: 'nom', number: 'sg' }, forms: ['λόγος', 'λόγοι'] },
+          { label: 'acc.', forms: ['λόγον', 'λόγους'] },
+        ],
+      },
+    });
+    expect(r.success ? [] : r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`)).toEqual([
+      'table.columnParse: expected 2 entr(ies), one per column',
+      'table.rows: give parse codes to every row or to none',
+      'table.rows.0.parse: number also set by column 1',
+    ]);
+  });
+
   it('checks related patterns and pattern references', () => {
     const lesson = Lesson.parse({
       id: 'l1',

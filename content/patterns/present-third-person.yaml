@@ -1,0 +1,14 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Rows for the other persons are added when lessons teach them.
+id: present-third-person
+stage: 1
+title: 'The present: he, she, they'
+explanation: >-
+  A verb's ending says who does it. -ει is one person (he, she, it); -ουσι is
+  more than one (they). At the end of a sentence, or before a vowel, -ουσι
+  adds a ν: λέγουσιν.
+table:
+  columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
+  rows:
+    - { label: 3rd person, parse: { person: '3' }, forms: [λέγει, λέγουσι(ν)] }

@@ -9,7 +9,7 @@ objectives:
   - "Read verbs for “they”: -ουσι(ν)"
   - "Follow the story: Kallias brings a gift"
 lemmaIds: [kallias, emporos, doulos, doron, polys, heko, ago, chairo]
-patternIds: [second-declension-masculine]
+patternIds: [second-declension-masculine, present-third-person]
 exercises:
   - id: merchant-match-1
     type: match
@@ -67,6 +67,7 @@ exercises:
       - { itemType: lemma, itemId: phero }
       - { itemType: lemma, itemId: oinos }
       - { itemType: pattern, itemId: second-declension-masculine }
+      - { itemType: pattern, itemId: present-third-person }
   - id: merchant-pattern-2
     type: read-greek
     prompt: "At the end of a sentence, or before a vowel, -ουσι adds a ν. What does this mean?"
@@ -76,6 +77,7 @@ exercises:
     itemRefs:
       - { itemType: lemma, itemId: emporos }
       - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: present-third-person }
   - id: merchant-pattern-3
     type: read-greek
     prompt: "More than one, acted on: -ους, with τούς. What does this mean?"
@@ -121,6 +123,7 @@ exercises:
     itemRefs:
       - { itemType: lemma, itemId: phero }
       - { itemType: lemma, itemId: doulos }
+      - { itemType: pattern, itemId: present-third-person }
   - id: merchant-form-2
     type: read-greek
     prompt: "Complete the sentence: “The merchants have come.”"
@@ -196,6 +199,25 @@ exercises:
       - { itemType: lemma, itemId: hippos }
       - { itemType: lemma, itemId: kallias }
       - { itemType: pattern, itemId: second-declension-masculine }
+  - id: merchant-parse-3
+    type: parse
+    prompt: Who has come? Name the person and number of the marked verb.
+    greek: οἱ ἔμποροι ἥκουσιν.
+    form: ἥκουσιν
+    answer: { person: '3', number: pl }
+    choices: { person: ['1', '3'] }
+    itemRefs:
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: merchant-fill-3
+    type: fill-ending
+    prompt: "Complete the verb: one person brings the gift."
+    text: ὁ Καλλίας φέρ[[ει]] δῶρον.
+    distractors: [ουσι, ω]
+    translation: Kallias brings a gift.
+    itemRefs:
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: present-third-person }
   - id: merchant-motto
     type: read-greek
     prompt: "A saying of the philosopher Heraclitus. ἦθος is “character”, ἀνθρώπῳ “for a person”, δαίμων “destiny”. What does it mean?"
