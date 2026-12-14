@@ -1,0 +1,16 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Rows for the genitive and dative are added when lessons teach them.
+id: first-declension-feminine
+stage: 1
+title: First declension, feminine
+explanation: >-
+  Most feminine nouns end in -η, with ἡ; the one acted on ends in -ην, with
+  τήν. In the plural, -αι with αἱ and -ας with τάς. After ε, ι or ρ the
+  singular has α instead of η: ἡ ἡμέρα, τὴν ἡμέραν.
+table:
+  columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
+  rows:
+    - { label: nominative, parse: { case: nom }, forms: [ἡ τιμή, αἱ τιμαί] }
+    - { label: accusative, parse: { case: acc }, forms: [τὴν τιμήν, τὰς τιμάς] }
+related: [second-declension-masculine]

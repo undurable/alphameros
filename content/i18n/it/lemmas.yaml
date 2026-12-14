@@ -93,3 +93,13 @@ polys: { gloss: molto; (plurale) molti, derivatives: [poligono, politeismo] }
 heko: { gloss: 'sono arrivato, sono qui' }
 ago: { gloss: 'io conduco, io porto', derivatives: [pedagogo, demagogo] }
 chairo: { gloss: 'io gioisco, sono contento' }
+# 10-the-priestess
+myrrhine: { gloss: Mirrine (nome di donna) }
+mnemosyne: { gloss: 'Mnemosine, dea della memoria' }
+hiereia: { gloss: sacerdotessa }
+thea: { gloss: dea }
+time: { gloss: onore; prezzo, derivatives: [Timoteo] }
+adelphe: { gloss: sorella, derivatives: [Filadelfia] }
+kore: { gloss: ragazza; figlia }
+thyo: { gloss: io sacrifico }
+pempo: { gloss: io mando, derivatives: [pompa] }

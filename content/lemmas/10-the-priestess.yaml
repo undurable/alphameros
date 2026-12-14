@@ -1,0 +1,94 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: myrrhine
+    greek: Μυρρίνη
+    translit: Myrrhinē
+    gloss: Myrrhine (a woman's name)
+    pos: noun
+    genitive: Μυρρίνης
+    gender: f
+    stage: 1
+    tags:
+      - lesson-11
+      - name
+  - id: mnemosyne
+    greek: Μνημοσύνη
+    translit: Mnēmosynē
+    gloss: Mnemosyne, goddess of memory
+    pos: noun
+    genitive: Μνημοσύνης
+    gender: f
+    stage: 1
+    tags:
+      - lesson-11
+      - name
+  - id: hiereia
+    greek: ἱέρεια
+    translit: hiereia
+    gloss: priestess
+    pos: noun
+    genitive: ἱερείας
+    gender: f
+    stage: 1
+    tags:
+      - lesson-11
+  - id: thea
+    greek: θεά
+    translit: thea
+    gloss: goddess
+    pos: noun
+    genitive: θεᾶς
+    gender: f
+    stage: 1
+    tags:
+      - lesson-11
+  - id: time
+    greek: τιμή
+    translit: timē
+    gloss: honour; price
+    pos: noun
+    genitive: τιμῆς
+    gender: f
+    derivatives: [Timothy]
+    stage: 1
+    tags:
+      - lesson-11
+  - id: adelphe
+    greek: ἀδελφή
+    translit: adelphē
+    gloss: sister
+    pos: noun
+    genitive: ἀδελφῆς
+    gender: f
+    derivatives: [Philadelphia]
+    stage: 1
+    tags:
+      - lesson-11
+  - id: kore
+    greek: κόρη
+    translit: korē
+    gloss: girl; daughter
+    pos: noun
+    genitive: κόρης
+    gender: f
+    stage: 1
+    tags:
+      - lesson-11
+  - id: thyo
+    greek: θύω
+    translit: thyō
+    gloss: I sacrifice
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-11
+  - id: pempo
+    greek: πέμπω
+    translit: pempō
+    gloss: I send
+    pos: verb
+    derivatives: [pomp]
+    stage: 1
+    tags:
+      - lesson-11

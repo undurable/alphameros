@@ -1,0 +1,190 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 3: Mnesitheos's sister Myrrhine, a priestess of Mnemosyne.
+# Closing line: the proverb ἀρχὴ ἥμισυ παντός, quoted by Plato, Laws 753e
+# (public domain; edition to record in review).
+id: the-priestess
+order: 11
+title: The priestess
+objectives:
+  - Meet Myrrhine, the copyist's sister and a priestess of Mnemosyne
+  - "Read feminine nouns: -η and -ην, with ἡ and τήν; -αι and -ας, with αἱ and τάς"
+  - A proverb about beginnings
+lemmaIds: [myrrhine, mnemosyne, hiereia, thea, time, adelphe, kore, thyo, pempo]
+patternIds: [first-declension-feminine]
+exercises:
+  - id: priestess-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: hiereia }
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: time }
+  - id: priestess-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: lemma, itemId: pempo }
+      - { itemType: lemma, itemId: mneme }
+      - { itemType: lemma, itemId: ode }
+      - { itemType: lemma, itemId: eirene }
+  - id: priestess-read-myrrhine
+    type: read-greek
+    prompt: "A new character. Remember: ρρ is read rrh. How do you read her name?"
+    greek: Μυρρίνη
+    answers: [Myrrhinē]
+    distractors: [Myrinē, Myrrinē, Mirrhinē]
+    itemRefs: [{ itemType: lemma, itemId: myrrhine }]
+  - id: priestess-story-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Μνησίθεος ἔχει ἀδελφήν, τὴν Μυρρίνην.
+    answers: ["Mnesitheos has a sister, Myrrhine."]
+    distractors:
+      ["Mnesitheos has a daughter, Myrrhine.", "Mnesitheos sees his sister, Myrrhine.", "Mnesitheos teaches his sister, Myrrhine."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: myrrhine }
+  - id: priestess-story-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἡ δὲ Μυρρίνη ἱέρειά ἐστιν.
+    answers: [And Myrrhine is a priestess.]
+    distractors: ["And Myrrhine is a goddess.", "And Myrrhine is a girl.", "And Myrrhine is not a priestess."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: hiereia }
+      - { itemType: lemma, itemId: eimi }
+  - id: priestess-story-3
+    type: read-greek
+    prompt: She serves a goddess. What does this mean?
+    greek: ἡ δὲ θεὰ Μνημοσύνη ἐστίν.
+    answers: [And the goddess is Mnemosyne.]
+    distractors: ["And the priestess is Mnemosyne.", "And the goddess is Myrrhine.", "And Mnemosyne is not a goddess."]
+    itemRefs:
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: mnemosyne }
+      - { itemType: lemma, itemId: eimi }
+  - id: priestess-pattern-1
+    type: read-greek
+    prompt: "Feminine nouns: ἡ with -η, τήν with -ην. More than one: αἱ with -αι, τάς with -ας. What does this mean?"
+    greek: ἡ Μυρρίνη τὰς κόρας διδάσκει.
+    answers: [Myrrhine teaches the girls.]
+    distractors: ["The girls teach Myrrhine.", "Myrrhine teaches the girl.", "Myrrhine sees the girls."]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: didasko }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: priestess-pattern-2
+    type: read-greek
+    prompt: "The order is free: the endings tell who does what. What does this mean?"
+    greek: τὰς ᾠδὰς μανθάνουσιν αἱ κόραι.
+    answers: [The girls learn the songs.]
+    distractors: ["The songs teach the girls.", "The girl learns the songs.", "The girls learn the song."]
+    itemRefs:
+      - { itemType: lemma, itemId: ode }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: pattern, itemId: first-declension-feminine }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: priestess-parse-1
+    type: parse
+    prompt: Who is taught? Name the form of the marked words.
+    greek: ἡ Μυρρίνη τὰς κόρας διδάσκει.
+    form: τὰς κόρας
+    answer: { case: acc, number: pl }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: priestess-parse-2
+    type: parse
+    prompt: Who sacrifices? Name the form of the marked words.
+    greek: αἱ ἀδελφαὶ θύουσιν.
+    form: αἱ ἀδελφαὶ
+    answer: { case: nom, number: pl }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: priestess-fill-1
+    type: fill-ending
+    prompt: "Complete the word: more than one girl, and they are seen."
+    text: ἡ ἱέρεια τὰς κόρ[[ας]] βλέπει.
+    distractors: [η, ην, αι]
+    translation: The priestess sees the girls.
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: priestess-fill-2
+    type: fill-ending
+    prompt: "Complete the name: Myrrhine is the one seen."
+    text: ὁ Καλλίας τὴν Μυρρίν[[ην]] βλέπει.
+    distractors: [η, αι, ας]
+    translation: Kallias sees Myrrhine.
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: priestess-story-4
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἡ ἱέρεια θύει, καὶ ἡ θεὰ τιμὴν ἔχει.
+    answers: ["The priestess sacrifices, and the goddess has honour."]
+    distractors:
+      ["The goddess sacrifices, and the priestess has honour.", "The priestess sacrifices, and the goddess is glad.", "The girls sacrifice, and the goddess has honour."]
+    itemRefs:
+      - { itemType: lemma, itemId: hiereia }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: time }
+      - { itemType: lemma, itemId: echo }
+  - id: priestess-story-5
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ δὲ Μνησίθεος τὸ βιβλίον πέμπει, καὶ ἡ Μυρρίνη χαίρει.
+    answers: ["And Mnesitheos sends the book, and Myrrhine is glad."]
+    distractors:
+      ["And Myrrhine sends the book, and Mnesitheos is glad.", "And Mnesitheos writes the book, and Myrrhine is glad.", "And Mnesitheos sends the book, and Myrrhine reads it."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: pempo }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: chairo }
+  - id: priestess-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The sister sees the teacher.”"
+    greek: ἡ ἀδελφὴ … βλέπει.
+    answers: [τὸν διδάσκαλον]
+    distractors: [ὁ διδάσκαλος, τὸν διδάσκαλος, ὁ διδάσκαλον]
+    itemRefs:
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+  - id: priestess-parse-3
+    type: parse
+    prompt: How many sacrifice? Name the person and number of the marked verb.
+    greek: ἡ Μυρρίνη θύει.
+    form: θύει
+    answer: { person: '3', number: sg }
+    choices: { person: ['1', '3'] }
+    itemRefs:
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: priestess-motto
+    type: read-greek
+    prompt: "An old proverb, quoted by Plato. ἀρχή, like τιμή, is “beginning”; ἥμισυ is “half”, παντός “of everything”. What does it mean?"
+    greek: ἀρχὴ ἥμισυ παντός.
+    answers: [The beginning is half of everything.]
+    distractors: ["Half of everything is lost.", "Everything has a beginning.", "The beginning is everything."]
+    itemRefs:
+      - { itemType: pattern, itemId: first-declension-feminine }

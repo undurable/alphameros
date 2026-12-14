@@ -23,3 +23,11 @@ present-third-person:
     vocale, -ουσι aggiunge un ν: λέγουσιν.
   columns: [singolare, plurale]
   rows: [3ª persona]
+first-declension-feminine:
+  title: Prima declinazione, femminile
+  explanation: >-
+    La maggior parte dei nomi femminili finisce in -η, con ἡ; chi subisce
+    l'azione finisce in -ην, con τήν. Al plurale, -αι con αἱ e -ας con τάς.
+    Dopo ε, ι o ρ il singolare ha α invece di η: ἡ ἡμέρα, τὴν ἡμέραν.
+  columns: [singolare, plurale]
+  rows: [nominativo, accusativo]

@@ -1,0 +1,60 @@
+# Italian: content/lessons/011-the-priestess.yaml. License: CC BY-SA 4.0.
+id: the-priestess
+title: La sacerdotessa
+objectives:
+  - Conoscere Mirrine, sorella del copista e sacerdotessa di Mnemosine
+  - "Leggere i nomi femminili: -η e -ην, con ἡ e τήν; -αι e -ας, con αἱ e τάς"
+  - Un proverbio sugli inizi
+exercises:
+  priestess-match-1: { prompt: Abbina ogni parola al suo significato }
+  priestess-match-2: { prompt: Abbina ogni parola al suo significato }
+  priestess-read-myrrhine:
+    prompt: "Un nuovo personaggio. Ricorda: ρρ si legge rrh. Come si legge il suo nome?"
+  priestess-story-1:
+    prompt: Che cosa significa?
+    answers: ["Mnesiteo ha una sorella, Mirrine."]
+    distractors: ["Mnesiteo ha una figlia, Mirrine.", "Mnesiteo vede sua sorella, Mirrine.", "Mnesiteo insegna a sua sorella, Mirrine."]
+  priestess-story-2:
+    prompt: Che cosa significa?
+    answers: [E Mirrine è una sacerdotessa.]
+    distractors: [E Mirrine è una dea., E Mirrine è una ragazza., E Mirrine non è una sacerdotessa.]
+  priestess-story-3:
+    prompt: Serve una dea. Che cosa significa?
+    answers: [E la dea è Mnemosine.]
+    distractors: [E la sacerdotessa è Mnemosine., E la dea è Mirrine., E Mnemosine non è una dea.]
+  priestess-pattern-1:
+    prompt: "Nomi femminili: ἡ con -η, τήν con -ην. Più di una: αἱ con -αι, τάς con -ας. Che cosa significa?"
+    answers: [Mirrine insegna alle ragazze.]
+    distractors: [Le ragazze insegnano a Mirrine., Mirrine insegna alla ragazza., Mirrine vede le ragazze.]
+  priestess-pattern-2:
+    prompt: "L’ordine è libero: sono le desinenze a dire chi fa che cosa. Che cosa significa?"
+    answers: [Le ragazze imparano i canti.]
+    distractors: [I canti insegnano alle ragazze., La ragazza impara i canti., Le ragazze imparano il canto.]
+  priestess-parse-1:
+    prompt: A chi insegna Mirrine? Indica la forma delle parole evidenziate.
+  priestess-parse-2:
+    prompt: Chi sacrifica? Indica la forma delle parole evidenziate.
+  priestess-fill-1:
+    prompt: "Completa la parola: più di una ragazza, e sono loro a essere viste."
+    translation: La sacerdotessa vede le ragazze.
+  priestess-fill-2:
+    prompt: "Completa il nome: Mirrine è quella che viene vista."
+    translation: Callia vede Mirrine.
+  priestess-story-4:
+    prompt: Che cosa significa?
+    answers: ["La sacerdotessa sacrifica, e la dea riceve onore."]
+    distractors: ["La dea sacrifica, e la sacerdotessa riceve onore.", "La sacerdotessa sacrifica, e la dea si rallegra.", "Le ragazze sacrificano, e la dea riceve onore."]
+  priestess-story-5:
+    prompt: Che cosa significa?
+    answers: ["E Mnesiteo manda il libro, e Mirrine si rallegra."]
+    distractors: ["E Mirrine manda il libro, e Mnesiteo si rallegra.", "E Mnesiteo scrive il libro, e Mirrine si rallegra.", "E Mnesiteo manda il libro, e Mirrine lo legge."]
+  priestess-form-1:
+    prompt: "Completa la frase: «La sorella vede il maestro.»"
+    answers: [τὸν διδάσκαλον]
+    distractors: [ὁ διδάσκαλος, τὸν διδάσκαλος, ὁ διδάσκαλον]
+  priestess-parse-3:
+    prompt: Quanti sacrificano? Indica persona e numero del verbo evidenziato.
+  priestess-motto:
+    prompt: "Un antico proverbio, citato da Platone. ἀρχή, come τιμή, è «inizio»; ἥμισυ è «metà», παντός «di tutto». Che cosa significa?"
+    answers: [L’inizio è la metà di tutto.]
+    distractors: [La metà di tutto è perduta., Ogni cosa ha un inizio., L’inizio è tutto.]

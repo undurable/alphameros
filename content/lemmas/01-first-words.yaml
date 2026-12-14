@@ -32,6 +32,12 @@ lemmas:
       - greek: τήν
         translit: tēn
         parse: acc. sg. fem.
+      - greek: αἱ
+        translit: hai
+        parse: nom. pl. fem.
+      - greek: τάς
+        translit: tas
+        parse: acc. pl. fem.
     tags:
       - lesson-2
   - id: to
