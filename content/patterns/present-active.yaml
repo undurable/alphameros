@@ -1,0 +1,16 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: present-active
+stage: 1
+title: 'The present: all persons'
+explanation: >-
+  The ending says who does it: -ω I, -εις you, -ει he or she; -ομεν we, -ετε
+  you (more than one), -ουσι(ν) they. ἐγώ, σύ, ἡμεῖς and ὑμεῖς are added only
+  for emphasis or contrast: the ending is enough.
+table:
+  columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
+  rows:
+    - { label: 1st person, parse: { person: '1' }, forms: [λύω, λύομεν] }
+    - { label: 2nd person, parse: { person: '2' }, forms: [λύεις, λύετε] }
+    - { label: 3rd person, parse: { person: '3' }, forms: [λύει, λύουσι(ν)] }
+related: [present-third-person]

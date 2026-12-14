@@ -1,0 +1,96 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: lyo
+    greek: λύω
+    translit: lyō
+    gloss: I loosen, untie, release
+    pos: verb
+    derivatives: [analysis, paralysis]
+    stage: 1
+    tags:
+      - lesson-12
+  - id: paideuo
+    greek: παιδεύω
+    translit: paideuō
+    gloss: I educate, bring up
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-12
+  - id: thaumazo
+    greek: θαυμάζω
+    translit: thaumazō
+    gloss: I wonder at, admire
+    pos: verb
+    derivatives: [thaumaturge]
+    stage: 1
+    tags:
+      - lesson-12
+  - id: peitho
+    greek: πείθω
+    translit: peithō
+    gloss: I persuade
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-12
+  - id: esthio
+    greek: ἐσθίω
+    translit: esthiō
+    gloss: I eat
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-12
+  - id: pino
+    greek: πίνω
+    translit: pinō
+    gloss: I drink
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-12
+  - id: artos
+    greek: ἄρτος
+    translit: artos
+    gloss: bread
+    pos: noun
+    genitive: ἄρτου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-12
+  - id: ego
+    greek: ἐγώ
+    translit: egō
+    gloss: I
+    pos: pron
+    derivatives: [ego]
+    stage: 1
+    tags:
+      - lesson-12
+  - id: sy
+    greek: σύ
+    translit: sy
+    gloss: you (one person)
+    pos: pron
+    stage: 1
+    tags:
+      - lesson-12
+  - id: hemeis
+    greek: ἡμεῖς
+    translit: hēmeis
+    gloss: we
+    pos: pron
+    stage: 1
+    tags:
+      - lesson-12
+  - id: hymeis
+    greek: ὑμεῖς
+    translit: hymeis
+    gloss: you (more than one)
+    pos: pron
+    stage: 1
+    tags:
+      - lesson-12

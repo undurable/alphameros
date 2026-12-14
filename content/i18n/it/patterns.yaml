@@ -31,3 +31,11 @@ first-declension-feminine:
     Dopo ε, ι o ρ il singolare ha α invece di η: ἡ ἡμέρα, τὴν ἡμέραν.
   columns: [singolare, plurale]
   rows: [nominativo, accusativo]
+present-active:
+  title: 'Il presente: tutte le persone'
+  explanation: >-
+    La desinenza dice chi compie l'azione: -ω io, -εις tu, -ει lui o lei;
+    -ομεν noi, -ετε voi, -ουσι(ν) loro. ἐγώ, σύ, ἡμεῖς e ὑμεῖς si aggiungono
+    solo per enfasi o contrasto: la desinenza basta.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]

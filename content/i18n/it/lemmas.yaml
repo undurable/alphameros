@@ -103,3 +103,15 @@ adelphe: { gloss: sorella, derivatives: [Filadelfia] }
 kore: { gloss: ragazza; figlia }
 thyo: { gloss: io sacrifico }
 pempo: { gloss: io mando, derivatives: [pompa] }
+# 11-what-are-you-writing
+lyo: { gloss: 'io sciolgo, slego, libero', derivatives: [analisi, paralisi] }
+paideuo: { gloss: 'io educo, allevo' }
+thaumazo: { gloss: 'io mi stupisco di, ammiro', derivatives: [taumaturgo] }
+peitho: { gloss: io persuado }
+esthio: { gloss: io mangio }
+pino: { gloss: io bevo }
+artos: { gloss: pane }
+ego: { gloss: io, derivatives: [egoismo] }
+sy: { gloss: tu }
+hemeis: { gloss: noi }
+hymeis: { gloss: voi }

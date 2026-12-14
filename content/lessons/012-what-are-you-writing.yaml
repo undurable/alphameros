@@ -1,0 +1,197 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 4: Myrrhine visits her brother, who is writing a speech.
+# Closing line: Hippocrates, Aphorisms 1.1, in its Ionic spelling (μακρή)
+# (public domain; edition to record in review).
+id: what-are-you-writing
+order: 12
+title: What are you writing?
+objectives:
+  - "Read every person of the present: -ω, -εις, -ει; -ομεν, -ετε, -ουσι(ν)"
+  - "Meet ἐγώ, σύ, ἡμεῖς, ὑμεῖς: I, you, we, you"
+  - "Follow the story: Myrrhine visits her brother"
+lemmaIds: [lyo, paideuo, thaumazo, peitho, esthio, pino, artos, ego, sy, hemeis, hymeis]
+patternIds: [present-active]
+exercises:
+  - id: writing-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: lyo }
+      - { itemType: lemma, itemId: paideuo }
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: lemma, itemId: peitho }
+      - { itemType: lemma, itemId: esthio }
+  - id: writing-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: pino }
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: hymeis }
+  - id: writing-story-1
+    type: read-greek
+    prompt: "Myrrhine comes to see her brother. -εις is “you”. What does she ask?"
+    greek: τί γράφεις;
+    answers: ["What are you writing?"]
+    distractors: ["What is he writing?", "What am I writing?", "Who is writing?"]
+    itemRefs:
+      - { itemType: lemma, itemId: tis }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-story-2
+    type: read-greek
+    prompt: "He answers. -ω is “I”, and λόγος here is “a speech”. What does this mean?"
+    greek: λόγον γράφω.
+    answers: ["I am writing a speech."]
+    distractors: ["You are writing a speech.", "He is writing a speech.", "I am writing a book."]
+    itemRefs:
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-pattern-1
+    type: read-greek
+    prompt: "ἐγώ and σύ mark a contrast: you, but I. What does this mean?"
+    greek: σὺ γράφεις, ἐγὼ δὲ ἄρτον ἐσθίω.
+    answers: ["You write, and I eat bread."]
+    distractors: ["I write, and you eat bread.", "You write, and he eats bread.", "You write, and I drink wine."]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-pattern-2
+    type: read-greek
+    prompt: "More than one: -ομεν is “we”, -ετε “you”, -ουσι “they”. What does this mean?"
+    greek: ἡμεῖς ἄρτον ἐσθίομεν, ὑμεῖς δὲ οἶνον πίνετε.
+    answers: ["We eat bread, and you drink wine."]
+    distractors: ["You eat bread, and we drink wine.", "We eat bread, and they drink wine.", "We eat bread and drink wine."]
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: pino }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-parse-1
+    type: parse
+    prompt: Who drinks? Name the person and number of the marked verb.
+    greek: οἶνον πίνετε.
+    form: πίνετε
+    answer: { person: '2', number: pl }
+    itemRefs:
+      - { itemType: lemma, itemId: pino }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-parse-2
+    type: parse
+    prompt: Who admires the teacher? Name the person and number of the marked verb.
+    greek: τὸν διδάσκαλον θαυμάζομεν.
+    form: θαυμάζομεν
+    answer: { person: '1', number: pl }
+    itemRefs:
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-parse-3
+    type: parse
+    prompt: Who persuades Kallias? Name the person and number of the marked verb.
+    greek: πείθεις τὸν Καλλίαν.
+    form: πείθεις
+    answer: { person: '2', number: sg }
+    itemRefs:
+      - { itemType: lemma, itemId: peitho }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-fill-1
+    type: fill-ending
+    prompt: "Complete the verb: I am the one who eats."
+    text: ἐγὼ ἄρτον ἐσθί[[ω]].
+    distractors: [εις, ει, ομεν]
+    translation: I eat bread.
+    itemRefs:
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-fill-2
+    type: fill-ending
+    prompt: "Complete the verb: you, more than one, admire him."
+    text: ὑμεῖς τὸν Θεόδωρον θαυμάζ[[ετε]].
+    distractors: [ομεν, ουσι, εις]
+    translation: You admire Theodoros.
+    itemRefs:
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-fill-3
+    type: fill-ending
+    prompt: "Complete the verb: one slave unties the horse."
+    text: ὁ δοῦλος τὸν ἵππον λύ[[ει]].
+    distractors: [ω, ουσι, ετε]
+    translation: The slave unties the horse.
+    itemRefs:
+      - { itemType: lemma, itemId: lyo }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: pattern, itemId: present-active }
+  - id: writing-story-3
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Θεόδωρος τὸν Μνησίθεον παιδεύει, καὶ ὁ Μνησίθεος θαυμάζει τὸν διδάσκαλον.
+    answers: ["Theodoros educates Mnesitheos, and Mnesitheos admires the teacher."]
+    distractors:
+      [
+        "Mnesitheos educates Theodoros, and Theodoros admires the teacher.",
+        "Theodoros educates Mnesitheos, and Mnesitheos persuades the teacher.",
+        "Theodoros persuades Mnesitheos, and Mnesitheos admires the teacher.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: paideuo }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: lemma, itemId: didaskalos }
+  - id: writing-story-4
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἡ δὲ Μυρρίνη ἄρτον ἐσθίει καὶ ὕδωρ πίνει.
+    answers: ["And Myrrhine eats bread and drinks water."]
+    distractors: ["And Myrrhine eats bread and drinks wine.", "And Myrrhine sends bread and water.", "And we eat bread and drink water."]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: lemma, itemId: hydor }
+      - { itemType: lemma, itemId: pino }
+  - id: writing-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “We see the priestess.”"
+    greek: … βλέπομεν.
+    answers: [τὴν ἱέρειαν]
+    distractors: [ἡ ἱέρεια, αἱ ἱέρειαι, τὴν ἱέρεια]
+    itemRefs:
+      - { itemType: lemma, itemId: hiereia }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: writing-parse-4
+    type: parse
+    prompt: Who sends the bread? Name the form of the marked words.
+    greek: οἱ ἔμποροι ἄρτον πέμπουσιν.
+    form: οἱ ἔμποροι
+    answer: { case: nom, number: pl }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: pempo }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: writing-motto
+    type: read-greek
+    prompt: "The first line of Hippocrates’ Aphorisms, in his Ionic Greek (μακρή for Attic μακρά). βραχύς is “short”, τέχνη “art, skill”, μακρή “long”. What does it mean?"
+    greek: ὁ βίος βραχύς, ἡ δὲ τέχνη μακρή.
+    answers: ["Life is short, and art is long."]
+    distractors: ["Life is long, and art is short.", "Life is short, and the road is long.", "Art makes life long."]
+    itemRefs:
+      - { itemType: lemma, itemId: bios }
+      - { itemType: lemma, itemId: de }

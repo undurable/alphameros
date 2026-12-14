@@ -1,0 +1,62 @@
+# Italian: content/lessons/012-what-are-you-writing.yaml. License: CC BY-SA 4.0.
+id: what-are-you-writing
+title: Che cosa scrivi?
+objectives:
+  - "Leggere tutte le persone del presente: -ω, -εις, -ει; -ομεν, -ετε, -ουσι(ν)"
+  - "Conoscere ἐγώ, σύ, ἡμεῖς, ὑμεῖς: io, tu, noi, voi"
+  - "Seguire la storia: Mirrine va a trovare il fratello"
+exercises:
+  writing-match-1: { prompt: Abbina ogni parola al suo significato }
+  writing-match-2: { prompt: Abbina ogni parola al suo significato }
+  writing-story-1:
+    prompt: "Mirrine va a trovare il fratello. -εις è «tu». Che cosa chiede?"
+    answers: ["Che cosa scrivi?"]
+    distractors: ["Che cosa scrive?", "Che cosa scrivo?", "Chi scrive?"]
+  writing-story-2:
+    prompt: "Lui risponde. -ω è «io», e λόγος qui è «un discorso». Che cosa significa?"
+    answers: ["Scrivo un discorso."]
+    distractors: ["Scrivi un discorso.", "Scrive un discorso.", "Scrivo un libro."]
+  writing-pattern-1:
+    prompt: "ἐγώ e σύ segnano un contrasto: tu, ma io. Che cosa significa?"
+    answers: ["Tu scrivi, e io mangio il pane."]
+    distractors: ["Io scrivo, e tu mangi il pane.", "Tu scrivi, e lui mangia il pane.", "Tu scrivi, e io bevo il vino."]
+  writing-pattern-2:
+    prompt: "Più di uno: -ομεν è «noi», -ετε «voi», -ουσι «loro». Che cosa significa?"
+    answers: ["Noi mangiamo il pane, e voi bevete il vino."]
+    distractors: ["Voi mangiate il pane, e noi beviamo il vino.", "Noi mangiamo il pane, e loro bevono il vino.", "Noi mangiamo il pane e beviamo il vino."]
+  writing-parse-1:
+    prompt: Chi beve? Indica persona e numero del verbo evidenziato.
+  writing-parse-2:
+    prompt: Chi ammira il maestro? Indica persona e numero del verbo evidenziato.
+  writing-parse-3:
+    prompt: Chi persuade Callia? Indica persona e numero del verbo evidenziato.
+  writing-fill-1:
+    prompt: "Completa il verbo: sono io che mangio."
+    translation: Io mangio il pane.
+  writing-fill-2:
+    prompt: "Completa il verbo: voi, più di uno, lo ammirate."
+    translation: Voi ammirate Teodoro.
+  writing-fill-3:
+    prompt: "Completa il verbo: un solo schiavo slega il cavallo."
+    translation: Lo schiavo slega il cavallo.
+  writing-story-3:
+    prompt: Che cosa significa?
+    answers: ["Teodoro educa Mnesiteo, e Mnesiteo ammira il maestro."]
+    distractors:
+      - "Mnesiteo educa Teodoro, e Teodoro ammira il maestro."
+      - "Teodoro educa Mnesiteo, e Mnesiteo persuade il maestro."
+      - "Teodoro persuade Mnesiteo, e Mnesiteo ammira il maestro."
+  writing-story-4:
+    prompt: Che cosa significa?
+    answers: ["E Mirrine mangia il pane e beve l’acqua."]
+    distractors: ["E Mirrine mangia il pane e beve il vino.", "E Mirrine manda pane e acqua.", "E noi mangiamo il pane e beviamo l’acqua."]
+  writing-form-1:
+    prompt: "Completa la frase: «Vediamo la sacerdotessa.»"
+    answers: [τὴν ἱέρειαν]
+    distractors: [ἡ ἱέρεια, αἱ ἱέρειαι, τὴν ἱέρεια]
+  writing-parse-4:
+    prompt: Chi manda il pane? Indica la forma delle parole evidenziate.
+  writing-motto:
+    prompt: "Il primo aforisma di Ippocrate, nel suo greco ionico (μακρή per l’attico μακρά). βραχύς è «breve», τέχνη «arte», μακρή «lunga». Che cosa significa?"
+    answers: ["La vita è breve, l’arte è lunga."]
+    distractors: ["La vita è lunga, l’arte è breve.", "La vita è breve, la strada è lunga.", "L’arte rende lunga la vita."]
