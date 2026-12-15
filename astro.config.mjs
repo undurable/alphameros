@@ -26,13 +26,15 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
-        "connect-src 'self'",
+        // Plausible, self-hosted: its script and the events it sends.
+        "connect-src 'self' https://analytics.trnq.eu",
         "worker-src 'self'",
         "manifest-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
+      scriptDirective: { resources: ["'self'", 'https://analytics.trnq.eu'] },
     },
   },
   server: { port: 4321 },

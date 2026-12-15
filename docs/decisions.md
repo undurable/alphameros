@@ -94,7 +94,10 @@ update this file when that happens. Newest last.
 - **Fail-fast configuration**: on an `https` origin the API refuses to start
   with the development secret or without SMTP.
 - **CSP** via Astro's built-in `security.csp` (hashes for its inline scripts
-  and styles, in a `<meta>` tag). `script-src` has no `unsafe-inline`.
+  and styles, in a `<meta>` tag). `script-src` has no `unsafe-inline`; small
+  head scripts are static files (`theme-init.js`, `plausible-init.js`). The
+  only other origin is the self-hosted Plausible, `https://analytics.trnq.eu`,
+  in `script-src` and `connect-src`.
 - **Exercises in Phase 1**: `match` and `read-greek` (multiple choice). Results
   are recorded per item after each exercise. A match pair counts as correct
   only if no mistake involved that item.

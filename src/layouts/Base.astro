@@ -114,21 +114,10 @@ const tabs = [
     <script is:inline src="/theme-init.js"></script>
     {import.meta.env.PROD && (
       <>
-        <!-- Plausible (self-hosted, cookieless). Ignores localhost on its own. -->
+        <!-- Plausible (self-hosted, cookieless). Ignores localhost on its own.
+             The queue comes first, from a static file: no inline script for the CSP. -->
+        <script is:inline src="/plausible-init.js"></script>
         <script is:inline async src="https://analytics.trnq.eu/js/pa-WOY2uQaoPsTdYsnC34dVw.js" />
-        <script is:inline>
-          ((window.plausible =
-            window.plausible ||
-            function () {
-              (plausible.q = plausible.q || []).push(arguments);
-            }),
-            (plausible.init =
-              plausible.init ||
-              function (i) {
-                plausible.o = i || {};
-              }));
-          plausible.init();
-        </script>
       </>
     )}
   </head>
