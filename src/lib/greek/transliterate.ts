@@ -41,7 +41,7 @@ const BASE: Record<string, string> = {
   ϝ: 'w', // digamma
 };
 
-const VOWELS = new Set(['α', 'ε', 'η', 'ι', 'ο', 'υ', 'ω']);
+export const VOWELS = new Set(['α', 'ε', 'η', 'ι', 'ο', 'υ', 'ω']);
 /** First + second vowel pairs that form a diphthong. */
 const DIPHTHONGS = new Set(['αι', 'ει', 'οι', 'υι', 'αυ', 'ευ', 'ηυ', 'ου']);
 /** γ is pronounced as a nasal before these letters. */
@@ -61,7 +61,7 @@ const PUNCTUATION: Record<string, string> = {
   '·': ';', // ano teleia (U+0387 normalizes to U+00B7)
 };
 
-interface Glyph {
+export interface Glyph {
   /** Lowercase base letter. */
   base: string;
   upper: boolean;
@@ -73,9 +73,10 @@ interface Glyph {
   macron: boolean;
 }
 
-type Token = { kind: 'glyph'; glyph: Glyph } | { kind: 'other'; text: string };
+export type Token = { kind: 'glyph'; glyph: Glyph } | { kind: 'other'; text: string };
 
-function tokenize(text: string): Token[] {
+/** Split NFD text into Greek letters with their diacritics, and other characters. */
+export function tokenize(text: string): Token[] {
   const tokens: Token[] = [];
   for (const ch of Array.from(text.normalize('NFD'))) {
     const last = tokens[tokens.length - 1];
@@ -121,7 +122,7 @@ const ACCENT_MARK: Record<Glyph['accent'], string> = {
   circumflex: '̂',
 };
 
-function isDiphthong(first: Glyph, second: Glyph | undefined): boolean {
+export function isDiphthong(first: Glyph, second: Glyph | undefined): boolean {
   if (!second || second.diaeresis) return false;
   // In accented text, marks sit on the second vowel of a diphthong.
   if (first.rough || first.smooth || first.accent || first.iotaSub) return false;

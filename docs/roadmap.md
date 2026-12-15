@@ -18,6 +18,8 @@ approval (SPEC §3).
   gender, principal parts, derivatives, frequency rank, stage), the `pattern`
   item type and the `parse` and `fill-ending` exercises, with first uses in
   lessons 009–010. Next: step 6, stage 1 content.
+- **Audio, started:** English Erasmian chosen first (Italian school later);
+  `ipa.ts` written and tested on all course Greek.
 - **Not yet:** stage 1 content
   beyond lesson 010, audio, fragments, shared lexicon.
 
