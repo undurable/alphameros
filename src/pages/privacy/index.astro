@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 <Base
   locale="en"
   title="Privacy"
-  description="How Alphameros handles your data: only an email address and your learning state, no ads, no trackers."
+  description="How Alphameros handles your data: only an email address and your learning state, no ads, no trackers, cookieless visit statistics."
 >
   <div class="prose">
     <h1>Privacy</h1>
@@ -41,7 +41,17 @@ import Base from '../../layouts/Base.astro';
     <h2>Why</h2>
     <p>
       To provide the course you ask for (GDPR art. 6(1)(b)). No advertising, no profiling, no
-      third-party trackers or analytics.
+      third-party trackers.
+    </p>
+
+    <h2>Visit statistics</h2>
+    <p>
+      To know how many people visit the site and which pages they read, we use
+      <a href="https://plausible.io/data-policy">Plausible Analytics</a>, hosted on our own server.
+      It sets no cookies, stores nothing in your browser and keeps no personal data: visits are
+      counted in aggregate, and the identifier it uses changes every day and cannot be traced back
+      to you. Our legitimate interest in understanding how the course is used is the basis (GDPR
+      art. 6(1)(f)).
     </p>
 
     <h2>Cookies</h2>
