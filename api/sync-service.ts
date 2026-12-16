@@ -6,7 +6,7 @@ import { and, asc, eq } from 'drizzle-orm';
 import { replay } from '../src/lib/decay/model.ts';
 import type { ItemStateOut, ReviewEventIn, SyncResponse } from '../src/lib/api-schemas/index.ts';
 import type { Db } from './db/client.ts';
-import type { ItemType } from '../src/lib/content/schemas.ts';
+import type { RecordedItemType as ItemType } from '../src/lib/content/schemas.ts';
 import { learnerItems, reviewEvents } from './db/schema.ts';
 
 /** Known item keys, e.g. "letter:alpha", "lemma:logos". */

@@ -172,6 +172,18 @@ describe('sync', () => {
     expect(body.items.map((i) => `${i.itemType}:${i.itemId}`)).toContain('pattern:declension');
   });
 
+  it('accepts solved steps of the oracle game, and only known ones', async () => {
+    t.db.$client.close();
+    t = createTestApp(['letter:alpha', 'oracle:vestibule-mouth']);
+    const cookie = await t.signIn('a@example.com');
+    const good = ev('vestibule-mouth', 'correct', 'oracle');
+    const unknown = ev('no-such-tablet', 'correct', 'oracle');
+    const body = (await (await postSync(cookie, [good, unknown])).json()) as SyncResponse;
+    expect(body.accepted).toEqual([good.id]);
+    expect(body.rejected).toEqual([{ id: unknown.id, reason: 'unknown_item' }]);
+    expect(body.items.map((i) => `${i.itemType}:${i.itemId}`)).toContain('oracle:vestibule-mouth');
+  });
+
   it('validates the payload', async () => {
     const cookie = await t.signIn('a@example.com');
     expect((await postSync(cookie, [{ id: 'not-a-uuid' }])).status).toBe(400);

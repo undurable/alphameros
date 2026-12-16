@@ -13,7 +13,7 @@ const en = {
     description:
       'A free Ancient Greek course for beginners: the alphabet, then Homeric words, with Erasmian pronunciation and transliteration. Words fade unless you review them. No account needed.',
     nav: 'Main',
-    tabs: { learn: 'Learn', words: 'Words', account: 'Account' },
+    tabs: { learn: 'Learn', words: 'Words', oracle: 'Oracle', account: 'Account' },
     language: 'Language',
     footer: {
       project: ['An ', ' project by ', ''] as readonly [string, string, string],
@@ -129,6 +129,77 @@ const en = {
     start: 'Start the first lesson',
     cta: (n: number) => `Review ${n}`,
     ctaText: 'Five minutes brings them back.',
+  },
+  oracle: {
+    title: 'The oracle',
+    description:
+      'The oracle of Trophonius answers in cipher. Read its tablets with the Greek you have learned, one step deeper at a time.',
+    intro:
+      'Under Lebadeia, in Boeotia, lies the cave of Trophonius. Its oracle answers in cipher, and the Greek you learn is the key: every tablet you read takes you one step further down. There is no hurry and nothing to lose. A tablet waits for you as long as it takes.',
+    act: (n: number, title: string) => `Act ${n} · ${title}`,
+    current: 'The next tablet',
+    play: 'Read the tablet',
+    playFinale: 'Put the pieces together',
+    waiting: (order: number, title: string) =>
+      `It opens when you have finished lesson ${order}, “${title}”.`,
+    toLesson: 'Go to the lesson',
+    allDone:
+      'You have read every tablet written so far. The rest of the cave opens as the course grows.',
+    finale: 'The answer of the act',
+    locked: 'Not yet',
+    solved: 'Read',
+    hold: 'touch and hold to read it',
+    treasury: 'The treasury',
+    treasuryHint:
+      'Gifts the oracle has given you, with a note on the real object. The words of the tablets above fade like all the others: review them to read them whole.',
+    treasuryEmpty: 'Nothing yet: each tablet you read leaves a gift here.',
+    back: 'Back to the cave',
+    tablet: (order: number) => `Tablet ${order}`,
+    notYet: 'Not yet. Look again: there is no hurry.',
+    hint: 'A clue',
+    continue: 'Continue',
+    transcribe: {
+      label: 'The message, in your own letters',
+      check: 'Check',
+      hint: (word: string, reading: string) => `${word} reads ${reading}.`,
+    },
+    shift: {
+      back: 'Turn back one letter',
+      forward: 'Turn forward one letter',
+      turned: (n: number) => (n === 0 ? 'Not turned yet' : `Turned back ${n}`),
+      wheel: 'The wheel: each letter on top becomes the letter below it',
+      read: 'I can read it',
+      hint: (letter: string) => `The first letter is ${letter}.`,
+    },
+    cryptogram: {
+      tablet: 'The tablet, letter by letter',
+      cell: (cipher: string, guess: string | null) =>
+        guess ? `${cipher}: you chose ${guess}` : `${cipher}: not found yet`,
+      given: (cipher: string, plain: string) => `${cipher}: given, ${plain}`,
+      keyboard: 'Greek letters',
+      pick: (cipher: string) => `Which letter is ${cipher}? Choose it below.`,
+      choose: 'Choose a letter on the tablet, then the Greek letter it stands for.',
+      clear: 'Clear',
+      hint: 'Reveal a letter',
+    },
+    tiles: {
+      answer: 'Your answer',
+      tiles: 'Tiles',
+      slot: (n: number) => `Space ${n}, empty`,
+      placed: (n: number, tile: string) => `Space ${n}: ${tile}. Take it back`,
+      reset: 'Start again',
+      hint: 'Place the next one',
+    },
+    reward: {
+      title: 'The tablet is read',
+      finaleTitle: 'The act is complete',
+      gift: 'The oracle gives you',
+      fragment: 'And a piece of the act’s answer:',
+    },
+    interpretEyebrow: 'What does the oracle say?',
+    callout: 'The oracle has sent you a tablet',
+    calloutFinale: 'The oracle waits for your answer',
+    calloutButton: 'Go to the oracle',
   },
   pwa: {
     offline: 'Offline. Your answers are saved here and sync later.',
@@ -274,7 +345,7 @@ const it: Messages = {
     description:
       'Un corso gratuito di greco antico per principianti: l’alfabeto, poi le parole di Omero, con pronuncia erasmiana e traslitterazione. Le parole sbiadiscono se non le ripassi. Nessun account richiesto.',
     nav: 'Principale',
-    tabs: { learn: 'Impara', words: 'Parole', account: 'Account' },
+    tabs: { learn: 'Impara', words: 'Parole', oracle: 'Oracolo', account: 'Account' },
     language: 'Lingua',
     footer: {
       project: ['Un progetto ', ' di ', ''] as readonly [string, string, string],
@@ -389,6 +460,77 @@ const it: Messages = {
     start: 'Inizia la prima lezione',
     cta: (n: number) => `Ripassa ${n}`,
     ctaText: 'Cinque minuti le riportano in vita.',
+  },
+  oracle: {
+    title: 'L’oracolo',
+    description:
+      'L’oracolo di Trofonio risponde in cifra. Leggi le sue tavolette con il greco che hai imparato, un passo più a fondo alla volta.',
+    intro:
+      'Sotto Lebadea, in Beozia, si apre la grotta di Trofonio. Il suo oracolo risponde in cifra, e la chiave è il greco che impari: ogni tavoletta che leggi ti porta un passo più giù. Non c’è fretta e non c’è niente da perdere. Una tavoletta ti aspetta per tutto il tempo che serve.',
+    act: (n: number, title: string) => `Atto ${n} · ${title}`,
+    current: 'La prossima tavoletta',
+    play: 'Leggi la tavoletta',
+    playFinale: 'Rimetti insieme i pezzi',
+    waiting: (order: number, title: string) =>
+      `Si apre quando hai finito la lezione ${order}, «${title}».`,
+    toLesson: 'Vai alla lezione',
+    allDone:
+      'Hai letto tutte le tavolette scritte finora. Il resto della grotta si apre con la crescita del corso.',
+    finale: 'La risposta dell’atto',
+    locked: 'Non ancora',
+    solved: 'Letta',
+    hold: 'tieni premuto per leggerla',
+    treasury: 'Il tesoro',
+    treasuryHint:
+      'I doni che l’oracolo ti ha fatto, con una nota sull’oggetto vero. Le parole delle tavolette qui sopra svaniscono come tutte le altre: ripassale per leggerle intere.',
+    treasuryEmpty: 'Ancora niente: ogni tavoletta letta lascia qui un dono.',
+    back: 'Torna alla grotta',
+    tablet: (order: number) => `Tavoletta ${order}`,
+    notYet: 'Non ancora. Guarda di nuovo: non c’è fretta.',
+    hint: 'Un indizio',
+    continue: 'Continua',
+    transcribe: {
+      label: 'Il messaggio, con le tue lettere',
+      check: 'Controlla',
+      hint: (word: string, reading: string) => `${word} si legge ${reading}.`,
+    },
+    shift: {
+      back: 'Gira indietro di una lettera',
+      forward: 'Gira avanti di una lettera',
+      turned: (n: number) => (n === 0 ? 'Non ancora girata' : `Girata indietro di ${n}`),
+      wheel: 'La ruota: ogni lettera in alto diventa la lettera sotto',
+      read: 'Riesco a leggerla',
+      hint: (letter: string) => `La prima lettera è ${letter}.`,
+    },
+    cryptogram: {
+      tablet: 'La tavoletta, lettera per lettera',
+      cell: (cipher: string, guess: string | null) =>
+        guess ? `${cipher}: hai scelto ${guess}` : `${cipher}: non ancora trovata`,
+      given: (cipher: string, plain: string) => `${cipher}: data, ${plain}`,
+      keyboard: 'Lettere greche',
+      pick: (cipher: string) => `Quale lettera è ${cipher}? Sceglila qui sotto.`,
+      choose: 'Scegli una lettera sulla tavoletta, poi la lettera greca che nasconde.',
+      clear: 'Cancella',
+      hint: 'Rivela una lettera',
+    },
+    tiles: {
+      answer: 'La tua risposta',
+      tiles: 'Tessere',
+      slot: (n: number) => `Spazio ${n}, vuoto`,
+      placed: (n: number, tile: string) => `Spazio ${n}: ${tile}. Riprendila`,
+      reset: 'Ricomincia',
+      hint: 'Metti la prossima',
+    },
+    reward: {
+      title: 'La tavoletta è letta',
+      finaleTitle: 'L’atto è compiuto',
+      gift: 'L’oracolo ti dona',
+      fragment: 'E un pezzo della risposta dell’atto:',
+    },
+    interpretEyebrow: 'Che cosa dice l’oracolo?',
+    callout: 'L’oracolo ti ha mandato una tavoletta',
+    calloutFinale: 'L’oracolo aspetta la tua risposta',
+    calloutButton: 'Vai all’oracolo',
   },
   pwa: {
     offline: 'Sei offline. Le risposte restano salvate qui e si sincronizzano dopo.',

@@ -8,14 +8,24 @@ import { DEFAULT_LOCALE, LOCALES } from '../src/lib/i18n/locales.ts';
 import { checkIntegrity } from '../src/lib/content/integrity.ts';
 import { readContent } from '../src/lib/content/load.ts';
 import { localize, readTranslation } from '../src/lib/content/localize.ts';
+import { checkOracle, localizeOracle } from '../src/lib/oracle/content.ts';
+import { readOracle, readOracleTranslation } from '../src/lib/oracle/load.ts';
 
 const root = resolve(process.argv[2] ?? 'content');
 const { content, problems } = readContent(root);
 problems.push(...checkIntegrity(content));
+const { oracle, problems: oracleProblems } = readOracle(root);
+problems.push(...oracleProblems, ...checkOracle(oracle, content));
 const translated = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 for (const locale of translated) {
   const { translation, problems: trProblems } = readTranslation(root, locale);
   problems.push(...trProblems, ...localize(content, translation, locale).problems);
+  const { translation: oracleTr, problems: oracleTrProblems } = readOracleTranslation(
+    root,
+    locale,
+    oracle,
+  );
+  problems.push(...oracleTrProblems, ...localizeOracle(oracle, oracleTr, locale).problems);
 }
 
 if (problems.length) {
@@ -28,6 +38,7 @@ console.log(
   `✓ content OK: ${content.letters.length} letters, ${content.lemmas.length} lemmas, ` +
     `${content.lessons.length} lessons, ${content.patterns.length} patterns, ` +
     `${content.fragments.length} fragments, ` +
+    `${oracle.tablets.length} oracle tablets, ` +
     `${content.stages.length} stages; ` +
     `translations: ${translated.join(', ')}`,
 );

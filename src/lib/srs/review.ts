@@ -15,6 +15,12 @@ export const FADING = FADE.pale;
 /** Items in one review session: about five minutes. */
 export const SESSION_SIZE = 10;
 
+/**
+ * Items the course teaches, and so reviews: not `oracle` steps, which are
+ * progress in the game (docs/oracle.md) and never fade.
+ */
+export const isTaughtKey = (key: string): boolean => !key.startsWith('oracle:');
+
 /** Item keys to review, faintest first: only items already met and below the fading threshold. */
 export function pickForReview(
   items: ReadonlyMap<string, ItemState>,
@@ -23,6 +29,7 @@ export function pickForReview(
   below = FADING,
 ): string[] {
   return [...items.entries()]
+    .filter(([key]) => isTaughtKey(key))
     .map(([key, state]) => ({ key, v: vitalityAt(state, now) }))
     .filter((x) => x.v < below)
     .sort((a, b) => a.v - b.v || a.key.localeCompare(b.key))

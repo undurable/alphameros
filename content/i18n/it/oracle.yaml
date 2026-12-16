@@ -1,0 +1,228 @@
+# Italian: content/oracle/oracle.yaml. License: CC BY-SA 4.0.
+# The transcribe messages are written anew in Italian, not translated word for
+# word: the tablet shows them in Greek letters, so they must read well that way.
+acts:
+  vestibule:
+    title: Il vestibolo
+    intro: >-
+      Lebadea, in Beozia. Mnesiteo è venuto a piedi da Atene per consultare
+      Trofonio, l'oracolo sotto la terra, e chiedergli come salvare la memoria
+      del suo maestro. Prima della discesa vengono le tavolette: l'oracolo
+      risponde solo a chi sa leggere.
+    finale:
+      prompt: >-
+        In fondo al vestibolo ci sono due fonti. Prima si beve all'una, per
+        dimenticare la vita di sopra; poi all'altra, per ricordare ciò che si
+        vedrà sotto. Dai loro un nome con le tue nove lettere, nell'ordine in
+        cui bevi.
+      story: >-
+        Prima l'oblio, poi la memoria: così racconta Pausania (9.39.8). Mnesiteo
+        beve a tutte e due le fonti, e i sacerdoti calano la scala nella grotta.
+  descent:
+    title: La discesa
+    intro: >-
+      La scala scende nel buio. Qui l'oracolo non scrive più nella tua lingua:
+      le sue tavolette sono in greco, e perfino le lettere sono travestite.
+    finale:
+      prompt: >-
+        Quattro parole da quattro tavolette: la risposta dell'oracolo. Mettile in
+        ordine: prima il soggetto (articolo, poi nome), poi ciò che viene
+        mandato, poi il verbo.
+      story: >-
+        La dea manda la memoria: Mnemosine, la dea di Mirrine. Ma un dono così
+        va ripreso ancora e ancora. La via scende più a fondo, e la prossima
+        camera si apre con il procedere del corso.
+
+offerings:
+  honey-cake:
+    name: Una focaccia al miele
+    note: >-
+      Chi scendeva nella grotta di Trofonio portava focacce al miele, per
+      placare i serpenti. Nelle Nuvole di Aristofane (506–508) Strepsiade ne
+      chiede una, come se dovesse scendere laggiù.
+  lamp:
+    name: Una lucerna d'argilla
+    note: >-
+      Piccole lucerne d'argilla piene d'olio d'oliva illuminavano case, templi e
+      tombe. Se ne sono trovate migliaia in tutto il mondo greco.
+  tunic:
+    name: Una tunica di lino
+    note: >-
+      Prima della discesa il visitatore indossava una tunica di lino legata con
+      nastri, e calzari del luogo (Pausania 9.39.8).
+  owl:
+    name: Una civetta d'argento
+    note: >-
+      La moneta ateniese da quattro dracme aveva Atena da un lato e la sua
+      civetta dall'altro. La gente chiamava le monete semplicemente «civette».
+  votive-tablet:
+    name: Una tavoletta votiva
+    note: >-
+      Chi aveva consultato Trofonio doveva dedicare una tavoletta con tutto ciò
+      che aveva visto e udito laggiù (Pausania 9.39.14).
+  ram:
+    name: Una statuetta di ariete
+    note: >-
+      La notte della discesa si sacrificava un ariete, e le sue viscere dicevano
+      ai sacerdoti se Trofonio avrebbe accolto il visitatore (Pausania 9.39.6).
+  ladder:
+    name: Una scala leggera
+    note: >-
+      I sacerdoti portavano una scala leggera e stretta per scendere nella
+      voragine (Pausania 9.39.10).
+  knucklebones:
+    name: Astragali
+    note: >-
+      Gli astragali, ossicini di pecora, erano un gioco da bambini e anche un
+      modo di interrogare gli dèi: in alcuni oracoli la risposta veniva da come
+      cadevano.
+  snake:
+    name: Un serpente d'argilla
+    note: >-
+      I serpenti appartenevano agli dèi della terra e della guarigione, come
+      Asclepio. Si diceva che nella grotta di Trofonio vivessero serpenti.
+  reed-pen:
+    name: Un calamo
+    note: >-
+      Gli scribi scrivevano sul papiro con una canna tagliata, intinta in un
+      inchiostro di fuliggine e gomma.
+  papyrus-roll:
+    name: Un rotolo di papiro
+    note: >-
+      I libri greci erano rotoli di papiro egiziano. Si leggevano srotolando con
+      una mano e riavvolgendo con l'altra.
+  incense:
+    name: Incenso
+    note: >-
+      Una resina d'Arabia, bruciata sugli altari perché il suo fumo salisse agli
+      dèi.
+  wax-tablet:
+    name: Una tavoletta cerata
+    note: >-
+      Assicelle di legno coperte di cera, su cui si scriveva con uno stilo
+      appuntito e si lisciava per scrivere di nuovo: il quaderno di scolari e
+      scribi.
+
+tablets:
+  vestibule-mouth:
+    title: L'imbocco della grotta
+    prompt: >-
+      L'oracolo parla a ogni visitatore nella sua lingua, ma scrive solo con
+      lettere greche. Leggi la tavoletta e scrivi il messaggio con le tue
+      lettere.
+    text: la grotta è aperta
+    story: >-
+      Un sacerdote legge la tavoletta da sopra la tua spalla e annuisce. La via
+      verso il basso è aperta a chiunque sappia leggere.
+  vestibule-wheel:
+    title: La ruota delle lettere
+    prompt: >-
+      Questa tavoletta non ha senso: l'oracolo ha girato la ruota delle lettere.
+      Girala all'indietro finché leggi il nome di una lettera.
+    story: Alfa, la prima lettera. Ogni alfabeto comincia da qui, e anche la discesa.
+  vestibule-visitor:
+    title: Chi scende quaggiù
+    prompt: Gira la ruota all'indietro. La parola indica ogni visitatore della grotta.
+    interpret:
+      prompt: Che cosa significa la parola?
+      answers: [essere umano]
+      distractors: [dio, cavallo, amico]
+    story: >-
+      Un essere umano: mortale, colui che domanda. Gli dèi non hanno bisogno di
+      oracoli.
+  vestibule-dark:
+    title: Nel buio
+    prompt: Una parola breve, per il luogo dove stai andando. Gira la ruota all'indietro.
+    interpret:
+      prompt: Che cosa significa la parola?
+      answers: [luce]
+      distractors: [notte, sole, giorno]
+    story: >-
+      Luce. Laggiù non ce ne sarà: ciò che hai imparato è tutto ciò che porti
+      con te.
+  vestibule-rule:
+    title: La regola della grotta
+    prompt: Un altro messaggio nella tua lingua. È la regola della grotta.
+    text: ricorda tutto ciò che vedrai
+    story: >-
+      Chi risaliva da Trofonio doveva scrivere tutto ciò che aveva visto e udito.
+      Mnesiteo è un copista: custodire le parole è il suo mestiere.
+  vestibule-mortal:
+    title: Ciò che non sei
+    prompt: Una parola più lunga, girata più a fondo. Gira la ruota all'indietro.
+    interpret:
+      prompt: Che cosa significa la parola?
+      answers: [immortale]
+      distractors: [mortale, saggio, vecchio]
+    story: Immortale. L'oracolo ti ricorda ciò che non sei.
+  vestibule-price:
+    title: Il prezzo dell'ingresso
+    prompt: Questa volta due parole, girate insieme. Gira la ruota all'indietro.
+    interpret:
+      prompt: Che cosa dice l'oracolo?
+      answers: [Imparo sempre.]
+      distractors: [Non imparo mai., Ora imparo., Scrivo sempre.]
+    story: >-
+      «Imparo sempre.» Il sacerdote dice che è l'unico prezzo che l'oracolo
+      chiede.
+  vestibule-way:
+    title: La via verso il basso
+    prompt: >-
+      Su un'iscrizione non ci sono spiriti né accenti. Gira la ruota
+      all'indietro e leggi la parola lo stesso.
+    interpret:
+      prompt: Che cosa significa la parola?
+      answers: [strada, via]
+      distractors: [nave, cielo, figlio]
+    story: La via. Da qui in poi scende soltanto.
+  vestibule-guardian:
+    title: L'enigma del guardiano
+    prompt: >-
+      Il guardiano della soglia chiede: «Vivo in ogni libro. Non ho voce, eppure
+      parlo a chi mi guarda. Chi sono?» Scrivi la risposta in greco.
+    story: >-
+      Una lettera, uno scritto: parla senza voce, finché qualcuno lo legge. Il
+      guardiano si fa da parte.
+  descent-name:
+    title: Un nome nel buio
+    prompt: >-
+      Su questa tavoletta ogni lettera ne nasconde un'altra. Due sono date.
+      Cerca i nomi che conosci, poi completa il resto: una lettera trovata si
+      riempie ovunque compaia.
+    interpret:
+      prompt: Che cosa dice l'oracolo?
+      answers: [Teodoro insegna a Mnesiteo.]
+      distractors: [Mnesiteo insegna a Teodoro., Teodoro vede Mnesiteo., Teodoro e Mnesiteo insegnano.]
+    story: >-
+      La grotta conosce il nome del tuo maestro, e il tuo. Teodoro ti ha
+      insegnato; ora tocca a te ricordare per lui.
+  descent-gift:
+    title: L'enigma del mercante
+    prompt: >-
+      Una voce dal buio: «Il mercante mi porta, eppure nessuno mi paga. Chi
+      sono?» Scrivi la risposta in greco.
+    story: >-
+      Un dono, come il libro portato da Callia. Un dono non si compra, e
+      nemmeno la memoria.
+  descent-honour:
+    title: L'onore della dea
+    prompt: >-
+      Un'altra tavoletta travestita, su Mirrine e la sua dea. Una lettera è
+      data; le parole brevi sono la via d'ingresso.
+    interpret:
+      prompt: Che cosa dice l'oracolo?
+      answers: ["La sacerdotessa sacrifica, e la dea riceve onore."]
+      distractors: ["La dea sacrifica, e la sacerdotessa riceve onore.", "La sacerdotessa sacrifica, e la dea si rallegra.", "Le ragazze sacrificano, e la dea riceve onore."]
+    story: >-
+      Ad Atene, Mirrine sacrifica a Mnemosine. Quaggiù capisci perché: la
+      memoria è onorata perché si può perdere.
+  descent-question:
+    title: La domanda del maestro
+    prompt: Di nuovo la ruota, su un'intera domanda. Girala all'indietro.
+    interpret:
+      prompt: Che cosa chiede l'oracolo?
+      answers: [Che cosa scrivi?]
+      distractors: [Che cosa scrive?, Che cosa scrivo?, Chi scrive?]
+    story: >-
+      La domanda che Teodoro faceva ai suoi allievi. Mnesiteo conosce la sua
+      risposta: ciò che non va dimenticato.

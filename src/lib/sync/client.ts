@@ -6,7 +6,7 @@
  * Guest → account merge is simply uploading the guest outbox after sign-in.
  */
 import { MAX_EVENTS_PER_SYNC, type MeResponse } from '../api-schemas/index.ts';
-import type { ItemType } from '../content/schemas.ts';
+import type { RecordedItemType as ItemType } from '../content/schemas.ts';
 import { applyReview, type ReviewResult } from '../decay/model.ts';
 import type { Locale } from '../i18n/locales.ts';
 import type { Api } from './api.ts';

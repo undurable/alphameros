@@ -327,3 +327,23 @@ update this file when that happens. Newest last.
   text, and would sit badly with "no guilt". Not decided yet.
 - Caddy sends `Cache-Control: no-cache` for `sw.js` and the manifests; CSP
   gains `worker-src 'self'` and `manifest-src 'self'`.
+
+## 2026-12-16 — The oracle game
+
+- **A game in the review, not a new reward loop**: the oracle of Trophonius
+  (`docs/oracle.md`) sends cipher tablets solved with the Greek already
+  taught. No streaks, lives, timers or scores; clues are free; nothing is lost.
+- **Progress as an `oracle` item**: a solved step is a correct review of
+  `oracle:<step id>`. No SQL migration (as for `pattern`); the API accepts
+  only step ids from `content/oracle/oracle.yaml`. Oracle items are excluded
+  from review sessions and fading counts.
+- **Only interpreting counts for spaced repetition**: deciphering is a
+  puzzle, not recall. The optional "what does it say?" question records its
+  lemmas like any exercise.
+- **One path**: tablets in order, each opening when its lesson is complete;
+  an act's finale gates the next act. Acts follow the course in chambers;
+  v1 has two (lessons 1–12).
+- **Ciphers computed from ids**, so content stays plain Greek and the same
+  tablet looks the same on every device.
+- **Offerings are text only** in v1 (name, Greek name, a note citing the
+  source where there is one); images would need licensed assets.

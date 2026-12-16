@@ -211,6 +211,14 @@ total, loaded lesson by lesson and cached by the PWA. Fine for the VPS.
 4. `listen` exercise.
 5. Human recordings for the core (step 10).
 
+## 7b. The oracle game
+
+Done for lessons 1–12 (December 2026): a deciphering game offered after
+review, with its own page; see [oracle.md](oracle.md). Next: a new act (a
+chamber) with each group of new lessons, the scytale from stage 3, and real
+oracles at stages 6–7. Each act needs the same philological review as the
+lessons.
+
 ## 8. Phase 3: fragments and readings
 
 As in SPEC §7: `fill-lacuna`, the fragment viewer with gloss popups, 10–15

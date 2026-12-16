@@ -313,6 +313,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/learn/memory/',
       '/words/',
       '/review/',
+      '/oracle/',
       '/account/',
       '/privacy/',
       '/it/',
@@ -321,6 +322,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/it/learn/memory/',
       '/it/words/',
       '/it/review/',
+      '/it/oracle/',
       '/it/account/',
       '/it/privacy/',
     ]) {
@@ -447,6 +449,61 @@ test('review: the faintest items first, then they are alive again', async ({ pag
   await page.goto('/words/');
   await expect(page.locator('.words li', { hasText: 'Vivid' })).toHaveCount(10);
   await expect(page.getByTestId('review-cta')).toContainText('14 items are fading');
+});
+
+test('the oracle: a tablet after review, solved, and kept', async ({ page }) => {
+  // Before the first lesson the oracle waits.
+  await page.goto('/oracle/');
+  await expect(page.getByTestId('oracle-current')).toContainText(
+    'It opens when you have finished lesson 1, “The alphabet”.',
+  );
+  await expect(
+    page.getByText('Nothing yet: each tablet you read leaves a gift here.'),
+  ).toBeVisible();
+
+  // After the alphabet, the review offers the first tablet and opens it straight away.
+  await playAlphabet(page);
+  await page.goto('/review/');
+  await expect(page.getByRole('heading', { name: 'Nothing is fading' })).toBeVisible();
+  await page.getByTestId('oracle-callout').getByRole('link', { name: 'Go to the oracle' }).click();
+  await expect(page).toHaveURL(/\/oracle\/$/);
+  await expect(page.getByRole('heading', { name: 'The mouth of the cave' })).toBeVisible();
+  await expect(page.locator('.tablet')).toHaveText('ΘΕ ΚΑΒΕ ΙΣ ΟΠΕΝ');
+
+  // A wrong reading is not punished; a reading letter by letter is accepted.
+  const message = page.getByLabel('The message, in your own letters');
+  await message.fill('the door is open');
+  await page.getByRole('button', { name: 'Check' }).click();
+  await expect(page.getByText('Not yet. Look again: there is no hurry.')).toBeVisible();
+  await message.fill('the kabe is open');
+  await page.getByRole('button', { name: 'Check' }).click();
+  await expect(page.getByRole('heading', { name: 'The tablet is read' })).toBeVisible();
+  await expect(page.getByText('A honey cake')).toBeVisible();
+  await page.getByRole('button', { name: 'Back to the cave' }).click();
+
+  // The second tablet: turn the wheel back two letters.
+  await expect(page.getByTestId('oracle-current')).toContainText('The wheel of letters');
+  await page.getByRole('button', { name: 'Read the tablet' }).click();
+  await expect(page.locator('.tablet')).toHaveText('ΓΝΨΓ');
+  await page.getByRole('button', { name: 'Turn back one letter' }).click();
+  await page.getByRole('button', { name: 'I can read it' }).click();
+  await expect(page.getByText('Not yet. Look again: there is no hurry.')).toBeVisible();
+  await page.getByRole('button', { name: 'Turn back one letter' }).click();
+  await expect(page.locator('.tablet')).toHaveText('ΑΛΦΑ');
+  await page.getByRole('button', { name: 'I can read it' }).click();
+  await expect(page.getByText('A clay lamp')).toBeVisible();
+  await page.getByRole('button', { name: 'Back to the cave' }).click();
+
+  // Kept across visits; the next tablet waits for lesson 2. Oracle steps are not words to review.
+  await page.reload();
+  await expect(page.locator('.oracle-steps .lesson-tag.done')).toHaveCount(2);
+  await expect(page.locator('.oracle-treasury li')).toHaveCount(2);
+  await expect(page.getByTestId('oracle-current')).toContainText(
+    'It opens when you have finished lesson 2',
+  );
+  await page.goto('/review/');
+  await expect(page.getByRole('heading', { name: 'Nothing is fading' })).toBeVisible();
+  await expect(page.getByTestId('oracle-callout')).toHaveCount(0);
 });
 
 test('the transliteration recedes once the letters are known, and comes back on request', async ({

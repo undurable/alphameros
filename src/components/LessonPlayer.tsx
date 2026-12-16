@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { ItemType, Lesson } from '../lib/content/schemas.ts';
 import {
   describeItem,
@@ -31,6 +31,8 @@ interface Props {
   next?: { id: string; title: string } | undefined;
   /** Review session: no intro, no "next lesson", review wording. */
   review?: boolean;
+  /** Shown on the last screen, before the links (the review's oracle callout). */
+  endExtra?: ReactNode;
 }
 
 function toReview(key: string, correct: boolean): ReviewInput {
@@ -38,7 +40,14 @@ function toReview(key: string, correct: boolean): ReviewInput {
   return { itemType, itemId, result: correct ? 'correct' : 'incorrect' };
 }
 
-export default function LessonPlayer({ locale, lesson, data, next, review = false }: Props) {
+export default function LessonPlayer({
+  locale,
+  lesson,
+  data,
+  next,
+  review = false,
+  endExtra,
+}: Props) {
   const m = messages(locale);
   const t = m.lesson;
   const link = (p: string) => localePath(locale, p);
@@ -141,6 +150,7 @@ export default function LessonPlayer({ locale, lesson, data, next, review = fals
             </button>
           </p>
         )}
+        {endExtra}
         {snapshot && !snapshot.user && (
           <div className="callout" data-testid="save-progress">
             <p>

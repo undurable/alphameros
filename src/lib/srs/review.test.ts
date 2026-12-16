@@ -82,6 +82,10 @@ describe('pickForReview', () => {
   it('is empty when nothing is fading', () => {
     expect(pickForReview(new Map([['lemma:oikos', learned(T0)]]), T0)).toEqual([]);
   });
+  it('never reviews steps of the oracle game, however old', () => {
+    const withOracle = new Map([...items, ['oracle:vestibule-mouth', learned(T0 - 30 * DAY)]]);
+    expect(pickForReview(withOracle, T0)).toEqual(['lemma:logos', 'letter:alpha', 'lemma:theos']);
+  });
 });
 
 describe('buildReviewSession', () => {

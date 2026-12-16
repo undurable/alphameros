@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     sitemap({
       // Personal, app-only pages carry noindex: keep them out of the sitemap too.
-      filter: (page) => !/\/(account|words|review)\/$/.test(new URL(page).pathname),
+      filter: (page) => !/\/(account|words|review|oracle)\/$/.test(new URL(page).pathname),
       i18n: { defaultLocale: 'en', locales: { en: 'en', it: 'it' } },
     }),
     // Writes dist/sw.js (offline support) after the build.

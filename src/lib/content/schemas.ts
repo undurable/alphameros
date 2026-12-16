@@ -23,6 +23,14 @@ const GreekLetterForm = z
 export const ItemType = z.enum(['letter', 'lemma', 'pattern']);
 export type ItemType = z.infer<typeof ItemType>;
 
+/**
+ * What a learner's history can record: the items content refers to, plus
+ * `oracle` (a solved step of the oracle game, docs/oracle.md). Oracle steps are
+ * not taught or reviewed, so exercises never refer to them.
+ */
+export const RecordedItemType = z.enum([...ItemType.options, 'oracle']);
+export type RecordedItemType = z.infer<typeof RecordedItemType>;
+
 export const ItemRef = z.object({ itemType: ItemType, itemId: Id });
 export type ItemRef = z.infer<typeof ItemRef>;
 

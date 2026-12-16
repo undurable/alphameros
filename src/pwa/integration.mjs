@@ -9,7 +9,7 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Pages cached at install, in both languages; lesson pages are cached when visited. */
-const PAGES = ['/', '/learn/', '/words/', '/review/', '/account/'];
+const PAGES = ['/', '/learn/', '/words/', '/review/', '/oracle/', '/account/'];
 const LOCALE_PREFIXES = ['', '/it'];
 /** Shell files: everything under these folders, plus these files. */
 const SHELL_DIRS = ['_astro', 'fonts', 'icons'];

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Review from '../components/Review.tsx';
-import { siteContent } from '../lib/content/site.ts';
+import { siteContent, siteOracle } from '../lib/content/site.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 
@@ -10,7 +10,16 @@ interface Props {
 }
 const { locale } = Astro.props;
 const m = messages(locale);
-const { letters, lemmas, patterns } = siteContent(locale);
+const { letters, lemmas, patterns, lessons } = siteContent(locale);
+const oracle = siteOracle(locale);
+const oracleLessons = lessons.map(({ id, order, title, letterIds, lemmaIds, patternIds }) => ({
+  id,
+  order,
+  title,
+  letterIds,
+  lemmaIds,
+  patternIds,
+}));
 ---
 
 <Base locale={locale} title={m.review.title} description={m.review.description} immersive noindex>
@@ -20,6 +29,8 @@ const { letters, lemmas, patterns } = siteContent(locale);
     letters={letters}
     lemmas={lemmas}
     patterns={patterns}
+    oracle={oracle}
+    lessons={oracleLessons}
   />
   <noscript>
     <p>

@@ -274,7 +274,7 @@ main {
     inset: auto 0 0 0;
     z-index: 10;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     background: var(--surface);
     border-top: 1px solid var(--line);
@@ -1186,4 +1186,194 @@ button.icon-link {
 .pwa-update {
   top: auto;
   bottom: calc(var(--nav-h, 0px) + 0.75rem + env(safe-area-inset-bottom));
+}
+
+/* The oracle game (docs/oracle.md) */
+.tablet {
+  font-family: var(--font-greek);
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  line-height: 1.6;
+  padding: 1.5rem 1rem;
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.oracle-title {
+  margin-bottom: 0.5rem;
+}
+.oracle-puzzle .actions {
+  margin-top: 0.5rem;
+}
+.oracle-clues {
+  margin: 0 0 0.75rem;
+  padding-left: 1.2rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.wheel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.wheel-controls button {
+  min-width: 56px;
+  font-size: 1.1rem;
+}
+.wheel-strip {
+  margin: 1rem 0 0.5rem;
+  font-family: var(--font-greek);
+  font-size: clamp(0.75rem, 3.4vw, 1rem);
+}
+.wheel-strip div {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  text-align: center;
+}
+.wheel-strip div + div {
+  color: var(--accent);
+  border-top: 1px solid var(--line);
+}
+.cryptogram {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.1rem;
+  letter-spacing: 0;
+}
+.crypto-word {
+  display: flex;
+  gap: 0.2rem;
+}
+.crypto-cell {
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  min-width: 2.1rem;
+  padding: 0.2rem 0.15rem;
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: var(--font-greek);
+}
+.crypto-cell.selected {
+  border: 2px solid var(--accent);
+}
+.crypto-cell.given {
+  background: transparent;
+  border-style: dashed;
+}
+.crypto-cell:disabled {
+  opacity: 1;
+}
+.crypto-guess {
+  font-size: 1.35rem;
+  min-height: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+}
+.crypto-cipher {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.greek-keys {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+.greek-keys button {
+  min-height: 44px;
+  padding: 0;
+  font-family: var(--font-greek);
+  font-size: 1.15rem;
+}
+.greek-keys button.used {
+  color: var(--muted);
+  background: var(--sheet);
+}
+.tile-answer,
+.tile-pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.1rem;
+  margin: 1rem 0;
+}
+.tile-word {
+  display: flex;
+  gap: 0.3rem;
+}
+.tile-pool {
+  gap: 0.4rem;
+}
+.tile {
+  min-width: 2.6rem;
+  min-height: 2.9rem;
+  padding: 0 0.6rem;
+  font-family: var(--font-greek);
+  font-size: 1.3rem;
+}
+.tile.slot {
+  background: var(--sheet);
+}
+.tile.slot.empty {
+  border-style: dashed;
+}
+.tile-pool .tile:disabled {
+  visibility: hidden;
+}
+.tile.fragment {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  min-height: 2.4rem;
+  vertical-align: middle;
+}
+.oracle-reward .offering {
+  text-align: left;
+  margin: 1rem 0;
+}
+.oracle-reward .offering p:last-child {
+  margin-bottom: 0;
+}
+.oracle-act {
+  margin-top: 1.5rem;
+}
+.oracle-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.oracle-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.oracle-steps li.oracle-step-open,
+.oracle-steps li.oracle-step-waiting {
+  border: 2px solid var(--accent);
+}
+.oracle-steps li.oracle-step-locked {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+.oracle-steps .lesson-sub.greek {
+  font-family: var(--font-greek);
+  font-size: 1rem;
+}
+.oracle-treasury {
+  margin-top: 2rem;
+}
+.oracle-treasury .word-main .greek {
+  font-size: 1.1rem;
 }

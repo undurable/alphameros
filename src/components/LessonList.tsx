@@ -2,7 +2,7 @@ import { lessonItemKeys, lessonProgress } from '../lib/content/view.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
-import { FADING } from '../lib/srs/review.ts';
+import { FADING, isTaughtKey } from '../lib/srs/review.ts';
 import { useSnapshot } from './learner.ts';
 
 export interface LessonSummary {
@@ -31,7 +31,9 @@ export default function LessonList({
   const now = snapshot?.now ?? 0;
   const progress = lessons.map((l) => lessonProgress(l, items));
   const nextIndex = progress.findIndex((p) => p < 1);
-  const fading = [...items.values()].filter((i) => vitalityAt(i, now) < FADING).length;
+  const fading = [...items.entries()].filter(
+    ([k, i]) => isTaughtKey(k) && vitalityAt(i, now) < FADING,
+  ).length;
 
   function status(l: LessonSummary, p: number): { sub: string; tag: string; done: boolean } {
     const keys = lessonItemKeys(l);

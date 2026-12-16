@@ -91,7 +91,7 @@ export const verifications = sqliteTable(
   (t) => [index('verifications_identifier').on(t.identifier)],
 );
 
-export const itemTypes = ['letter', 'lemma', 'pattern'] as const;
+export const itemTypes = ['letter', 'lemma', 'pattern', 'oracle'] as const;
 export const reviewResults = ['correct', 'incorrect'] as const;
 
 /** Append-only log of reviews. Source of truth for learner state. */

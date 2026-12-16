@@ -1,9 +1,8 @@
 /** API payloads shared by the client and the server. */
 import { z } from 'zod';
+import { RecordedItemType as ItemType } from '../content/schemas.ts';
 
 export const MAX_EVENTS_PER_SYNC = 500;
-
-const ItemType = z.enum(['letter', 'lemma', 'pattern']);
 
 export const ReviewEventIn = z.object({
   /** Client-generated UUID; resending the same id is a no-op. */

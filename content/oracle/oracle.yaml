@@ -1,0 +1,422 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# The oracle game: docs/oracle.md. Mnesitheos goes down into the oracle of
+# Trophonius at Lebadeia (Pausanias 9.39) to ask how to save his teacher's
+# memory. Each tablet is solved with what the course has taught up to its
+# lesson (checked by validate:content). Italian: content/i18n/it/oracle.yaml.
+#
+# Ciphers are computed, not written here: transcribe tablets are the message
+# in Greek letters, shift tablets turn the word along the alphabet, and a
+# cryptogram's substitution is fixed by the tablet id. Never rename an id:
+# it keys the learner's progress and the cryptogram's cipher.
+acts:
+  - id: vestibule
+    number: 1
+    title: The vestibule
+    intro: >-
+      Lebadeia, in Boeotia. Mnesitheos has walked here from Athens to consult
+      Trophonius, the oracle under the earth, and to ask how to save his
+      teacher's memory. Before the descent come the tablets: the oracle answers
+      only those who can read.
+    finale:
+      id: vestibule-springs
+      prompt: >-
+        At the end of the vestibule there are two springs. You drink first from
+        one, to forget your life above; then from the other, to remember what
+        you will see below. Name them with your nine letters, in the order you
+        drink.
+      answer: [λήθη, μνήμη]
+      story: >-
+        Forgetting, then memory: so Pausanias tells it (9.39.8). Mnesitheos
+        drinks from both springs, and the priests lower the ladder into the
+        cave.
+  - id: descent
+    number: 2
+    title: The descent
+    intro: >-
+      The ladder goes down into the dark. Here the oracle no longer writes in
+      your language: its tablets are in Greek, and even the letters are in
+      disguise.
+    finale:
+      id: descent-answer
+      prompt: >-
+        Four words from four tablets: the oracle's answer. Put them in order:
+        the subject first (article, then noun), then what is sent, then the
+        verb.
+      answer: [ἡ, θεὰ, μνήμην, πέμπει]
+      story: >-
+        The goddess sends memory: Mnemosyne, Myrrhine's goddess. But a gift
+        like this has to be fetched again and again. The way goes deeper, and
+        the next chamber opens as the course goes on.
+
+offerings:
+  - id: honey-cake
+    name: A honey cake
+    greek: μελιτοῦττα
+    note: >-
+      Visitors carried honey cakes down into the cave of Trophonius, to calm the
+      snakes. In Aristophanes' Clouds (506–508) Strepsiades asks for one, as if
+      he were going down there.
+  - id: lamp
+    name: A clay lamp
+    greek: λύχνος
+    note: >-
+      Small clay lamps filled with olive oil lit houses, temples and tombs.
+      Thousands have been found all over the Greek world.
+  - id: tunic
+    name: A linen tunic
+    greek: χιτών
+    note: >-
+      Before the descent the visitor put on a linen tunic tied with ribbons,
+      and local boots (Pausanias 9.39.8).
+  - id: owl
+    name: A silver owl
+    greek: γλαῦξ
+    note: >-
+      The Athenian four-drachma coin had Athena on one side and her owl on the
+      other. People simply called the coins "owls".
+  - id: votive-tablet
+    name: A votive tablet
+    greek: πινάκιον
+    note: >-
+      Whoever consulted Trophonius had to dedicate a tablet with everything they
+      had seen and heard below (Pausanias 9.39.14).
+  - id: ram
+    name: A ram figurine
+    greek: κριός
+    note: >-
+      On the night of the descent a ram was sacrificed, and its entrails told the
+      priests whether Trophonius would receive the visitor (Pausanias 9.39.6).
+  - id: ladder
+    name: A light ladder
+    greek: κλῖμαξ
+    note: >-
+      The priests brought a light, narrow ladder for climbing down into the
+      chasm (Pausanias 9.39.10).
+  - id: knucklebones
+    name: Knucklebones
+    greek: ἀστράγαλοι
+    note: >-
+      Sheep knucklebones were a children's game, and also a way to ask the gods:
+      at some oracles the answer came from how they fell.
+  - id: snake
+    name: A clay snake
+    greek: δράκων
+    note: >-
+      Snakes belonged to the gods of the earth and of healing, like Asclepius.
+      People said that snakes lived in the cave of Trophonius.
+  - id: reed-pen
+    name: A reed pen
+    greek: κάλαμος
+    note: >-
+      Scribes wrote on papyrus with a cut reed, dipped in ink made of soot and
+      gum.
+  - id: papyrus-roll
+    name: A papyrus roll
+    greek: βιβλίον
+    note: >-
+      Greek books were rolls of papyrus from Egypt. You read by unrolling with
+      one hand and rolling up with the other.
+  - id: incense
+    name: Frankincense
+    greek: λιβανωτός
+    note: >-
+      A resin from Arabia, burnt on altars so that its smoke would rise to the
+      gods.
+  - id: wax-tablet
+    name: A wax tablet
+    greek: δέλτος
+    note: >-
+      Wooden boards coated with wax, written with a pointed stylus and smoothed
+      over to write again: the notebook of schoolchildren and scribes.
+
+tablets:
+  # Act 1, the vestibule (stage 0): letters. The fragments spell ΛΗΘΗ ΜΝΗΜΗ.
+  - id: vestibule-mouth
+    order: 1
+    act: vestibule
+    unlockAfter: alphabet
+    title: The mouth of the cave
+    puzzle:
+      type: transcribe
+      prompt: >-
+        The oracle speaks to every visitor in their own language, but it writes
+        only in Greek letters. Read the tablet and write the message in your
+        own letters.
+      text: the cave is open
+    story: >-
+      A priest reads the tablet over your shoulder and nods. The way down is
+      open to anyone who can read.
+    reward: { offering: honey-cake, fragment: Μ }
+
+  - id: vestibule-wheel
+    order: 2
+    act: vestibule
+    unlockAfter: alphabet
+    title: The wheel of letters
+    puzzle:
+      type: shift
+      prompt: >-
+        This tablet makes no sense: the oracle has turned the wheel of letters.
+        Turn it back until you read the name of a letter.
+      word: ἄλφα
+      shift: 2
+    itemRefs: [{ itemType: letter, itemId: alpha }]
+    story: Alpha, the first letter. Every alphabet starts here, and so does the descent.
+    reward: { offering: lamp, fragment: Η }
+
+  - id: vestibule-visitor
+    order: 3
+    act: vestibule
+    unlockAfter: first-words
+    title: Who comes down here
+    puzzle:
+      type: shift
+      prompt: Turn the wheel back. The word names every visitor of the cave.
+      word: ἄνθρωπος
+      shift: 5
+    interpret:
+      id: vestibule-visitor-meaning
+      type: read-greek
+      prompt: What does the word mean?
+      greek: ἄνθρωπος
+      answers: [human being]
+      distractors: [god, horse, friend]
+      itemRefs: [{ itemType: lemma, itemId: anthropos }]
+    story: >-
+      A human being: mortal, the one who asks. The gods have no need of
+      oracles.
+    reward: { offering: tunic, fragment: Λ }
+
+  - id: vestibule-dark
+    order: 4
+    act: vestibule
+    unlockAfter: the-world
+    title: In the dark
+    puzzle:
+      type: shift
+      prompt: A short word, for where you are going. Turn the wheel back.
+      word: φῶς
+      shift: 7
+    interpret:
+      id: vestibule-dark-meaning
+      type: read-greek
+      prompt: What does the word mean?
+      greek: φῶς
+      answers: [light]
+      distractors: [night, sun, day]
+      itemRefs: [{ itemType: lemma, itemId: phos }]
+    story: >-
+      Light. Below there will be none: what you have learned is all you carry
+      with you.
+    reward: { offering: owl, fragment: Η }
+
+  - id: vestibule-rule
+    order: 5
+    act: vestibule
+    unlockAfter: saying-and-seeing
+    title: The rule of the cave
+    puzzle:
+      type: transcribe
+      prompt: Another message in your own language. It is the rule of the cave.
+      text: remember all you will see
+    story: >-
+      Whoever came back up from Trophonius had to write down everything they had
+      seen and heard. Mnesitheos is a copyist: keeping words is his trade.
+    reward: { offering: votive-tablet, fragment: Θ }
+
+  - id: vestibule-mortal
+    order: 6
+    act: vestibule
+    unlockAfter: mortal-and-immortal
+    title: What you are not
+    puzzle:
+      type: shift
+      prompt: A longer word, turned further. Turn the wheel back.
+      word: ἀθάνατος
+      shift: 11
+    interpret:
+      id: vestibule-mortal-meaning
+      type: read-greek
+      prompt: What does the word mean?
+      greek: ἀθάνατος
+      answers: [immortal]
+      distractors: [mortal, wise, old]
+      itemRefs: [{ itemType: lemma, itemId: athanatos }]
+    story: Immortal. The oracle reminds you of what you are not.
+    reward: { offering: ram, fragment: Ν }
+
+  - id: vestibule-price
+    order: 7
+    act: vestibule
+    unlockAfter: memory
+    title: The price of entry
+    puzzle:
+      type: shift
+      prompt: Two words this time, turned together. Turn the wheel back.
+      word: ἀεὶ μανθάνω
+      shift: 9
+    interpret:
+      id: vestibule-price-meaning
+      type: read-greek
+      prompt: What does the oracle say?
+      greek: ἀεὶ μανθάνω.
+      answers: [I am always learning.]
+      distractors: [I never learn., Now I am learning., I always write.]
+      itemRefs:
+        - { itemType: lemma, itemId: aei }
+        - { itemType: lemma, itemId: manthano }
+    story: >-
+      "I am always learning." The priest says it is the only price the oracle
+      asks.
+    reward: { offering: ladder, fragment: Η }
+
+  - id: vestibule-way
+    order: 8
+    act: vestibule
+    unlockAfter: breathings-and-diphthongs
+    title: The way down
+    puzzle:
+      type: shift
+      prompt: >-
+        On an inscription there are no breathings and no accents. Turn the wheel
+        back and read the word anyway.
+      word: ὁδός
+      shift: 13
+    interpret:
+      id: vestibule-way-meaning
+      type: read-greek
+      prompt: What does the word mean?
+      greek: ὁδός
+      answers: [road, way]
+      distractors: [ship, sky, son]
+      itemRefs: [{ itemType: lemma, itemId: hodos }]
+    story: The way. From here it only goes down.
+    reward: { offering: knucklebones, fragment: Μ }
+
+  - id: vestibule-guardian
+    order: 9
+    act: vestibule
+    unlockAfter: accents-and-punctuation
+    title: The guardian's riddle
+    puzzle:
+      type: riddle
+      prompt: >-
+        The guardian of the threshold asks: "I live in every book. I have no
+        voice, yet I speak to whoever looks at me. What am I?" Spell the answer
+        in Greek.
+      answer: γράμμα
+      decoys: [Ο, Σ]
+    itemRefs:
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: biblion }
+    story: >-
+      A letter, a piece of writing: it speaks without a voice, as long as
+      someone reads it. The guardian steps aside.
+    reward: { offering: snake, fragment: Η }
+
+  # Act 2, the descent (lessons 9–12): words. The fragments are the words of
+  # the act's answer, ἡ θεὰ μνήμην πέμπει.
+  - id: descent-name
+    order: 10
+    act: descent
+    unlockAfter: the-copyist
+    title: A name in the dark
+    puzzle:
+      type: cryptogram
+      prompt: >-
+        Each letter on this tablet stands for another. Two are given. Look for
+        the names you know, then fill in the rest: a letter you find is filled
+        in everywhere it occurs.
+      text: ὁ Θεόδωρος διδάσκει τὸν Μνησίθεον.
+      given: [Θ, Δ]
+    interpret:
+      id: descent-name-meaning
+      type: read-greek
+      prompt: What does the oracle say?
+      greek: ὁ Θεόδωρος διδάσκει τὸν Μνησίθεον.
+      answers: [Theodoros teaches Mnesitheos.]
+      distractors: [Mnesitheos teaches Theodoros., Theodoros sees Mnesitheos., Theodoros and Mnesitheos teach.]
+      itemRefs:
+        - { itemType: lemma, itemId: theodoros }
+        - { itemType: lemma, itemId: didasko }
+        - { itemType: lemma, itemId: mnesitheos }
+    story: >-
+      The cave knows your teacher's name, and yours. Theodoros taught you; now
+      you must remember for him.
+    reward: { offering: reed-pen, fragment: ΜΝΗΜΗΝ }
+
+  - id: descent-gift
+    order: 11
+    act: descent
+    unlockAfter: the-merchant
+    title: The merchant's riddle
+    puzzle:
+      type: riddle
+      prompt: >-
+        A voice from the dark: "The merchant brings me, yet nobody pays for me.
+        What am I?" Spell the answer in Greek.
+      answer: δῶρον
+      decoys: [Λ, Σ]
+    itemRefs:
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: emporos }
+    story: >-
+      A gift, like the book Kallias brought. A gift is not bought, and neither
+      is memory.
+    reward: { offering: papyrus-roll, fragment: ΠΕΜΠΕΙ }
+
+  - id: descent-honour
+    order: 12
+    act: descent
+    unlockAfter: the-priestess
+    title: The goddess's honour
+    puzzle:
+      type: cryptogram
+      prompt: >-
+        Another tablet in disguise, about Myrrhine and her goddess. One letter is
+        given; the short words are the way in.
+      text: ἡ ἱέρεια θύει, καὶ ἡ θεὰ τιμὴν ἔχει.
+      given: [Η]
+    interpret:
+      id: descent-honour-meaning
+      type: read-greek
+      prompt: What does the oracle say?
+      greek: ἡ ἱέρεια θύει, καὶ ἡ θεὰ τιμὴν ἔχει.
+      answers: ["The priestess sacrifices, and the goddess has honour."]
+      distractors:
+        ["The goddess sacrifices, and the priestess has honour.", "The priestess sacrifices, and the goddess is glad.", "The girls sacrifice, and the goddess has honour."]
+      itemRefs:
+        - { itemType: lemma, itemId: hiereia }
+        - { itemType: lemma, itemId: thyo }
+        - { itemType: lemma, itemId: thea }
+        - { itemType: lemma, itemId: time }
+        - { itemType: lemma, itemId: echo }
+    story: >-
+      In Athens, Myrrhine sacrifices to Mnemosyne. Down here you understand why:
+      memory is honoured because it can be lost.
+    reward: { offering: incense, fragment: Η }
+
+  - id: descent-question
+    order: 13
+    act: descent
+    unlockAfter: what-are-you-writing
+    title: The teacher's question
+    puzzle:
+      type: shift
+      prompt: The wheel again, on a whole question. Turn it back.
+      word: τί γράφεις;
+      shift: 4
+    interpret:
+      id: descent-question-meaning
+      type: read-greek
+      prompt: What does the oracle ask?
+      greek: τί γράφεις;
+      answers: ["What are you writing?"]
+      distractors: ["What is he writing?", "What am I writing?", "Who is writing?"]
+      itemRefs:
+        - { itemType: lemma, itemId: tis }
+        - { itemType: lemma, itemId: grapho }
+    story: >-
+      The question Theodoros used to ask his pupils. Mnesitheos knows his
+      answer: what must not be forgotten.
+    reward: { offering: wax-tablet, fragment: ΘΕΑ }

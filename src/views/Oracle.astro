@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Oracle from '../components/oracle/Oracle.tsx';
+import { siteContent, siteOracle } from '../lib/content/site.ts';
+import { itemDataFor } from '../lib/content/view.ts';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = messages(locale);
+const content = siteContent(locale);
+const oracle = siteOracle(locale);
+const lessons = content.lessons.map(({ id, order, title, letterIds, lemmaIds, patternIds }) => ({
+  id,
+  order,
+  title,
+  letterIds,
+  lemmaIds,
+  patternIds,
+}));
+const data = itemDataFor(
+  oracle.tablets.flatMap((t) => t.interpret?.itemRefs ?? []),
+  content,
+);
+---
+
+<Base
+  locale={locale}
+  title={m.oracle.title}
+  description={m.oracle.description}
+  current="oracle"
+  noindex
+>
+  <Oracle client:only="react" locale={locale} oracle={oracle} lessons={lessons} data={data} />
+  <noscript>
+    <h1>{m.oracle.title}</h1>
+    <p>{m.oracle.intro}</p>
+    <p>
+      {m.learn.noScript} <a href={localePath(locale, '/learn/')}>{m.learn.backToLessons}</a>
+    </p>
+  </noscript>
+</Base>
