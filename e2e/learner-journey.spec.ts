@@ -213,6 +213,37 @@ test('theme: follows the system, can be forced, and persists', async ({ browser 
   await context.close();
 });
 
+test('language: an Italian browser arrives in Italian, and the switch is remembered', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ locale: 'it-IT' });
+  const page = await context.newPage();
+
+  // Arriving on an English page goes to the same page in Italian.
+  await page.goto('/learn/');
+  await expect(page).toHaveURL(/\/it\/learn\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+
+  // Choosing English sticks, within the site and on the next visit.
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/learn\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.goto('/');
+  expect(new URL(page.url()).pathname).toBe('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await context.close();
+
+  // Any other browser language stays in English, and /it/ is always honoured.
+  const other = await browser.newContext({ locale: 'de-DE' });
+  const otherPage = await other.newPage();
+  await otherPage.goto('/learn/');
+  await expect(otherPage).toHaveURL(/\/learn\/$/);
+  await expect(otherPage.locator('html')).toHaveAttribute('lang', 'en');
+  await otherPage.goto('/it/learn/');
+  await expect(otherPage.locator('html')).toHaveAttribute('lang', 'it');
+  await other.close();
+});
+
 test('Italian: switch language, play a lesson, sign in and come back in Italian', async ({
   page,
 }) => {

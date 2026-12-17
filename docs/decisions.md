@@ -153,7 +153,8 @@ update this file when that happens. Newest last.
 - **URLs**: English stays at the root (`/learn/`), Italian lives under `/it/`
   (`/it/learn/`). The language is part of the URL only: nothing is stored, no
   cookie, no redirect based on the browser language (links stay shareable and
-  crawlable; `hreflang` alternates are in every page head). Lesson slugs are
+  crawlable; `hreflang` alternates are in every page head). _Superseded in
+  part on 2026-12-17: Italian browsers are now sent to /it/ on arrival._ Lesson slugs are
   the same in both languages.
 - **Pages**: one view per page in `src/views/` takes a `locale`; the route
   files in `src/pages/` and `src/pages/it/` are one-line wrappers. The privacy
@@ -347,3 +348,22 @@ update this file when that happens. Newest last.
   tablet looks the same on every device.
 - **Offerings are text only** in v1 (name, Greek name, a note citing the
   source where there is one); images would need licensed assets.
+
+## 2026-12-17 — Language from the browser (owner request)
+
+- **Italian browsers get the Italian site**, everyone else English. Revises
+  the 2026-12-02 "no redirect" rule. `public/locale-init.js`, first in the
+  `<head>` (static file, so no CSP hash; before paint, so no English flash),
+  sends an English page to the same page under `/it/` when the visitor chose
+  Italian with the switch, or made no choice and the browser's **first**
+  preferred language (`navigator.languages[0]`) is Italian.
+- **Only on arrival, only English → Italian**: moving within the site (a
+  same-origin referrer) is never redirected, and `/it/` pages never redirect.
+  Crawlers browse in English, so they still reach both languages and the
+  `hreflang` alternates stay true; a shared `/it/` link is always honoured.
+- **The switch is remembered** in localStorage (`alphameros-locale`), so a
+  choice beats the browser and EN does not bounce back to IT. With storage
+  blocked there is no redirect at all, for the same reason.
+- **Client side, not the server**: the site is static behind Caddy; reading
+  `Accept-Language` there would need `Vary` caching and a cookie for the
+  choice. The privacy policy mentions the stored choice.

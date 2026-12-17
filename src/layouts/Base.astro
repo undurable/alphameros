@@ -76,6 +76,9 @@ const tabs = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Italian browsers arriving on an English page go to the Italian one; first,
+         before anything else loads (render-blocking on purpose; tiny). -->
+    <script is:inline src="/locale-init.js"></script>
     <meta name="description" content={description} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="color-scheme" content="light dark" />

@@ -19,6 +19,7 @@ const SHELL_FILES = [
   'manifest.json',
   'it/manifest.json',
   'theme-init.js',
+  'locale-init.js',
 ];
 
 function walk(dir) {
