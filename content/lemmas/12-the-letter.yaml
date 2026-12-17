@@ -1,0 +1,41 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: epistole
+    greek: ἐπιστολή
+    translit: epistolē
+    gloss: letter, message
+    pos: noun
+    genitive: ἐπιστολῆς
+    gender: f
+    derivatives: [epistle, epistolary]
+    stage: 1
+    tags:
+      - lesson-13
+  - id: misthos
+    greek: μισθός
+    translit: misthos
+    gloss: wage, pay
+    pos: noun
+    genitive: μισθοῦ
+    gender: m
+    stage: 1
+    tags:
+      - lesson-13
+  - id: anagignosko
+    greek: ἀναγιγνώσκω
+    translit: anagignōskō
+    gloss: I read (aloud)
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-13
+  - id: heurisko
+    greek: εὑρίσκω
+    translit: heuriskō
+    gloss: I find
+    pos: verb
+    derivatives: [heuristic, eureka]
+    stage: 1
+    tags:
+      - lesson-13

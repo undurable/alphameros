@@ -115,3 +115,8 @@ ego: { gloss: io, derivatives: [egoismo] }
 sy: { gloss: tu }
 hemeis: { gloss: noi }
 hymeis: { gloss: voi }
+# 12-the-letter
+epistole: { gloss: 'lettera, messaggio', derivatives: [epistola, epistolario] }
+misthos: { gloss: 'salario, paga' }
+anagignosko: { gloss: 'io leggo (ad alta voce)' }
+heurisko: { gloss: io trovo, derivatives: [euristica, eureka] }

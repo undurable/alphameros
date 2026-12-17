@@ -1,0 +1,268 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Reading/check lesson (curriculum.md §3): no new grammar, four new lemmas,
+# cumulative review of lessons 009–012.
+# Story, chapter 5: Kallias brings a letter he cannot read; Mnesitheos reads it
+# and earns his first wage. Theodoros cannot find his pen.
+# Closing line: Thales, as reported by Diogenes Laertius 1.35
+# (public domain; edition to record in review).
+id: the-letter
+order: 13
+title: The letter
+objectives:
+  - "Read a longer chapter: Kallias brings a letter"
+  - "Review the cases and the present: -ος, -ον; -η, -ην; -ω, -εις, -ει…"
+  - A saying of Thales about time
+lemmaIds: [epistole, misthos, anagignosko, heurisko]
+exercises:
+  - id: letter-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: misthos }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: lemma, itemId: heurisko }
+      - { itemType: lemma, itemId: kalamos }
+  - id: letter-story-1
+    type: read-greek
+    prompt: "Chapter five. ἐν τῷ οἴκῳ is “in the house”, “at home”. What does this mean?"
+    greek: ἡμέρα ἐστίν· ὁ Μνησίθεος ἐν τῷ οἴκῳ γράφει.
+    answers: ["It is day; Mnesitheos is writing at home."]
+    distractors:
+      [
+        "It is night; Mnesitheos is writing at home.",
+        "It is day; Theodoros is writing at home.",
+        "It is day; Mnesitheos is reading at home.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: oikos }
+      - { itemType: lemma, itemId: grapho }
+  - id: letter-story-2
+    type: read-greek
+    prompt: "ἐπιστολή is a letter you send, not a letter of the alphabet (γράμμα). What does this mean?"
+    greek: ἥκει ὁ Καλλίας καὶ ἐπιστολὴν φέρει.
+    answers: ["Kallias has come, and he brings a letter."]
+    distractors:
+      [
+        "Kallias has come, and he brings a book.",
+        "Kallias has come, and he writes a letter.",
+        "Mnesitheos has come, and he brings a letter.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: phero }
+  - id: letter-story-3
+    type: read-greek
+    prompt: "Kallias speaks. εἰμί is “I am”. What does he say?"
+    greek: ἐγὼ ἔμπορός εἰμι, σὺ δὲ γραμματεύς.
+    answers: ["I am a merchant, and you are a copyist."]
+    distractors:
+      [
+        "You are a merchant, and I am a copyist.",
+        "I am a merchant, and he is a copyist.",
+        "I am a teacher, and you are a copyist.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: grammateus }
+  - id: letter-story-4
+    type: read-greek
+    prompt: "ἀναγιγνώσκω is “I read”: in Athens, reading was done aloud. What does Kallias say?"
+    greek: σὺ τὴν ἐπιστολὴν ἀναγιγνώσκεις, ἐγὼ δὲ ἀκούω.
+    answers: ["You read the letter, and I listen."]
+    distractors:
+      [
+        "I read the letter, and you listen.",
+        "You write the letter, and I listen.",
+        "You read the letter, and he listens.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: present-active }
+  - id: letter-story-5
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Μνησίθεος τὴν ἐπιστολὴν λαμβάνει καὶ ἀναγιγνώσκει.
+    answers: ["Mnesitheos takes the letter and reads it."]
+    distractors:
+      [
+        "Mnesitheos takes the letter and writes it.",
+        "Mnesitheos sends the letter and reads it.",
+        "Kallias takes the letter and reads it.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: anagignosko }
+  - id: letter-story-6
+    type: read-greek
+    prompt: "The letter says: πολύν is “much”. What is the news?"
+    greek: οἱ ἔμποροι ἥκουσι καὶ πολὺν οἶνον φέρουσιν.
+    answers: ["The merchants have come, and they bring much wine."]
+    distractors:
+      [
+        "The merchant has come, and he brings much wine.",
+        "The merchants have come, and they drink much wine.",
+        "The slaves have come, and they bring much wine.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: letter-story-7
+    type: read-greek
+    prompt: "A new word: μισθός, “wage, pay”. What does this mean?"
+    greek: ὁ Καλλίας χαίρει, καὶ ὁ Μνησίθεος μισθὸν λαμβάνει.
+    answers: ["Kallias is glad, and Mnesitheos gets a wage."]
+    distractors:
+      [
+        "Kallias is glad, and Mnesitheos gets a gift.",
+        "Mnesitheos is glad, and Kallias gets a wage.",
+        "Kallias is glad, and Mnesitheos sends a wage.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: misthos }
+      - { itemType: lemma, itemId: lambano }
+  - id: letter-story-8
+    type: read-greek
+    prompt: His first job. What does this mean?
+    greek: νῦν ὁ Μνησίθεος πόνον ἔχει καὶ μισθόν.
+    answers: ["Now Mnesitheos has work and a wage."]
+    distractors:
+      [
+        "Now Mnesitheos has a letter and a wage.",
+        "Now Mnesitheos has work, but no wage.",
+        "Now Kallias has work and a wage.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: ponos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: misthos }
+  - id: letter-story-9
+    type: read-greek
+    prompt: "Someone else comes in. καί here is “also”. What does this mean?"
+    greek: ἥκει καὶ ὁ Θεόδωρος· «ποῦ ἐστιν ὁ κάλαμος;»
+    answers: ["Theodoros comes in too: “Where is the pen?”"]
+    distractors:
+      [
+        "Theodoros comes in too: “Who has the pen?”",
+        "Theodoros comes in too: “Where is the book?”",
+        "Kallias comes in too: “Where is the pen?”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: pou }
+      - { itemType: lemma, itemId: kalamos }
+  - id: letter-story-10
+    type: read-greek
+    prompt: "εὑρίσκω is “I find” (eureka!). Before its rough breathing, οὐ becomes οὐχ. What does this mean?"
+    greek: ὁ διδάσκαλος τὸν κάλαμον οὐχ εὑρίσκει· ὁ δὲ Μνησίθεος εὑρίσκει.
+    answers: ["The teacher does not find the pen; but Mnesitheos finds it."]
+    distractors:
+      [
+        "The teacher finds the pen; but Mnesitheos does not find it.",
+        "The teacher does not take the pen; but Mnesitheos takes it.",
+        "The teacher does not find the book; but Mnesitheos finds it.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: heurisko }
+      - { itemType: lemma, itemId: mnesitheos }
+  - id: letter-parse-1
+    type: parse
+    prompt: What does Mnesitheos get? Name the form of the marked word.
+    greek: ὁ Μνησίθεος μισθὸν λαμβάνει.
+    form: μισθὸν
+    answer: { case: acc, number: sg }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: misthos }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: letter-parse-2
+    type: parse
+    prompt: Who reads the letter? Name the person and number of the marked verb.
+    greek: τὴν ἐπιστολὴν ἀναγιγνώσκεις.
+    form: ἀναγιγνώσκεις
+    answer: { person: '2', number: sg }
+    itemRefs:
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: present-active }
+  - id: letter-parse-3
+    type: parse
+    prompt: Who eats the bread? Name the form of the marked words.
+    greek: αἱ κόραι ἄρτον ἐσθίουσιν.
+    form: αἱ κόραι
+    answer: { case: nom, number: pl }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: letter-fill-1
+    type: fill-ending
+    prompt: "Complete the word: more than one slave, and they are sent."
+    text: ὁ Καλλίας τοὺς δούλ[[ους]] πέμπει.
+    distractors: [οι, ος, ον]
+    translation: Kallias sends the slaves.
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: pempo }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: letter-fill-2
+    type: fill-ending
+    prompt: "Complete the verb: we are the ones who read."
+    text: ἡμεῖς τὴν ἐπιστολὴν ἀναγιγνώσκ[[ομεν]].
+    distractors: [ετε, ουσι, ω]
+    translation: We read the letter.
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: present-active }
+  - id: letter-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “Kallias brings the letters.”"
+    greek: ὁ Καλλίας … φέρει.
+    answers: [τὰς ἐπιστολάς]
+    distractors: [αἱ ἐπιστολαί, τὴν ἐπιστολήν, τὰς ἐπιστολαί]
+    itemRefs:
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: letter-motto
+    type: read-greek
+    prompt: "A saying of Thales. σοφώτατον is “the wisest thing”, ἀνευρίσκει “finds out” (εὑρίσκω with ἀνα-), γάρ “for”, πάντα “everything”. What does it mean?"
+    greek: σοφώτατον χρόνος· ἀνευρίσκει γὰρ πάντα.
+    answers: ["Time is the wisest thing, for it finds out everything."]
+    distractors:
+      [
+        "Time is the wisest thing, for it hides everything.",
+        "The wise find out everything in time.",
+        "Time finds nothing, for it is wise.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: chronos }
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: heurisko }

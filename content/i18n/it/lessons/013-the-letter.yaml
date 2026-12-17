@@ -1,0 +1,72 @@
+# Italian: content/lessons/013-the-letter.yaml. License: CC BY-SA 4.0.
+id: the-letter
+title: La lettera
+objectives:
+  - "Leggere un capitolo più lungo: Callia porta una lettera"
+  - "Ripassare i casi e il presente: -ος, -ον; -η, -ην; -ω, -εις, -ει…"
+  - Un detto di Talete sul tempo
+exercises:
+  letter-match-1: { prompt: Abbina ogni parola al suo significato }
+  letter-story-1:
+    prompt: "Capitolo quinto. ἐν τῷ οἴκῳ è «in casa». Che cosa significa?"
+    answers: ["È giorno; Mnesiteo scrive in casa."]
+    distractors: ["È notte; Mnesiteo scrive in casa.", "È giorno; Teodoro scrive in casa.", "È giorno; Mnesiteo legge in casa."]
+  letter-story-2:
+    prompt: "ἐπιστολή è una lettera che si spedisce, non una lettera dell’alfabeto (γράμμα). Che cosa significa?"
+    answers: ["È arrivato Callia, e porta una lettera."]
+    distractors: ["È arrivato Callia, e porta un libro.", "È arrivato Callia, e scrive una lettera.", "È arrivato Mnesiteo, e porta una lettera."]
+  letter-story-3:
+    prompt: "Parla Callia. εἰμί è «io sono». Che cosa dice?"
+    answers: ["Io sono un mercante, e tu uno scriba."]
+    distractors: ["Tu sei un mercante, e io uno scriba.", "Io sono un mercante, e lui uno scriba.", "Io sono un maestro, e tu uno scriba."]
+  letter-story-4:
+    prompt: "ἀναγιγνώσκω è «io leggo»: ad Atene si leggeva ad alta voce. Che cosa dice Callia?"
+    answers: ["Tu leggi la lettera, e io ascolto."]
+    distractors: ["Io leggo la lettera, e tu ascolti.", "Tu scrivi la lettera, e io ascolto.", "Tu leggi la lettera, e lui ascolta."]
+  letter-story-5:
+    prompt: Che cosa significa?
+    answers: ["Mnesiteo prende la lettera e la legge."]
+    distractors: ["Mnesiteo prende la lettera e la scrive.", "Mnesiteo manda la lettera e la legge.", "Callia prende la lettera e la legge."]
+  letter-story-6:
+    prompt: "La lettera dice: πολύν è «molto». Qual è la notizia?"
+    answers: ["Sono arrivati i mercanti, e portano molto vino."]
+    distractors: ["È arrivato il mercante, e porta molto vino.", "Sono arrivati i mercanti, e bevono molto vino.", "Sono arrivati gli schiavi, e portano molto vino."]
+  letter-story-7:
+    prompt: "Una parola nuova: μισθός, «salario, paga». Che cosa significa?"
+    answers: ["Callia è contento, e Mnesiteo riceve un salario."]
+    distractors: ["Callia è contento, e Mnesiteo riceve un dono.", "Mnesiteo è contento, e Callia riceve un salario.", "Callia è contento, e Mnesiteo manda un salario."]
+  letter-story-8:
+    prompt: Il suo primo lavoro. Che cosa significa?
+    answers: ["Ora Mnesiteo ha un lavoro e un salario."]
+    distractors: ["Ora Mnesiteo ha una lettera e un salario.", "Ora Mnesiteo ha un lavoro, ma nessun salario.", "Ora Callia ha un lavoro e un salario."]
+  letter-story-9:
+    prompt: "Entra qualcun altro. καί qui è «anche». Che cosa significa?"
+    answers: ["Arriva anche Teodoro: «Dov’è il calamo?»"]
+    distractors: ["Arriva anche Teodoro: «Chi ha il calamo?»", "Arriva anche Teodoro: «Dov’è il libro?»", "Arriva anche Callia: «Dov’è il calamo?»"]
+  letter-story-10:
+    prompt: "εὑρίσκω è «io trovo» (eureka!). Davanti al suo spirito aspro, οὐ diventa οὐχ. Che cosa significa?"
+    answers: ["Il maestro non trova il calamo; ma Mnesiteo lo trova."]
+    distractors:
+      - "Il maestro trova il calamo; ma Mnesiteo non lo trova."
+      - "Il maestro non prende il calamo; ma Mnesiteo lo prende."
+      - "Il maestro non trova il libro; ma Mnesiteo lo trova."
+  letter-parse-1:
+    prompt: Che cosa riceve Mnesiteo? Indica la forma della parola evidenziata.
+  letter-parse-2:
+    prompt: Chi legge la lettera? Indica persona e numero del verbo evidenziato.
+  letter-parse-3:
+    prompt: Chi mangia il pane? Indica la forma delle parole evidenziate.
+  letter-fill-1:
+    prompt: "Completa la parola: più di uno schiavo, e sono mandati."
+    translation: Callia manda gli schiavi.
+  letter-fill-2:
+    prompt: "Completa il verbo: siamo noi che leggiamo."
+    translation: Noi leggiamo la lettera.
+  letter-form-1:
+    prompt: "Completa la frase: «Callia porta le lettere.»"
+    answers: [τὰς ἐπιστολάς]
+    distractors: [αἱ ἐπιστολαί, τὴν ἐπιστολήν, τὰς ἐπιστολαί]
+  letter-motto:
+    prompt: "Un detto di Talete. σοφώτατον è «la cosa più sapiente», ἀνευρίσκει «scopre» (εὑρίσκω con ἀνα-), γάρ «infatti», πάντα «tutto». Che cosa significa?"
+    answers: ["La cosa più sapiente è il tempo: scopre infatti ogni cosa."]
+    distractors: ["La cosa più sapiente è il tempo: nasconde infatti ogni cosa.", "I sapienti scoprono ogni cosa col tempo.", "Il tempo non trova nulla, perché è sapiente."]
