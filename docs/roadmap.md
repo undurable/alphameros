@@ -19,7 +19,10 @@ approval (SPEC §3).
   item type and the `parse` and `fill-ending` exercises, with first uses in
   lessons 009–010. Next: step 6, stage 1 content.
 - **Audio, started:** English Erasmian chosen first (Italian school later);
-  `ipa.ts` written and tested on all course Greek.
+  `ipa.ts` written and tested on all course Greek. Prototype:
+  `npm run audio:prototype` has eSpeak NG's Ancient Greek voice speak that
+  IPA (letter names, stage 0 words, a few lines) into `audio-prototype/`;
+  to be heard with a Greek teacher.
 - **Not yet:** stage 1 content
   beyond lesson 010, audio, fragments, shared lexicon.
 

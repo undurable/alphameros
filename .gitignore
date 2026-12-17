@@ -11,3 +11,6 @@ data/
 coverage/
 test-results/
 playwright-report/
+
+# Audio prototype output (scripts/audio-prototype.ts)
+audio-prototype/
