@@ -94,8 +94,11 @@ related: [nominative-and-accusative]
   heading when there is more than one column ("accusative plural"), so write
   labels that read well that way. Forms that appear in more than one cell are
   never asked.
-- Rows can be added when a later lesson extends the pattern (the genitive,
-  the dative); keep the id.
+- New cases or tenses get a pattern of their own (`genitive-and-dative`,
+  lesson 015) rather than new rows in an older table: every learner who has
+  met a pattern is asked about all its cells in review, so extending
+  `second-declension-masculine` would quiz learners of lesson 010 on cases
+  they have not been taught. Fix mistakes in a table in place; keep the id.
 
 ## Grammar exercises
 

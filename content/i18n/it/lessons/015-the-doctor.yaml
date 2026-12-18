@@ -1,0 +1,63 @@
+# Italian: content/lessons/015-the-doctor.yaml. License: CC BY-SA 4.0.
+id: the-doctor
+title: Il medico
+objectives:
+  - "Dire di chi: il genitivo, τοῦ λόγου, τῆς τιμῆς"
+  - "Dire a chi e con che cosa: il dativo, τῷ λόγῳ, τῇ τιμῇ"
+  - "Seguire la storia: il medico e il vecchio maestro"
+exercises:
+  doctor-match-1: { prompt: Abbina ogni parola al suo significato }
+  doctor-match-2: { prompt: Abbina ogni parola al suo significato }
+  doctor-story-1:
+    prompt: "Capitolo settimo. ἑσπέρα è «sera», e τοῦ διδασκάλου «del maestro». Che cosa significa?"
+    answers: ["È sera; il medico è in casa del maestro."]
+    distractors: ["È notte; il medico è in casa del maestro.", "È sera; il maestro è in casa del medico.", "È sera; il medico è in casa del mercante."]
+  doctor-story-2:
+    prompt: "ὀφθαλμός è l’occhio. Che cosa significa?"
+    answers: ["Il medico guarda gli occhi del maestro."]
+    distractors: ["Il maestro guarda gli occhi del medico.", "Il medico guarda la testa del maestro.", "Il medico guarda gli occhi dello scriba."]
+  doctor-story-3:
+    prompt: "τῷ Μνησιθέῳ è «a Mnesiteo», e φάρμακον «una medicina». Che cosa significa?"
+    answers: ["Il medico dice a Mnesiteo: «Porto una medicina.»"]
+    distractors: ["Mnesiteo dice al medico: «Porto una medicina.»", "Il medico dice a Mnesiteo: «Porto del vino.»", "Il medico dice a Teodoro: «Porto una medicina.»"]
+  doctor-story-4:
+    prompt: Che cosa significa?
+    answers: ["Mnesiteo porta la medicina al maestro."]
+    distractors: ["Il maestro porta la medicina a Mnesiteo.", "Mnesiteo porta la medicina al medico.", "Mnesiteo porta il vino al maestro."]
+  doctor-story-5:
+    prompt: "πιστεύω vuole il dativo: in greco ci si fida «a» qualcuno. Che cosa significa?"
+    answers: ["Ma Teodoro non si fida del medico."]
+    distractors: ["Ma il medico non si fida di Teodoro.", "E Teodoro si fida del medico.", "Ma Teodoro non ascolta il medico."]
+  doctor-story-6:
+    prompt: "Anche βοηθέω, «aiuto», vuole il dativo. Che cosa gli dice Mnesiteo?"
+    answers: ["«Il medico è sapiente e aiuta gli uomini.»"]
+    distractors: ["«Il medico è sapiente e si fida degli uomini.»", "«Il medico è buono e aiuta gli uomini.»", "«Gli uomini sono sapienti e aiutano il medico.»"]
+  doctor-story-7:
+    prompt: "ὕπνος è il sonno. Che cosa significa?"
+    answers: ["Il maestro beve la medicina, e arriva il sonno."]
+    distractors: ["Il maestro beve il vino, e arriva il sonno.", "Il maestro beve la medicina, e arriva il medico.", "Il medico beve la medicina, e arriva il sonno."]
+  doctor-story-8:
+    prompt: "ἀγρός è un campo; ἐν τοῖς ἀγροῖς è «in campagna». Che cosa significa?"
+    answers: ["Il fratello del medico è un contadino in campagna."]
+    distractors: ["Il medico è un contadino in campagna.", "Il fratello del medico è un mercante in campagna.", "Il fratello del contadino è un medico in campagna."]
+  doctor-parse-1: { prompt: Di chi è la casa? Indica la forma delle parole evidenziate. }
+  doctor-parse-2: { prompt: A chi sacrifica? Indica la forma delle parole evidenziate. }
+  doctor-parse-3: { prompt: Con che cosa scrive? Indica la forma delle parole evidenziate. }
+  doctor-fill-1:
+    prompt: "Completa la parola: la testa di chi?"
+    translation: Il medico guarda la testa del maestro.
+  doctor-fill-2:
+    prompt: "Completa la parola: a chi? Dopo ε il singolare conserva α."
+    translation: Mnesiteo sacrifica alla dea.
+  doctor-form-1:
+    prompt: "Completa la frase: «Mirrine manda una lettera al fratello.»"
+    answers: [τῷ ἀδελφῷ]
+    distractors: [τοῦ ἀδελφοῦ, τὸν ἀδελφόν, ὁ ἀδελφός]
+  doctor-review-1:
+    prompt: "πολλάκις è «spesso». Che cosa significa?"
+    answers: ["Callia manda spesso lettere a Mnesiteo."]
+    distractors: ["Mnesiteo manda spesso lettere a Callia.", "Callia manda spesso una lettera a Mnesiteo.", "Callia non manda mai lettere a Mnesiteo."]
+  doctor-motto:
+    prompt: "Sulla porta di una biblioteca in Egitto, racconta Diodoro, c’erano due parole. ἰατρεῖον è un luogo di cura (da ἰατρός). Che cosa significano?"
+    answers: ["Luogo di cura per l’anima."]
+    distractors: ["Un medico dell’anima.", "L’anima di un medico.", "Luogo di cura per il corpo."]

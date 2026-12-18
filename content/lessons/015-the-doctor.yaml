@@ -1,0 +1,278 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 7: the doctor treats Theodoros, who does not trust him; the
+# medicine brings sleep. The doctor's brother farms in the country.
+# Closing line: the inscription over a library at Thebes in Egypt, as reported
+# by Diodorus Siculus 1.49.3 (public domain; edition to record in review).
+id: the-doctor
+order: 15
+title: The doctor
+objectives:
+  - "Say whose: the genitive, τοῦ λόγου, τῆς τιμῆς"
+  - "Say to whom and with what: the dative, τῷ λόγῳ, τῇ τιμῇ"
+  - "Follow the story: the doctor and the old teacher"
+lemmaIds: [pharmakon, hypnos, kephale, ophthalmos, hespera, boetheo, pisteuo, agros, pollakis]
+patternIds: [genitive-and-dative]
+exercises:
+  - id: doctor-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: pharmakon }
+      - { itemType: lemma, itemId: hypnos }
+      - { itemType: lemma, itemId: kephale }
+      - { itemType: lemma, itemId: ophthalmos }
+      - { itemType: lemma, itemId: hespera }
+  - id: doctor-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: boetheo }
+      - { itemType: lemma, itemId: pisteuo }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: pollakis }
+      - { itemType: lemma, itemId: iatros }
+  - id: doctor-story-1
+    type: read-greek
+    prompt: "Chapter seven. ἑσπέρα is “evening”, and τοῦ διδασκάλου “of the teacher”. What does this mean?"
+    greek: ἑσπέρα ἐστίν· ὁ ἰατρὸς ἐν τῷ οἴκῳ τοῦ διδασκάλου ἐστίν.
+    answers: ["It is evening; the doctor is in the teacher's house."]
+    distractors:
+      [
+        "It is night; the doctor is in the teacher's house.",
+        "It is evening; the teacher is in the doctor's house.",
+        "It is evening; the doctor is in the merchant's house.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: hespera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-story-2
+    type: read-greek
+    prompt: "ὀφθαλμός is the eye. What does this mean?"
+    greek: ὁ ἰατρὸς τοὺς ὀφθαλμοὺς τοῦ διδασκάλου βλέπει.
+    answers: ["The doctor looks at the teacher's eyes."]
+    distractors:
+      [
+        "The teacher looks at the doctor's eyes.",
+        "The doctor looks at the teacher's head.",
+        "The doctor looks at the copyist's eyes.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: ophthalmos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-story-3
+    type: read-greek
+    prompt: "τῷ Μνησιθέῳ is “to Mnesitheos”, and φάρμακον “a medicine”. What does this mean?"
+    greek: ὁ ἰατρὸς λέγει τῷ Μνησιθέῳ· «φάρμακον φέρω.»
+    answers: ["The doctor says to Mnesitheos: “I am bringing a medicine.”"]
+    distractors:
+      [
+        "Mnesitheos says to the doctor: “I am bringing a medicine.”",
+        "The doctor says to Mnesitheos: “I am bringing wine.”",
+        "The doctor says to Theodoros: “I am bringing a medicine.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: pharmakon }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-story-4
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Μνησίθεος τὸ φάρμακον τῷ διδασκάλῳ φέρει.
+    answers: ["Mnesitheos brings the medicine to the teacher."]
+    distractors:
+      [
+        "The teacher brings the medicine to Mnesitheos.",
+        "Mnesitheos brings the medicine to the doctor.",
+        "Mnesitheos brings the wine to the teacher.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: pharmakon }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-story-5
+    type: read-greek
+    prompt: "πιστεύω takes the dative: in Greek you trust “to” someone. What does this mean?"
+    greek: ὁ δὲ Θεόδωρος τῷ ἰατρῷ οὐ πιστεύει.
+    answers: ["But Theodoros does not trust the doctor."]
+    distractors:
+      [
+        "But the doctor does not trust Theodoros.",
+        "And Theodoros trusts the doctor.",
+        "But Theodoros does not hear the doctor.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: pisteuo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-story-6
+    type: read-greek
+    prompt: "βοηθέω, “I help”, takes the dative too. What does Mnesitheos tell him?"
+    greek: «ὁ ἰατρὸς σοφός ἐστι καὶ τοῖς ἀνθρώποις βοηθεῖ.»
+    answers: ["“The doctor is wise and helps people.”"]
+    distractors:
+      [
+        "“The doctor is wise and trusts people.”",
+        "“The doctor is good and helps people.”",
+        "“People are wise and help the doctor.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: boetheo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-story-7
+    type: read-greek
+    prompt: "ὕπνος is sleep. What does this mean?"
+    greek: ὁ διδάσκαλος τὸ φάρμακον πίνει, καὶ ὁ ὕπνος ἥκει.
+    answers: ["The teacher drinks the medicine, and sleep comes."]
+    distractors:
+      [
+        "The teacher drinks the wine, and sleep comes.",
+        "The teacher drinks the medicine, and the doctor comes.",
+        "The doctor drinks the medicine, and sleep comes.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: pharmakon }
+      - { itemType: lemma, itemId: pino }
+      - { itemType: lemma, itemId: hypnos }
+      - { itemType: lemma, itemId: heko }
+  - id: doctor-story-8
+    type: read-greek
+    prompt: "ἀγρός is a field; ἐν τοῖς ἀγροῖς is “in the country”. What does this mean?"
+    greek: ὁ τοῦ ἰατροῦ ἀδελφὸς γεωργός ἐστιν ἐν τοῖς ἀγροῖς.
+    answers: ["The doctor's brother is a farmer in the country."]
+    distractors:
+      [
+        "The doctor is a farmer in the country.",
+        "The doctor's brother is a merchant in the country.",
+        "The farmer's brother is a doctor in the country.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-parse-1
+    type: parse
+    prompt: Whose house? Name the form of the marked words.
+    greek: ὁ οἶκος τοῦ διδασκάλου μικρός ἐστιν.
+    form: τοῦ διδασκάλου
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: oikos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-parse-2
+    type: parse
+    prompt: To whom does she sacrifice? Name the form of the marked words.
+    greek: ἡ Μυρρίνη ταῖς θεαῖς θύει.
+    form: ταῖς θεαῖς
+    answer: { case: dat, number: pl }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-parse-3
+    type: parse
+    prompt: What does he write with? Name the form of the marked words.
+    greek: ὁ γραμματεὺς τῷ καλάμῳ γράφει.
+    form: τῷ καλάμῳ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: grammateus }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-fill-1
+    type: fill-ending
+    prompt: "Complete the word: whose head?"
+    text: ὁ ἰατρὸς τὴν κεφαλὴν τοῦ διδασκάλ[[ου]] βλέπει.
+    distractors: [ῳ, ον, ος]
+    translation: The doctor looks at the teacher's head.
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: kephale }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-fill-2
+    type: fill-ending
+    prompt: "Complete the word: to whom? After ε the singular keeps α."
+    text: ὁ Μνησίθεος τῇ θε[[ᾷ]] θύει.
+    distractors: [άν, ᾶς]
+    translation: Mnesitheos sacrifices to the goddess.
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “Myrrhine sends a letter to her brother.”"
+    greek: ἡ Μυρρίνη ἐπιστολὴν … πέμπει.
+    answers: [τῷ ἀδελφῷ]
+    distractors: [τοῦ ἀδελφοῦ, τὸν ἀδελφόν, ὁ ἀδελφός]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: pempo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: doctor-review-1
+    type: read-greek
+    prompt: "πολλάκις is “often”. What does this mean?"
+    greek: ὁ Καλλίας πολλάκις τῷ Μνησιθέῳ ἐπιστολὰς πέμπει.
+    answers: ["Kallias often sends letters to Mnesitheos."]
+    distractors:
+      [
+        "Mnesitheos often sends letters to Kallias.",
+        "Kallias often sends a letter to Mnesitheos.",
+        "Kallias never sends letters to Mnesitheos.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: pollakis }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: pempo }
+  - id: doctor-motto
+    type: read-greek
+    prompt: "Over the door of a library in Egypt, Diodorus says, were written two words. ἰατρεῖον is a place of healing (from ἰατρός). What do they mean?"
+    greek: ψυχῆς ἰατρεῖον.
+    answers: ["A place of healing for the soul."]
+    distractors:
+      [
+        "A doctor of the soul.",
+        "The soul of a doctor.",
+        "A place of healing for the body.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: psyche }
+      - { itemType: pattern, itemId: genitive-and-dative }

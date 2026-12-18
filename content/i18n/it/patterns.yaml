@@ -49,3 +49,13 @@ eimi-present:
     quella parola.
   columns: [singolare, plurale]
   rows: [1ª persona, 2ª persona, 3ª persona]
+genitive-and-dative:
+  title: 'Di chi, a chi: genitivo e dativo'
+  explanation: >-
+    Il genitivo dice di chi: ὁ οἶκος τοῦ διδασκάλου, «la casa del maestro».
+    Il dativo dice a chi, o con che cosa: λέγει τῷ ἰατρῷ, «dice al medico»;
+    γράφει τῷ καλάμῳ, «scrive con la penna». Alcuni verbi vogliono il dativo:
+    πιστεύω, βοηθέω. Dopo ε, ι o ρ il singolare conserva α: τῆς ἡμέρας,
+    τῇ ἡμέρᾳ.
+  columns: [singolare, plurale]
+  rows: ['genitivo, -ος', 'dativo, -ος', 'genitivo, -η', 'dativo, -η']

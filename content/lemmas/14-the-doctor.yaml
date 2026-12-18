@@ -1,0 +1,93 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: pharmakon
+    greek: φάρμακον
+    translit: pharmakon
+    gloss: drug, medicine; poison
+    pos: noun
+    genitive: φαρμάκου
+    gender: n
+    derivatives: [pharmacy, pharmaceutical]
+    stage: 1
+    tags:
+      - lesson-15
+  - id: hypnos
+    greek: ὕπνος
+    translit: hypnos
+    gloss: sleep
+    pos: noun
+    genitive: ὕπνου
+    gender: m
+    derivatives: [hypnosis, hypnotic]
+    stage: 1
+    tags:
+      - lesson-15
+  - id: kephale
+    greek: κεφαλή
+    translit: kephalē
+    gloss: head
+    pos: noun
+    genitive: κεφαλῆς
+    gender: f
+    derivatives: [encephalitis, cephalic]
+    stage: 1
+    tags:
+      - lesson-15
+  - id: ophthalmos
+    greek: ὀφθαλμός
+    translit: ophthalmos
+    gloss: eye
+    pos: noun
+    genitive: ὀφθαλμοῦ
+    gender: m
+    derivatives: [ophthalmology]
+    stage: 1
+    tags:
+      - lesson-15
+  - id: hespera
+    greek: ἑσπέρα
+    translit: hespera
+    gloss: evening
+    pos: noun
+    genitive: ἑσπέρας
+    gender: f
+    derivatives: [Hesperides]
+    stage: 1
+    tags:
+      - lesson-15
+  - id: boetheo
+    greek: βοηθέω
+    translit: boētheō
+    gloss: I help (+ dative)
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-15
+  - id: pisteuo
+    greek: πιστεύω
+    translit: pisteuō
+    gloss: I trust, I believe (+ dative)
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-15
+  - id: agros
+    greek: ἀγρός
+    translit: agros
+    gloss: field; the country
+    pos: noun
+    genitive: ἀγροῦ
+    gender: m
+    derivatives: [agronomy]
+    stage: 1
+    tags:
+      - lesson-15
+  - id: pollakis
+    greek: πολλάκις
+    translit: pollakis
+    gloss: often
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-15

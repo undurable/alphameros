@@ -1,0 +1,21 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# A table of its own, not new rows in the declension tables: reviews of those
+# tables then never ask a learner of lessons 010–011 about cases not yet taught.
+id: genitive-and-dative
+stage: 1
+title: 'Of whom, to whom: genitive and dative'
+explanation: >-
+  The genitive says whose: ὁ οἶκος τοῦ διδασκάλου, “the teacher's house”.
+  The dative says to whom, or with what: λέγει τῷ ἰατρῷ, “he says to the
+  doctor”; γράφει τῷ καλάμῳ, “he writes with the pen”. Some verbs take the
+  dative: πιστεύω, βοηθέω. After ε, ι or ρ the singular keeps α: τῆς ἡμέρας,
+  τῇ ἡμέρᾳ.
+table:
+  columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
+  rows:
+    - { label: 'genitive, -ος', parse: { case: gen, gender: m }, forms: [τοῦ λόγου, τῶν λόγων] }
+    - { label: 'dative, -ος', parse: { case: dat, gender: m }, forms: [τῷ λόγῳ, τοῖς λόγοις] }
+    - { label: 'genitive, -η', parse: { case: gen, gender: f }, forms: [τῆς τιμῆς, τῶν τιμῶν] }
+    - { label: 'dative, -η', parse: { case: dat, gender: f }, forms: [τῇ τιμῇ, ταῖς τιμαῖς] }
+related: [second-declension-masculine, first-declension-feminine]

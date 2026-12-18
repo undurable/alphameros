@@ -129,3 +129,13 @@ kamno: { gloss: 'sono stanco; sono malato' }
 pothen: { gloss: da dove? }
 enthade: { gloss: qui }
 eti: { gloss: ancora }
+# 14-the-doctor
+pharmakon: { gloss: 'farmaco, medicina; veleno', derivatives: [farmacia, farmaco] }
+hypnos: { gloss: sonno, derivatives: [ipnosi, ipnotico] }
+kephale: { gloss: testa, derivatives: [cefalea, encefalo] }
+ophthalmos: { gloss: occhio, derivatives: [oftalmologo] }
+hespera: { gloss: sera, derivatives: [Esperidi] }
+boetheo: { gloss: 'aiuto (+ dativo)' }
+pisteuo: { gloss: 'mi fido, credo (+ dativo)' }
+agros: { gloss: 'campo; campagna', derivatives: [agronomo] }
+pollakis: { gloss: spesso }
