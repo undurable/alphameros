@@ -39,3 +39,13 @@ present-active:
     solo per enfasi o contrasto: la desinenza basta.
   columns: [singolare, plurale]
   rows: [1ª persona, 2ª persona, 3ª persona]
+eimi-present:
+  title: 'εἰμί, «io sono»: il presente'
+  explanation: >-
+    Irregolare, come in quasi tutte le lingue: va imparato a memoria. Ciò che
+    unisce al soggetto è anch'esso al nominativo: ὁ Καλλίας ἔμπορός ἐστιν,
+    «Callia è un mercante». Tranne εἶ, le forme si appoggiano alla parola
+    precedente (sono enclitiche): spesso perdono l'accento o lo passano a
+    quella parola.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]

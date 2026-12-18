@@ -1,0 +1,264 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 6: Theodoros is ill; a doctor from Cos comes, and the old
+# teacher does not recognise his pupil (the first sign of his failing memory).
+# Closing line: Pindar, Pythian 8.95–96 (public domain; edition to record in
+# review).
+id: who-are-you
+order: 14
+title: Who are you?
+objectives:
+  - "Say who someone is: εἰμί, εἶ, ἐστί(ν); ἐσμέν, ἐστέ, εἰσί(ν)"
+  - "After εἰμί, the nominative: ὁ ξένος ἰατρός ἐστιν"
+  - "Follow the story: a doctor comes to Theodoros"
+lemmaIds: [adelphos, xenos, iatros, georgos, kamno, pothen, enthade, eti]
+patternIds: [eimi-present]
+exercises:
+  - id: who-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: kamno }
+  - id: who-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: pothen }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: eti }
+      - { itemType: lemma, itemId: pou }
+      - { itemType: lemma, itemId: nyn }
+  - id: who-story-1
+    type: read-greek
+    prompt: "Chapter six. κάμνω is “I am tired” or “I am ill”. What does this mean?"
+    greek: νύξ ἐστιν· ὁ Θεόδωρος κάμνει.
+    answers: ["It is night; Theodoros is ill."]
+    distractors:
+      [
+        "It is day; Theodoros is ill.",
+        "It is night; Theodoros is writing.",
+        "It is night; Mnesitheos is ill.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: nyx }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: kamno }
+  - id: who-story-2
+    type: read-greek
+    prompt: "Someone knocks. ξένος is a stranger, a guest, a foreigner. What does this mean?"
+    greek: ἥκει ξένος καὶ λέγει· «ἰατρός εἰμι.»
+    answers: ["A stranger comes and says: “I am a doctor.”"]
+    distractors:
+      [
+        "A stranger comes and says: “You are a doctor.”",
+        "A stranger comes and says: “He is a doctor.”",
+        "A merchant comes and says: “I am a doctor.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: who-story-3
+    type: read-greek
+    prompt: "πόθεν is “from where?”, and εἶ is “you are”. What does Mnesitheos ask?"
+    greek: πόθεν εἶ;
+    answers: ["Where are you from?"]
+    distractors: ["Where are you?", "Who are you?", "Where is he from?"]
+    itemRefs:
+      - { itemType: lemma, itemId: pothen }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: who-story-4
+    type: read-greek
+    prompt: "ἐκ Κῶ is “from Cos”, the island of Hippocrates. What does the doctor answer?"
+    greek: ἐκ Κῶ εἰμι, ἀλλὰ νῦν ἐνθάδε.
+    answers: ["I am from Cos, but now I am here."]
+    distractors:
+      [
+        "You are from Cos, but now you are here.",
+        "He is from Cos, but now he is here.",
+        "I am from Cos, and I am always here.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: who-story-5
+    type: read-greek
+    prompt: The old teacher looks at his pupil. What does he ask?
+    greek: ὁ Θεόδωρος τὸν Μνησίθεον βλέπει· «τίς εἶ σύ;»
+    answers: ["Theodoros looks at Mnesitheos: “Who are you?”"]
+    distractors:
+      [
+        "Theodoros looks at Mnesitheos: “Where are you?”",
+        "Theodoros looks at Mnesitheos: “Who is he?”",
+        "Mnesitheos looks at Theodoros: “Who are you?”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: tis }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: sy }
+  - id: who-story-6
+    type: read-greek
+    prompt: The old man does not know him. What does Mnesitheos answer?
+    greek: ἐγὼ Μνησίθεός εἰμι, ὁ γραμματεύς.
+    answers: ["I am Mnesitheos, the copyist."]
+    distractors:
+      [
+        "You are Mnesitheos, the copyist.",
+        "I am Theodoros, the copyist.",
+        "I am Mnesitheos, the teacher.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: grammateus }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: who-story-7
+    type: read-greek
+    prompt: "Myrrhine speaks to the doctor. ἀδελφοί is “brothers”, or “brother and sister”. What does she say?"
+    greek: ἡμεῖς ἀδελφοί ἐσμεν· ὁ δὲ Θεόδωρος διδάσκαλός ἐστιν.
+    answers: ["We are brother and sister, and Theodoros is a teacher."]
+    distractors:
+      [
+        "You are brother and sister, and Theodoros is a teacher.",
+        "They are brother and sister, and Theodoros is a teacher.",
+        "We are brother and sister, and Theodoros is a doctor.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: who-story-8
+    type: read-greek
+    prompt: "ἔτι is “still”. What does this mean?"
+    greek: ὁ διδάσκαλος ἔτι κάμνει, ὁ δὲ ἰατρὸς ἐνθάδε ἐστίν.
+    answers: ["The teacher is still ill, but the doctor is here."]
+    distractors:
+      [
+        "The teacher is still ill, but the doctor is coming.",
+        "The teacher is no longer ill, and the doctor is here.",
+        "The doctor is still ill, but the teacher is here.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: eti }
+      - { itemType: lemma, itemId: kamno }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: eimi }
+  - id: who-parse-1
+    type: parse
+    prompt: Who is here? Name the person and number of the marked verb.
+    greek: οἱ ἔμποροι ἐνθάδε εἰσίν.
+    form: εἰσίν
+    answer: { person: '3', number: pl }
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: who-parse-2
+    type: parse
+    prompt: "τίνες is the plural of τίς. Name the person and number of the marked verb."
+    greek: τίνες ἐστέ;
+    form: ἐστέ
+    answer: { person: '2', number: pl }
+    itemRefs:
+      - { itemType: lemma, itemId: tis }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: who-parse-3
+    type: parse
+    prompt: "After εἰμί, the same case as the subject. Name the form of the marked word."
+    greek: ὁ ξένος ἰατρός ἐστιν.
+    form: ἰατρός
+    answer: { case: nom, number: sg }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: who-fill-1
+    type: fill-ending
+    prompt: "Complete the verb: we are the ones."
+    text: ἡμεῖς γεωργοί ἐσ[[μεν]].
+    distractors: [τε, τι]
+    translation: We are farmers.
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: who-fill-2
+    type: fill-ending
+    prompt: "Complete the word: more than one brother, and after εἰμί the same case as the subject."
+    text: οἱ ἀδελφοὶ γεωργ[[οί]] εἰσιν.
+    distractors: [ούς, ός, όν]
+    translation: The brothers are farmers.
+    itemRefs:
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: who-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “You (more than one) are guests.”"
+    greek: ὑμεῖς ξένοι …
+    answers: [ἐστέ]
+    distractors: [ἐσμέν, εἰσίν, εἶ]
+    itemRefs:
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: who-review-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Καλλίας ἔμπορός ἐστιν, ὁ δὲ ἀδελφὸς γεωργός.
+    answers: ["Kallias is a merchant, and his brother is a farmer."]
+    distractors:
+      [
+        "Kallias is a farmer, and his brother is a merchant.",
+        "Kallias is a merchant, and his brother is a doctor.",
+        "Kallias is a merchant, and his slave is a farmer.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: georgos }
+  - id: who-motto
+    type: read-greek
+    prompt: "Pindar on mortal life. σκιᾶς is “of a shadow”, ὄναρ “a dream”; sayings often leave out ἐστί. What does it mean?"
+    greek: σκιᾶς ὄναρ ἄνθρωπος.
+    answers: ["Man is the dream of a shadow."]
+    distractors:
+      [
+        "Man is the shadow of a dream.",
+        "A shadow is the dream of man.",
+        "Man dreams of a shadow.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: anthropos }

@@ -8,20 +8,27 @@ approval (SPEC §3).
 
 ## Where we are (December 2026)
 
-- **Done:** steps 0–4 below. Phase 0, Phase 1 and Phase 2 (alphabet,
-  lessons 001–010, 85 lemmas, accounts, sync, decay model, fading, review
-  sessions, transliteration fading), Papyrus design, dark mode, English and
-  Italian, deploy scripts with backups and hardening, SEO basics, lessons
-  rendered on the server, answer sounds, installable offline PWA.
-  Curriculum written; stage 0 complete, stage 1 started.
-- **Now:** step 5, content model v2, is done: lemma fields (genitive,
-  gender, principal parts, derivatives, frequency rank, stage), the `pattern`
-  item type and the `parse` and `fill-ending` exercises, with first uses in
-  lessons 009–010. Next: step 6, stage 1 content.
-- **Audio, started:** English Erasmian chosen first (Italian school later);
-  `ipa.ts` written and tested on all course Greek.
-- **Not yet:** stage 1 content
-  beyond lesson 010, audio, fragments, shared lexicon.
+- **Done:** steps 0–5 below. Phase 0, Phase 1 and Phase 2 (alphabet,
+  accounts, sync, decay model, fading, review sessions, transliteration
+  fading), Papyrus design, dark mode, English and Italian (Italian browsers
+  arrive on the Italian site), deploy scripts with backups and hardening,
+  SEO basics, lessons rendered on the server, answer sounds, installable
+  offline PWA, privacy-friendly analytics. Content model v2: lemma fields,
+  `pattern` items, `parse` and `fill-ending` exercises.
+- **Pacing:** lessons fade with their words and suggest a review of the
+  faintest one before going on (never a lock); reading Greek reinforces the
+  letters it is written with; lessons whose items all last 30 days are
+  consolidated and stop asking (decisions.md, 2026-12-17).
+- **Oracle game (7b):** acts 1–2, for lessons 1–12.
+- **Now:** step 6, stage 1 content. Lessons 009–014 written (013 is the
+  first reading/check lesson); 011–014 are drafts waiting for philological
+  review. Next: lessons 015–030.
+- **Paused:** audio (step 7), by the owner's decision (2026-12-17).
+  `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
+  branch `feat/audio-prototype`. One English-Erasmian convention for both
+  languages when it resumes.
+- **Not yet:** stage 1 beyond lesson 014, oracle act 3, fragments, shared
+  lexicon.
 
 ## Overview
 
@@ -139,10 +146,21 @@ unchanged.
 
 ## 6. Stage 1 content
 
-Lessons 11–30, about 190 new lemmas, the first story chapters, Italian
+Lessons 9–30, about 190 new lemmas, the first story chapters, Italian
 translations, philological review; released together as one stage.
 
+Written so far: 009 the copyist (nominative and accusative), 010 the merchant
+(second declension), 011 the priestess (first declension), 012 the present,
+all persons, 013 the letter (reading/check), 014 who are you? (εἰμί and the
+predicate nominative). Next in curriculum order: genitive and dative, the
+neuter in -ον, the full article, the masculine in -ης / -ας, negation,
+postpositive particles, imperative and vocative, the infinitive as a set
+phrase; reading/check lessons at 18, 23, 28; the stage final at 30.
+
 ## 7. Audio
+
+**Paused by the owner (2026-12-17).** What is below stays the plan for when
+it resumes; the prototype is on the branch `feat/audio-prototype`.
 
 ### Is it possible?
 

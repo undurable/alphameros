@@ -120,3 +120,12 @@ epistole: { gloss: 'lettera, messaggio', derivatives: [epistola, epistolario] }
 misthos: { gloss: 'salario, paga' }
 anagignosko: { gloss: 'io leggo (ad alta voce)' }
 heurisko: { gloss: io trovo, derivatives: [euristica, eureka] }
+# 13-who-are-you
+adelphos: { gloss: fratello, derivatives: [Filadelfia] }
+xenos: { gloss: 'straniero, ospite, forestiero', derivatives: [xenofobia] }
+iatros: { gloss: medico, derivatives: [psichiatra, pediatra] }
+georgos: { gloss: contadino, derivatives: [Giorgio, georgico] }
+kamno: { gloss: 'sono stanco; sono malato' }
+pothen: { gloss: da dove? }
+enthade: { gloss: qui }
+eti: { gloss: ancora }

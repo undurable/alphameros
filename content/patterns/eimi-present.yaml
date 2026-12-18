@@ -1,0 +1,17 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: eimi-present
+stage: 1
+title: 'εἰμί, “I am”: the present'
+explanation: >-
+  Irregular, as in most languages: learn it by heart. What it joins to the
+  subject is in the nominative too: ὁ Καλλίας ἔμπορός ἐστιν, “Kallias is a
+  merchant”. Except εἶ, the forms lean on the word before (they are
+  enclitic), so they often lose their accent or give it to that word.
+table:
+  columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
+  rows:
+    - { label: 1st person, parse: { person: '1' }, forms: [εἰμί, ἐσμέν] }
+    - { label: 2nd person, parse: { person: '2' }, forms: [εἶ, ἐστέ] }
+    - { label: 3rd person, parse: { person: '3' }, forms: [ἐστί(ν), εἰσί(ν)] }
+related: [present-active, nominative-and-accusative]

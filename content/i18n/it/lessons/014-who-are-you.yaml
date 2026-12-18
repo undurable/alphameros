@@ -1,0 +1,63 @@
+# Italian: content/lessons/014-who-are-you.yaml. License: CC BY-SA 4.0.
+id: who-are-you
+title: Chi sei?
+objectives:
+  - "Dire chi è qualcuno: εἰμί, εἶ, ἐστί(ν); ἐσμέν, ἐστέ, εἰσί(ν)"
+  - "Dopo εἰμί, il nominativo: ὁ ξένος ἰατρός ἐστιν"
+  - "Seguire la storia: un medico viene da Teodoro"
+exercises:
+  who-match-1: { prompt: Abbina ogni parola al suo significato }
+  who-match-2: { prompt: Abbina ogni parola al suo significato }
+  who-story-1:
+    prompt: "Capitolo sesto. κάμνω è «sono stanco» o «sono malato». Che cosa significa?"
+    answers: ["È notte; Teodoro è malato."]
+    distractors: ["È giorno; Teodoro è malato.", "È notte; Teodoro scrive.", "È notte; Mnesiteo è malato."]
+  who-story-2:
+    prompt: "Qualcuno bussa. ξένος è uno straniero, un ospite, un forestiero. Che cosa significa?"
+    answers: ["Arriva uno straniero e dice: «Sono un medico.»"]
+    distractors: ["Arriva uno straniero e dice: «Sei un medico.»", "Arriva uno straniero e dice: «È un medico.»", "Arriva un mercante e dice: «Sono un medico.»"]
+  who-story-3:
+    prompt: "πόθεν è «da dove?», ed εἶ è «tu sei». Che cosa chiede Mnesiteo?"
+    answers: ["Di dove sei?"]
+    distractors: ["Dove sei?", "Chi sei?", "Di dov’è?"]
+  who-story-4:
+    prompt: "ἐκ Κῶ è «da Cos», l’isola di Ippocrate. Che cosa risponde il medico?"
+    answers: ["Sono di Cos, ma ora sono qui."]
+    distractors: ["Sei di Cos, ma ora sei qui.", "È di Cos, ma ora è qui.", "Sono di Cos, e sono sempre qui."]
+  who-story-5:
+    prompt: Il vecchio maestro guarda il suo allievo. Che cosa chiede?
+    answers: ["Teodoro guarda Mnesiteo: «Chi sei tu?»"]
+    distractors: ["Teodoro guarda Mnesiteo: «Dove sei tu?»", "Teodoro guarda Mnesiteo: «Chi è lui?»", "Mnesiteo guarda Teodoro: «Chi sei tu?»"]
+  who-story-6:
+    prompt: Il vecchio non lo riconosce. Che cosa risponde Mnesiteo?
+    answers: ["Io sono Mnesiteo, lo scriba."]
+    distractors: ["Tu sei Mnesiteo, lo scriba.", "Io sono Teodoro, lo scriba.", "Io sono Mnesiteo, il maestro."]
+  who-story-7:
+    prompt: "Mirrine parla al medico. ἀδελφοί è «fratelli», o «fratello e sorella». Che cosa dice?"
+    answers: ["Noi siamo fratello e sorella, e Teodoro è un maestro."]
+    distractors: ["Voi siete fratello e sorella, e Teodoro è un maestro.", "Loro sono fratello e sorella, e Teodoro è un maestro.", "Noi siamo fratello e sorella, e Teodoro è un medico."]
+  who-story-8:
+    prompt: "ἔτι è «ancora». Che cosa significa?"
+    answers: ["Il maestro è ancora malato, ma il medico è qui."]
+    distractors: ["Il maestro è ancora malato, ma il medico sta arrivando.", "Il maestro non è più malato, e il medico è qui.", "Il medico è ancora malato, ma il maestro è qui."]
+  who-parse-1: { prompt: Chi è qui? Indica persona e numero del verbo evidenziato. }
+  who-parse-2: { prompt: "τίνες è il plurale di τίς. Indica persona e numero del verbo evidenziato." }
+  who-parse-3: { prompt: "Dopo εἰμί, lo stesso caso del soggetto. Indica la forma della parola evidenziata." }
+  who-fill-1:
+    prompt: "Completa il verbo: siamo noi."
+    translation: Noi siamo contadini.
+  who-fill-2:
+    prompt: "Completa la parola: più di un fratello, e dopo εἰμί lo stesso caso del soggetto."
+    translation: I fratelli sono contadini.
+  who-form-1:
+    prompt: "Completa la frase: «Voi siete ospiti.»"
+    answers: [ἐστέ]
+    distractors: [ἐσμέν, εἰσίν, εἶ]
+  who-review-1:
+    prompt: Che cosa significa?
+    answers: ["Callia è un mercante, e suo fratello è un contadino."]
+    distractors: ["Callia è un contadino, e suo fratello è un mercante.", "Callia è un mercante, e suo fratello è un medico.", "Callia è un mercante, e il suo schiavo è un contadino."]
+  who-motto:
+    prompt: "Pindaro sulla vita mortale. σκιᾶς è «di un’ombra», ὄναρ «un sogno»; nei detti ἐστί spesso manca. Che cosa significa?"
+    answers: ["L’uomo è il sogno di un’ombra."]
+    distractors: ["L’uomo è l’ombra di un sogno.", "Un’ombra è il sogno dell’uomo.", "L’uomo sogna un’ombra."]

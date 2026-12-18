@@ -1,0 +1,79 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: adelphos
+    greek: ἀδελφός
+    translit: adelphos
+    gloss: brother
+    pos: noun
+    genitive: ἀδελφοῦ
+    gender: m
+    derivatives: [Philadelphia]
+    stage: 1
+    tags:
+      - lesson-14
+  - id: xenos
+    greek: ξένος
+    translit: xenos
+    gloss: stranger, guest, foreigner
+    pos: noun
+    genitive: ξένου
+    gender: m
+    derivatives: [xenophobia]
+    stage: 1
+    tags:
+      - lesson-14
+  - id: iatros
+    greek: ἰατρός
+    translit: iatros
+    gloss: doctor
+    pos: noun
+    genitive: ἰατροῦ
+    gender: m
+    derivatives: [psychiatry, paediatrics]
+    stage: 1
+    tags:
+      - lesson-14
+  - id: georgos
+    greek: γεωργός
+    translit: geōrgos
+    gloss: farmer
+    pos: noun
+    genitive: γεωργοῦ
+    gender: m
+    derivatives: [George, Georgics]
+    stage: 1
+    tags:
+      - lesson-14
+  - id: kamno
+    greek: κάμνω
+    translit: kamnō
+    gloss: I am tired; I am ill
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-14
+  - id: pothen
+    greek: πόθεν
+    translit: pothen
+    gloss: from where?
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-14
+  - id: enthade
+    greek: ἐνθάδε
+    translit: enthade
+    gloss: here
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-14
+  - id: eti
+    greek: ἔτι
+    translit: eti
+    gloss: still, yet
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-14
