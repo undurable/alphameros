@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { Lemma, Lesson, Letter, Pattern } from '../lib/content/schemas.ts';
-import type { ItemData } from '../lib/content/view.ts';
+import { lessonItemKeys, type ItemData } from '../lib/content/view.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
-import { buildReviewSession, isTaughtKey, pickForReview } from '../lib/srs/review.ts';
+import { buildReviewSession, isTaughtKey, pickForReview, SESSION_SIZE } from '../lib/srs/review.ts';
 import { useLearner } from './learner.ts';
 import LessonPlayer from './LessonPlayer.tsx';
 import { OracleCallout } from './oracle/OracleCallout.tsx';
@@ -21,7 +21,9 @@ interface Props {
 }
 
 /**
- * A review session of the faintest items, played like a lesson. The session is
+ * A review session of the faintest items, played like a lesson; with
+ * `?lesson=<id>`, of that lesson's items only (from the lesson list), its
+ * weakest ones even when none is fading yet. The session is
  * built once, from the first snapshot: answers update vitality, but the
  * session in progress does not change under the learner.
  */
@@ -36,9 +38,20 @@ export default function Review({ locale, letters, lemmas, patterns, oracle, less
   useEffect(() => {
     if (!snapshot || session) return;
     setMet([...snapshot.items.keys()].filter(isTaughtKey).length);
-    const keys = pickForReview(snapshot.items, snapshot.now);
-    setSession(buildReviewSession(keys, { letters, lemmas, patterns }, t));
-  }, [snapshot, session, letters, lemmas, patterns, t]);
+    const id = new URLSearchParams(window.location.search).get('lesson');
+    const lesson = lessons.find((l) => l.id === id);
+    const keys = lesson
+      ? pickForReview(
+          snapshot.items,
+          snapshot.now,
+          SESSION_SIZE,
+          Infinity,
+          new Set(lessonItemKeys(lesson)),
+        )
+      : pickForReview(snapshot.items, snapshot.now);
+    const built = buildReviewSession(keys, { letters, lemmas, patterns }, t);
+    setSession(lesson ? { ...built, title: t.lessonTitle(lesson.title) } : built);
+  }, [snapshot, session, letters, lemmas, patterns, lessons, t]);
 
   if (!session || !snapshot) return <p className="muted">{m.loading}</p>;
   const callout = (

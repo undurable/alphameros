@@ -23,6 +23,11 @@ export const DECAY = {
   successVitality: 1,
   /** Vitality right after a failed review (the answer was just shown). */
   failureVitality: 0.5,
+  /**
+   * A complete lesson is consolidated once every one of its items lasts at
+   * least this long: it stops asking to be reviewed (it still fades, slowly).
+   */
+  consolidatedTau: 30 * DAY,
 } as const;
 
 export type DecayConfig = typeof DECAY;

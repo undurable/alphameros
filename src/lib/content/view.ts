@@ -1,5 +1,10 @@
 /** Pure helpers that turn content + learner state into what the UI shows. */
+import { DECAY, FADE } from '../decay/config.ts';
+import { vitalityState, type VitalityState } from '../decay/fade.ts';
+import { vitalityAt, type ItemState } from '../decay/model.ts';
+import { stripDiacritics } from '../greek/normalize.ts';
 import { transliterate } from '../greek/transliterate.ts';
+import { fillGap, splitGap } from './gap.ts';
 import {
   PARSE_DIMENSIONS,
   PARSE_ORDER,
@@ -55,6 +60,64 @@ export function resumeLesson<L extends LessonItems>(
   return lessons[progress.findIndex((p) => p < 1)] ?? 'done';
 }
 
+/** Average vitality of a lesson's items, in [0, 1]. */
+export function lessonVitality(
+  lesson: LessonItems,
+  items: ReadonlyMap<string, ItemState>,
+  now: number,
+): number {
+  const keys = lessonItemKeys(lesson);
+  if (!keys.length) return 0;
+  return keys.reduce((sum, k) => sum + vitalityAt(items.get(k), now), 0) / keys.length;
+}
+
+/**
+ * Where a lesson stands for the learner: not started, started, or complete
+ * and then as vivid as its items (VitalityState). A complete lesson is
+ * consolidated once every item lasts at least `DECAY.consolidatedTau` and the
+ * lesson has not faded past the point where letters are lost (`FADE.lost`):
+ * it no longer asks to be reviewed. With tau at 30 days that takes about four
+ * weeks without any practice.
+ */
+export type LessonState = 'todo' | 'started' | 'consolidated' | VitalityState;
+
+export function lessonState(
+  lesson: LessonItems,
+  items: ReadonlyMap<string, ItemState>,
+  now: number,
+): LessonState {
+  const p = lessonProgress(lesson, items);
+  if (p === 0) return 'todo';
+  if (p < 1) return 'started';
+  const v = lessonVitality(lesson, items, now);
+  const lasting = lessonItemKeys(lesson).every(
+    (k) => (items.get(k)?.tau ?? 0) >= DECAY.consolidatedTau,
+  );
+  if (lasting && v >= FADE.lost) return 'consolidated';
+  return vitalityState(v);
+}
+
+/**
+ * The complete lesson to review before going on: the faintest one whose
+ * vitality is below the fading threshold, or null when none is fading.
+ * Consolidated lessons are never asked for.
+ * An invitation, never a lock (docs/decisions.md, 2026-12-17).
+ */
+export function reviewFirst<L extends LessonItems>(
+  lessons: readonly L[],
+  items: ReadonlyMap<string, ItemState>,
+  now: number,
+): L | null {
+  let best: { lesson: L; v: number } | null = null;
+  for (const lesson of lessons) {
+    const state = lessonState(lesson, items, now);
+    if (state === 'todo' || state === 'started' || state === 'consolidated') continue;
+    const v = lessonVitality(lesson, items, now);
+    if (v < FADE.pale && (!best || v < best.v)) best = { lesson, v };
+  }
+  return best?.lesson ?? null;
+}
+
 /** Items an exercise reviews. */
 export function exerciseRefs(ex: Exercise): ItemRef[] {
   return ex.type === 'match' ? ex.pairs : ex.itemRefs;
@@ -101,6 +164,47 @@ export function describeItem(ref: ItemRef, data: ItemData): { greek: string; tra
   const w = data.lemmas[ref.itemId];
   if (!w) throw new Error(`unknown lemma ${ref.itemId}`);
   return { greek: w.greek, translit: w.translit, name: w.translit, gloss: w.gloss };
+}
+
+/**
+ * The Greek an exercise has the learner read (or write), with the answer in
+ * place: the text of a sentence, the words to order, the Greek of the items
+ * to match.
+ */
+export function exerciseGreek(ex: Exercise, data: ItemData): string[] {
+  switch (ex.type) {
+    case 'match':
+      return ex.pairs.flatMap((r) => {
+        try {
+          return [describeItem(r, data).greek];
+        } catch {
+          return [];
+        }
+      });
+    case 'read-greek':
+    case 'type-translit':
+    case 'parse':
+      return [ex.greek];
+    case 'translate':
+      return ex.direction === 'grc-en' ? [ex.source] : ex.answers.slice(0, 1);
+    case 'order-words':
+      return ex.words;
+    case 'fill-ending': {
+      const gap = splitGap(ex.text);
+      return gap ? [fillGap(gap)] : [];
+    }
+  }
+}
+
+/** Ids of the letters found in `texts`, ignoring accents, breathings and case. */
+export function lettersIn(
+  texts: readonly string[],
+  letters: readonly Pick<Letter, 'id' | 'lower' | 'lowerFinal'>[],
+): string[] {
+  const seen = new Set(Array.from(stripDiacritics(texts.join(' ')).toLocaleLowerCase('el')));
+  return letters
+    .filter((l) => seen.has(l.lower) || (l.lowerFinal !== undefined && seen.has(l.lowerFinal)))
+    .map((l) => l.id);
 }
 
 const ARTICLE: Record<Gender, string> = { m: 'ὁ', f: 'ἡ', n: 'τό', mf: 'ὁ/ἡ' };

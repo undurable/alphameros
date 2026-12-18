@@ -23,6 +23,17 @@ const refs = [
   ...siteContent(locale).letters.map((l) => ({ itemType: 'letter' as const, itemId: l.id })),
 ];
 const data = itemDataFor(refs, siteContent(locale));
+// The other lessons' items, so the intro can suggest reviewing a fading one first.
+const lessons = siteContent(locale).lessons.map(
+  ({ id, order, title, letterIds, lemmaIds, patternIds }) => ({
+    id,
+    order,
+    title,
+    letterIds,
+    lemmaIds,
+    patternIds,
+  }),
+);
 const description = t.lessonDescription(
   lesson.order,
   lesson.title,
@@ -31,7 +42,14 @@ const description = t.lessonDescription(
 ---
 
 <Base locale={locale} title={lesson.title} description={description} immersive>
-  <LessonPlayer client:load locale={locale} lesson={lesson} data={data} next={next} />
+  <LessonPlayer
+    client:load
+    locale={locale}
+    lesson={lesson}
+    data={data}
+    next={next}
+    lessons={lessons}
+  />
   <noscript>
     <p>
       {t.noScript} <a href={localePath(locale, '/learn/')}>{t.backToLessons}</a>

@@ -842,7 +842,14 @@ button.icon-link {
   flex-direction: column;
   gap: 0.6rem;
 }
-.lessons a {
+.lessons li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.lessons a:not(.button) {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -853,7 +860,7 @@ button.icon-link {
   color: var(--ink);
   text-decoration: none;
 }
-.lessons li.next a {
+.lessons li.next a:not(.button) {
   border: 2px solid var(--accent);
 }
 .lesson-glyph {
@@ -868,8 +875,27 @@ button.icon-link {
   font-family: var(--font-greek);
   font-size: 1.35rem;
 }
-.lessons li.todo .lesson-glyph {
+.lessons li.lesson-todo:not(.next) .lesson-glyph {
   opacity: 0.6;
+}
+/* A complete lesson fades with its words (docs/decisions.md, 2026-12-17). */
+.lessons li.lesson-fading .lesson-glyph {
+  opacity: 0.55;
+}
+.lessons li.lesson-faint .lesson-glyph,
+.lessons li.lesson-almost-gone .lesson-glyph {
+  opacity: 0.3;
+  filter: blur(0.6px);
+}
+.lessons li.lesson-faint .lesson-title,
+.lessons li.lesson-almost-gone .lesson-title {
+  color: var(--muted);
+}
+.lessons li.lesson-consolidated .lesson-glyph {
+  box-shadow: inset 0 0 0 2px var(--right);
+}
+.lesson-review {
+  flex-shrink: 0;
 }
 .lesson-text {
   flex: 1;

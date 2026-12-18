@@ -1,11 +1,13 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { ItemType, Lesson } from '../lib/content/schemas.ts';
 import {
   describeItem,
   dictionaryTail,
   exerciseRefs,
   lessonItemKeys,
+  lessonProgress,
   refKey,
+  reviewFirst,
   type ItemData,
 } from '../lib/content/view.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
@@ -14,6 +16,7 @@ import { playComplete } from '../lib/sound.ts';
 import type { ReviewInput, Snapshot } from '../lib/sync/client.ts';
 import { translitNeeded } from '../lib/content/scaffold.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
+import { lettersToReinforce } from '../lib/srs/review.ts';
 import { Icon } from './Icon.tsx';
 import { getLearner, useSnapshot } from './learner.ts';
 import { FillEndingExercise } from './FillEndingExercise.tsx';
@@ -33,6 +36,18 @@ interface Props {
   review?: boolean;
   /** Shown on the last screen, before the links (the review's oracle callout). */
   endExtra?: ReactNode;
+  /** Every lesson, to suggest reviewing a fading one before this lesson starts. */
+  lessons?: LessonRef[];
+}
+
+/** What the player needs of the other lessons. */
+export interface LessonRef {
+  id: string;
+  order: number;
+  title: string;
+  letterIds: string[];
+  lemmaIds: string[];
+  patternIds: string[];
 }
 
 function toReview(key: string, correct: boolean): ReviewInput {
@@ -47,6 +62,7 @@ export default function LessonPlayer({
   next,
   review = false,
   endExtra,
+  lessons = [],
 }: Props) {
   const m = messages(locale);
   const t = m.lesson;
@@ -60,6 +76,8 @@ export default function LessonPlayer({
   const [retrying, setRetrying] = useState(false);
   /** Item keys missed in the latest attempt at each exercise, by exercise id. */
   const [missed, setMissed] = useState<Record<string, string[]>>({});
+  /** Letters already reinforced by reading in this lesson or session. */
+  const reinforced = useRef(new Set<string>());
   const exercise = queue[index];
   const total = queue.length;
   const weak = new Set(Object.values(missed).flat());
@@ -84,7 +102,20 @@ export default function LessonPlayer({
       ...w,
       [exerciseId]: entries.filter(([, ok]) => !ok).map(([k]) => k),
     }));
-    await getLearner().client.record(entries.map(([k, ok]) => toReview(k, ok)));
+    // Reading Greek right reinforces the letters it is written with (docs/decisions.md, 2026-12-17).
+    const done = lesson.exercises.find((e) => e.id === exerciseId);
+    const letters = done
+      ? lettersToReinforce(done, results, data, snapshot?.items ?? new Map(), reinforced.current)
+      : [];
+    for (const id of letters) reinforced.current.add(id);
+    await getLearner().client.record([
+      ...entries.map(([k, ok]) => toReview(k, ok)),
+      ...letters.map((itemId) => ({
+        itemType: 'letter' as const,
+        itemId,
+        result: 'correct' as const,
+      })),
+    ]);
     setIndex((i) => i + 1);
     window.scrollTo({ top: 0 });
   }
@@ -96,6 +127,7 @@ export default function LessonPlayer({
         lesson={lesson}
         data={data}
         snapshot={snapshot}
+        lessons={lessons}
         onStart={() => {
           setStarted(true);
           window.scrollTo({ top: 0 });
@@ -271,15 +303,26 @@ function LessonIntro({
   lesson,
   data,
   snapshot,
+  lessons,
   onStart,
 }: {
   locale: Locale;
   lesson: Lesson;
   data: ItemData;
   snapshot: Snapshot | null;
+  lessons: LessonRef[];
   onStart: () => void;
 }) {
   const t = messages(locale).lesson.intro;
+  // A lesson not yet complete suggests reviewing a fading one first; it never blocks.
+  const first =
+    snapshot && lessonProgress(lesson, snapshot.items) < 1
+      ? reviewFirst(
+          lessons.filter((l) => l.id !== lesson.id),
+          snapshot.items,
+          snapshot.now,
+        )
+      : null;
   const allLetters = Object.values(data.letters);
   // No learner state yet (first render, server render): show the transliteration.
   const letterVitality = (id: string) =>
@@ -297,6 +340,17 @@ function LessonIntro({
           <li key={o}>{o}</li>
         ))}
       </ul>
+      {first && (
+        <div className="callout" data-testid="review-first">
+          <p>
+            <strong>{t.reviewFirst(first.title)}</strong>
+          </p>
+          <p className="small">{t.reviewFirstHint}</p>
+          <a className="button" href={localePath(locale, `/review/?lesson=${first.id}`)}>
+            {t.reviewIt}
+          </a>
+        </div>
+      )}
       <p className="actions intro-actions">
         <button type="button" className="button primary" onClick={onStart}>
           {t.start}

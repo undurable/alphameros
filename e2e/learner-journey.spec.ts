@@ -44,10 +44,13 @@ async function signIn(page: Page, email: string) {
 }
 
 /** Play a lesson answering everything correctly, using the content as the answer key. */
-async function playAlphabet(page: Page) {
-  await page.goto('/learn/alphabet/');
+async function playLesson(page: Page, id: string) {
+  const lesson = content.lessons.find((l) => l.id === id);
+  if (!lesson) throw new Error(`lesson ${id} missing`);
+  await page.goto(`/learn/${id}/`);
   await page.getByRole('button', { name: 'Start the lesson' }).click();
-  for (const ex of alphabet.exercises) {
+  for (const [i, ex] of lesson.exercises.entries()) {
+    await expect(page.locator('.progress-count')).toHaveText(`${i + 1}/${lesson.exercises.length}`);
     await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
     if (ex.type === 'match') {
       for (const pair of ex.pairs) {
@@ -57,11 +60,15 @@ async function playAlphabet(page: Page) {
       }
     } else if (ex.type === 'read-greek') {
       await page.getByRole('button', { name: ex.answers[0], exact: true }).click();
+    } else {
+      throw new Error(`playLesson cannot answer ${ex.type}`);
     }
     await page.getByRole('button', { name: 'Continue' }).click();
   }
   await expect(page.getByRole('heading', { name: /complete$/ })).toBeVisible();
 }
+
+const playAlphabet = (page: Page) => playLesson(page, alphabet.id);
 
 test('guest → account → second device → export → delete', async ({ page, browser }) => {
   const consoleErrors: string[] = [];
@@ -480,6 +487,75 @@ test('review: the faintest items first, then they are alive again', async ({ pag
   await page.goto('/words/');
   await expect(page.locator('.words li', { hasText: 'Vivid' })).toHaveCount(10);
   await expect(page.getByTestId('review-cta')).toContainText('14 items are fading');
+});
+
+test('lessons fade with their words, ask to be reviewed, and reading keeps letters alive', async ({
+  page,
+}) => {
+  const T0 = Date.UTC(2027, 0, 1, 8);
+  await page.clock.install({ time: T0 });
+  await playAlphabet(page);
+  await page.goto('/learn/');
+  const row = page.locator('.lessons li').first();
+  await expect(row).toContainText('Done');
+  await expect(page.getByTestId('review-first')).toHaveCount(0);
+
+  // A day and a half later the alphabet is fading: the list invites a review, never a lock.
+  await page.clock.setSystemTime(T0 + 36 * 3_600_000);
+  await page.goto('/learn/');
+  await expect(row).toHaveClass(/lesson-faint|lesson-fading/);
+  await expect(row).toContainText('24 letters · faint');
+  const invite = page.getByTestId('review-first');
+  await expect(invite).toContainText('Before going on: The alphabet is fading');
+  await expect(invite.getByRole('link', { name: 'or go on with lesson 2' })).toBeVisible();
+
+  // The next lesson suggests it too, and can still be started.
+  await page.goto('/learn/first-words/');
+  await expect(page.getByTestId('review-first')).toContainText('The alphabet is fading');
+  await expect(page.getByRole('button', { name: 'Start the lesson' })).toBeEnabled();
+
+  // The lesson's review link: a session of that lesson's items only.
+  await page.goto('/learn/');
+  await row.getByRole('link', { name: 'Review The alphabet' }).click();
+  await expect(page).toHaveURL(/\/review\/\?lesson=alphabet$/);
+  await expect(page.locator('.progress-count')).toHaveText('1/10');
+  const sound = new Map(content.letters.map((l) => [l.lower, l.translit]));
+  for (let i = 0; i < 10; i++) {
+    await expect(page.locator('.progress-count')).toHaveText(`${i + 1}/10`);
+    await expect(page.getByText('Which sound is this letter?', { exact: true })).toBeVisible();
+    const shown = (await page.locator('section.lesson [lang="grc"]').first().textContent()) ?? '';
+    await page.getByRole('button', { name: sound.get(shown.trim()), exact: true }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  await expect(
+    page.getByRole('heading', { name: 'Review · The alphabet, complete' }),
+  ).toBeVisible();
+
+  // Reading the words of lesson 2 brings back the letters they are written with:
+  // take one the review above left fading (it reviewed 10 of the 24).
+  const inWords = ['omicron', 'eta', 'tau', 'kappa', 'alpha', 'iota', 'lambda', 'gamma'].concat([
+    'sigma',
+    'nu',
+    'theta',
+    'rho',
+    'omega',
+    'pi',
+    'phi',
+    'epsilon',
+  ]);
+  await page.goto('/words/');
+  let fading = '';
+  for (const id of inWords) {
+    const text = (await page.locator(`.words li[data-key="letter:${id}"]`).textContent()) ?? '';
+    if (!text.includes('Vivid')) {
+      fading = id;
+      break;
+    }
+  }
+  expect(fading).not.toBe('');
+  await playLesson(page, 'first-words');
+  await page.goto('/words/');
+  await expect(page.locator(`.words li[data-key="letter:${fading}"]`)).toContainText('Vivid');
 });
 
 test('the oracle: a tablet after review, solved, and kept', async ({ page }) => {

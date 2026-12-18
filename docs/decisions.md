@@ -367,3 +367,28 @@ update this file when that happens. Newest last.
 - **Client side, not the server**: the site is static behind Caddy; reading
   `Accept-Language` there would need `Vary` caching and a cookie for the
   choice. The privacy policy mentions the stored choice.
+
+## 2026-12-17 — Lessons fade with their words (owner request)
+
+The course moved too fast: a lesson stayed "done" for ever, and nothing asked
+for a review before the next one.
+
+- **A complete lesson fades** in the lesson list with the average vitality of
+  its items (`lessonState`, `lessonVitality` in `src/lib/content/view.ts`),
+  in the same bands as the words. A fading lesson gets a **Review** button:
+  `/review/?lesson=<id>`, a session of that lesson's items only (its weakest
+  ones even when none is fading yet). The oracle needs no link of its own:
+  its interpret step already records reviews of lesson items.
+- **An invitation, never a lock.** The faintest fading lesson
+  (`reviewFirst`) is suggested above the lesson list, on the intro of the
+  next lesson and on the home page. "Start the lesson" always stays.
+- **Reading reinforces letters.** When every answer of an exercise is right,
+  each letter already met in the Greek it shows counts as a correct review,
+  at most once per lesson or review session (`lettersToReinforce`). So the
+  alphabet stays alive by reading words, not by drilling letters; the decay
+  model lengthens tau each time, and a second review straight after adds
+  almost nothing.
+- **Consolidated lessons stop asking.** Once every item of a lesson lasts at
+  least `DECAY.consolidatedTau` (30 days) and the lesson has not faded past
+  `FADE.lost`, it is shown as consolidated and never suggested for review:
+  about four weeks without any practice before it asks again.

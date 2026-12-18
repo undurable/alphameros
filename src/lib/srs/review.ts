@@ -3,7 +3,16 @@
  * Pure functions; time and randomness are passed in.
  */
 import type { Exercise, Lemma, Lesson, Letter, Pattern } from '../content/schemas.ts';
-import { cellParse, patternCells } from '../content/view.ts';
+import {
+  cellParse,
+  exerciseGreek,
+  exerciseRefs,
+  lettersIn,
+  patternCells,
+  refKey,
+  type ItemData,
+  type ItemLike,
+} from '../content/view.ts';
 import { FADE } from '../decay/config.ts';
 import { vitalityAt, type ItemState } from '../decay/model.ts';
 
@@ -21,20 +30,47 @@ export const SESSION_SIZE = 10;
  */
 export const isTaughtKey = (key: string): boolean => !key.startsWith('oracle:');
 
-/** Item keys to review, faintest first: only items already met and below the fading threshold. */
+/**
+ * Item keys to review, faintest first: only items already met and below the
+ * fading threshold, and only those in `only` when given (one lesson's items).
+ */
 export function pickForReview(
   items: ReadonlyMap<string, ItemState>,
   now: number,
   limit = SESSION_SIZE,
-  below = FADING,
+  below: number = FADING,
+  only?: ReadonlySet<string>,
 ): string[] {
   return [...items.entries()]
-    .filter(([key]) => isTaughtKey(key))
+    .filter(([key]) => isTaughtKey(key) && (!only || only.has(key)))
     .map(([key, state]) => ({ key, v: vitalityAt(state, now) }))
     .filter((x) => x.v < below)
     .sort((a, b) => a.v - b.v || a.key.localeCompare(b.key))
     .slice(0, limit)
     .map((x) => x.key);
+}
+
+/**
+ * Letters that reading an exercise reinforces (docs/decisions.md,
+ * 2026-12-17): the letters of the Greek it shows, when every answer was
+ * right. Only letters already met (reading does not teach new ones), not the
+ * exercise's own items (they are recorded anyway), and not those already
+ * reinforced in this lesson or session (`done`).
+ */
+export function lettersToReinforce(
+  ex: Exercise,
+  results: Readonly<Record<string, boolean>>,
+  data: ItemData,
+  items: ReadonlyMap<string, ItemLike>,
+  done: ReadonlySet<string>,
+): string[] {
+  const answers = Object.values(results);
+  if (!answers.length || answers.some((ok) => !ok)) return [];
+  const own = new Set(exerciseRefs(ex).map(refKey));
+  return lettersIn(exerciseGreek(ex, data), Object.values(data.letters)).filter((id) => {
+    const key = `letter:${id}`;
+    return !own.has(key) && !done.has(id) && (items.get(key)?.reviews ?? 0) > 0;
+  });
 }
 
 export interface ReviewPrompts {

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { Pattern, type Lemma, type Letter } from '../content/schemas.ts';
+import { Exercise, Pattern, type Lemma, type Letter } from '../content/schemas.ts';
+import type { ItemData } from '../content/view.ts';
 import { applyReview, type ItemState } from '../decay/model.ts';
-import { buildReviewSession, pickForReview } from './review.ts';
+import { buildReviewSession, lettersToReinforce, pickForReview } from './review.ts';
 
 const DAY = 86_400_000;
 const T0 = Date.UTC(2027, 0, 1);
@@ -85,6 +86,76 @@ describe('pickForReview', () => {
   it('never reviews steps of the oracle game, however old', () => {
     const withOracle = new Map([...items, ['oracle:vestibule-mouth', learned(T0 - 30 * DAY)]]);
     expect(pickForReview(withOracle, T0)).toEqual(['lemma:logos', 'letter:alpha', 'lemma:theos']);
+  });
+  it('keeps to the given items (one lesson)', () => {
+    const only = new Set(['lemma:theos', 'lemma:oikos', 'letter:alpha']);
+    expect(pickForReview(items, T0, 10, 0.7, only)).toEqual(['letter:alpha', 'lemma:theos']);
+    // A lesson review with nothing fading still has its weakest items to offer.
+    expect(pickForReview(items, T0, 10, Infinity, only)).toEqual([
+      'letter:alpha',
+      'lemma:theos',
+      'lemma:oikos',
+    ]);
+  });
+});
+
+describe('lettersToReinforce', () => {
+  const data: ItemData = {
+    letters: Object.fromEntries(
+      [
+        letter('lambda', 'λ', 'l'),
+        letter('omicron', 'ο', 'o'),
+        letter('gamma', 'γ', 'g'),
+        { ...letter('sigma', 'σ', 's'), lowerFinal: 'ς' },
+        letter('theta', 'θ', 'th'),
+      ].map((l) => [l.id, l]),
+    ),
+    lemmas: {},
+    patterns: {},
+  };
+  const read = Exercise.parse({
+    id: 'r',
+    type: 'read-greek',
+    prompt: 'p',
+    greek: 'λόγος',
+    answers: ['word'],
+    itemRefs: [{ itemType: 'lemma', itemId: 'logos' }],
+  });
+  const met = (...ids: string[]) => new Map(ids.map((id) => [`letter:${id}`, { reviews: 1 }]));
+  const all = met('lambda', 'omicron', 'gamma', 'sigma', 'theta');
+
+  it('reinforces the letters read, when every answer is right', () => {
+    expect(lettersToReinforce(read, { 'lemma:logos': true }, data, all, new Set())).toEqual([
+      'lambda',
+      'omicron',
+      'gamma',
+      'sigma',
+    ]);
+  });
+  it('reinforces nothing after a mistake', () => {
+    expect(lettersToReinforce(read, { 'lemma:logos': false }, data, all, new Set())).toEqual([]);
+  });
+  it('only reinforces letters already met, once per session', () => {
+    expect(
+      lettersToReinforce(
+        read,
+        { 'lemma:logos': true },
+        data,
+        met('lambda', 'gamma'),
+        new Set(['gamma']),
+      ),
+    ).toEqual(['lambda']);
+  });
+  it('leaves out the letters the exercise reviews anyway', () => {
+    const sound = Exercise.parse({
+      id: 's',
+      type: 'read-greek',
+      prompt: 'p',
+      greek: 'θ',
+      answers: ['th'],
+      itemRefs: [{ itemType: 'letter', itemId: 'theta' }],
+    });
+    expect(lettersToReinforce(sound, { 'letter:theta': true }, data, all, new Set())).toEqual([]);
   });
 });
 

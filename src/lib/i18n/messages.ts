@@ -31,6 +31,7 @@ const en = {
       'Start with the alphabet, no account needed. Pronunciation follows the Erasmian convention, and every Greek word comes with a Latin transliteration.',
     startAlphabet: 'Start with the alphabet',
     allLessons: 'See all lessons',
+    reviewFirst: (title: string) => `Review first: ${title}`,
     welcomeBack: 'Welcome back. Your words are waiting where you left them.',
     resume: (order: number, title: string) => `Resume: lesson ${order} · ${title}`,
     allDone:
@@ -66,9 +67,23 @@ const en = {
   lessonList: {
     letters: 'letters',
     words: 'words',
-    alive: (pct: number) => `${pct}% alive`,
     seen: (seen: number, total: number) => `${seen} of ${total} seen`,
+    state: {
+      vivid: 'alive',
+      fading: 'fading',
+      faint: 'faint',
+      'almost-gone': 'almost gone',
+      consolidated: 'part of your Greek now',
+    },
     done: 'Done',
+    consolidated: 'Consolidated',
+    fadingTag: 'Fading',
+    review: 'Review',
+    reviewLesson: (title: string) => `Review ${title}`,
+    reviewFirst: (title: string) => `Before going on: ${title} is fading`,
+    reviewFirstHint: 'New lessons build on it. Five minutes brings it back.',
+    reviewIt: 'Review it',
+    orContinue: (order: number) => `or go on with lesson ${order}`,
     start: 'Start',
     fading: (n: number) => `${n} ${n === 1 ? 'item is' : 'items are'} fading`,
     fadingHint: 'Go back to them before they are gone.',
@@ -111,6 +126,10 @@ const en = {
       derivatives: 'In English',
       patterns: 'Grammar in this lesson',
       start: 'Start the lesson',
+      reviewFirst: (title: string) => `${title} is fading`,
+      reviewFirstHint:
+        'This lesson builds on what came before. Review it first, or start anyway: it is up to you.',
+      reviewIt: 'Review it first',
     },
   },
   review: {
@@ -122,6 +141,7 @@ const en = {
     meaning: 'What does this word mean?',
     sound: 'Which sound is this letter?',
     form: (title: string) => `${title}: which form is this?`,
+    lessonTitle: (title: string) => `Review · ${title}`,
     nothingTitle: 'Nothing is fading',
     nothing:
       'Every word you have met is still alive. Come back in a day or two, or learn something new.',
@@ -363,6 +383,7 @@ const it: Messages = {
       'Comincia dall’alfabeto, senza bisogno di un account. La pronuncia segue la convenzione erasmiana e ogni parola greca è accompagnata dalla traslitterazione latina.',
     startAlphabet: 'Comincia dall’alfabeto',
     allLessons: 'Vedi tutte le lezioni',
+    reviewFirst: (title: string) => `Prima ripassa: ${title}`,
     welcomeBack: 'Rieccoti. Le tue parole ti aspettano dove le hai lasciate.',
     resume: (order: number, title: string) => `Riprendi: lezione ${order} · ${title}`,
     allDone:
@@ -398,9 +419,24 @@ const it: Messages = {
   lessonList: {
     letters: 'lettere',
     words: 'parole',
-    alive: (pct: number) => `${pct}% viva`,
     seen: (seen: number, total: number) => `${seen} su ${total} viste`,
+    state: {
+      vivid: 'viva',
+      fading: 'sta sbiadendo',
+      faint: 'sbiadita',
+      'almost-gone': 'quasi scomparsa',
+      consolidated: 'ormai parte del tuo greco',
+    },
     done: 'Fatta',
+    consolidated: 'Consolidata',
+    fadingTag: 'Sbiadisce',
+    review: 'Ripassa',
+    reviewLesson: (title: string) => `Ripassa ${title}`,
+    reviewFirst: (title: string) => `Prima di andare avanti: ${title} sta sbiadendo`,
+    reviewFirstHint:
+      'Le nuove lezioni si appoggiano su questa. Cinque minuti la riportano in vita.',
+    reviewIt: 'Ripassala',
+    orContinue: (order: number) => `oppure continua con la lezione ${order}`,
     start: 'Inizia',
     fading: (n: number) =>
       n === 1 ? '1 elemento sta sbiadendo' : `${n} elementi stanno sbiadendo`,
@@ -442,6 +478,10 @@ const it: Messages = {
       derivatives: 'In italiano',
       patterns: 'Grammatica di questa lezione',
       start: 'Inizia la lezione',
+      reviewFirst: (title: string) => `${title} sta sbiadendo`,
+      reviewFirstHint:
+        'Questa lezione si appoggia su ciò che è venuto prima. Ripassalo prima, oppure comincia lo stesso: decidi tu.',
+      reviewIt: 'Prima ripassala',
     },
   },
   review: {
@@ -453,6 +493,7 @@ const it: Messages = {
     meaning: 'Che cosa significa questa parola?',
     sound: 'Che suono ha questa lettera?',
     form: (title: string) => `${title}: che forma è questa?`,
+    lessonTitle: (title: string) => `Ripasso · ${title}`,
     nothingTitle: 'Niente sta sbiadendo',
     nothing:
       'Ogni parola che hai incontrato è ancora viva. Torna fra un giorno o due, oppure impara qualcosa di nuovo.',

@@ -1,4 +1,10 @@
-import { lessonItemKeys, lessonProgress } from '../lib/content/view.ts';
+import {
+  lessonItemKeys,
+  lessonProgress,
+  lessonState,
+  reviewFirst,
+  type LessonState,
+} from '../lib/content/view.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
@@ -30,44 +36,71 @@ export default function LessonList({
   const items = snapshot?.items ?? new Map();
   const now = snapshot?.now ?? 0;
   const progress = lessons.map((l) => lessonProgress(l, items));
+  const states = lessons.map((l) => lessonState(l, items, now));
   const nextIndex = progress.findIndex((p) => p < 1);
+  const next = lessons[nextIndex];
+  const first = reviewFirst(lessons, items, now);
   const fading = [...items.entries()].filter(
     ([k, i]) => isTaughtKey(k) && vitalityAt(i, now) < FADING,
   ).length;
+  const reviewHref = (l: LessonSummary) => link(`/review/?lesson=${l.id}`);
 
-  function status(l: LessonSummary, p: number): { sub: string; tag: string; done: boolean } {
+  function status(
+    l: LessonSummary,
+    p: number,
+    state: LessonState,
+  ): { sub: string; tag: string; tagClass: string } {
+    if (state === 'todo') return { sub: l.objectives[0] ?? '', tag: '', tagClass: '' };
     const keys = lessonItemKeys(l);
-    if (p >= 1) {
-      const alive = keys.reduce((sum, k) => sum + vitalityAt(items.get(k), now), 0) / keys.length;
-      const noun = l.letterIds.length ? t.letters : t.words;
-      return {
-        // Patterns count towards progress and vitality, not in the number of words.
-        sub: `${l.letterIds.length + l.lemmaIds.length} ${noun} · ${t.alive(Math.round(alive * 100))}`,
-        tag: t.done,
-        done: true,
-      };
-    }
-    if (p > 0) {
+    if (state === 'started') {
       const seen = Math.round(p * keys.length);
-      return { sub: t.seen(seen, keys.length), tag: `${Math.round(p * 100)}%`, done: false };
+      return { sub: t.seen(seen, keys.length), tag: `${Math.round(p * 100)}%`, tagClass: '' };
     }
-    return { sub: l.objectives[0] ?? '', tag: '', done: false };
+    const noun = l.letterIds.length ? t.letters : t.words;
+    // Patterns count towards progress and vitality, not in the number of words.
+    const sub = `${l.letterIds.length + l.lemmaIds.length} ${noun} · ${t.state[state]}`;
+    if (state === 'consolidated') return { sub, tag: t.consolidated, tagClass: 'done' };
+    if (state === 'vivid') return { sub, tag: t.done, tagClass: 'done' };
+    return { sub, tag: t.fadingTag, tagClass: 'fading' };
   }
 
   return (
     <>
-      {snapshot && fading > 0 && (
-        <div className="sheet summary">
+      {snapshot && first ? (
+        <div className="sheet summary" data-testid="review-first">
           <div>
             <p>
-              <strong>{t.fading(fading)}</strong>
+              <strong>{t.reviewFirst(first.title)}</strong>
             </p>
-            <p className="small">{t.fadingHint}</p>
+            <p className="small">
+              {t.reviewFirstHint}
+              {next && (
+                <>
+                  {' '}
+                  <a href={link(`/learn/${next.id}/`)}>{t.orContinue(next.order)}</a>.
+                </>
+              )}
+            </p>
           </div>
-          <a className="button primary" href={link('/review/')}>
-            {t.seeThem}
+          <a className="button primary" href={reviewHref(first)}>
+            {t.reviewIt}
           </a>
         </div>
+      ) : (
+        snapshot &&
+        fading > 0 && (
+          <div className="sheet summary">
+            <div>
+              <p>
+                <strong>{t.fading(fading)}</strong>
+              </p>
+              <p className="small">{t.fadingHint}</p>
+            </div>
+            <a className="button primary" href={link('/review/')}>
+              {t.seeThem}
+            </a>
+          </div>
+        )
       )}
       {snapshot && !snapshot.user && progress.some((p) => p > 0) && (
         <div className="callout">
@@ -79,8 +112,10 @@ export default function LessonList({
       <ol className="lessons">
         {lessons.map((l, i) => {
           const p = progress[i] ?? 0;
-          const s = status(l, p);
-          const cls = i === nextIndex ? 'next' : p === 0 ? 'todo' : '';
+          const state = states[i] ?? 'todo';
+          const s = status(l, p, state);
+          const fadingNow = s.tagClass === 'fading';
+          const cls = [i === nextIndex ? 'next' : '', `lesson-${state}`].join(' ').trim();
           return (
             <li key={l.id} className={cls}>
               <a href={link(`/learn/${l.id}/`)}>
@@ -93,10 +128,21 @@ export default function LessonList({
                   </span>
                   <span className="lesson-sub">{s.sub}</span>
                 </span>
-                <span className={`lesson-tag ${s.done ? 'done' : ''}`}>
-                  {s.tag || (i === nextIndex ? t.start : '')}
-                </span>
+                {!fadingNow && (
+                  <span className={`lesson-tag ${s.tagClass}`}>
+                    {s.tag || (i === nextIndex ? t.start : '')}
+                  </span>
+                )}
               </a>
+              {fadingNow && (
+                <a
+                  className="button lesson-review"
+                  href={reviewHref(l)}
+                  aria-label={t.reviewLesson(l.title)}
+                >
+                  {t.review}
+                </a>
+              )}
             </li>
           );
         })}

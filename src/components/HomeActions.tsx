@@ -1,4 +1,4 @@
-import { resumeLesson } from '../lib/content/view.ts';
+import { resumeLesson, reviewFirst } from '../lib/content/view.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 import { useSnapshot } from './learner.ts';
@@ -28,6 +28,11 @@ export default function HomeActions({
   const link = (p: string) => localePath(locale, p);
   const snapshot = useSnapshot();
   const resume = snapshot ? resumeLesson(lessons, snapshot.items) : null;
+  // Going on with a lesson: a fading one is suggested first, as a second button.
+  const first =
+    snapshot && resume && resume !== 'done'
+      ? reviewFirst(lessons, snapshot.items, snapshot.now)
+      : null;
 
   let text = t.start;
   let primary = { href: link('/learn/alphabet/'), label: t.startAlphabet };
@@ -46,6 +51,11 @@ export default function HomeActions({
         <a className="button primary" href={primary.href}>
           {primary.label}
         </a>
+        {first && (
+          <a className="button" href={link(`/review/?lesson=${first.id}`)}>
+            {t.reviewFirst(first.title)}
+          </a>
+        )}
         <a className="button" href={link('/learn/')}>
           {t.allLessons}
         </a>
