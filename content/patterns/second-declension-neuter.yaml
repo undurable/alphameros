@@ -1,0 +1,19 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# No parse codes on purpose: the nominative and accusative share one row, and
+# review asks for the row label ("nominative and accusative plural"), which
+# teaches that they are always the same.
+id: second-declension-neuter
+stage: 1
+title: Second declension, neuter
+explanation: >-
+  Nouns like δῶρον, with τό. The nominative and the accusative are always the
+  same; in the plural both end in -α, with τά. The genitive and dative are
+  those of λόγος. A neuter plural takes a singular verb: τὰ δῶρα ἐνθάδε
+  ἐστίν, “the gifts are here”.
+table:
+  columns: [singular, plural]
+  rows:
+    - { label: nominative and accusative, forms: [τὸ δῶρον, τὰ δῶρα] }
+    - { label: genitive, forms: [τοῦ δώρου, τῶν δώρων] }
+    - { label: dative, forms: [τῷ δώρῳ, τοῖς δώροις] }
+related: [second-declension-masculine, genitive-and-dative]

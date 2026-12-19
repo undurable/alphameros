@@ -1,0 +1,63 @@
+# Italian: content/lessons/016-the-ship.yaml. License: CC BY-SA 4.0.
+id: the-ship
+title: Arriva la nave
+objectives:
+  - "Leggere i nomi neutri: τὸ δῶρον, τὰ δῶρα, uguali come soggetto e come oggetto"
+  - "Un neutro plurale vuole il verbo al singolare: τὰ βιβλία ἐνθάδε ἐστίν"
+  - "Seguire la storia: Callia porta libri da una nave"
+exercises:
+  ship-match-1: { prompt: Abbina ogni parola al suo significato }
+  ship-match-2: { prompt: Abbina ogni parola al suo significato }
+  ship-story-1:
+    prompt: Capitolo ottavo. Che cosa significa?
+    answers: ["È giorno; il maestro è ancora malato. E arriva Callia."]
+    distractors: ["È notte; il maestro è ancora malato. E arriva Callia.", "È giorno; il maestro non è più malato. E arriva Callia.", "È giorno; il maestro è ancora malato. E arriva il medico."]
+  ship-story-2:
+    prompt: "πλοῖον è una nave. τὰ βιβλία è un neutro plurale: con esso il verbo resta al singolare. Che cosa dice Callia?"
+    answers: ["«È arrivata una nave, e i libri sono qui.»"]
+    distractors: ["«È arrivata una nave, e il libro è qui.»", "«È arrivata una nave, e i doni sono qui.»", "«È arrivato un mercante, e i libri sono qui.»"]
+  ship-story-3:
+    prompt: "πωλέω è «vendo». Che cosa significa?"
+    answers: ["Callia vende i libri."]
+    distractors: ["Callia compra i libri.", "Callia vende il libro.", "Callia legge i libri."]
+  ship-story-4:
+    prompt: "ἀργύριον è l’argento, e quindi il denaro; ἀγοράζω è «compro». Qui il soggetto è maschile plurale, e anche il verbo. Che cosa significa?"
+    answers: ["Gli Ateniesi hanno denaro e comprano i libri."]
+    distractors: ["Gli Ateniesi hanno denaro e vendono i libri.", "Gli Ateniesi hanno libri e comprano il denaro.", "L’Ateniese ha denaro e compra i libri."]
+  ship-story-5:
+    prompt: "ἔργον è il lavoro, un’azione, un compito. Che cosa significa?"
+    answers: ["Callia porta lavoro a Mnesiteo: i libri."]
+    distractors: ["Mnesiteo porta lavoro a Callia: i libri.", "Callia porta denaro a Mnesiteo: i libri.", "Callia porta lavoro a Teodoro: i libri."]
+  ship-story-6:
+    prompt: "ἱερόν è un tempio, ζῷον un animale. Che cosa significa?"
+    answers: ["Mirrine compra un animale al tempio e lo sacrifica alla dea."]
+    distractors: ["Mirrine vende un animale al tempio e lo sacrifica alla dea.", "Mirrine compra un libro al tempio e lo dà alla dea.", "Mirrine compra un animale al mercato e lo sacrifica alla dea."]
+  ship-story-7:
+    prompt: "τέκνον è un figlio, un bambino. τὰ τέκνα, neutro plurale, vuole il verbo al singolare. Che cosa significa?"
+    answers: ["I figli del medico sono in campagna."]
+    distractors: ["Il figlio del medico è in campagna.", "I figli del contadino sono in campagna.", "I figli del medico sono nel tempio."]
+  ship-story-8:
+    prompt: Il vecchio maestro si sveglia. Che cosa significa?
+    answers: ["E Teodoro vede i libri e si rallegra."]
+    distractors: ["E Teodoro vede i libri e si rattrista.", "E Teodoro legge i libri e si rallegra.", "E Mnesiteo vede i libri e si rallegra."]
+  ship-parse-1: { prompt: Che cosa c’è qui? Indica la forma delle parole evidenziate. }
+  ship-parse-2: { prompt: "La stessa forma, un altro ruolo. Indica la forma delle parole evidenziate." }
+  ship-parse-3: { prompt: La paga di che cosa? Indica la forma delle parole evidenziate. }
+  ship-fill-1:
+    prompt: "Completa la parola: più di un animale."
+    translation: Mirrine guarda gli animali.
+  ship-fill-2:
+    prompt: "Completa il verbo: il soggetto è un neutro plurale."
+    translation: Le navi portano vino.
+  ship-form-1:
+    prompt: "Completa la frase: «I libri sono qui.»"
+    answers: [ἐστίν]
+    distractors: [εἰσίν, ἐσμέν]
+  ship-review-1:
+    prompt: Che cosa significa?
+    answers: ["Callia porta denaro al medico."]
+    distractors: ["Il medico porta denaro a Callia.", "Callia porta vino al medico.", "Callia porta denaro al maestro."]
+  ship-motto:
+    prompt: "Eraclito, come lo riassunsero gli autori successivi. πάντα è «tutte le cose», un neutro plurale; ῥεῖ è «scorre». Che cosa significa?"
+    answers: ["Tutto scorre."]
+    distractors: ["Tutto sta fermo.", "Niente scorre.", "Il fiume scorre."]

@@ -1,0 +1,83 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: ergon
+    greek: ἔργον
+    translit: ergon
+    gloss: work, deed, task
+    pos: noun
+    genitive: ἔργου
+    gender: n
+    derivatives: [energy, ergonomics]
+    stage: 1
+    tags:
+      - lesson-16
+  - id: zoon
+    greek: ζῷον
+    translit: zōion
+    gloss: animal, living being
+    pos: noun
+    genitive: ζῴου
+    gender: n
+    derivatives: [zoo, zoology]
+    stage: 1
+    tags:
+      - lesson-16
+  - id: hieron
+    greek: ἱερόν
+    translit: hieron
+    gloss: temple, sanctuary
+    pos: noun
+    genitive: ἱεροῦ
+    gender: n
+    derivatives: [hieroglyph]
+    stage: 1
+    tags:
+      - lesson-16
+  - id: ploion
+    greek: πλοῖον
+    translit: ploion
+    gloss: ship, boat
+    pos: noun
+    genitive: πλοίου
+    gender: n
+    stage: 1
+    tags:
+      - lesson-16
+  - id: argyrion
+    greek: ἀργύριον
+    translit: argyrion
+    gloss: silver; money
+    pos: noun
+    genitive: ἀργυρίου
+    gender: n
+    stage: 1
+    tags:
+      - lesson-16
+  - id: teknon
+    greek: τέκνον
+    translit: teknon
+    gloss: child
+    pos: noun
+    genitive: τέκνου
+    gender: n
+    stage: 1
+    tags:
+      - lesson-16
+  - id: agorazo
+    greek: ἀγοράζω
+    translit: agorazō
+    gloss: I buy (in the market)
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-16
+  - id: poleo
+    greek: πωλέω
+    translit: pōleō
+    gloss: I sell
+    pos: verb
+    derivatives: [monopoly]
+    stage: 1
+    tags:
+      - lesson-16

@@ -59,3 +59,12 @@ genitive-and-dative:
     τῇ ἡμέρᾳ.
   columns: [singolare, plurale]
   rows: ['genitivo, -ος', 'dativo, -ος', 'genitivo, -η', 'dativo, -η']
+second-declension-neuter:
+  title: Seconda declinazione, neutro
+  explanation: >-
+    Nomi come δῶρον, con τό. Il nominativo e l'accusativo sono sempre uguali;
+    al plurale finiscono entrambi in -α, con τά. Genitivo e dativo sono quelli
+    di λόγος. Un neutro plurale vuole il verbo al singolare: τὰ δῶρα ἐνθάδε
+    ἐστίν, «i doni sono qui».
+  columns: [singolare, plurale]
+  rows: [nominativo e accusativo, genitivo, dativo]

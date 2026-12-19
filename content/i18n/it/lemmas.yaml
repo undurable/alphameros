@@ -139,3 +139,12 @@ boetheo: { gloss: 'aiuto (+ dativo)' }
 pisteuo: { gloss: 'mi fido, credo (+ dativo)' }
 agros: { gloss: 'campo; campagna', derivatives: [agronomo] }
 pollakis: { gloss: spesso }
+# 15-the-ship
+ergon: { gloss: 'lavoro, opera, azione', derivatives: [energia, ergonomia] }
+zoon: { gloss: 'animale, essere vivente', derivatives: [zoo, zoologia] }
+hieron: { gloss: 'tempio, santuario', derivatives: [geroglifico] }
+ploion: { gloss: 'nave, imbarcazione' }
+argyrion: { gloss: 'argento; denaro' }
+teknon: { gloss: 'figlio, bambino' }
+agorazo: { gloss: 'compro (al mercato)' }
+poleo: { gloss: vendo, derivatives: [monopolio] }

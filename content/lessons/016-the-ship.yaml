@@ -1,0 +1,268 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 8: a ship comes in; Kallias sells books and brings Mnesitheos
+# work; Myrrhine buys an animal at the temple; Theodoros sees the books.
+# Closing line: πάντα ῥεῖ, the traditional summary of Heraclitus (Simplicius,
+# On Aristotle's Physics 1313.11; cf. Plato, Cratylus 402a); public domain,
+# edition to record in review.
+id: the-ship
+order: 16
+title: The ship comes in
+objectives:
+  - "Read neuter nouns: τὸ δῶρον, τὰ δῶρα, the same as subject and object"
+  - "A neuter plural takes a singular verb: τὰ βιβλία ἐνθάδε ἐστίν"
+  - "Follow the story: Kallias brings books from a ship"
+lemmaIds: [ergon, zoon, hieron, ploion, argyrion, teknon, agorazo, poleo]
+patternIds: [second-declension-neuter]
+exercises:
+  - id: ship-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: ergon }
+      - { itemType: lemma, itemId: zoon }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: argyrion }
+  - id: ship-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: agorazo }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: emporos }
+  - id: ship-story-1
+    type: read-greek
+    prompt: Chapter eight. What does this mean?
+    greek: ἡμέρα ἐστίν· ὁ διδάσκαλος ἔτι κάμνει. ἥκει δὲ ὁ Καλλίας.
+    answers: ["It is day; the teacher is still ill. And Kallias comes."]
+    distractors:
+      [
+        "It is night; the teacher is still ill. And Kallias comes.",
+        "It is day; the teacher is no longer ill. And Kallias comes.",
+        "It is day; the teacher is still ill. And the doctor comes.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: eti }
+      - { itemType: lemma, itemId: kamno }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: kallias }
+  - id: ship-story-2
+    type: read-greek
+    prompt: "πλοῖον is a ship. τὰ βιβλία is a neuter plural: with it the verb stays singular. What does Kallias say?"
+    greek: «πλοῖον ἥκει, καὶ τὰ βιβλία ἐνθάδε ἐστίν.»
+    answers: ["“A ship has come, and the books are here.”"]
+    distractors:
+      [
+        "“A ship has come, and the book is here.”",
+        "“A ship has come, and the gifts are here.”",
+        "“A merchant has come, and the books are here.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-story-3
+    type: read-greek
+    prompt: "πωλέω is “I sell”. What does this mean?"
+    greek: ὁ Καλλίας τὰ βιβλία πωλεῖ.
+    answers: ["Kallias sells the books."]
+    distractors: ["Kallias buys the books.", "Kallias sells the book.", "Kallias reads the books."]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-story-4
+    type: read-greek
+    prompt: "ἀργύριον is silver, and so money; ἀγοράζω is “I buy”. Here the subject is masculine plural, and so is the verb. What does this mean?"
+    greek: οἱ Ἀθηναῖοι ἀργύριον ἔχουσι καὶ τὰ βιβλία ἀγοράζουσιν.
+    answers: ["The Athenians have money and buy the books."]
+    distractors:
+      [
+        "The Athenians have money and sell the books.",
+        "The Athenians have books and buy the money.",
+        "The Athenian has money and buys the books.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: athenaios }
+      - { itemType: lemma, itemId: argyrion }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: agorazo }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: ship-story-5
+    type: read-greek
+    prompt: "ἔργον is work, a deed, a task. What does this mean?"
+    greek: ὁ Καλλίας τῷ Μνησιθέῳ ἔργον φέρει· τὰ βιβλία.
+    answers: ["Kallias brings Mnesitheos work: the books."]
+    distractors:
+      [
+        "Mnesitheos brings Kallias work: the books.",
+        "Kallias brings Mnesitheos money: the books.",
+        "Kallias brings Theodoros work: the books.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: ergon }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: ship-story-6
+    type: read-greek
+    prompt: "ἱερόν is a temple, ζῷον an animal. What does this mean?"
+    greek: ἡ Μυρρίνη ἐν τῷ ἱερῷ ζῷον ἀγοράζει καὶ τῇ θεᾷ θύει.
+    answers: ["Myrrhine buys an animal at the temple and sacrifices it to the goddess."]
+    distractors:
+      [
+        "Myrrhine sells an animal at the temple and sacrifices it to the goddess.",
+        "Myrrhine buys a book at the temple and gives it to the goddess.",
+        "Myrrhine buys an animal at the market and sacrifices it to the goddess.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: zoon }
+      - { itemType: lemma, itemId: agorazo }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-story-7
+    type: read-greek
+    prompt: "τέκνον is a child. τὰ τέκνα, a neuter plural, takes a singular verb. What does this mean?"
+    greek: τὰ τέκνα τοῦ ἰατροῦ ἐν τοῖς ἀγροῖς ἐστιν.
+    answers: ["The doctor's children are in the country."]
+    distractors:
+      [
+        "The doctor's child is in the country.",
+        "The farmer's children are in the country.",
+        "The doctor's children are in the temple.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-story-8
+    type: read-greek
+    prompt: The old teacher wakes up. What does this mean?
+    greek: ὁ δὲ Θεόδωρος τὰ βιβλία βλέπει καὶ χαίρει.
+    answers: ["And Theodoros sees the books and is glad."]
+    distractors:
+      [
+        "And Theodoros sees the books and is sad.",
+        "And Theodoros reads the books and is glad.",
+        "And Mnesitheos sees the books and is glad.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: chairo }
+  - id: ship-parse-1
+    type: parse
+    prompt: What is here? Name the form of the marked words.
+    greek: τὰ δῶρα ἐνθάδε ἐστίν.
+    form: τὰ δῶρα
+    answer: { case: nom, number: pl }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-parse-2
+    type: parse
+    prompt: The same form, another job. Name the form of the marked words.
+    greek: ὁ ἔμπορος τὰ ζῷα πωλεῖ.
+    form: τὰ ζῷα
+    answer: { case: acc, number: pl }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: zoon }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-parse-3
+    type: parse
+    prompt: The pay for what? Name the form of the marked words.
+    greek: ὁ μισθὸς τοῦ ἔργου μικρός ἐστιν.
+    form: τοῦ ἔργου
+    answer: { case: gen, number: sg, gender: n }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: misthos }
+      - { itemType: lemma, itemId: ergon }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-fill-1
+    type: fill-ending
+    prompt: "Complete the word: more than one animal."
+    text: ἡ Μυρρίνη τὰ ζῷ[[α]] βλέπει.
+    distractors: [ον, ου]
+    translation: Myrrhine looks at the animals.
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: zoon }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-fill-2
+    type: fill-ending
+    prompt: "Complete the verb: the subject is a neuter plural."
+    text: τὰ πλοῖα οἶνον φέρ[[ει]].
+    distractors: [ουσι, ομεν]
+    translation: The ships carry wine.
+    itemRefs:
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The books are here.”"
+    greek: τὰ βιβλία ἐνθάδε …
+    answers: [ἐστίν]
+    distractors: [εἰσίν, ἐσμέν]
+    itemRefs:
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: ship-review-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Καλλίας τῷ ἰατρῷ ἀργύριον φέρει.
+    answers: ["Kallias brings money to the doctor."]
+    distractors:
+      [
+        "The doctor brings money to Kallias.",
+        "Kallias brings wine to the doctor.",
+        "Kallias brings money to the teacher.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: argyrion }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: ship-motto
+    type: read-greek
+    prompt: "Heraclitus, as later writers summed him up. πάντα is “all things”, a neuter plural; ῥεῖ is “flows”. What does it mean?"
+    greek: πάντα ῥεῖ.
+    answers: ["Everything flows."]
+    distractors: ["Everything stands still.", "Nothing flows.", "The river flows."]
+    itemRefs:
+      - { itemType: pattern, itemId: second-declension-neuter }
