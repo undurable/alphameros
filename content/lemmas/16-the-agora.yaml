@@ -1,0 +1,87 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: agora
+    greek: ἀγορά
+    translit: agora
+    gloss: agora, marketplace; assembly
+    pos: noun
+    genitive: ἀγορᾶς
+    gender: f
+    derivatives: [agoraphobia]
+    stage: 1
+    tags:
+      - lesson-17
+  - id: nosos
+    greek: νόσος
+    translit: nosos
+    gloss: illness, disease
+    pos: noun
+    genitive: νόσου
+    gender: f
+    derivatives: [nosology]
+    stage: 1
+    tags:
+      - lesson-17
+  - id: nomos
+    greek: νόμος
+    translit: nomos
+    gloss: law, custom
+    pos: noun
+    genitive: νόμου
+    gender: m
+    derivatives: [economy, autonomy]
+    stage: 1
+    tags:
+      - lesson-17
+  - id: aletheia
+    greek: ἀλήθεια
+    translit: alētheia
+    gloss: truth
+    pos: noun
+    genitive: ἀληθείας
+    gender: f
+    stage: 1
+    tags:
+      - lesson-17
+  - id: gnome
+    greek: γνώμη
+    translit: gnōmē
+    gloss: judgement, opinion; maxim
+    pos: noun
+    genitive: γνώμης
+    gender: f
+    derivatives: [gnomic]
+    stage: 1
+    tags:
+      - lesson-17
+  - id: techne
+    greek: τέχνη
+    translit: technē
+    gloss: art, skill, craft
+    pos: noun
+    genitive: τέχνης
+    gender: f
+    derivatives: [technique, technology]
+    stage: 1
+    tags:
+      - lesson-17
+  - id: thanatos
+    greek: θάνατος
+    translit: thanatos
+    gloss: death
+    pos: noun
+    genitive: θανάτου
+    gender: m
+    derivatives: [euthanasia]
+    stage: 1
+    tags:
+      - lesson-17
+  - id: sozo
+    greek: σῴζω
+    translit: sōizō
+    gloss: I save, keep safe
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-17

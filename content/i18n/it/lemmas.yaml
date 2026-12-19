@@ -148,3 +148,12 @@ argyrion: { gloss: 'argento; denaro' }
 teknon: { gloss: 'figlio, bambino' }
 agorazo: { gloss: 'compro (al mercato)' }
 poleo: { gloss: vendo, derivatives: [monopolio] }
+# 16-the-agora
+agora: { gloss: 'agorà, piazza del mercato; assemblea', derivatives: [agorafobia] }
+nosos: { gloss: 'malattia, morbo', derivatives: [nosocomio] }
+nomos: { gloss: 'legge, consuetudine', derivatives: [economia, autonomia] }
+aletheia: { gloss: verità }
+gnome: { gloss: 'giudizio, opinione; massima', derivatives: [gnomico] }
+techne: { gloss: 'arte, abilità, mestiere', derivatives: [tecnica, tecnologia] }
+thanatos: { gloss: morte, derivatives: [eutanasia] }
+sozo: { gloss: 'salvo, metto in salvo' }

@@ -1,0 +1,64 @@
+# Italian: content/lessons/017-the-agora.yaml. License: CC BY-SA 4.0.
+id: the-agora
+title: Nell’agorà
+objectives:
+  - "Leggere l’articolo completo: ὁ, ἡ, τό in ogni caso e numero"
+  - "Lasciare che l’articolo dica genere, caso e numero: ἡ ὁδός, ταῖς ὁδοῖς"
+  - "Seguire la storia: a che cosa serve il mestiere del copista"
+exercises:
+  agora-match-1: { prompt: Abbina ogni parola al suo significato }
+  agora-match-2: { prompt: Abbina ogni parola al suo significato }
+  agora-story-1:
+    prompt: "Capitolo nono. ἀγορά è l’agorà, la piazza del mercato di Atene. Che cosa significa?"
+    answers: ["Mnesiteo e Callia sono nell’agorà."]
+    distractors: ["Mnesiteo e Callia sono nel tempio.", "Mnesiteo e il medico sono nell’agorà.", "Mnesiteo è nell’agorà con i libri."]
+  agora-story-2:
+    prompt: "ὁδός finisce in -ος come λόγος, ma è femminile: lo dice l’articolo ταῖς. Che cosa significa?"
+    answers: ["Nelle strade ci sono molte persone."]
+    distractors: ["Nel tempio ci sono molte persone.", "Nella strada c’è un uomo solo.", "Molte persone vanno nelle strade."]
+  agora-story-3:
+    prompt: "Lì incontrano il medico. ἀλήθεια è la verità. Che cosa significa?"
+    answers: ["Il medico dice a Mnesiteo la verità: «La medicina giova al maestro.»"]
+    distractors: ["Mnesiteo dice al medico la verità: «La medicina giova al maestro.»", "Il medico dice a Mnesiteo la verità: «Il maestro giova alla medicina.»", "Il medico dice a Callia la verità: «La medicina giova al maestro.»"]
+  agora-story-4:
+    prompt: "Callia si rallegra. νόσος, malattia, è femminile come ὁδός: τὰς νόσους. Che cosa dice?"
+    answers: ["«Il medico è sapiente: conosce le malattie degli uomini.»"]
+    distractors: ["«Il medico è sapiente: conosce la malattia dell’uomo.»", "«Il medico è sapiente: conosce le leggi degli uomini.»", "«Il medico è vecchio: conosce le malattie degli uomini.»"]
+  agora-story-5:
+    prompt: "A casa, Teodoro parla a Mnesiteo. τέχνη è l’arte, il mestiere; σῴζω è «salvo, metto in salvo». Che cosa dice?"
+    answers: ["Teodoro dice: «Il mestiere salva le parole degli uomini.»"]
+    distractors: ["Teodoro dice: «Il mestiere salva i libri degli uomini.»", "Teodoro dice: «Gli uomini salvano le parole del mestiere.»", "Mnesiteo dice: «Il mestiere salva le parole degli uomini.»"]
+  agora-story-6:
+    prompt: "θάνατος è la morte. τὰ βιβλία, neutro plurale, vuole ancora il verbo al singolare. Che cosa significa?"
+    answers: ["«La morte prende gli uomini, ma i libri salvano le parole.»"]
+    distractors: ["«La morte prende i libri, ma gli uomini salvano le parole.»", "«La morte prende gli uomini, ma il libro salva la parola.»", "«Il sonno prende gli uomini, ma i libri salvano le parole.»"]
+  agora-story-7:
+    prompt: "γνώμη è un giudizio, e la massima che lo mette in parole; οἱ σοφοί sono i sapienti. Che cosa significa?"
+    answers: ["«Le massime dei sapienti sono nei libri.»"]
+    distractors: ["«La massima del sapiente è nel libro.»", "«I libri dei sapienti sono nelle massime.»", "«Le massime dei sapienti sono nel tempio.»"]
+  agora-story-8:
+    prompt: "νόμος è una legge, una consuetudine. Che cosa significa?"
+    answers: ["E nel tempio Mirrine dice alle fanciulle le leggi della dea."]
+    distractors: ["E nel tempio Mirrine dice alla dea le leggi delle fanciulle.", "E nel tempio Mirrine dice alla fanciulla le leggi della dea.", "E nel tempio Mirrine dice alle fanciulle le parole della dea."]
+  agora-parse-1: { prompt: Chi aiuta il medico? Indica la forma delle parole evidenziate. }
+  agora-parse-2: { prompt: "La desinenza sembra maschile; l’articolo no. Indica la forma delle parole evidenziate." }
+  agora-parse-3: { prompt: "τοῖς vale per due generi; decide il nome. Indica la forma delle parole evidenziate." }
+  agora-parse-4: { prompt: "τῶν è uguale in tutti i generi. Indica la forma delle parole evidenziate." }
+  agora-fill-1:
+    prompt: "Completa l’articolo: parla alle fanciulle."
+    translation: Mirrine parla alle fanciulle.
+  agora-fill-2:
+    prompt: "Completa la parola: νόσος è femminile, ma si declina come λόγος."
+    translation: Il medico riconosce la malattia.
+  agora-form-1:
+    prompt: "Scegli l’articolo: «Callia vende libri nell’agorà.»"
+    answers: [τῇ]
+    distractors: [τῷ, τῆς]
+  agora-review-1:
+    prompt: Che cosa significa?
+    answers: ["Il mercante vende vino agli Ateniesi."]
+    distractors: ["Gli Ateniesi vendono vino al mercante.", "Il mercante compra vino dagli Ateniesi.", "Il mercante vende pane agli Ateniesi."]
+  agora-motto:
+    prompt: "Un proverbio citato da Platone, che si diceva venisse dai Pitagorici. κοινά è «comuni, condivise»; τὰ τῶν φίλων è «le cose degli amici», con l’articolo al posto del nome. Che cosa significa?"
+    answers: ["Tra amici tutto è in comune."]
+    distractors: ["Ciò che hanno gli amici è solo loro.", "Ciò che hanno gli dèi è in comune.", "Gli amici non hanno niente in comune."]

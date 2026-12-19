@@ -68,3 +68,24 @@ second-declension-neuter:
     ἐστίν, «i doni sono qui».
   columns: [singolare, plurale]
   rows: [nominativo e accusativo, genitivo, dativo]
+article:
+  title: L'articolo, completo
+  explanation: >-
+    L'articolo concorda con il suo nome in genere, caso e numero, e così dice
+    ciò che la sola desinenza può tacere: ἡ ὁδός è femminile anche se finisce
+    in -ος, e ταῖς ὁδοῖς è un dativo plurale femminile. Maschile e neutro
+    hanno in comune genitivo e dativo; τῶν vale per tutti e tre i generi. Con
+    un genitivo l'articolo può fare da nome: τὰ τῶν φίλων, «le cose degli
+    amici».
+  columns: [maschile, femminile, neutro]
+  rows:
+    [
+      nominativo singolare,
+      genitivo singolare,
+      dativo singolare,
+      accusativo singolare,
+      nominativo plurale,
+      genitivo plurale,
+      dativo plurale,
+      accusativo plurale,
+    ]

@@ -1,0 +1,26 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# The whole article in one table. Forms shared by two or three cells (τοῦ,
+# τῷ, τό, τῶν, τοῖς, τά) are never asked in review; the others are asked by
+# case, number and gender.
+id: article
+stage: 1
+title: The article, in full
+explanation: >-
+  The article agrees with its noun in gender, case and number, so it tells
+  you what the ending alone may not: ἡ ὁδός is feminine though it ends in -ος,
+  and ταῖς ὁδοῖς is a feminine dative plural. Masculine and neuter share the
+  genitive and the dative; τῶν serves all three genders. With a genitive the
+  article can stand for a noun: τὰ τῶν φίλων, “the things of friends”.
+table:
+  columns: [masculine, feminine, neuter]
+  columnParse: [{ gender: m }, { gender: f }, { gender: n }]
+  rows:
+    - { label: nominative singular, parse: { case: nom, number: sg }, forms: [ὁ, ἡ, τό] }
+    - { label: genitive singular, parse: { case: gen, number: sg }, forms: [τοῦ, τῆς, τοῦ] }
+    - { label: dative singular, parse: { case: dat, number: sg }, forms: [τῷ, τῇ, τῷ] }
+    - { label: accusative singular, parse: { case: acc, number: sg }, forms: [τόν, τήν, τό] }
+    - { label: nominative plural, parse: { case: nom, number: pl }, forms: [οἱ, αἱ, τά] }
+    - { label: genitive plural, parse: { case: gen, number: pl }, forms: [τῶν, τῶν, τῶν] }
+    - { label: dative plural, parse: { case: dat, number: pl }, forms: [τοῖς, ταῖς, τοῖς] }
+    - { label: accusative plural, parse: { case: acc, number: pl }, forms: [τούς, τάς, τά] }
+related: [genitive-and-dative, second-declension-neuter]

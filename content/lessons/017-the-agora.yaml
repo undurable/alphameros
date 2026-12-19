@@ -1,0 +1,307 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 9: Mnesitheos and Kallias in the agora; the doctor brings good
+# news; at home Theodoros says what the copyist's craft is for; Myrrhine
+# teaches the girls at the temple.
+# Closing line: κοινὰ τὰ τῶν φίλων, Plato, Phaedrus 279c (κοινὰ γὰρ τὰ τῶν
+# φίλων; cf. Republic 424a, 449c), a proverb the ancients gave to the
+# Pythagoreans; public domain (Burnet's Oxford text), edition to record in
+# review.
+id: the-agora
+order: 17
+title: In the agora
+objectives:
+  - "Read the whole article: ὁ, ἡ, τό in every case and number"
+  - "Let the article tell you gender, case and number: ἡ ὁδός, ταῖς ὁδοῖς"
+  - "Follow the story: what the copyist's craft is for"
+lemmaIds: [agora, nosos, nomos, aletheia, gnome, techne, thanatos, sozo]
+patternIds: [article]
+exercises:
+  - id: agora-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: nosos }
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: aletheia }
+      - { itemType: lemma, itemId: gnome }
+  - id: agora-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: techne }
+      - { itemType: lemma, itemId: thanatos }
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: kore }
+  - id: agora-story-1
+    type: read-greek
+    prompt: "Chapter nine. ἀγορά is the agora, the marketplace of Athens. What does this mean?"
+    greek: ὁ Μνησίθεος καὶ ὁ Καλλίας ἐν τῇ ἀγορᾷ εἰσιν.
+    answers: ["Mnesitheos and Kallias are in the agora."]
+    distractors:
+      [
+        "Mnesitheos and Kallias are in the temple.",
+        "Mnesitheos and the doctor are in the agora.",
+        "Mnesitheos is in the agora with the books.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: article }
+  - id: agora-story-2
+    type: read-greek
+    prompt: "ὁδός ends in -ος like λόγος, but it is feminine: the article ταῖς says so. What does this mean?"
+    greek: ἐν ταῖς ὁδοῖς πολλοὶ ἄνθρωποί εἰσιν.
+    answers: ["There are many people in the streets."]
+    distractors:
+      [
+        "There are many people in the temple.",
+        "There is one man in the street.",
+        "Many people are going to the streets.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: article }
+  - id: agora-story-3
+    type: read-greek
+    prompt: "There they meet the doctor. ἀλήθεια is truth. What does this mean?"
+    greek: ὁ ἰατρὸς τῷ Μνησιθέῳ τὴν ἀλήθειαν λέγει· «τὸ φάρμακον τῷ διδασκάλῳ βοηθεῖ.»
+    answers: ["The doctor tells Mnesitheos the truth: “The medicine is helping the teacher.”"]
+    distractors:
+      [
+        "Mnesitheos tells the doctor the truth: “The medicine is helping the teacher.”",
+        "The doctor tells Mnesitheos the truth: “The teacher is helping the medicine.”",
+        "The doctor tells Kallias the truth: “The medicine is helping the teacher.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: aletheia }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: pharmakon }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: boetheo }
+      - { itemType: pattern, itemId: article }
+  - id: agora-story-4
+    type: read-greek
+    prompt: "Kallias is glad. νόσος, illness, is feminine like ὁδός: τὰς νόσους. What does he say?"
+    greek: «ὁ ἰατρὸς σοφός ἐστιν· τὰς νόσους τῶν ἀνθρώπων γιγνώσκει.»
+    answers: ["“The doctor is wise: he knows the illnesses of men.”"]
+    distractors:
+      [
+        "“The doctor is wise: he knows the illness of the man.”",
+        "“The doctor is wise: he knows the laws of men.”",
+        "“The doctor is old: he knows the illnesses of men.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: nosos }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: article }
+  - id: agora-story-5
+    type: read-greek
+    prompt: "At home, Theodoros talks to Mnesitheos. τέχνη is art, craft; σῴζω is “I save, keep safe”. What does he say?"
+    greek: ὁ Θεόδωρος λέγει· «ἡ τέχνη τοὺς λόγους τῶν ἀνθρώπων σῴζει.»
+    answers: ["Theodoros says: “The craft saves the words of men.”"]
+    distractors:
+      [
+        "Theodoros says: “The craft saves the books of men.”",
+        "Theodoros says: “Men save the words of the craft.”",
+        "Mnesitheos says: “The craft saves the words of men.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: techne }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: pattern, itemId: article }
+  - id: agora-story-6
+    type: read-greek
+    prompt: "θάνατος is death. τὰ βιβλία, a neuter plural, still takes a singular verb. What does this mean?"
+    greek: «ὁ θάνατος τοὺς ἀνθρώπους λαμβάνει, τὰ δὲ βιβλία τοὺς λόγους σῴζει.»
+    answers: ["“Death takes men, but the books save the words.”"]
+    distractors:
+      [
+        "“Death takes the books, but men save the words.”",
+        "“Death takes men, but the book saves the word.”",
+        "“Sleep takes men, but the books save the words.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: thanatos }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: agora-story-7
+    type: read-greek
+    prompt: "γνώμη is a judgement, and a saying that puts one into words; οἱ σοφοί are the wise. What does this mean?"
+    greek: «αἱ γνῶμαι τῶν σοφῶν ἐν τοῖς βιβλίοις εἰσίν.»
+    answers: ["“The sayings of the wise are in the books.”"]
+    distractors:
+      [
+        "“The saying of the wise man is in the book.”",
+        "“The books of the wise are in the sayings.”",
+        "“The sayings of the wise are in the temple.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: gnome }
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: article }
+  - id: agora-story-8
+    type: read-greek
+    prompt: "νόμος is a law, a custom. What does this mean?"
+    greek: ἐν δὲ τῷ ἱερῷ ἡ Μυρρίνη ταῖς κόραις τοὺς νόμους τῆς θεᾶς λέγει.
+    answers: ["And in the temple Myrrhine tells the girls the laws of the goddess."]
+    distractors:
+      [
+        "And in the temple Myrrhine tells the goddess the laws of the girls.",
+        "And in the temple Myrrhine tells the girl the laws of the goddess.",
+        "And in the temple Myrrhine tells the girls the words of the goddess.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: article }
+  - id: agora-parse-1
+    type: parse
+    prompt: Whom does the doctor help? Name the form of the marked words.
+    greek: ὁ ἰατρὸς τῇ κόρῃ βοηθεῖ.
+    form: τῇ κόρῃ
+    answer: { case: dat, number: sg, gender: f }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: boetheo }
+      - { itemType: pattern, itemId: article }
+  - id: agora-parse-2
+    type: parse
+    prompt: The ending looks masculine; the article does not. Name the form of the marked words.
+    greek: ὁ Καλλίας τὰς ὁδοὺς τῆς ἀγορᾶς γιγνώσκει.
+    form: τὰς ὁδοὺς
+    answer: { case: acc, number: pl, gender: f }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: article }
+  - id: agora-parse-3
+    type: parse
+    prompt: τοῖς serves two genders; the noun decides. Name the form of the marked words.
+    greek: ἡ Μυρρίνη τοῖς τέκνοις ἄρτον φέρει.
+    form: τοῖς τέκνοις
+    answer: { case: dat, number: pl, gender: n }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: article }
+  - id: agora-parse-4
+    type: parse
+    prompt: τῶν is the same in every gender. Name the form of the marked words.
+    greek: ὁ ἰατρὸς τὰς νόσους τῶν ζῴων γιγνώσκει.
+    form: τῶν ζῴων
+    answer: { case: gen, number: pl, gender: n }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: nosos }
+      - { itemType: lemma, itemId: zoon }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: article }
+  - id: agora-fill-1
+    type: fill-ending
+    prompt: "Complete the article: she speaks to the girls."
+    text: ἡ Μυρρίνη τ[[αῖς]] κόραις λέγει.
+    distractors: [οῖς, ῆς]
+    translation: Myrrhine speaks to the girls.
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: article }
+  - id: agora-fill-2
+    type: fill-ending
+    prompt: "Complete the word: νόσος is feminine, but it declines like λόγος."
+    text: ὁ ἰατρὸς τὴν νόσ[[ον]] γιγνώσκει.
+    distractors: [ην, ος]
+    translation: The doctor recognises the illness.
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: nosos }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: article }
+  - id: agora-form-1
+    type: read-greek
+    prompt: "Choose the article: “Kallias sells books in the agora.”"
+    greek: ὁ Καλλίας ἐν … ἀγορᾷ βιβλία πωλεῖ.
+    answers: [τῇ]
+    distractors: [τῷ, τῆς]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: pattern, itemId: article }
+  - id: agora-review-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ ἔμπορος τοῖς Ἀθηναίοις οἶνον πωλεῖ.
+    answers: ["The merchant sells wine to the Athenians."]
+    distractors:
+      [
+        "The Athenians sell wine to the merchant.",
+        "The merchant buys wine from the Athenians.",
+        "The merchant sells bread to the Athenians.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: athenaios }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: agora-motto
+    type: read-greek
+    prompt: "A proverb Plato quotes, said to come from the Pythagoreans. κοινά is “shared, common”; τὰ τῶν φίλων is “the things of friends”, with the article standing for the noun. What does it mean?"
+    greek: κοινὰ τὰ τῶν φίλων.
+    answers: ["What friends have is shared."]
+    distractors:
+      [
+        "What friends have is their own.",
+        "What the gods have is shared.",
+        "Friends have nothing in common.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: pattern, itemId: article }
