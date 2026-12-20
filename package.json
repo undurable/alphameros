@@ -4,6 +4,10 @@
   "private": true,
   "description": "A Greek course that forgets, unless you remember it.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/undurable/alphameros.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=26"
