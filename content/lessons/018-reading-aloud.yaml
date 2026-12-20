@@ -1,0 +1,317 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Reading/check lesson (curriculum.md §3): no new grammar, four new lemmas,
+# cumulative review of lessons 014–017 (εἰμί, genitive and dative, the neuter,
+# the article).
+# Story, chapter 10: Mnesitheos copies the books from the ship and reads one
+# aloud; Theodoros finishes its opening saying from memory, then does not know
+# his pupil. Mnesitheos begins to write down the teacher's words.
+# The book's saying («ἡ σοφία δῶρόν ἐστι τῶν θεῶν, ἡ δὲ μνήμη ὁδός ἐστι τῆς
+# σοφίας») is written for Alphameros, not a quotation.
+# Closing line: μελέτη τὸ πᾶν, a saying of Periander among the Seven Sages,
+# Diogenes Laertius 1.99 (public domain; edition to record in review).
+id: reading-aloud
+order: 18
+title: Reading aloud
+objectives:
+  - "Read a longer chapter: the teacher remembers a book"
+  - "Review εἰμί, the genitive and dative, the neuter and the article"
+  - A saying of Periander about practice
+lemmaIds: [arche, phone, sophia, meno]
+exercises:
+  - id: aloud-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: arche }
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: sophia }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: mneme }
+  - id: aloud-story-1
+    type: read-greek
+    prompt: "Chapter ten. μένω is “I stay”; γράφω here is copying the books out. What does this mean?"
+    greek: ἑσπέρα ἐστίν· ὁ Μνησίθεος ἐν τῷ οἴκῳ μένει καὶ τὰ βιβλία γράφει.
+    answers: ["It is evening; Mnesitheos stays at home and copies the books."]
+    distractors:
+      [
+        "It is night; Mnesitheos stays at home and copies the books.",
+        "It is evening; Mnesitheos stays at home and reads the books.",
+        "It is evening; Kallias stays at home and copies the books.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: hespera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikos }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: grapho }
+  - id: aloud-story-2
+    type: read-greek
+    prompt: "ἀρχή is the beginning, σοφία wisdom; καλή is καλός with a feminine noun. What does this mean?"
+    greek: ἡ ἀρχὴ τοῦ βιβλίου καλή ἐστιν· «ἡ σοφία δῶρόν ἐστι τῶν θεῶν…»
+    answers: ["The beginning of the book is beautiful: “Wisdom is a gift of the gods…”"]
+    distractors:
+      [
+        "The beginning of the book is beautiful: “Wisdom is a gift to the gods…”",
+        "The beginning of the book is beautiful: “Memory is a gift of the gods…”",
+        "The beginning of the letter is beautiful: “Wisdom is a gift of the gods…”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: arche }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: sophia }
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: aloud-story-3
+    type: read-greek
+    prompt: "φωνή is the voice; μεγάλῃ φωνῇ, a dative, is “in a loud voice”. What does this mean?"
+    greek: ὁ Μνησίθεος μεγάλῃ φωνῇ ἀναγιγνώσκει, ὁ δὲ Θεόδωρος ἀκούει.
+    answers: ["Mnesitheos reads in a loud voice, and Theodoros listens."]
+    distractors:
+      [
+        "Theodoros reads in a loud voice, and Mnesitheos listens.",
+        "Mnesitheos reads in a low voice, and Theodoros listens.",
+        "Mnesitheos reads in a loud voice, and Theodoros sleeps.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: aloud-story-4
+    type: read-greek
+    prompt: The old teacher knows these words, and he goes on before his pupil can. What does he say?
+    greek: ὁ δὲ διδάσκαλος τοὺς λόγους γιγνώσκει καὶ λέγει· «…ἡ δὲ μνήμη ὁδός ἐστι τῆς σοφίας.»
+    answers: ["The teacher knows the words and says: “…and memory is the road to wisdom.”"]
+    distractors:
+      [
+        "The teacher knows the words and says: “…and wisdom is the road to memory.”",
+        "The teacher knows the words and says: “…and memory is a gift of wisdom.”",
+        "Mnesitheos knows the words and says: “…and memory is the road to wisdom.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: mneme }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: sophia }
+      - { itemType: pattern, itemId: article }
+  - id: aloud-story-5
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ Μνησίθεος θαυμάζει· «ἆρα τὸ βιβλίον γιγνώσκεις;»
+    answers: ["Mnesitheos is amazed: “Do you know the book?”"]
+    distractors:
+      [
+        "Mnesitheos is amazed: “Do you have the book?”",
+        "Theodoros is amazed: “Do you know the book?”",
+        "Mnesitheos is amazed: “Do they know the book?”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: gignosko }
+  - id: aloud-story-6
+    type: read-greek
+    prompt: "παλαιόν is παλαιός with a neuter noun. What does Theodoros answer?"
+    greek: «ναί· τὸ βιβλίον παλαιόν ἐστι, καὶ ἐγὼ παλαιός εἰμι.»
+    answers: ["“Yes: the book is old, and so am I.”"]
+    distractors:
+      [
+        "“No: the book is new, and so am I.”",
+        "“Yes: the book is old, but I am young.”",
+        "“Yes: the book is beautiful, and so am I.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: nai }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: aloud-story-7
+    type: read-greek
+    prompt: Then the old man looks at his pupil. What does he ask?
+    greek: «ἀλλὰ τίς εἶ σύ; ἆρα ὁ ἰατρός;»
+    answers: ["“But who are you? The doctor?”"]
+    distractors:
+      [
+        "“But who is he? The doctor?”",
+        "“But who are you? The merchant?”",
+        "“But where is the doctor?”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: tis }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: aloud-story-8
+    type: read-greek
+    prompt: Mnesitheos does not answer. What does he do?
+    greek: ὁ δὲ Μνησίθεος μένει καὶ τῷ διδασκάλῳ ἀναγιγνώσκει.
+    answers: ["Mnesitheos stays and reads to the teacher."]
+    distractors:
+      [
+        "Mnesitheos stays and listens to the teacher.",
+        "Mnesitheos stays and writes to the teacher.",
+        "The teacher stays and reads to Mnesitheos.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: aloud-story-9
+    type: read-greek
+    prompt: What does this mean?
+    greek: νὺξ ἥκει, καὶ ὁ ὕπνος τὸν διδάσκαλον λαμβάνει.
+    answers: ["Night falls, and sleep takes the teacher."]
+    distractors:
+      [
+        "Day comes, and sleep takes the teacher.",
+        "Night falls, and the teacher takes the medicine.",
+        "Night falls, and sleep takes Mnesitheos.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: nyx }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: hypnos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: lambano }
+  - id: aloud-story-10
+    type: read-greek
+    prompt: And Mnesitheos? What does this mean?
+    greek: ὁ δὲ Μνησίθεος τοὺς λόγους τοῦ διδασκάλου ἐν βιβλίῳ γράφει.
+    answers: ["And Mnesitheos writes the teacher's words in a book."]
+    distractors:
+      [
+        "And Mnesitheos writes the doctor's words in a book.",
+        "And Mnesitheos reads the teacher's words in a book.",
+        "And Mnesitheos writes the teacher's words in a letter.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: aloud-parse-1
+    type: parse
+    prompt: Who knows the book? Name the person and number of the marked verb.
+    greek: ἆρα τὸ βιβλίον γιγνώσκετε;
+    form: γιγνώσκετε
+    answer: { person: '2', number: pl }
+    itemRefs:
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: present-active }
+  - id: aloud-parse-2
+    type: parse
+    prompt: The beginning of what? Name the form of the marked words.
+    greek: ἡ ἀρχὴ τοῦ βιβλίου καλή ἐστιν.
+    form: τοῦ βιβλίου
+    answer: { case: gen, number: sg, gender: n }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: arche }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: pattern, itemId: article }
+  - id: aloud-parse-3
+    type: parse
+    prompt: How does he read? Name the form of the marked words.
+    greek: ὁ Μνησίθεος μεγάλῃ φωνῇ ἀναγιγνώσκει.
+    form: μεγάλῃ φωνῇ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: aloud-parse-4
+    type: parse
+    prompt: Subject or object? τά does not say; the rest of the sentence does. Name the form of the marked words.
+    greek: ὁ γραμματεὺς τὰ βιβλία γράφει.
+    form: τὰ βιβλία
+    answer: { case: acc, number: pl }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: grammateus }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: aloud-fill-1
+    type: fill-ending
+    prompt: "Complete the article: the road to wisdom."
+    text: ἡ μνήμη ὁδός ἐστι τ[[ῆς]] σοφίας.
+    distractors: [οῦ, ῶν]
+    translation: Memory is the road to wisdom.
+    itemRefs:
+      - { itemType: lemma, itemId: mneme }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: sophia }
+      - { itemType: pattern, itemId: article }
+  - id: aloud-fill-2
+    type: fill-ending
+    prompt: "Complete the word: to whom does he read?"
+    text: ὁ Μνησίθεος τῷ διδασκάλ[[ῳ]] ἀναγιγνώσκει.
+    distractors: [ου, ον, ος]
+    translation: Mnesitheos reads to the teacher.
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: aloud-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “Myrrhine and Mnesitheos are brother and sister.”"
+    greek: ἡ Μυρρίνη καὶ ὁ Μνησίθεος ἀδελφοί …
+    answers: [εἰσίν]
+    distractors: [ἐστίν, ἐσμέν, ἐστέ]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: aloud-review-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: οἱ δοῦλοι ἐν τοῖς ἀγροῖς μένουσιν.
+    answers: ["The slaves stay in the country."]
+    distractors:
+      [
+        "The slave stays in the country.",
+        "The slaves stay in the house.",
+        "The farmers stay in the country.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: aloud-motto
+    type: read-greek
+    prompt: "A saying of Periander, one of the Seven Sages. μελέτη is practice, care; τὸ πᾶν is “the whole”, “everything”. What does it mean?"
+    greek: μελέτη τὸ πᾶν.
+    answers: ["Practice is everything."]
+    distractors: ["Practice is nothing.", "Wisdom is everything.", "Everything needs time."]
+    itemRefs:
+      - { itemType: lemma, itemId: to }
+      - { itemType: pattern, itemId: article }

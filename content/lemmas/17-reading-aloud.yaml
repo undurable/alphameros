@@ -1,0 +1,44 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: arche
+    greek: ἀρχή
+    translit: archē
+    gloss: beginning; rule, office
+    pos: noun
+    genitive: ἀρχῆς
+    gender: f
+    derivatives: [archaic, monarchy]
+    stage: 1
+    tags:
+      - lesson-18
+  - id: phone
+    greek: φωνή
+    translit: phōnē
+    gloss: voice, sound
+    pos: noun
+    genitive: φωνῆς
+    gender: f
+    derivatives: [phonetics, telephone]
+    stage: 1
+    tags:
+      - lesson-18
+  - id: sophia
+    greek: σοφία
+    translit: sophia
+    gloss: wisdom, skill
+    pos: noun
+    genitive: σοφίας
+    gender: f
+    derivatives: [philosophy]
+    stage: 1
+    tags:
+      - lesson-18
+  - id: meno
+    greek: μένω
+    translit: menō
+    gloss: I stay, remain; I wait for
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-18

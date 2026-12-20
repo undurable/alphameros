@@ -157,3 +157,8 @@ gnome: { gloss: 'giudizio, opinione; massima', derivatives: [gnomico] }
 techne: { gloss: 'arte, abilità, mestiere', derivatives: [tecnica, tecnologia] }
 thanatos: { gloss: morte, derivatives: [eutanasia] }
 sozo: { gloss: 'salvo, metto in salvo' }
+# 17-reading-aloud
+arche: { gloss: 'inizio, principio; comando, carica', derivatives: [arcaico, monarchia] }
+phone: { gloss: 'voce, suono', derivatives: [fonetica, telefono] }
+sophia: { gloss: 'sapienza, saggezza', derivatives: [filosofia] }
+meno: { gloss: 'rimango, resto; aspetto' }

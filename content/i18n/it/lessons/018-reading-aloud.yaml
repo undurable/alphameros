@@ -1,0 +1,71 @@
+# Italian: content/lessons/018-reading-aloud.yaml. License: CC BY-SA 4.0.
+id: reading-aloud
+title: Leggere ad alta voce
+objectives:
+  - "Leggere un capitolo più lungo: il maestro ricorda un libro"
+  - "Ripassare εἰμί, il genitivo e il dativo, il neutro e l’articolo"
+  - Un detto di Periandro sull’esercizio
+exercises:
+  aloud-match-1: { prompt: Abbina ogni parola al suo significato }
+  aloud-story-1:
+    prompt: "Capitolo decimo. μένω è «rimango»; γράφω qui è copiare i libri. Che cosa significa?"
+    answers: ["È sera; Mnesiteo rimane in casa e copia i libri."]
+    distractors: ["È notte; Mnesiteo rimane in casa e copia i libri.", "È sera; Mnesiteo rimane in casa e legge i libri.", "È sera; Callia rimane in casa e copia i libri."]
+  aloud-story-2:
+    prompt: "ἀρχή è l’inizio, σοφία la sapienza; καλή è καλός con un nome femminile. Che cosa significa?"
+    answers: ["L’inizio del libro è bello: «La sapienza è un dono degli dèi…»"]
+    distractors: ["L’inizio del libro è bello: «La sapienza è un dono per gli dèi…»", "L’inizio del libro è bello: «La memoria è un dono degli dèi…»", "L’inizio della lettera è bello: «La sapienza è un dono degli dèi…»"]
+  aloud-story-3:
+    prompt: "φωνή è la voce; μεγάλῃ φωνῇ, un dativo, è «ad alta voce». Che cosa significa?"
+    answers: ["Mnesiteo legge ad alta voce, e Teodoro ascolta."]
+    distractors: ["Teodoro legge ad alta voce, e Mnesiteo ascolta.", "Mnesiteo legge a bassa voce, e Teodoro ascolta.", "Mnesiteo legge ad alta voce, e Teodoro dorme."]
+  aloud-story-4:
+    prompt: Il vecchio maestro conosce queste parole, e continua prima che l’allievo possa farlo. Che cosa dice?
+    answers: ["Il maestro conosce le parole e dice: «…e la memoria è la via della sapienza.»"]
+    distractors: ["Il maestro conosce le parole e dice: «…e la sapienza è la via della memoria.»", "Il maestro conosce le parole e dice: «…e la memoria è un dono della sapienza.»", "Mnesiteo conosce le parole e dice: «…e la memoria è la via della sapienza.»"]
+  aloud-story-5:
+    prompt: Che cosa significa?
+    answers: ["Mnesiteo si meraviglia: «Conosci il libro?»"]
+    distractors: ["Mnesiteo si meraviglia: «Hai il libro?»", "Teodoro si meraviglia: «Conosci il libro?»", "Mnesiteo si meraviglia: «Conoscono il libro?»"]
+  aloud-story-6:
+    prompt: "παλαιόν è παλαιός con un nome neutro. Che cosa risponde Teodoro?"
+    answers: ["«Sì: il libro è vecchio, e anch’io.»"]
+    distractors: ["«No: il libro è nuovo, e anch’io.»", "«Sì: il libro è vecchio, ma io sono giovane.»", "«Sì: il libro è bello, e anch’io.»"]
+  aloud-story-7:
+    prompt: Poi il vecchio guarda il suo allievo. Che cosa chiede?
+    answers: ["«Ma tu chi sei? Il medico?»"]
+    distractors: ["«Ma lui chi è? Il medico?»", "«Ma tu chi sei? Il mercante?»", "«Ma dov’è il medico?»"]
+  aloud-story-8:
+    prompt: Mnesiteo non risponde. Che cosa fa?
+    answers: ["Mnesiteo rimane e legge al maestro."]
+    distractors: ["Mnesiteo rimane e ascolta il maestro.", "Mnesiteo rimane e scrive al maestro.", "Il maestro rimane e legge a Mnesiteo."]
+  aloud-story-9:
+    prompt: Che cosa significa?
+    answers: ["Scende la notte, e il sonno prende il maestro."]
+    distractors: ["Viene il giorno, e il sonno prende il maestro.", "Scende la notte, e il maestro prende la medicina.", "Scende la notte, e il sonno prende Mnesiteo."]
+  aloud-story-10:
+    prompt: E Mnesiteo? Che cosa significa?
+    answers: ["E Mnesiteo scrive in un libro le parole del maestro."]
+    distractors: ["E Mnesiteo scrive in un libro le parole del medico.", "E Mnesiteo legge in un libro le parole del maestro.", "E Mnesiteo scrive in una lettera le parole del maestro."]
+  aloud-parse-1: { prompt: Chi conosce il libro? Indica persona e numero del verbo evidenziato. }
+  aloud-parse-2: { prompt: L’inizio di che cosa? Indica la forma delle parole evidenziate. }
+  aloud-parse-3: { prompt: Come legge? Indica la forma delle parole evidenziate. }
+  aloud-parse-4: { prompt: "Soggetto o oggetto? τά non lo dice; lo dice il resto della frase. Indica la forma delle parole evidenziate." }
+  aloud-fill-1:
+    prompt: "Completa l’articolo: la via della sapienza."
+    translation: La memoria è la via della sapienza.
+  aloud-fill-2:
+    prompt: "Completa la parola: a chi legge?"
+    translation: Mnesiteo legge al maestro.
+  aloud-form-1:
+    prompt: "Completa la frase: «Mirrine e Mnesiteo sono fratello e sorella.»"
+    answers: [εἰσίν]
+    distractors: [ἐστίν, ἐσμέν, ἐστέ]
+  aloud-review-1:
+    prompt: Che cosa significa?
+    answers: ["Gli schiavi rimangono in campagna."]
+    distractors: ["Lo schiavo rimane in campagna.", "Gli schiavi rimangono in casa.", "I contadini rimangono in campagna."]
+  aloud-motto:
+    prompt: "Un detto di Periandro, uno dei Sette Sapienti. μελέτη è esercizio, cura; τὸ πᾶν è «il tutto». Che cosa significa?"
+    answers: ["L’esercizio è tutto."]
+    distractors: ["L’esercizio non è niente.", "La sapienza è tutto.", "Tutto ha bisogno di tempo."]
