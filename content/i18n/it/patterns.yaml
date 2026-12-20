@@ -89,3 +89,12 @@ article:
       dativo plurale,
       accusativo plurale,
     ]
+first-declension-masculine:
+  title: Prima declinazione, maschile
+  explanation: >-
+    Nomi maschili in -ης, con ὁ: ὁ πολίτης, «il cittadino». Il genitivo
+    singolare finisce in -ου, come λόγος; il resto è come τιμή. I nomi in -ας
+    conservano α: ὁ νεανίας, τοῦ νεανίου, τῷ νεανίᾳ, τὸν νεανίαν; così anche
+    Καλλίας. Poiché τοὺς νεανίας somiglia a ὁ νεανίας, decide l'articolo.
+  columns: [singolare, plurale]
+  rows: [nominativo, genitivo, dativo, accusativo]

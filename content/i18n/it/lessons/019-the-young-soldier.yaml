@@ -1,0 +1,68 @@
+# Italian: content/lessons/019-the-young-soldier.yaml. License: CC BY-SA 4.0.
+id: the-young-soldier
+title: Il giovane soldato
+objectives:
+  - "Leggere i nomi maschili in -ης e -ας: ὁ πολίτης, τοῦ πολίτου; ὁ νεανίας"
+  - "Mettere Καλλίας in ogni caso: Καλλίου, Καλλίᾳ, Καλλίαν"
+  - "Seguire la storia: un soldato cerca il libro del poeta"
+exercises:
+  soldier-match-1: { prompt: Abbina ogni parola al suo significato }
+  soldier-match-2: { prompt: Abbina ogni parola al suo significato }
+  soldier-story-1:
+    prompt: "Capitolo undicesimo. νεανίας è un giovane, un maschile in -ας come Καλλίας; νεανίαν è chi subisce l’azione. Che cosa significa?"
+    answers: ["È giorno; arriva Callia e porta con sé un giovane."]
+    distractors: ["È notte; arriva Callia e porta con sé un giovane.", "È giorno; arriva Callia e porta con sé un soldato.", "È giorno; arriva un giovane e porta con sé Callia."]
+  soldier-story-2:
+    prompt: "στρατιώτης è un soldato, πολίτης un cittadino: finiscono in -ης, ma sono maschili, ὁ στρατιώτης. Che cosa dice Callia?"
+    answers: ["«Il giovane è un soldato e un cittadino ateniese.»"]
+    distractors: ["«Il giovane è un contadino e un cittadino ateniese.»", "«Il giovane è un soldato e uno straniero.»", "«Il soldato è un giovane e uno schiavo ateniese.»"]
+  soldier-story-3:
+    prompt: "ζητέω è «cerco». ποιητής è un poeta; per i Greci ὁ ποιητής, «il poeta», era Omero. Che cosa dice Callia?"
+    answers: ["«Cerca il libro del poeta.»"]
+    distractors: ["«Vende il libro del poeta.»", "«Cerca la lettera del poeta.»", "«Il poeta cerca il libro.»"]
+  soldier-story-4:
+    prompt: "μάχη è una battaglia. Che cosa dice il giovane?"
+    answers: ["Il giovane dice: «Nel libro ci sono le battaglie degli uomini e degli dèi.»"]
+    distractors: ["Il giovane dice: «Nel libro ci sono le leggi degli uomini e degli dèi.»", "Il giovane dice: «Nel libro c’è la battaglia di un uomo e di un dio.»", "Callia dice: «Nel libro ci sono le battaglie degli uomini e degli dèi.»"]
+  soldier-story-5:
+    prompt: Che cosa significa?
+    answers: ["Il giovane porta a Mnesiteo un compenso, e Mnesiteo copia il libro."]
+    distractors: ["Mnesiteo porta al giovane un compenso, e il giovane copia il libro.", "Il giovane porta a Mnesiteo un dono, e Mnesiteo copia il libro.", "Il giovane porta a Mnesiteo un compenso, e Mnesiteo legge il libro."]
+  soldier-story-6:
+    prompt: "ἔπειτα è «poi»; δεσπότης è un padrone, il proprietario degli schiavi. Καλλίας ha il genitivo di λόγος: Καλλίου. Che cosa significa?"
+    answers: ["Poi arrivano gli schiavi di Callia e portano i libri al loro padrone."]
+    distractors: ["Poi arriva Callia e porta i libri agli schiavi.", "Poi arrivano gli schiavi di Callia e portano i libri al soldato.", "Poi arrivano gli schiavi e prendono al padrone i libri di Callia."]
+  soldier-story-7:
+    prompt: Mnesiteo legge ad alta voce mentre copia. Che cosa significa?
+    answers: ["E Teodoro ascolta le parole del poeta e si rallegra."]
+    distractors: ["E Teodoro ascolta le parole del soldato e si rallegra.", "E Teodoro legge le parole del poeta e si rallegra.", "E il poeta ascolta le parole di Teodoro e si rallegra."]
+  soldier-story-8:
+    prompt: Che cosa dice il vecchio maestro?
+    answers: ["«I poeti sono immortali», dice Teodoro."]
+    distractors: ["«I poeti sono mortali», dice Teodoro.", "«Gli dèi sono immortali», dice Teodoro.", "«I soldati sono immortali», dice Teodoro."]
+  soldier-parse-1: { prompt: Chi cerca? Indica la forma delle parole evidenziate. }
+  soldier-parse-2: { prompt: "Καλλίου finisce come λόγου. Indica la forma delle parole evidenziate." }
+  soldier-parse-3: { prompt: Di chi si fida Mnesiteo? Indica la forma delle parole evidenziate. }
+  soldier-parse-4: { prompt: "νεανίας può essere un giovane o più d’uno; decide l’articolo. Indica la forma delle parole evidenziate." }
+  soldier-fill-1:
+    prompt: "Completa la parola: a chi? Dopo ι i nomi in -ας conservano α."
+    translation: Callia vende un libro al giovane.
+  soldier-fill-2:
+    prompt: "Completa la parola: a più di un soldato."
+    translation: Il mercante vende vino ai soldati.
+  soldier-form-1:
+    prompt: "Completa la frase: «I cittadini vedono il poeta.»"
+    answers: [τὸν ποιητήν]
+    distractors: [ὁ ποιητής, τοῦ ποιητοῦ, τὸν ποιητόν]
+  soldier-review-1:
+    prompt: Che cosa significa?
+    answers: ["Gli animali del contadino sono nei campi."]
+    distractors: ["L’animale del contadino è nel campo.", "I figli del contadino sono nei campi.", "Gli animali sono nella casa del contadino."]
+  soldier-review-2:
+    prompt: Che cosa significa?
+    answers: ["Mirrine dice la verità alle fanciulle."]
+    distractors: ["Le fanciulle dicono la verità a Mirrine.", "Mirrine dice la verità alla fanciulla.", "Mirrine dice la legge alle fanciulle."]
+  soldier-motto:
+    prompt: "Aristotele su che cosa è l’essere umano. φύσει è «per natura»; πολιτικόν, da πολίτης, è «fatto per la città, per vivere da cittadini». Che cosa significa?"
+    answers: ["L’uomo è per natura un animale politico."]
+    distractors: ["L’uomo è per natura un animale selvatico.", "Il cittadino è per natura un uomo.", "Ogni animale è per natura politico."]

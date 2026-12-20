@@ -1,0 +1,316 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 11: Kallias brings a young soldier, an Athenian citizen, who
+# wants a copy of the poet's book (Homer, ὁ ποιητής); Kallias's slaves bring
+# the books; Theodoros hears the poet's words as Mnesitheos copies, and is glad.
+# Closing line: Aristotle, Politics 1.2, 1253a2–3 (ὁ ἄνθρωπος φύσει πολιτικὸν
+# ζῷον); public domain (Bekker's text), edition to record in review.
+id: the-young-soldier
+order: 19
+title: The young soldier
+objectives:
+  - "Read masculine nouns in -ης and -ας: ὁ πολίτης, τοῦ πολίτου; ὁ νεανίας"
+  - "Put Καλλίας in every case: Καλλίου, Καλλίᾳ, Καλλίαν"
+  - "Follow the story: a soldier looks for the poet's book"
+lemmaIds: [polites, neanias, stratiotes, poietes, despotes, mache, zeteo, epeita]
+patternIds: [first-declension-masculine]
+exercises:
+  - id: soldier-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: despotes }
+  - id: soldier-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: mache }
+      - { itemType: lemma, itemId: zeteo }
+      - { itemType: lemma, itemId: epeita }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: xenos }
+  - id: soldier-story-1
+    type: read-greek
+    prompt: "Chapter eleven. νεανίας is a young man, a masculine in -ας like Καλλίας; νεανίαν is the one acted on. What does this mean?"
+    greek: ἡμέρα ἐστίν· ἥκει ὁ Καλλίας καὶ νεανίαν ἄγει.
+    answers: ["It is day; Kallias comes and brings a young man."]
+    distractors:
+      [
+        "It is night; Kallias comes and brings a young man.",
+        "It is day; Kallias comes and brings a soldier.",
+        "It is day; a young man comes and brings Kallias.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-story-2
+    type: read-greek
+    prompt: "στρατιώτης is a soldier, πολίτης a citizen: they end in -ης, but they are masculine, ὁ στρατιώτης. What does Kallias say?"
+    greek: «ὁ νεανίας στρατιώτης ἐστὶ καὶ πολίτης Ἀθηναῖος.»
+    answers: ["“The young man is a soldier and an Athenian citizen.”"]
+    distractors:
+      [
+        "“The young man is a farmer and an Athenian citizen.”",
+        "“The young man is a soldier and a stranger.”",
+        "“The soldier is a young man and an Athenian slave.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: athenaios }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-story-3
+    type: read-greek
+    prompt: "ζητέω is “I look for”. ποιητής is a poet; for the Greeks, ὁ ποιητής, “the poet”, was Homer. What does Kallias say?"
+    greek: «τὸ βιβλίον τοῦ ποιητοῦ ζητεῖ.»
+    answers: ["“He is looking for the poet's book.”"]
+    distractors:
+      [
+        "“He is selling the poet's book.”",
+        "“He is looking for the poet's letter.”",
+        "“The poet is looking for the book.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: zeteo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-story-4
+    type: read-greek
+    prompt: "μάχη is a battle. What does the young man say?"
+    greek: ὁ δὲ νεανίας λέγει· «ἐν τῷ βιβλίῳ αἱ μάχαι τῶν ἀνθρώπων καὶ τῶν θεῶν εἰσιν.»
+    answers: ["The young man says: “The battles of men and gods are in the book.”"]
+    distractors:
+      [
+        "The young man says: “The laws of men and gods are in the book.”",
+        "The young man says: “The battle of a man and a god is in the book.”",
+        "Kallias says: “The battles of men and gods are in the book.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: mache }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: article }
+  - id: soldier-story-5
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ νεανίας τῷ Μνησιθέῳ μισθὸν φέρει, καὶ ὁ Μνησίθεος τὸ βιβλίον γράφει.
+    answers: ["The young man brings Mnesitheos a wage, and Mnesitheos copies the book."]
+    distractors:
+      [
+        "Mnesitheos brings the young man a wage, and the young man copies the book.",
+        "The young man brings Mnesitheos a gift, and Mnesitheos copies the book.",
+        "The young man brings Mnesitheos a wage, and Mnesitheos reads the book.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: misthos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: soldier-story-6
+    type: read-greek
+    prompt: "ἔπειτα is “then, next”; δεσπότης is a master, the owner of slaves. Καλλίας has the genitive of λόγος: Καλλίου. What does this mean?"
+    greek: ἔπειτα οἱ τοῦ Καλλίου δοῦλοι ἥκουσι καὶ τῷ δεσπότῃ τὰ βιβλία φέρουσιν.
+    answers: ["Then Kallias's slaves arrive and bring the books to their master."]
+    distractors:
+      [
+        "Then Kallias arrives and brings the books to the slaves.",
+        "Then Kallias's slaves arrive and bring the books to the soldier.",
+        "Then the slaves arrive and take Kallias's books from their master.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: epeita }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: despotes }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-story-7
+    type: read-greek
+    prompt: Mnesitheos reads aloud as he copies. What does this mean?
+    greek: ὁ δὲ Θεόδωρος τοὺς λόγους τοῦ ποιητοῦ ἀκούει καὶ χαίρει.
+    answers: ["And Theodoros hears the poet's words and is glad."]
+    distractors:
+      [
+        "And Theodoros hears the soldier's words and is glad.",
+        "And Theodoros reads the poet's words and is glad.",
+        "And the poet hears Theodoros's words and is glad.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-story-8
+    type: read-greek
+    prompt: What does the old teacher say?
+    greek: «οἱ ποιηταὶ ἀθάνατοί εἰσιν», λέγει ὁ Θεόδωρος.
+    answers: ["“Poets are immortal,” says Theodoros."]
+    distractors:
+      [
+        "“Poets are mortal,” says Theodoros.",
+        "“The gods are immortal,” says Theodoros.",
+        "“Soldiers are immortal,” says Theodoros.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: athanatos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-parse-1
+    type: parse
+    prompt: Who is looking? Name the form of the marked words.
+    greek: οἱ στρατιῶται τὸν νεανίαν ζητοῦσιν.
+    form: οἱ στρατιῶται
+    answer: { case: nom, number: pl }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: zeteo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-parse-2
+    type: parse
+    prompt: Καλλίου ends like λόγου. Name the form of the marked words.
+    greek: οἱ δοῦλοι τοῦ Καλλίου ἐνθάδε εἰσίν.
+    form: τοῦ Καλλίου
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-parse-3
+    type: parse
+    prompt: Whom does Mnesitheos trust? Name the form of the marked words.
+    greek: ὁ Μνησίθεος τῷ ποιητῇ πιστεύει.
+    form: τῷ ποιητῇ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: pisteuo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-parse-4
+    type: parse
+    prompt: νεανίας can be one young man or several; the article decides. Name the form of the marked words.
+    greek: ὁ στρατιώτης τοὺς νεανίας ἄγει.
+    form: τοὺς νεανίας
+    answer: { case: acc, number: pl }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-fill-1
+    type: fill-ending
+    prompt: "Complete the word: to whom? After ι the -ας nouns keep α."
+    text: ὁ Καλλίας τῷ νεανί[[ᾳ]] βιβλίον πωλεῖ.
+    distractors: [ου, αν, ῃ]
+    translation: Kallias sells a book to the young man.
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-fill-2
+    type: fill-ending
+    prompt: "Complete the word: to more than one soldier."
+    text: ὁ ἔμπορος τοῖς στρατιώτ[[αις]] οἶνον πωλεῖ.
+    distractors: [ου, ας, αι]
+    translation: The merchant sells wine to the soldiers.
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The citizens see the poet.”"
+    greek: οἱ πολῖται … βλέπουσιν.
+    answers: [τὸν ποιητήν]
+    distractors: [ὁ ποιητής, τοῦ ποιητοῦ, τὸν ποιητόν]
+    itemRefs:
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: soldier-review-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: τὰ ζῷα τοῦ γεωργοῦ ἐν τοῖς ἀγροῖς ἐστιν.
+    answers: ["The farmer's animals are in the fields."]
+    distractors:
+      [
+        "The farmer's animal is in the field.",
+        "The farmer's children are in the fields.",
+        "The animals are in the farmer's house.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: zoon }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: soldier-review-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: ἡ Μυρρίνη ταῖς κόραις τὴν ἀλήθειαν λέγει.
+    answers: ["Myrrhine tells the girls the truth."]
+    distractors:
+      [
+        "The girls tell Myrrhine the truth.",
+        "Myrrhine tells the girl the truth.",
+        "Myrrhine tells the girls the law.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: aletheia }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: article }
+  - id: soldier-motto
+    type: read-greek
+    prompt: "Aristotle on what a human being is. φύσει is “by nature”; πολιτικόν, from πολίτης, is “made for the city, for living as citizens”. What does it mean?"
+    greek: ὁ ἄνθρωπος φύσει πολιτικὸν ζῷον.
+    answers: ["Man is by nature an animal made for the city."]
+    distractors:
+      [
+        "Man is by nature a wild animal.",
+        "The citizen is by nature a man.",
+        "Every animal is by nature made for the city.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: zoon }
+      - { itemType: lemma, itemId: polites }

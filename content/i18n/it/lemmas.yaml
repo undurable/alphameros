@@ -162,3 +162,12 @@ arche: { gloss: 'inizio, principio; comando, carica', derivatives: [arcaico, mon
 phone: { gloss: 'voce, suono', derivatives: [fonetica, telefono] }
 sophia: { gloss: 'sapienza, saggezza', derivatives: [filosofia] }
 meno: { gloss: 'rimango, resto; aspetto' }
+# 18-the-young-soldier
+polites: { gloss: cittadino, derivatives: [politica, cosmopolita] }
+neanias: { gloss: 'giovane, ragazzo' }
+stratiotes: { gloss: soldato }
+poietes: { gloss: 'poeta; autore', derivatives: [poeta, poesia] }
+despotes: { gloss: 'padrone, signore', derivatives: [despota] }
+mache: { gloss: 'battaglia, combattimento', derivatives: [logomachia, tauromachia] }
+zeteo: { gloss: 'cerco' }
+epeita: { gloss: 'poi, in seguito' }

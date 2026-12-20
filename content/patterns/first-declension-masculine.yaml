@@ -1,0 +1,22 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One model noun, πολίτης, so that every cell has its own form and can be asked
+# by case and number. Nouns in -ας (νεανίας, Καλλίας) are in the explanation:
+# their accusative plural is the same as the nominative singular, and a form
+# shared by two cells is never asked.
+id: first-declension-masculine
+stage: 1
+title: First declension, masculine
+explanation: >-
+  Masculine nouns in -ης, with ὁ: ὁ πολίτης, “the citizen”. The genitive
+  singular ends in -ου, like λόγος; the rest is like τιμή. Nouns in -ας keep
+  α: ὁ νεανίας, τοῦ νεανίου, τῷ νεανίᾳ, τὸν νεανίαν; so does Καλλίας. Since
+  τοὺς νεανίας looks like ὁ νεανίας, let the article decide.
+table:
+  columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
+  rows:
+    - { label: nominative, parse: { case: nom }, forms: [ὁ πολίτης, οἱ πολῖται] }
+    - { label: genitive, parse: { case: gen }, forms: [τοῦ πολίτου, τῶν πολιτῶν] }
+    - { label: dative, parse: { case: dat }, forms: [τῷ πολίτῃ, τοῖς πολίταις] }
+    - { label: accusative, parse: { case: acc }, forms: [τὸν πολίτην, τοὺς πολίτας] }
+related: [first-declension-feminine, article]

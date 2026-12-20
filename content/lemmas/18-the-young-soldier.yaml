@@ -1,0 +1,83 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: polites
+    greek: πολίτης
+    translit: politēs
+    gloss: citizen
+    pos: noun
+    genitive: πολίτου
+    gender: m
+    derivatives: [politics, cosmopolitan]
+    stage: 1
+    tags:
+      - lesson-19
+  - id: neanias
+    greek: νεανίας
+    translit: neanias
+    gloss: young man
+    pos: noun
+    genitive: νεανίου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-19
+  - id: stratiotes
+    greek: στρατιώτης
+    translit: stratiōtēs
+    gloss: soldier
+    pos: noun
+    genitive: στρατιώτου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-19
+  - id: poietes
+    greek: ποιητής
+    translit: poiētēs
+    gloss: poet; maker
+    pos: noun
+    genitive: ποιητοῦ
+    gender: m
+    derivatives: [poet]
+    stage: 1
+    tags:
+      - lesson-19
+  - id: despotes
+    greek: δεσπότης
+    translit: despotēs
+    gloss: master, lord
+    pos: noun
+    genitive: δεσπότου
+    gender: m
+    derivatives: [despot]
+    stage: 1
+    tags:
+      - lesson-19
+  - id: mache
+    greek: μάχη
+    translit: machē
+    gloss: battle, fight
+    pos: noun
+    genitive: μάχης
+    gender: f
+    derivatives: [logomachy]
+    stage: 1
+    tags:
+      - lesson-19
+  - id: zeteo
+    greek: ζητέω
+    translit: zēteō
+    gloss: I look for, seek
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-19
+  - id: epeita
+    greek: ἔπειτα
+    translit: epeita
+    gloss: then, next
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-19
