@@ -6,6 +6,8 @@ _A Greek course that forgets, unless you remember it._
 "ephemeral"): the ephemeral alphabet. An online Ancient Greek course where
 knowledge decays unless practiced. Part of the [Undurable](https://undurable.com) lab.
 
+Live at [alphameros.undurable.com](https://alphameros.undurable.com) · source on [GitHub](https://github.com/undurable/alphameros).
+
 Status: **Phase 1** (alphabet, lessons, accounts), with the "Papyrus" visual design in light and dark, in English and Italian (`/it/`). See [SPEC.md](SPEC.md) for the product and the plan.
 
 ## Stack
