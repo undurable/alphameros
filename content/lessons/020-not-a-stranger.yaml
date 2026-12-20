@@ -1,0 +1,310 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 12: the doctor comes back; the illness is not in the heart or
+# the head but in the memory; Theodoros is not dying, but no longer knows his
+# friends. Myrrhine and Mnesitheos stay. At evening the old man knows his
+# pupil's voice, though not his face.
+# Closing line: Menander, ὃν οἱ θεοὶ φιλοῦσιν ἀποθνῄσκει νέος (Dis Exapaton;
+# also among the Monostichoi); public domain, locus and edition to verify in
+# review.
+id: not-a-stranger
+order: 20
+title: Not a stranger
+objectives:
+  - "Say no: οὐ γράφει, οὐκ ἔχει, οὐχ εὑρίσκει"
+  - "Say “nor” and “no longer”: οὐδέ, οὐκέτι"
+  - "Follow the story: the old teacher knows a voice"
+lemmaIds: [oude, ouketi, kardia, prosopon, pheugo, apothnesko, monos]
+patternIds: [negation]
+exercises:
+  - id: stranger-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: kardia }
+      - { itemType: lemma, itemId: prosopon }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: apothnesko }
+      - { itemType: lemma, itemId: monos }
+  - id: stranger-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: oude }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: kamno }
+      - { itemType: lemma, itemId: meno }
+  - id: stranger-story-1
+    type: read-greek
+    prompt: "Chapter twelve. οὐ, “not”, stands right before the word it denies. What does this mean?"
+    greek: ἡμέρα ἐστίν· ἥκει ὁ ἰατρός. ὁ δὲ Θεόδωρος τὸν ἰατρὸν οὐ γιγνώσκει.
+    answers: ["It is day; the doctor comes. But Theodoros does not know the doctor."]
+    distractors:
+      [
+        "It is day; the doctor comes. And Theodoros knows the doctor.",
+        "It is day; the doctor comes. But the doctor does not know Theodoros.",
+        "It is evening; the doctor comes. But Theodoros does not know the doctor.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: negation }
+  - id: stranger-story-2
+    type: read-greek
+    prompt: "πρόσωπον is the face. What does this mean?"
+    greek: ὁ ἰατρὸς τὸ πρόσωπον καὶ τοὺς ὀφθαλμοὺς τοῦ διδασκάλου βλέπει.
+    answers: ["The doctor looks at the teacher's face and eyes."]
+    distractors:
+      [
+        "The doctor looks at the teacher's head and eyes.",
+        "The teacher looks at the doctor's face and eyes.",
+        "The doctor looks at the teacher's face and hands.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: prosopon }
+      - { itemType: lemma, itemId: ophthalmos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: stranger-story-3
+    type: read-greek
+    prompt: "καρδία is the heart; οὐδέ is “and not, nor”. What does the doctor say?"
+    greek: «ἡ καρδία οὐ κάμνει, οὐδὲ ἡ κεφαλή· ἡ δὲ μνήμη κάμνει.»
+    answers: ["“The heart is not ill, nor is the head; but the memory is ill.”"]
+    distractors:
+      [
+        "“The heart is ill, and so is the head; but the memory is not ill.”",
+        "“The heart is not ill, nor are the eyes; but the memory is ill.”",
+        "“The heart is not ill, nor is the memory; but the head is ill.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: kardia }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: kamno }
+      - { itemType: lemma, itemId: oude }
+      - { itemType: lemma, itemId: kephale }
+      - { itemType: lemma, itemId: mneme }
+      - { itemType: pattern, itemId: negation }
+  - id: stranger-story-4
+    type: read-greek
+    prompt: "Mnesitheos is afraid. ἀποθνῄσκω is “I die”. What does he ask?"
+    greek: «ἆρα ἀποθνῄσκει ὁ διδάσκαλος;»
+    answers: ["“Is the teacher dying?”"]
+    distractors: ["“Is the teacher sleeping?”", "“Is the doctor dying?”", "“Where is the teacher?”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: apothnesko }
+      - { itemType: lemma, itemId: didaskalos }
+  - id: stranger-story-5
+    type: read-greek
+    prompt: "οὐκέτι is “no longer”. What does the doctor answer?"
+    greek: ὁ ἰατρὸς λέγει· «οὐκ ἀποθνῄσκει· τοὺς δὲ φίλους οὐκέτι γιγνώσκει.»
+    answers: ["The doctor says: “He is not dying; but he no longer knows his friends.”"]
+    distractors:
+      [
+        "The doctor says: “He is dying; but he still knows his friends.”",
+        "The doctor says: “He is not dying; but his friends no longer know him.”",
+        "The doctor says: “He is not dying; and he knows his friends again.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: apothnesko }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: negation }
+  - id: stranger-story-6
+    type: read-greek
+    prompt: "φεύγω is “I flee, run away”. What does Myrrhine say?"
+    greek: ἡ Μυρρίνη λέγει· «ἡμεῖς οὐ φεύγομεν· ἐνθάδε μένομεν.»
+    answers: ["Myrrhine says: “We are not running away; we are staying here.”"]
+    distractors:
+      [
+        "Myrrhine says: “We are running away; we are not staying here.”",
+        "Myrrhine says: “You are not running away; you are staying here.”",
+        "Myrrhine says: “We are not running away; we are waiting outside.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: present-active }
+  - id: stranger-story-7
+    type: read-greek
+    prompt: "μόνος is “alone”. What does this mean?"
+    greek: ἑσπέρα ἐστίν· ὁ Μνησίθεος μόνος ἐν τῷ οἴκῳ γράφει.
+    answers: ["It is evening; Mnesitheos is writing alone in the house."]
+    distractors:
+      [
+        "It is evening; Mnesitheos is writing with friends in the house.",
+        "It is evening; Mnesitheos is reading alone in the house.",
+        "It is evening; Theodoros is writing alone in the house.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: hespera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: monos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikos }
+      - { itemType: lemma, itemId: grapho }
+  - id: stranger-story-8
+    type: read-greek
+    prompt: "The old man does not know his pupil's face. But what does he hear, and what does he say?"
+    greek: ὁ δὲ Θεόδωρος τὴν φωνὴν τοῦ Μνησιθέου ἀκούει καὶ λέγει· «οὐκ εἶ ξένος.»
+    answers: ["But Theodoros hears Mnesitheos's voice and says: “You are not a stranger.”"]
+    distractors:
+      [
+        "But Theodoros hears Mnesitheos's voice and says: “You are a stranger.”",
+        "But Theodoros sees Mnesitheos's face and says: “You are not a stranger.”",
+        "But Mnesitheos hears Theodoros's voice and says: “You are not a stranger.”",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: pattern, itemId: negation }
+  - id: stranger-form-1
+    type: read-greek
+    prompt: "Choose the form of “not”: the verb begins with a consonant. “Theodoros does not know the doctor.”"
+    greek: ὁ Θεόδωρος τὸν ἰατρὸν … γιγνώσκει.
+    answers: [οὐ]
+    distractors: [οὐκ, οὐχ]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: negation }
+  - id: stranger-form-2
+    type: read-greek
+    prompt: "Choose the form of “not”: look at the breathing. “The teacher is not dying.”"
+    greek: ὁ διδάσκαλος … ἀποθνῄσκει.
+    answers: [οὐκ]
+    distractors: [οὐ, οὐχ]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: apothnesko }
+      - { itemType: pattern, itemId: negation }
+  - id: stranger-form-3
+    type: read-greek
+    prompt: "Choose the form of “not”: look at the breathing. “The slaves have not come.”"
+    greek: οἱ δοῦλοι … ἥκουσιν.
+    answers: [οὐχ]
+    distractors: [οὐ, οὐκ]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: negation }
+  - id: stranger-parse-1
+    type: parse
+    prompt: Whose face? Name the form of the marked words.
+    greek: τὸ πρόσωπον τοῦ στρατιώτου καλόν ἐστιν.
+    form: τοῦ στρατιώτου
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: prosopon }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: stranger-parse-2
+    type: parse
+    prompt: Who does not run away? Name the person and number of the marked verb.
+    greek: οἱ στρατιῶται οὐ φεύγουσιν.
+    form: φεύγουσιν
+    answer: { person: '3', number: pl }
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: pattern, itemId: present-active }
+  - id: stranger-fill-1
+    type: fill-ending
+    prompt: "Complete the word: in what? After ι the singular keeps α."
+    text: ἡ νόσος οὐκ ἐν τῇ καρδί[[ᾳ]] ἐστίν.
+    distractors: [ῃ, αν, ας]
+    translation: The illness is not in the heart.
+    itemRefs:
+      - { itemType: lemma, itemId: nosos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: kardia }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: stranger-fill-2
+    type: fill-ending
+    prompt: "Complete the verb: more than one citizen, and they do not run away."
+    text: οἱ πολῖται οὐ φεύγ[[ουσιν]].
+    distractors: [ει, ομεν, ετε]
+    translation: The citizens do not run away.
+    itemRefs:
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: pattern, itemId: present-active }
+  - id: stranger-review-1
+    type: read-greek
+    prompt: What does this mean?
+    greek: ὁ νεανίας τὸ βιβλίον τοῦ ποιητοῦ οὐχ εὑρίσκει.
+    answers: ["The young man does not find the poet's book."]
+    distractors:
+      [
+        "The young man finds the poet's book.",
+        "The poet does not find the young man's book.",
+        "The young man does not sell the poet's book.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: heurisko }
+      - { itemType: pattern, itemId: negation }
+  - id: stranger-review-2
+    type: read-greek
+    prompt: What does this mean?
+    greek: οἱ δοῦλοι τὸν οἶνον οὐ πίνουσιν, ἀλλὰ φέρουσιν.
+    answers: ["The slaves do not drink the wine, but carry it."]
+    distractors:
+      [
+        "The slaves drink the wine and do not carry it.",
+        "The slave does not drink the wine, but carries it.",
+        "The slaves do not sell the wine, but carry it.",
+      ]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: pino }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: stranger-motto
+    type: read-greek
+    prompt: "A line of Menander. ὅν is “whom”, the one acted on; νέος here is “young”, said of the one who dies. What does it mean?"
+    greek: ὃν οἱ θεοὶ φιλοῦσιν ἀποθνῄσκει νέος.
+    answers: ["Whom the gods love dies young."]
+    distractors: ["Whom the gods love lives long.", "Whoever loves the gods dies young.", "The young love the gods and die."]
+    itemRefs:
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: phileo }
+      - { itemType: lemma, itemId: apothnesko }
+      - { itemType: lemma, itemId: neos }

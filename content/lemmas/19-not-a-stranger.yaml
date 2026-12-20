@@ -1,0 +1,66 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: oude
+    greek: οὐδέ
+    translit: oude
+    gloss: and not, nor; not even
+    pos: conj
+    stage: 1
+    tags:
+      - lesson-20
+  - id: ouketi
+    greek: οὐκέτι
+    translit: ouketi
+    gloss: no longer
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-20
+  - id: kardia
+    greek: καρδία
+    translit: kardia
+    gloss: heart
+    pos: noun
+    genitive: καρδίας
+    gender: f
+    derivatives: [cardiac, cardiology]
+    stage: 1
+    tags:
+      - lesson-20
+  - id: prosopon
+    greek: πρόσωπον
+    translit: prosōpon
+    gloss: face; person
+    pos: noun
+    genitive: προσώπου
+    gender: n
+    derivatives: [prosopography]
+    stage: 1
+    tags:
+      - lesson-20
+  - id: pheugo
+    greek: φεύγω
+    translit: pheugō
+    gloss: I flee, run away
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-20
+  - id: apothnesko
+    greek: ἀποθνῄσκω
+    translit: apothnēiskō
+    gloss: I die
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-20
+  - id: monos
+    greek: μόνος
+    translit: monos
+    gloss: alone, only
+    pos: adj
+    derivatives: [monologue, monopoly]
+    stage: 1
+    tags:
+      - lesson-20

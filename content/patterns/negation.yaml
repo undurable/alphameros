@@ -1,0 +1,18 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows one example and asks which rule chose the form.
+# μή, the negative of commands and wishes, comes with the imperative.
+id: negation
+stage: 1
+title: 'Saying no: οὐ, οὐκ, οὐχ'
+explanation: >-
+  οὐ, “not”, stands right before the word it denies, usually the verb. It
+  takes the sound of what follows: οὐ before a consonant, οὐκ before a
+  smooth breathing, οὐχ before a rough breathing. οὐδέ is “and not, nor”,
+  οὐκέτι “no longer”.
+table:
+  columns: [example]
+  rows:
+    - { label: before a consonant, forms: [οὐ γράφει] }
+    - { label: before a smooth breathing, forms: [οὐκ ἔχει] }
+    - { label: before a rough breathing, forms: [οὐχ εὑρίσκει] }
+related: [present-third-person]

@@ -1,0 +1,74 @@
+# Italian: content/lessons/020-not-a-stranger.yaml. License: CC BY-SA 4.0.
+id: not-a-stranger
+title: Non uno straniero
+objectives:
+  - "Dire di no: οὐ γράφει, οὐκ ἔχει, οὐχ εὑρίσκει"
+  - "Dire «né» e «non più»: οὐδέ, οὐκέτι"
+  - "Seguire la storia: il vecchio maestro riconosce una voce"
+exercises:
+  stranger-match-1: { prompt: Abbina ogni parola al suo significato }
+  stranger-match-2: { prompt: Abbina ogni parola al suo significato }
+  stranger-story-1:
+    prompt: "Capitolo dodicesimo. οὐ, «non», sta subito prima della parola che nega. Che cosa significa?"
+    answers: ["È giorno; arriva il medico. Ma Teodoro non riconosce il medico."]
+    distractors: ["È giorno; arriva il medico. E Teodoro riconosce il medico.", "È giorno; arriva il medico. Ma il medico non riconosce Teodoro.", "È sera; arriva il medico. Ma Teodoro non riconosce il medico."]
+  stranger-story-2:
+    prompt: "πρόσωπον è il volto. Che cosa significa?"
+    answers: ["Il medico guarda il volto e gli occhi del maestro."]
+    distractors: ["Il medico guarda la testa e gli occhi del maestro.", "Il maestro guarda il volto e gli occhi del medico.", "Il medico guarda il volto e le mani del maestro."]
+  stranger-story-3:
+    prompt: "καρδία è il cuore; οὐδέ è «e non, né». Che cosa dice il medico?"
+    answers: ["«Il cuore non è malato, né la testa; è malata la memoria.»"]
+    distractors: ["«Il cuore è malato, e anche la testa; la memoria non è malata.»", "«Il cuore non è malato, né gli occhi; è malata la memoria.»", "«Il cuore non è malato, né la memoria; è malata la testa.»"]
+  stranger-story-4:
+    prompt: "Mnesiteo ha paura. ἀποθνῄσκω è «muoio». Che cosa chiede?"
+    answers: ["«Il maestro sta morendo?»"]
+    distractors: ["«Il maestro sta dormendo?»", "«Il medico sta morendo?»", "«Dov’è il maestro?»"]
+  stranger-story-5:
+    prompt: "οὐκέτι è «non più». Che cosa risponde il medico?"
+    answers: ["Il medico dice: «Non sta morendo; ma non riconosce più gli amici.»"]
+    distractors: ["Il medico dice: «Sta morendo; ma riconosce ancora gli amici.»", "Il medico dice: «Non sta morendo; ma gli amici non lo riconoscono più.»", "Il medico dice: «Non sta morendo; e riconosce di nuovo gli amici.»"]
+  stranger-story-6:
+    prompt: "φεύγω è «fuggo, scappo». Che cosa dice Mirrine?"
+    answers: ["Mirrine dice: «Noi non scappiamo; rimaniamo qui.»"]
+    distractors: ["Mirrine dice: «Noi scappiamo; non rimaniamo qui.»", "Mirrine dice: «Voi non scappate; rimanete qui.»", "Mirrine dice: «Noi non scappiamo; aspettiamo fuori.»"]
+  stranger-story-7:
+    prompt: "μόνος è «solo». Che cosa significa?"
+    answers: ["È sera; Mnesiteo scrive da solo in casa."]
+    distractors: ["È sera; Mnesiteo scrive in casa con gli amici.", "È sera; Mnesiteo legge da solo in casa.", "È sera; Teodoro scrive da solo in casa."]
+  stranger-story-8:
+    prompt: "Il vecchio non riconosce il volto del suo allievo. Ma che cosa sente, e che cosa dice?"
+    answers: ["Ma Teodoro sente la voce di Mnesiteo e dice: «Non sei uno straniero.»"]
+    distractors: ["Ma Teodoro sente la voce di Mnesiteo e dice: «Sei uno straniero.»", "Ma Teodoro vede il volto di Mnesiteo e dice: «Non sei uno straniero.»", "Ma Mnesiteo sente la voce di Teodoro e dice: «Non sei uno straniero.»"]
+  stranger-form-1:
+    prompt: "Scegli la forma di «non»: il verbo comincia per consonante. «Teodoro non riconosce il medico.»"
+    answers: [οὐ]
+    distractors: [οὐκ, οὐχ]
+  stranger-form-2:
+    prompt: "Scegli la forma di «non»: guarda lo spirito. «Il maestro non sta morendo.»"
+    answers: [οὐκ]
+    distractors: [οὐ, οὐχ]
+  stranger-form-3:
+    prompt: "Scegli la forma di «non»: guarda lo spirito. «Gli schiavi non sono arrivati.»"
+    answers: [οὐχ]
+    distractors: [οὐ, οὐκ]
+  stranger-parse-1: { prompt: Il volto di chi? Indica la forma delle parole evidenziate. }
+  stranger-parse-2: { prompt: Chi non scappa? Indica persona e numero del verbo evidenziato. }
+  stranger-fill-1:
+    prompt: "Completa la parola: in che cosa? Dopo ι il singolare conserva α."
+    translation: La malattia non è nel cuore.
+  stranger-fill-2:
+    prompt: "Completa il verbo: più di un cittadino, e non scappano."
+    translation: I cittadini non scappano.
+  stranger-review-1:
+    prompt: Che cosa significa?
+    answers: ["Il giovane non trova il libro del poeta."]
+    distractors: ["Il giovane trova il libro del poeta.", "Il poeta non trova il libro del giovane.", "Il giovane non vende il libro del poeta."]
+  stranger-review-2:
+    prompt: Che cosa significa?
+    answers: ["Gli schiavi non bevono il vino, ma lo portano."]
+    distractors: ["Gli schiavi bevono il vino e non lo portano.", "Lo schiavo non beve il vino, ma lo porta.", "Gli schiavi non vendono il vino, ma lo portano."]
+  stranger-motto:
+    prompt: "Un verso di Menandro. ὅν è «colui che», chi subisce l’azione; νέος qui è «giovane», detto di chi muore. Che cosa significa?"
+    answers: ["Muore giovane chi è caro agli dèi."]
+    distractors: ["Vive a lungo chi è caro agli dèi.", "Muore giovane chi ama gli dèi.", "I giovani amano gli dèi e muoiono."]

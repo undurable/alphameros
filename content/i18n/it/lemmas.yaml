@@ -171,3 +171,11 @@ despotes: { gloss: 'padrone, signore', derivatives: [despota] }
 mache: { gloss: 'battaglia, combattimento', derivatives: [logomachia, tauromachia] }
 zeteo: { gloss: 'cerco' }
 epeita: { gloss: 'poi, in seguito' }
+# 19-not-a-stranger
+oude: { gloss: 'e non, né; neppure' }
+ouketi: { gloss: non più }
+kardia: { gloss: cuore, derivatives: [cardiaco, cardiologia] }
+prosopon: { gloss: 'volto; persona', derivatives: [prosopopea] }
+pheugo: { gloss: 'fuggo, scappo' }
+apothnesko: { gloss: muoio }
+monos: { gloss: 'solo, unico', derivatives: [monologo, monopolio] }

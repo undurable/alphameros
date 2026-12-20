@@ -98,3 +98,12 @@ first-declension-masculine:
     Καλλίας. Poiché τοὺς νεανίας somiglia a ὁ νεανίας, decide l'articolo.
   columns: [singolare, plurale]
   rows: [nominativo, genitivo, dativo, accusativo]
+negation:
+  title: 'Dire di no: οὐ, οὐκ, οὐχ'
+  explanation: >-
+    οὐ, «non», sta subito prima della parola che nega, di solito il verbo.
+    Prende il suono di ciò che segue: οὐ davanti a consonante, οὐκ davanti a
+    spirito dolce, οὐχ davanti a spirito aspro. οὐδέ è «e non, né», οὐκέτι
+    «non più».
+  columns: [esempio]
+  rows: [davanti a consonante, davanti a spirito dolce, davanti a spirito aspro]
