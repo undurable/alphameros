@@ -117,3 +117,21 @@ postpositive-particles:
     «l'uno scrive, l'altro ascolta». Spesso μέν non si traduce.
   columns: [esempio]
   rows: ['e, ma', 'infatti, perché', 'dunque, quindi', 'da un lato']
+present-imperative:
+  title: "Fa' questo, non farlo: l'imperativo"
+  explanation: >-
+    A una persona, -ε: γράφε, «scrivi!». A più persone, -ετε: γράφετε, la
+    stessa forma di «voi scrivete», perciò decide la situazione. Nei divieti
+    «non» è μή, mai οὐ: μὴ γράφε. Al singolare l'accento risale il più
+    possibile: ἀνοίγω, ἄνοιγε.
+  columns: [a una persona, a più persone]
+  rows: [comando, divieto]
+vocative:
+  title: 'Chiamare qualcuno: il vocativo'
+  explanation: >-
+    La forma per chiamare qualcuno, di solito con ὦ, che in greco è normale
+    quanto in italiano «o» è solenne. Al singolare -ος diventa -ε, -ης diventa
+    -α e -ας perde il ς; i nomi in -η e in -ον non cambiano. Al plurale è
+    uguale al nominativo: ὦ φίλοι.
+  columns: [chiamando una persona]
+  rows: [nome in -ος, nome in -ης, nome in -ας, nome in -η, nome in -ον]

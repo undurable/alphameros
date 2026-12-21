@@ -1,0 +1,73 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: o
+    greek: ὦ
+    translit: ō
+    gloss: O (used when calling someone)
+    pos: interj
+    stage: 1
+    tags:
+      - lesson-22
+  - id: me
+    greek: μή
+    translit: mē
+    gloss: not (in commands and wishes)
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-22
+  - id: strategos
+    greek: στρατηγός
+    translit: stratēgos
+    gloss: general
+    pos: noun
+    genitive: στρατηγοῦ
+    gender: m
+    derivatives: [strategy]
+    stage: 1
+    tags:
+      - lesson-22
+  - id: hoplon
+    greek: ὅπλον
+    translit: hoplon
+    gloss: tool; (plural) weapons, arms
+    pos: noun
+    genitive: ὅπλου
+    gender: n
+    derivatives: [hoplite]
+    stage: 1
+    tags:
+      - lesson-22
+  - id: keleuo
+    greek: κελεύω
+    translit: keleuō
+    gloss: I order, tell to
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-22
+  - id: badizo
+    greek: βαδίζω
+    translit: badizō
+    gloss: I walk, go
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-22
+  - id: katheudo
+    greek: καθεύδω
+    translit: katheudō
+    gloss: I sleep
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-22
+  - id: deuro
+    greek: δεῦρο
+    translit: deuro
+    gloss: here, this way
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-22

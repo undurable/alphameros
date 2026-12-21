@@ -1,0 +1,17 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# No parse codes: command and prohibition share mood and number, so review asks
+# by label.
+id: present-imperative
+stage: 1
+title: 'Do it, do not do it: the imperative'
+explanation: >-
+  To one person, -ε: γράφε, “write!”. To more than one, -ετε: γράφετε, the
+  same form as “you write”, so the situation decides. “Do not” is μή, never
+  οὐ: μὴ γράφε. In the singular the accent moves back as far as it can:
+  ἀνοίγω, ἄνοιγε.
+table:
+  columns: [to one person, to more than one]
+  rows:
+    - { label: command, forms: [γράφε, γράφετε] }
+    - { label: prohibition, forms: [μὴ γράφε, μὴ γράφετε] }
+related: [present-active, negation]

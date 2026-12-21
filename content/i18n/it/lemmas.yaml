@@ -189,3 +189,12 @@ thyra: { gloss: 'porta', derivatives: [tiroide] }
 trecho: { gloss: 'corro' }
 anoigo: { gloss: 'apro' }
 phylatto: { gloss: 'custodisco, faccio la guardia', derivatives: [profilassi] }
+# 21-open-the-door
+o: { gloss: 'o (per chiamare qualcuno)' }
+me: { gloss: 'non (nei comandi e nei desideri)' }
+strategos: { gloss: 'generale, stratego', derivatives: [stratego, strategia] }
+hoplon: { gloss: 'attrezzo; (al plurale) armi', derivatives: [oplita] }
+keleuo: { gloss: 'ordino, comando' }
+badizo: { gloss: 'cammino, vado' }
+katheudo: { gloss: 'dormo' }
+deuro: { gloss: 'qui, da questa parte' }

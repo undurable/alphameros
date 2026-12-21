@@ -1,0 +1,283 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 14: night, the first of the war. Kallias comes to the door
+# with the general's order; Theodoros calms the others and falls asleep while
+# Mnesitheos guards the door.
+# Closing line: σπεῦδε βραδέως, a Greek saying Augustus liked to quote
+# (Suetonius, Augustus 25.4); public domain, edition to record in review.
+id: open-the-door
+order: 22
+title: Open the door!
+objectives:
+  - "Tell someone to do something: ἄκουε, ἀκούετε; and not to: μὴ φεῦγε"
+  - "Call people by name: ὦ Θεόδωρε, ὦ Καλλία, ὦ Μυρρίνη"
+  - "Follow the story: a knock at the door by night"
+lemmaIds: [o, me, strategos, hoplon, keleuo, badizo, katheudo, deuro]
+patternIds: [present-imperative, vocative]
+exercises:
+  - id: door-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: hoplon }
+      - { itemType: lemma, itemId: keleuo }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: katheudo }
+  - id: door-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: deuro }
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: anoigo }
+      - { itemType: lemma, itemId: phylatto }
+  - id: door-story-1
+    type: read-greek
+    prompt: "Chapter fourteen. ἄνοιγε is “open!”, said to one person; ὦ Μνησίθεε calls him by name. What does this mean?"
+    greek: νύξ ἐστιν· ἥκει ὁ Καλλίας καὶ λέγει· «ἄνοιγε τὴν θύραν, ὦ Μνησίθεε.»
+    answers: ["It is night; Kallias comes and says: “Open the door, Mnesitheos!”"]
+    distractors: ["It is night; Kallias comes and says: “Mnesitheos is opening the door.”", "It is night; Kallias comes and says: “Guard the door, Mnesitheos!”", "It is night; Mnesitheos comes and says: “Open the door, Kallias!”"]
+    itemRefs:
+      - { itemType: lemma, itemId: nyx }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: anoigo }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-story-2
+    type: read-greek
+    prompt: "δεῦρο is “here, this way”, βαδίζω “I walk, go”. What does Kallias say?"
+    greek: «βάδιζε δεῦρο, ὦ Μυρρίνη, καὶ ἄκουε.»
+    answers: ["“Come here, Myrrhine, and listen.”"]
+    distractors: ["“Stay there, Myrrhine, and listen.”", "“Come here, Myrrhine, and read.”", "“Myrrhine is coming here and listening.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: deuro }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-story-3
+    type: read-greek
+    prompt: "στρατηγός is a general, κελεύω “I order”; τὰ ὅπλα are weapons. What news does he bring?"
+    greek: «ὁ στρατηγὸς κελεύει· λαμβάνετε τὰ ὅπλα, ὦ πολῖται.»
+    answers: ["“The general gives the order: take up your weapons, citizens!”"]
+    distractors: ["“The general gives the order: leave your weapons, citizens!”", "“The citizens give the order: take up your weapons, general!”", "“The general gives the order: sell your weapons, citizens!”"]
+    itemRefs:
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: keleuo }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: hoplon }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-story-4
+    type: read-greek
+    prompt: "Kallias is afraid. In a command “not” is μή. What does Myrrhine tell him?"
+    greek: ἡ Μυρρίνη λέγει· «μὴ φεῦγε, ὦ Καλλία· μένε ἐνθάδε.»
+    answers: ["Myrrhine says: “Do not run away, Kallias; stay here.”"]
+    distractors: ["Myrrhine says: “Run away, Kallias; do not stay here.”", "Myrrhine says: “Kallias is not running away; he is staying here.”", "Myrrhine says: “Do not sleep, Kallias; stay here.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-story-5
+    type: read-greek
+    prompt: "The noise wakes the old teacher. What does he say to them all?"
+    greek: «μὴ τρέχετε, ὦ φίλοι· ὁ γὰρ φόβος κακὸς ἰατρός ἐστιν.»
+    answers: ["“Do not run, friends; for fear is a bad doctor.”"]
+    distractors: ["“Run, friends; for fear is a bad doctor.”", "“Do not run, friend; for fear is a bad doctor.”", "“Do not run, friends; for the doctor is afraid.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: kakos }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-story-6
+    type: read-greek
+    prompt: "καθεύδω is “I sleep”. What does Mnesitheos say?"
+    greek: «κάθευδε, ὦ διδάσκαλε· ἐγὼ γὰρ τὴν θύραν φυλάττω.»
+    answers: ["“Sleep, teacher; for I am guarding the door.”"]
+    distractors: ["“Do not sleep, teacher; for I am guarding the door.”", "“Sleep, teacher; for I am opening the door.”", "“The teacher is asleep; so I am guarding the door.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-story-7
+    type: read-greek
+    prompt: "χαῖρε, the greeting you know, is an imperative too: “be glad!”. It also says goodbye. What does Theodoros answer?"
+    greek: «χαῖρε, ὦ τέκνον, καὶ τοὺς λόγους φύλαττε.»
+    answers: ["“Farewell, child, and guard the words.”"]
+    distractors: ["“Farewell, child, and guard the door.”", "“Farewell, children, and guard the words.”", "“Farewell, child; I am guarding the words.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: chaire }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-story-8
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ μὲν οὖν διδάσκαλος καθεύδει, ὁ δὲ Μνησίθεος οὐ καθεύδει.
+    answers: ["So the teacher is asleep, but Mnesitheos is not."]
+    distractors: ["So Mnesitheos is asleep, but the teacher is not.", "For the teacher is not asleep, but Mnesitheos is.", "So the teacher is asleep, and Mnesitheos is asleep too."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: door-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “Listen, Theodoros!”"
+    greek: ἄκουε, ὦ …
+    answers: ["Θεόδωρε"]
+    distractors: ["Θεόδωρος", "Θεόδωρον", "Θεοδώρου"]
+    itemRefs:
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “Come here, Kallias!”"
+    greek: βάδιζε δεῦρο, ὦ …
+    answers: ["Καλλία"]
+    distractors: ["Καλλίας", "Καλλίου", "Καλλίαν"]
+    itemRefs:
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: deuro }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-form-3
+    type: read-greek
+    prompt: "Complete the sentence: “Do not run away, citizens!”"
+    greek: … φεύγετε, ὦ πολῖται.
+    answers: ["μή"]
+    distractors: ["οὐ", "οὐκ", "οὐδέ"]
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: door-parse-1
+    type: parse
+    prompt: "The general gives an order. Name the mood and number of the marked verb."
+    greek: φυλάττετε τὴν θύραν, ὦ στρατιῶται.
+    form: φυλάττετε
+    answer: { mood: imp, number: pl }
+    choices: { mood: [ind, imp] }
+    itemRefs:
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: door-parse-2
+    type: parse
+    prompt: "Who is being asked? Name the form of the marked word."
+    greek: ὦ νεανία, ποῦ ἐστι τὸ βιβλίον;
+    form: νεανία
+    answer: { case: voc, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: pou }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-fill-1
+    type: fill-ending
+    prompt: "Complete the verb: an order to one friend."
+    text: ἄκου[[ε]], ὦ φίλε.
+    distractors: [ει, εις, ω]
+    translation: "Listen, friend!"
+    itemRefs:
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: door-fill-2
+    type: fill-ending
+    prompt: "Complete the word: more than one doctor is being called."
+    text: λέγετε τὴν ἀλήθειαν, ὦ ἰατρ[[οί]].
+    distractors: [έ, όν, ούς]
+    translation: "Tell the truth, doctors!"
+    itemRefs:
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: aletheia }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: pattern, itemId: vocative }
+  - id: door-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ μὲν στρατηγὸς κελεύει, οἱ δὲ στρατιῶται οὐκ ἀκούουσιν.
+    answers: ["The general gives orders, but the soldiers do not listen."]
+    distractors: ["The general gives orders, and the soldiers listen.", "The soldiers give orders, but the general does not listen.", "The general gives orders, but the soldier does not listen."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: keleuo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: door-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: τὰ ὅπλα τοῦ στρατιώτου ἐν τῷ οἴκῳ ἐστίν.
+    answers: ["The soldier's weapons are in the house."]
+    distractors: ["The soldiers' weapons are in the house.", "The soldier's books are in the house.", "The soldier is in the house with his weapons."]
+    itemRefs:
+      - { itemType: lemma, itemId: hoplon }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: second-declension-neuter }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: door-motto
+    type: read-greek
+    prompt: "A Greek saying that the emperor Augustus liked to quote. σπεύδω is “I hurry”, βραδέως “slowly”. What does it mean?"
+    greek: σπεῦδε βραδέως.
+    answers: ["Hurry slowly."]
+    distractors: ["He hurries slowly.", "Do not hurry.", "Hurry, you are slow."]
+    itemRefs:
+      - { itemType: pattern, itemId: present-imperative }

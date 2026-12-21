@@ -1,0 +1,74 @@
+# Italian: content/lessons/022-open-the-door.yaml. License: CC BY-SA 4.0.
+id: open-the-door
+title: Apri la porta!
+objectives:
+  - "Dire a qualcuno di fare qualcosa: ἄκουε, ἀκούετε; e di non farla: μὴ φεῦγε"
+  - "Chiamare le persone per nome: ὦ Θεόδωρε, ὦ Καλλία, ὦ Μυρρίνη"
+  - "Seguire la storia: di notte qualcuno è alla porta"
+exercises:
+  door-match-1: { prompt: Abbina ogni parola al suo significato }
+  door-match-2: { prompt: Abbina ogni parola al suo significato }
+  door-story-1:
+    prompt: "Capitolo quattordicesimo. ἄνοιγε è «apri!», detto a una persona; ὦ Μνησίθεε lo chiama per nome. Che cosa significa?"
+    answers: ["È notte; arriva Callia e dice: «Apri la porta, Mnesiteo!»"]
+    distractors: ["È notte; arriva Callia e dice: «Mnesiteo apre la porta.»", "È notte; arriva Callia e dice: «Fa’ la guardia alla porta, Mnesiteo!»", "È notte; arriva Mnesiteo e dice: «Apri la porta, Callia!»"]
+  door-story-2:
+    prompt: "δεῦρο è «qui, da questa parte», βαδίζω «cammino, vado». Che cosa dice Callia?"
+    answers: ["«Vieni qui, Mirrine, e ascolta.»"]
+    distractors: ["«Rimani lì, Mirrine, e ascolta.»", "«Vieni qui, Mirrine, e leggi.»", "«Mirrine viene qui e ascolta.»"]
+  door-story-3:
+    prompt: "στρατηγός è il generale, κελεύω «ordino»; τὰ ὅπλα sono le armi. Che notizia porta?"
+    answers: ["«Il generale ordina: prendete le armi, cittadini!»"]
+    distractors: ["«Il generale ordina: lasciate le armi, cittadini!»", "«I cittadini ordinano: prendi le armi, generale!»", "«Il generale ordina: vendete le armi, cittadini!»"]
+  door-story-4:
+    prompt: "Callia ha paura. In un comando «non» è μή. Che cosa gli dice Mirrine?"
+    answers: ["Mirrine dice: «Non scappare, Callia; rimani qui.»"]
+    distractors: ["Mirrine dice: «Scappa, Callia; non rimanere qui.»", "Mirrine dice: «Callia non scappa; rimane qui.»", "Mirrine dice: «Non dormire, Callia; rimani qui.»"]
+  door-story-5:
+    prompt: "Il rumore sveglia il vecchio maestro. Che cosa dice a tutti?"
+    answers: ["«Non correte, amici: la paura infatti è un cattivo medico.»"]
+    distractors: ["«Correte, amici: la paura infatti è un cattivo medico.»", "«Non correre, amico: la paura infatti è un cattivo medico.»", "«Non correte, amici: il medico infatti ha paura.»"]
+  door-story-6:
+    prompt: "καθεύδω è «dormo». Che cosa dice Mnesiteo?"
+    answers: ["«Dormi, maestro: faccio io la guardia alla porta.»"]
+    distractors: ["«Non dormire, maestro: faccio io la guardia alla porta.»", "«Dormi, maestro: apro io la porta.»", "«Il maestro dorme; quindi faccio io la guardia alla porta.»"]
+  door-story-7:
+    prompt: "χαῖρε, il saluto che conosci, è anch’esso un imperativo: «rallegrati!». Si usa anche per congedarsi. Che cosa risponde Teodoro?"
+    answers: ["«Addio, figlio, e custodisci le parole.»"]
+    distractors: ["«Addio, figlio, e custodisci la porta.»", "«Addio, figli, e custodite le parole.»", "«Addio, figlio; io custodisco le parole.»"]
+  door-story-8:
+    prompt: "Che cosa significa?"
+    answers: ["Il maestro dunque dorme, ma Mnesiteo no."]
+    distractors: ["Mnesiteo dunque dorme, ma il maestro no.", "Il maestro infatti non dorme, ma Mnesiteo sì.", "Il maestro dunque dorme, e dorme anche Mnesiteo."]
+  door-form-1:
+    prompt: "Completa la frase: «Ascolta, Teodoro!»"
+    answers: ["Θεόδωρε"]
+    distractors: ["Θεόδωρος", "Θεόδωρον", "Θεοδώρου"]
+  door-form-2:
+    prompt: "Completa la frase: «Vieni qui, Callia!»"
+    answers: ["Καλλία"]
+    distractors: ["Καλλίας", "Καλλίου", "Καλλίαν"]
+  door-form-3:
+    prompt: "Completa la frase: «Non scappate, cittadini!»"
+    answers: ["μή"]
+    distractors: ["οὐ", "οὐκ", "οὐδέ"]
+  door-parse-1: { prompt: "Il generale dà un ordine. Indica modo e numero del verbo evidenziato." }
+  door-parse-2: { prompt: "A chi si fa la domanda? Indica la forma della parola evidenziata." }
+  door-fill-1:
+    prompt: "Completa il verbo: un ordine a un solo amico."
+    translation: "Ascolta, amico!"
+  door-fill-2:
+    prompt: "Completa la parola: si chiama più di un medico."
+    translation: "Dite la verità, medici!"
+  door-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Il generale dà ordini, ma i soldati non ascoltano."]
+    distractors: ["Il generale dà ordini, e i soldati ascoltano.", "I soldati danno ordini, ma il generale non ascolta.", "Il generale dà ordini, ma il soldato non ascolta."]
+  door-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["Le armi del soldato sono in casa."]
+    distractors: ["Le armi dei soldati sono in casa.", "I libri del soldato sono in casa.", "Il soldato è in casa con le armi."]
+  door-motto:
+    prompt: "Un detto greco che l’imperatore Augusto amava citare. σπεύδω è «mi affretto», βραδέως «lentamente». Che cosa significa?"
+    answers: ["Affrettati lentamente."]
+    distractors: ["Si affretta lentamente.", "Non affrettarti.", "Affrettati, sei lento."]

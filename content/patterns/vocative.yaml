@@ -1,0 +1,19 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Singular only: the plural is always the same as the nominative.
+id: vocative
+stage: 1
+title: 'Calling someone: the vocative'
+explanation: >-
+  The form for calling someone, usually with ὦ, which is as plain in Greek as
+  “O” is solemn in English. In the singular -ος becomes -ε, -ης becomes -α
+  and -ας loses its ς; nouns in -η and -ον do not change. In the plural it is
+  the same as the nominative: ὦ φίλοι.
+table:
+  columns: [calling one person]
+  rows:
+    - { label: noun in -ος, forms: [ὦ φίλε] }
+    - { label: noun in -ης, forms: [ὦ πολῖτα] }
+    - { label: noun in -ας, forms: [ὦ νεανία] }
+    - { label: noun in -η, forms: [ὦ κόρη] }
+    - { label: noun in -ον, forms: [ὦ τέκνον] }
+related: [second-declension-masculine, first-declension-masculine]
