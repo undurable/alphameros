@@ -1,0 +1,20 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column, as in negation: review shows one example and asks what the
+# particle says. The labels are the glosses.
+id: postpositive-particles
+stage: 1
+title: 'Second in line: δέ, γάρ, οὖν, μέν'
+explanation: >-
+  These small words never come first: they stand second in their clause,
+  often between the article and its noun, though English puts them at the
+  start. ὁ γὰρ ἰατρός is “for the doctor”. μέν looks ahead to a δέ and sets
+  two things side by side: ὁ μὲν γράφει, ὁ δὲ ἀκούει, “the one writes, the
+  other listens”. Often μέν needs no translation.
+table:
+  columns: [example]
+  rows:
+    - { label: 'and, but', forms: [ὁ δὲ ἰατρός] }
+    - { label: 'for, because', forms: [ὁ γὰρ ἰατρός] }
+    - { label: 'so, then', forms: [ὁ οὖν ἰατρός] }
+    - { label: 'on the one hand', forms: [ὁ μὲν ἰατρός] }
+related: [article, negation]

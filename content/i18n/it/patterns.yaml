@@ -107,3 +107,13 @@ negation:
     «non più».
   columns: [esempio]
   rows: [davanti a consonante, davanti a spirito dolce, davanti a spirito aspro]
+postpositive-particles:
+  title: 'Al secondo posto: δέ, γάρ, οὖν, μέν'
+  explanation: >-
+    Queste parolette non stanno mai all'inizio: occupano il secondo posto
+    nella frase, spesso tra l'articolo e il nome, anche se in italiano di
+    solito le mettiamo in testa. ὁ γὰρ ἰατρός è «infatti il medico». μέν
+    annuncia un δέ e mette due cose a confronto: ὁ μὲν γράφει, ὁ δὲ ἀκούει,
+    «l'uno scrive, l'altro ascolta». Spesso μέν non si traduce.
+  columns: [esempio]
+  rows: ['e, ma', 'infatti, perché', 'dunque, quindi', 'da un lato']

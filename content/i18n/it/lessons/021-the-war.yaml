@@ -1,0 +1,74 @@
+# Italian: content/lessons/021-the-war.yaml. License: CC BY-SA 4.0.
+id: the-war
+title: È arrivata la guerra
+objectives:
+  - "Trovare le parole che stanno al secondo posto: δέ, γάρ, οὖν"
+  - "Mettere a confronto due cose: ὁ μὲν… ὁ δέ…"
+  - "Seguire la storia: il soldato torna a prendere il suo libro"
+exercises:
+  war-match-1: { prompt: Abbina ogni parola al suo significato }
+  war-match-2: { prompt: Abbina ogni parola al suo significato }
+  war-story-1:
+    prompt: "Capitolo tredicesimo. τρέχω è «corro», πόλεμος la guerra. γάρ, «infatti, perché», dà la ragione e sta al secondo posto. Che cosa significa?"
+    answers: ["Il giovane corre, perché è arrivata la guerra."]
+    distractors: ["Il giovane corre, ma la guerra non è arrivata.", "Il giovane corre via dalla guerra.", "Il giovane rimane, perché è arrivata la guerra."]
+  war-story-2:
+    prompt: "θύρα è una porta, ἀνοίγω «apro». Che cosa significa?"
+    answers: ["E Mnesiteo apre la porta."]
+    distractors: ["E Mnesiteo fa la guardia alla porta.", "E il giovane apre la porta.", "E Mnesiteo apre il libro."]
+  war-story-3:
+    prompt: "μέν… δέ mette a confronto due parti; φόβος è la paura. Che cosa dice il soldato?"
+    answers: ["«I cittadini hanno paura, ma io non scappo.»"]
+    distractors: ["«I cittadini non hanno paura, ma io scappo.»", "«I cittadini hanno paura, e quindi io scappo.»", "«I soldati hanno paura, ma io non scappo.»"]
+  war-story-4:
+    prompt: "È venuto per qualcosa. Che cosa dice a Mnesiteo?"
+    answers: ["«Tu hai il tuo compenso, ma io non ho il libro.»"]
+    distractors: ["«Tu hai il libro, ma io non ho il mio compenso.»", "«Tu non hai il tuo compenso, ma io ho il libro.»", "«Lui ha il suo compenso, ma io non ho il libro.»"]
+  war-story-5:
+    prompt: "οὖν è «dunque, quindi», e anch’esso sta al secondo posto. Che cosa significa?"
+    answers: ["Quindi Mnesiteo porta il libro al soldato."]
+    distractors: ["Infatti Mnesiteo porta il libro al soldato.", "Quindi il soldato porta il libro a Mnesiteo.", "Quindi Mnesiteo vende il libro al soldato."]
+  war-story-6:
+    prompt: "Parla il vecchio maestro. Che cosa dice?"
+    answers: ["Teodoro dice: «Gli uomini muoiono, ma le parole rimangono.»"]
+    distractors: ["Teodoro dice: «Le parole muoiono, ma gli uomini rimangono.»", "Teodoro dice: «Gli uomini muoiono, e muoiono anche le parole.»", "Teodoro dice: «Gli uomini scappano, ma le parole rimangono.»"]
+  war-story-7:
+    prompt: "φυλάττω è «custodisco». Che cosa dice al soldato?"
+    answers: ["«Tu dunque custodisci le parole del poeta.»"]
+    distractors: ["«Tu infatti custodisci le parole del poeta.»", "«Tu dunque custodisci la porta del poeta.»", "«Il poeta dunque custodisce le tue parole.»"]
+  war-story-8:
+    prompt: "Che cosa significa?"
+    answers: ["Il giovane si rallegra, ma Mnesiteo ha paura: la guerra infatti è un male."]
+    distractors: ["Il giovane ha paura, ma Mnesiteo si rallegra: la guerra infatti è un male.", "Il giovane si rallegra, ma Mnesiteo ha paura: la guerra dunque è un male.", "Il giovane si rallegra, ma Mnesiteo ha paura: la morte infatti è un male."]
+  war-form-1:
+    prompt: "Completa la frase: «Mnesiteo si rallegra, perché è arrivato il mercante.»"
+    answers: ["ὁ γὰρ ἔμπορος"]
+    distractors: ["γὰρ ὁ ἔμπορος", "ὁ οὖν ἔμπορος", "ὁ μὲν ἔμπορος"]
+  war-form-2:
+    prompt: "Completa la frase: «Gli schiavi portano il vino, e il mercante lo vende.»"
+    answers: ["ὁ δὲ ἔμπορος"]
+    distractors: ["δὲ ὁ ἔμπορος", "ὁ μὲν ἔμπορος", "ὁ γὰρ ἔμπορος"]
+  war-form-3:
+    prompt: "Completa la frase: «Il libro è bello; quindi il maestro lo compra.»"
+    answers: ["ὁ οὖν διδάσκαλος"]
+    distractors: ["οὖν ὁ διδάσκαλος", "ὁ γὰρ διδάσκαλος", "ὁ μὲν διδάσκαλος"]
+  war-parse-1: { prompt: "A che cosa fanno la guardia i soldati? Indica la forma delle parole evidenziate." }
+  war-parse-2: { prompt: "A chi sacrifica Mirrine? Indica la forma delle parole evidenziate." }
+  war-fill-1:
+    prompt: "Completa la parola: da che cosa non scappa? In greco è l’oggetto."
+    translation: "Il soldato non fugge la guerra."
+  war-fill-2:
+    prompt: "Completa il verbo: siamo noi a correre."
+    translation: "Noi corriamo, voi invece rimanete."
+  war-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Il soldato non vede più il volto di Callia."]
+    distractors: ["Il soldato vede ancora il volto di Callia.", "Callia non vede più il volto del soldato.", "Il soldato non sente più la voce di Callia."]
+  war-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["I bambini corrono per la strada."]
+    distractors: ["Il bambino corre per la strada.", "Gli animali corrono per la strada.", "I bambini corrono nel tempio."]
+  war-motto:
+    prompt: "Eraclito. πάντων è «di tutti»; πατήρ è «padre», βασιλεύς «re». Che cosa significa?"
+    answers: ["La guerra è padre di tutti, e di tutti è re."]
+    distractors: ["Il re è padre di tutte le guerre.", "La guerra è padre di tutti, ma re di nessuno.", "Il padre di tutti ha paura della guerra."]

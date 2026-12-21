@@ -1,0 +1,89 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: men
+    greek: μέν
+    translit: men
+    gloss: on the one hand (answered by δέ)
+    pos: particle
+    stage: 1
+    tags:
+      - lesson-21
+  - id: gar
+    greek: γάρ
+    translit: gar
+    gloss: for, because
+    pos: particle
+    stage: 1
+    tags:
+      - lesson-21
+  - id: oun
+    greek: οὖν
+    translit: oun
+    gloss: so, then, therefore
+    pos: particle
+    stage: 1
+    tags:
+      - lesson-21
+  - id: polemos
+    greek: πόλεμος
+    translit: polemos
+    gloss: war
+    pos: noun
+    genitive: πολέμου
+    gender: m
+    derivatives: [polemic]
+    stage: 1
+    tags:
+      - lesson-21
+  - id: phobos
+    greek: φόβος
+    translit: phobos
+    gloss: fear
+    pos: noun
+    genitive: φόβου
+    gender: m
+    derivatives: [phobia]
+    stage: 1
+    tags:
+      - lesson-21
+  - id: thyra
+    greek: θύρα
+    translit: thyra
+    gloss: door
+    pos: noun
+    genitive: θύρας
+    gender: f
+    derivatives: [thyroid]
+    stage: 1
+    tags:
+      - lesson-21
+  - id: trecho
+    greek: τρέχω
+    translit: trechō
+    gloss: I run
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-21
+  - id: anoigo
+    greek: ἀνοίγω
+    translit: anoigō
+    gloss: I open
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-21
+  - id: phylatto
+    greek: φυλάττω
+    translit: phylattō
+    gloss: I guard, keep safe
+    pos: verb
+    derivatives: [prophylactic]
+    stage: 1
+    forms:
+      - greek: φυλάσσω
+        translit: phylassō
+        parse: variant spelling (Ionic, Thucydides, Koine)
+    tags:
+      - lesson-21

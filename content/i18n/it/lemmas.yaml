@@ -179,3 +179,13 @@ prosopon: { gloss: 'volto; persona', derivatives: [prosopopea] }
 pheugo: { gloss: 'fuggo, scappo' }
 apothnesko: { gloss: muoio }
 monos: { gloss: 'solo, unico', derivatives: [monologo, monopolio] }
+# 20-the-war
+men: { gloss: 'da un lato (a cui risponde δέ)' }
+gar: { gloss: 'infatti, perché' }
+oun: { gloss: 'dunque, quindi' }
+polemos: { gloss: 'guerra', derivatives: [polemica] }
+phobos: { gloss: 'paura', derivatives: [fobia] }
+thyra: { gloss: 'porta', derivatives: [tiroide] }
+trecho: { gloss: 'corro' }
+anoigo: { gloss: 'apro' }
+phylatto: { gloss: 'custodisco, faccio la guardia', derivatives: [profilassi] }

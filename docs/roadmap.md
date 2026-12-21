@@ -20,14 +20,14 @@ approval (SPEC §3).
   letters it is written with; lessons whose items all last 30 days are
   consolidated and stop asking (decisions.md, 2026-12-17).
 - **Oracle game (7b):** acts 1–2, for lessons 1–12.
-- **Now:** step 6, stage 1 content. Lessons 009–020 written (013 and 018
-  are reading/check lessons); 011–020 are drafts waiting for philological
-  review. Next: lessons 021–030.
+- **Now:** step 6, stage 1 content. Lessons 009–021 written (013 and 018
+  are reading/check lessons); 011–021 are drafts waiting for philological
+  review. Next: lessons 022–030.
 - **Paused:** audio (step 7), by the owner's decision (2026-12-17).
   `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
   branch `feat/audio-prototype`. One English-Erasmian convention for both
   languages when it resumes.
-- **Not yet:** stage 1 beyond lesson 020, oracle act 3, fragments, shared
+- **Not yet:** stage 1 beyond lesson 021, oracle act 3, fragments, shared
   lexicon.
 
 ## Overview
@@ -155,8 +155,9 @@ all persons, 013 the letter (reading/check), 014 who are you? (εἰμί and the
 predicate nominative), 015 the doctor (genitive and dative), 016 the ship
 (the neuter in -ον), 017 in the agora (the full article), 018 reading aloud
 (reading/check), 019 the young soldier (the masculine in -ης / -ας), 020 not
-a stranger (negation). Next in curriculum order: postpositive particles,
-imperative and vocative, the infinitive as a set phrase; reading/check lessons at 23, 28; the stage final at 30.
+a stranger (negation), 021 war has come (postpositive particles). Next in
+curriculum order: imperative and vocative, the infinitive as a set phrase;
+reading/check lessons at 23, 28; the stage final at 30.
 
 ## 7. Audio
 

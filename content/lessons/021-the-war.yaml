@@ -1,0 +1,281 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 13: war has come; the young soldier runs back for the poet's
+# book; Theodoros tells him that men die but words remain.
+# Closing line: Heraclitus, DK 22 B 53, opening words (public domain; edition
+# to record in review).
+id: the-war
+order: 21
+title: War has come
+objectives:
+  - "Find the words that stand second: δέ, γάρ, οὖν"
+  - "Set two things side by side: ὁ μὲν… ὁ δέ…"
+  - "Follow the story: the soldier comes back for his book"
+lemmaIds: [men, gar, oun, polemos, phobos, thyra, trecho, anoigo, phylatto]
+patternIds: [postpositive-particles]
+exercises:
+  - id: war-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: lemma, itemId: anoigo }
+  - id: war-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: ouketi }
+  - id: war-story-1
+    type: read-greek
+    prompt: "Chapter thirteen. τρέχω is “I run”, πόλεμος war. γάρ, “for”, gives the reason, and it stands second. What does this mean?"
+    greek: ὁ νεανίας τρέχει· πόλεμος γὰρ ἥκει.
+    answers: ["The young man is running, for war has come."]
+    distractors: ["The young man is running, but war has not come.", "The young man is running away from the war.", "The young man is staying, for war has come."]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-story-2
+    type: read-greek
+    prompt: "θύρα is a door, ἀνοίγω “I open”. What does this mean?"
+    greek: ὁ δὲ Μνησίθεος τὴν θύραν ἀνοίγει.
+    answers: ["And Mnesitheos opens the door."]
+    distractors: ["And Mnesitheos guards the door.", "And the young man opens the door.", "And Mnesitheos opens the book."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: anoigo }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-story-3
+    type: read-greek
+    prompt: "μέν… δέ sets two sides against each other; φόβος is fear. What does the soldier say?"
+    greek: «οἱ μὲν πολῖται φόβον ἔχουσιν, ἐγὼ δὲ οὐ φεύγω.»
+    answers: ["“The citizens are afraid, but I am not running away.”"]
+    distractors: ["“The citizens are not afraid, but I am running away.”", "“The citizens are afraid, and so I am running away.”", "“The soldiers are afraid, but I am not running away.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-story-4
+    type: read-greek
+    prompt: "He has come for something. What does he say to Mnesitheos?"
+    greek: «σὺ μὲν τὸν μισθὸν ἔχεις, ἐγὼ δὲ τὸ βιβλίον οὐκ ἔχω.»
+    answers: ["“You have your wage, but I do not have the book.”"]
+    distractors: ["“You have the book, but I do not have my wage.”", "“You do not have your wage, but I have the book.”", "“He has his wage, but I do not have the book.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: misthos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-story-5
+    type: read-greek
+    prompt: "οὖν is “so, then”, and it too stands second. What does this mean?"
+    greek: ὁ οὖν Μνησίθεος τὸ βιβλίον τῷ στρατιώτῃ φέρει.
+    answers: ["So Mnesitheos brings the soldier the book."]
+    distractors: ["For Mnesitheos brings the soldier the book.", "So the soldier brings Mnesitheos the book.", "So Mnesitheos sells the soldier the book."]
+    itemRefs:
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-story-6
+    type: read-greek
+    prompt: "The old teacher speaks. What does he say?"
+    greek: ὁ Θεόδωρος λέγει· «οἱ μὲν ἄνθρωποι ἀποθνῄσκουσιν, οἱ δὲ λόγοι μένουσιν.»
+    answers: ["Theodoros says: “Men die, but words remain.”"]
+    distractors: ["Theodoros says: “Words die, but men remain.”", "Theodoros says: “Men die, and words die too.”", "Theodoros says: “Men run away, but words remain.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: apothnesko }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-story-7
+    type: read-greek
+    prompt: "φυλάττω is “I guard, keep safe”. What does he tell the soldier?"
+    greek: «σὺ οὖν τοὺς λόγους τοῦ ποιητοῦ φυλάττεις.»
+    answers: ["“So you are guarding the poet's words.”"]
+    distractors: ["“For you are guarding the poet's words.”", "“So you are guarding the poet's door.”", "“So the poet is guarding your words.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-story-8
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ μὲν νεανίας χαίρει, ὁ δὲ Μνησίθεος φόβον ἔχει· ὁ γὰρ πόλεμος κακός ἐστιν.
+    answers: ["The young man is glad, but Mnesitheos is afraid; for war is bad."]
+    distractors: ["The young man is afraid, but Mnesitheos is glad; for war is bad.", "The young man is glad, but Mnesitheos is afraid; so war is bad.", "The young man is glad, but Mnesitheos is afraid; for death is bad."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: kakos }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “Mnesitheos is glad, for the merchant has come.”"
+    greek: ὁ Μνησίθεος χαίρει· … ἥκει.
+    answers: ["ὁ γὰρ ἔμπορος"]
+    distractors: ["γὰρ ὁ ἔμπορος", "ὁ οὖν ἔμπορος", "ὁ μὲν ἔμπορος"]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The slaves carry the wine, and the merchant sells it.”"
+    greek: οἱ μὲν δοῦλοι τὸν οἶνον φέρουσιν, … πωλεῖ.
+    answers: ["ὁ δὲ ἔμπορος"]
+    distractors: ["δὲ ὁ ἔμπορος", "ὁ μὲν ἔμπορος", "ὁ γὰρ ἔμπορος"]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-form-3
+    type: read-greek
+    prompt: "Complete the sentence: “The book is beautiful; so the teacher buys it.”"
+    greek: τὸ βιβλίον καλόν ἐστιν· … ἀγοράζει.
+    answers: ["ὁ οὖν διδάσκαλος"]
+    distractors: ["οὖν ὁ διδάσκαλος", "ὁ γὰρ διδάσκαλος", "ὁ μὲν διδάσκαλος"]
+    itemRefs:
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: agorazo }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: war-parse-1
+    type: parse
+    prompt: "What do the soldiers guard? Name the form of the marked words."
+    greek: οἱ μὲν στρατιῶται τὴν θύραν φυλάττουσιν, οἱ δὲ πολῖται φεύγουσιν.
+    form: τὴν θύραν
+    answer: { case: acc, number: sg }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: war-parse-2
+    type: parse
+    prompt: "To whom does Myrrhine sacrifice? Name the form of the marked words."
+    greek: ἡ οὖν Μυρρίνη τῇ θεᾷ θύει.
+    form: τῇ θεᾷ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: war-fill-1
+    type: fill-ending
+    prompt: "Complete the word: what does he not run away from? In Greek it is the object."
+    text: ὁ στρατιώτης τὸν πόλεμ[[ον]] οὐ φεύγει.
+    distractors: [ος, ου, ῳ]
+    translation: "The soldier does not run away from the war."
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: war-fill-2
+    type: fill-ending
+    prompt: "Complete the verb: we are the ones who run."
+    text: ἡμεῖς μὲν τρέχ[[ομεν]], ὑμεῖς δὲ μένετε.
+    distractors: [ετε, ουσι, ω]
+    translation: "We are running, but you are staying."
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: present-active }
+  - id: war-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ στρατιώτης τὸ πρόσωπον τοῦ Καλλίου οὐκέτι βλέπει.
+    answers: ["The soldier no longer sees Kallias's face."]
+    distractors: ["The soldier still sees Kallias's face.", "Kallias no longer sees the soldier's face.", "The soldier no longer hears Kallias's voice."]
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: prosopon }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: war-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: τὰ τέκνα ἐν τῇ ὁδῷ τρέχει.
+    answers: ["The children are running in the street."]
+    distractors: ["The child is running in the street.", "The animals are running in the street.", "The children are running in the temple."]
+    itemRefs:
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: war-motto
+    type: read-greek
+    prompt: "Heraclitus. πάντων is “of all”; πατήρ is “father”, βασιλεύς “king”. What does it mean?"
+    greek: πόλεμος πάντων μὲν πατήρ ἐστι, πάντων δὲ βασιλεύς.
+    answers: ["War is the father of all, and the king of all."]
+    distractors: ["The king is the father of all wars.", "War is the father of all, but the king of none.", "The father of all is afraid of war."]
+    itemRefs:
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: pattern, itemId: postpositive-particles }
