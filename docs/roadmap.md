@@ -20,14 +20,14 @@ approval (SPEC §3).
   letters it is written with; lessons whose items all last 30 days are
   consolidated and stop asking (decisions.md, 2026-12-17).
 - **Oracle game (7b):** acts 1–2, for lessons 1–12.
-- **Now:** step 6, stage 1 content. Lessons 009–022 written (013 and 018
-  are reading/check lessons); 011–022 are drafts waiting for philological
-  review. Next: lessons 023–030.
+- **Now:** step 6, stage 1 content. Lessons 009–023 written (013, 018 and
+  023 are reading/check lessons); 011–023 are drafts waiting for philological
+  review. Next: lessons 024–030.
 - **Paused:** audio (step 7), by the owner's decision (2026-12-17).
   `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
   branch `feat/audio-prototype`. One English-Erasmian convention for both
   languages when it resumes.
-- **Not yet:** stage 1 beyond lesson 022, oracle act 3, fragments, shared
+- **Not yet:** stage 1 beyond lesson 023, oracle act 3, fragments, shared
   lexicon.
 
 ## Overview
@@ -156,9 +156,9 @@ predicate nominative), 015 the doctor (genitive and dative), 016 the ship
 (the neuter in -ον), 017 in the agora (the full article), 018 reading aloud
 (reading/check), 019 the young soldier (the masculine in -ης / -ας), 020 not
 a stranger (negation), 021 war has come (postpositive particles), 022 open
-the door! (imperative and vocative). Next: the reading/check lesson 023, then
-the infinitive as a set phrase; another reading/check lesson at 28;
-the stage final at 30.
+the door! (imperative and vocative), 023 read on! (reading/check). Next: the
+infinitive as a set phrase; another reading/check lesson at 28; the stage
+final at 30.
 
 ## 7. Audio
 

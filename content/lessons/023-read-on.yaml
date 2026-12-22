@@ -1,0 +1,295 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Reading/check lesson (curriculum.md §3): no new grammar, four new lemmas,
+# cumulative review of lessons 019–022 (masculines in -ης / -ας, negation,
+# postpositive particles, imperative and vocative).
+# Story, chapter 15: the army marches out; the young soldier says goodbye;
+# Myrrhine prays for the soldiers; reading the poet to Theodoros, Mnesitheos
+# hears the old man call him by name. A letter comes from the soldier.
+# Closing line: μηδὲν ἄγαν, inscribed at Delphi (Plato, Protagoras 343b);
+# public domain, edition to record in review.
+id: read-on
+order: 23
+title: Read on!
+objectives:
+  - "Read a longer chapter: the army marches out"
+  - "Review -ης and -ας, οὐ and μή, δέ, γάρ, οὖν, the imperative and the vocative"
+  - A saying from Delphi
+lemmaIds: [stratos, euche, exo, mala]
+exercises:
+  - id: readon-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: stratos }
+      - { itemType: lemma, itemId: euche }
+      - { itemType: lemma, itemId: exo }
+      - { itemType: lemma, itemId: mala }
+      - { itemType: lemma, itemId: polemos }
+  - id: readon-story-1
+    type: read-greek
+    prompt: "Chapter fifteen. στρατός is an army. What does this mean?"
+    greek: ἡμέρα ἐστίν· ὁ στρατὸς ἐν ταῖς ὁδοῖς βαδίζει.
+    answers: ["It is day; the army is marching in the streets."]
+    distractors: ["It is night; the army is marching in the streets.", "It is day; the army is staying in the agora.", "It is day; the general is walking in the street."]
+    itemRefs:
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: stratos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: article }
+  - id: readon-story-2
+    type: read-greek
+    prompt: "What does the general order?"
+    greek: ὁ στρατηγὸς κελεύει· «μὴ μένετε, ὦ στρατιῶται, ἀλλὰ βαδίζετε.»
+    answers: ["The general orders: “Do not stay, soldiers, but march!”"]
+    distractors: ["The general orders: “Stay, soldiers, and do not march!”", "The general orders: “Do not run away, soldiers, but stay!”", "The soldiers order: “Do not stay, general, but march!”"]
+    itemRefs:
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: keleuo }
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: readon-story-3
+    type: read-greek
+    prompt: "ἔξω is “outside”; with the genitive, “outside of”. What does this mean?"
+    greek: ὁ δὲ νεανίας ἔξω τῆς θύρας ἐστὶ καὶ λέγει· «χαῖρε, ὦ Μνησίθεε.»
+    answers: ["And the young man is outside the door and says: “Farewell, Mnesitheos.”"]
+    distractors: ["And the young man is inside the house and says: “Farewell, Mnesitheos.”", "And the young man is outside the door and says: “Open up, Mnesitheos.”", "And Mnesitheos is outside the door and says: “Farewell, young man.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: exo }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: chaire }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: pattern, itemId: vocative }
+  - id: readon-story-4
+    type: read-greek
+    prompt: "What does Mnesitheos answer?"
+    greek: «χαῖρε καὶ σύ, ὦ φίλε· τὸ δὲ βιβλίον φύλαττε.»
+    answers: ["“Farewell to you too, friend; and keep the book safe.”"]
+    distractors: ["“Farewell to you too, friend; and give me back the book.”", "“Farewell to you too, friends; and keep the book safe.”", "“Farewell to you too, friend; I am keeping the book safe.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: chaire }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: readon-story-5
+    type: read-greek
+    prompt: "εὐχή is a prayer; σῷζε is σῴζω as an order. What does this mean?"
+    greek: ἐν δὲ τῷ ἱερῷ ἡ Μυρρίνη τῇ θεᾷ εὐχὴν λέγει· «σῷζε τοὺς στρατιώτας, ὦ θεά.»
+    answers: ["And in the temple Myrrhine says a prayer to the goddess: “Save the soldiers, goddess.”"]
+    distractors: ["And in the temple Myrrhine says a prayer to the goddess: “The goddess saves the soldiers.”", "And in the temple Myrrhine says a prayer to the goddess: “Save the soldier, goddess.”", "And in the temple the goddess says a prayer to Myrrhine: “Save the soldiers.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: euche }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: o }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: readon-story-6
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἐν δὲ τῷ οἴκῳ ὁ Μνησίθεος τῷ διδασκάλῳ τοὺς λόγους τοῦ ποιητοῦ ἀναγιγνώσκει.
+    answers: ["And at home Mnesitheos reads the poet's words to the teacher."]
+    distractors: ["And at home the teacher reads the poet's words to Mnesitheos.", "And at home Mnesitheos reads the teacher's words to the poet.", "And at home Mnesitheos writes the poet's words for the teacher."]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: oikos }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: readon-story-7
+    type: read-greek
+    prompt: "μάλα is “very, very much”. Listen to what the old man calls him. What does this mean?"
+    greek: ὁ δὲ Θεόδωρος μάλα χαίρει καὶ λέγει· «ἀναγίγνωσκε, ὦ Μνησίθεε.»
+    answers: ["And Theodoros is very glad and says: “Read on, Mnesitheos.”"]
+    distractors: ["And Theodoros is very glad and says: “Mnesitheos is reading.”", "And Theodoros is not glad and says: “Do not read, Mnesitheos.”", "And Theodoros is very glad and says: “Read on, doctor.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: mala }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: readon-story-8
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ Μνησίθεος θαυμάζει· ὁ γὰρ διδάσκαλος τὸν Μνησίθεον γιγνώσκει.
+    answers: ["Mnesitheos is amazed: for the teacher knows who Mnesitheos is."]
+    distractors: ["Mnesitheos is amazed: for the teacher does not know who Mnesitheos is.", "Mnesitheos is amazed: so the teacher knows who Mnesitheos is.", "The teacher is amazed: for Mnesitheos knows who he is."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: readon-story-9
+    type: read-greek
+    prompt: "In the evening someone comes with a letter. Καλλίας, νεανίας: both have the genitive in -ου. What does this mean?"
+    greek: ἑσπέρα ἐστίν· ὁ Καλλίας ἐπιστολὴν τοῦ νεανίου φέρει.
+    answers: ["It is evening; Kallias brings a letter from the young man."]
+    distractors: ["It is evening; Kallias brings a letter to the young man.", "It is evening; the young man brings a letter from Kallias.", "It is evening; Kallias brings the young man's book."]
+    itemRefs:
+      - { itemType: lemma, itemId: hespera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: readon-story-10
+    type: read-greek
+    prompt: "Mnesitheos reads the letter aloud. What does the young man write?"
+    greek: «ἐγὼ μὲν ἐν τῇ μάχῃ εἰμί, τὸ δὲ βιβλίον ἔτι φυλάττω.»
+    answers: ["“I am in the battle, but I am still keeping the book safe.”"]
+    distractors: ["“I am in the battle, but I no longer have the book.”", "“I am not in the battle, but I am still keeping the book safe.”", "“You are in the battle, but I am still keeping the book safe.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: mache }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: eti }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: readon-story-11
+    type: read-greek
+    prompt: "The letter ends with an order. What is it?"
+    greek: «σὺ δέ, ὦ Μνησίθεε, γράφε· οἱ γὰρ λόγοι μένουσιν.»
+    answers: ["“And you, Mnesitheos, write; for words remain.”"]
+    distractors: ["“And you, Mnesitheos, do not write; for words die.”", "“And you, Mnesitheos, read; for words remain.”", "“And Mnesitheos writes; for words remain.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: readon-parse-1
+    type: parse
+    prompt: "Whose letter? Name the form of the marked words."
+    greek: ὁ Μνησίθεος τὴν ἐπιστολὴν τοῦ νεανίου ἀναγιγνώσκει.
+    form: τοῦ νεανίου
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: readon-parse-2
+    type: parse
+    prompt: "Myrrhine prays. Name the mood and number of the marked verb."
+    greek: σῷζε τοὺς στρατιώτας, ὦ θεά.
+    form: σῷζε
+    answer: { mood: imp, number: sg }
+    choices: { mood: [ind, imp] }
+    itemRefs:
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: readon-parse-3
+    type: parse
+    prompt: "δεσπότης calls like πολίτης, but the accent moves back. Name the form of the marked word."
+    greek: ὦ δέσποτα, ὁ Καλλίας ἐνθάδε ἐστίν.
+    form: δέσποτα
+    answer: { case: voc, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: despotes }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: vocative }
+  - id: readon-fill-1
+    type: fill-ending
+    prompt: "Complete the verb: an order to more than one."
+    text: μὴ φεύγ[[ετε]], ὦ πολῖται.
+    distractors: [ε, ει, ουσι]
+    translation: "Do not run away, citizens!"
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: readon-fill-2
+    type: fill-ending
+    prompt: "Complete the name: he is being called."
+    text: χαῖρε, ὦ Μνησίθε[[ε]].
+    distractors: [ος, ον, ου]
+    translation: "Farewell, Mnesitheos!"
+    itemRefs:
+      - { itemType: lemma, itemId: chaire }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: pattern, itemId: vocative }
+  - id: readon-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The citizens are afraid, but the teacher is not.”"
+    greek: οἱ μὲν πολῖται φόβον ἔχουσιν, ὁ δὲ διδάσκαλος … ἔχει.
+    answers: ["οὐκ"]
+    distractors: ["οὐ", "οὐχ", "μή"]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: readon-motto
+    type: read-greek
+    prompt: "Inscribed at Delphi, Plato says. μηδέν is “nothing”, with μή, the “not” of commands; ἄγαν is “too much”. What does it mean?"
+    greek: μηδὲν ἄγαν.
+    answers: ["Nothing in excess."]
+    distractors: ["Nothing is enough.", "Everything in excess.", "Do not do nothing."]
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: pattern, itemId: negation }

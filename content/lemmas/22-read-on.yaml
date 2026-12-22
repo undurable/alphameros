@@ -1,0 +1,40 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: stratos
+    greek: στρατός
+    translit: stratos
+    gloss: army
+    pos: noun
+    genitive: στρατοῦ
+    gender: m
+    stage: 1
+    tags:
+      - lesson-23
+  - id: euche
+    greek: εὐχή
+    translit: euchē
+    gloss: prayer; wish
+    pos: noun
+    genitive: εὐχῆς
+    gender: f
+    stage: 1
+    tags:
+      - lesson-23
+  - id: exo
+    greek: ἔξω
+    translit: exō
+    gloss: outside; (with the genitive) outside of
+    pos: adv
+    derivatives: [exotic]
+    stage: 1
+    tags:
+      - lesson-23
+  - id: mala
+    greek: μάλα
+    translit: mala
+    gloss: very, very much
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-23

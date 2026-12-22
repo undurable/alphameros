@@ -1,0 +1,70 @@
+# Italian: content/lessons/023-read-on.yaml. License: CC BY-SA 4.0.
+id: read-on
+title: Continua a leggere!
+objectives:
+  - "Leggere un capitolo più lungo: l’esercito parte"
+  - "Ripassare -ης e -ας, οὐ e μή, δέ, γάρ, οὖν, l’imperativo e il vocativo"
+  - Un detto di Delfi
+exercises:
+  readon-match-1: { prompt: Abbina ogni parola al suo significato }
+  readon-story-1:
+    prompt: "Capitolo quindicesimo. στρατός è l’esercito. Che cosa significa?"
+    answers: ["È giorno; l’esercito marcia per le strade."]
+    distractors: ["È notte; l’esercito marcia per le strade.", "È giorno; l’esercito rimane nell’agorà.", "È giorno; il generale cammina per la strada."]
+  readon-story-2:
+    prompt: "Che cosa ordina il generale?"
+    answers: ["Il generale ordina: «Non rimanete, soldati, ma marciate!»"]
+    distractors: ["Il generale ordina: «Rimanete, soldati, e non marciate!»", "Il generale ordina: «Non scappate, soldati, ma rimanete!»", "I soldati ordinano: «Non rimanere, generale, ma marcia!»"]
+  readon-story-3:
+    prompt: "ἔξω è «fuori»; con il genitivo, «fuori da». Che cosa significa?"
+    answers: ["E il giovane è fuori dalla porta e dice: «Addio, Mnesiteo.»"]
+    distractors: ["E il giovane è dentro casa e dice: «Addio, Mnesiteo.»", "E il giovane è fuori dalla porta e dice: «Apri, Mnesiteo.»", "E Mnesiteo è fuori dalla porta e dice: «Addio, giovane.»"]
+  readon-story-4:
+    prompt: "Che cosa risponde Mnesiteo?"
+    answers: ["«Addio anche a te, amico; e custodisci il libro.»"]
+    distractors: ["«Addio anche a te, amico; e ridammi il libro.»", "«Addio anche a voi, amici; e custodite il libro.»", "«Addio anche a te, amico; io custodisco il libro.»"]
+  readon-story-5:
+    prompt: "εὐχή è una preghiera; σῷζε è σῴζω come ordine. Che cosa significa?"
+    answers: ["E nel tempio Mirrine rivolge una preghiera alla dea: «Salva i soldati, o dea.»"]
+    distractors: ["E nel tempio Mirrine rivolge una preghiera alla dea: «La dea salva i soldati.»", "E nel tempio Mirrine rivolge una preghiera alla dea: «Salva il soldato, o dea.»", "E nel tempio la dea rivolge una preghiera a Mirrine: «Salva i soldati.»"]
+  readon-story-6:
+    prompt: "Che cosa significa?"
+    answers: ["E a casa Mnesiteo legge al maestro le parole del poeta."]
+    distractors: ["E a casa il maestro legge a Mnesiteo le parole del poeta.", "E a casa Mnesiteo legge al poeta le parole del maestro.", "E a casa Mnesiteo scrive per il maestro le parole del poeta."]
+  readon-story-7:
+    prompt: "μάλα è «molto». Ascolta come lo chiama il vecchio. Che cosa significa?"
+    answers: ["E Teodoro è molto contento e dice: «Continua a leggere, Mnesiteo.»"]
+    distractors: ["E Teodoro è molto contento e dice: «Mnesiteo legge.»", "E Teodoro non è contento e dice: «Non leggere, Mnesiteo.»", "E Teodoro è molto contento e dice: «Continua a leggere, medico.»"]
+  readon-story-8:
+    prompt: "Che cosa significa?"
+    answers: ["Mnesiteo si meraviglia: il maestro infatti riconosce Mnesiteo."]
+    distractors: ["Mnesiteo si meraviglia: il maestro infatti non riconosce Mnesiteo.", "Mnesiteo si meraviglia: il maestro dunque riconosce Mnesiteo.", "Il maestro si meraviglia: Mnesiteo infatti lo riconosce."]
+  readon-story-9:
+    prompt: "La sera arriva qualcuno con una lettera. Καλλίας, νεανίας: hanno entrambi il genitivo in -ου. Che cosa significa?"
+    answers: ["È sera; Callia porta una lettera del giovane."]
+    distractors: ["È sera; Callia porta una lettera al giovane.", "È sera; il giovane porta una lettera di Callia.", "È sera; Callia porta il libro del giovane."]
+  readon-story-10:
+    prompt: "Mnesiteo legge la lettera ad alta voce. Che cosa scrive il giovane?"
+    answers: ["«Io sono in battaglia, ma custodisco ancora il libro.»"]
+    distractors: ["«Io sono in battaglia, ma non ho più il libro.»", "«Io non sono in battaglia, ma custodisco ancora il libro.»", "«Tu sei in battaglia, ma io custodisco ancora il libro.»"]
+  readon-story-11:
+    prompt: "La lettera finisce con un ordine. Quale?"
+    answers: ["«E tu, Mnesiteo, scrivi: le parole infatti rimangono.»"]
+    distractors: ["«E tu, Mnesiteo, non scrivere: le parole infatti muoiono.»", "«E tu, Mnesiteo, leggi: le parole infatti rimangono.»", "«E Mnesiteo scrive: le parole infatti rimangono.»"]
+  readon-parse-1: { prompt: "La lettera di chi? Indica la forma delle parole evidenziate." }
+  readon-parse-2: { prompt: "Mirrine prega. Indica modo e numero del verbo evidenziato." }
+  readon-parse-3: { prompt: "δεσπότης fa il vocativo come πολίτης, ma l’accento risale. Indica la forma della parola evidenziata." }
+  readon-fill-1:
+    prompt: "Completa il verbo: un ordine a più persone."
+    translation: "Non scappate, cittadini!"
+  readon-fill-2:
+    prompt: "Completa il nome: lo si sta chiamando."
+    translation: "Addio, Mnesiteo!"
+  readon-form-1:
+    prompt: "Completa la frase: «I cittadini hanno paura, ma il maestro no.»"
+    answers: ["οὐκ"]
+    distractors: ["οὐ", "οὐχ", "μή"]
+  readon-motto:
+    prompt: "Iscritto a Delfi, dice Platone. μηδέν è «niente», con μή, il «non» dei comandi; ἄγαν è «troppo». Che cosa significa?"
+    answers: ["Niente di troppo."]
+    distractors: ["Niente basta.", "Tutto in eccesso.", "Non stare senza fare niente."]

@@ -198,3 +198,8 @@ keleuo: { gloss: 'ordino, comando' }
 badizo: { gloss: 'cammino, vado' }
 katheudo: { gloss: 'dormo' }
 deuro: { gloss: 'qui, da questa parte' }
+# 22-read-on
+stratos: { gloss: 'esercito' }
+euche: { gloss: 'preghiera; voto, desiderio' }
+exo: { gloss: 'fuori; (con il genitivo) fuori da', derivatives: [esotico] }
+mala: { gloss: 'molto' }
