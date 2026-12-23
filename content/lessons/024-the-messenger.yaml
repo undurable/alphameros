@@ -1,0 +1,275 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 16: a messenger announces a victory; Mnesitheos wants to look
+# for the young soldier; Kallias stays with Theodoros, and the old man sends his
+# pupil out. The soldiers come home, but Mnesitheos does not find his friend.
+# Closing line: Anacreontea 23.1–2 (numbering of West's edition; Bergk's text
+# is public domain); locus and edition to verify in review.
+id: the-messenger
+order: 24
+title: The messenger
+objectives:
+  - "Say “to do”: γράφειν, ζητεῖν, εἶναι"
+  - "Want, must, may: ἐθέλω γράφειν, δεῖ μένειν, ἔξεστι βαδίζειν"
+  - "Follow the story: news of the battle"
+lemmaIds: [ethelo, dei, exesti, angelos, angello, nike, oikade, tacheos]
+patternIds: [present-infinitive]
+exercises:
+  - id: messenger-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: exesti }
+      - { itemType: lemma, itemId: angelos }
+      - { itemType: lemma, itemId: angello }
+  - id: messenger-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: nike }
+      - { itemType: lemma, itemId: oikade }
+      - { itemType: lemma, itemId: tacheos }
+      - { itemType: lemma, itemId: stratos }
+      - { itemType: lemma, itemId: trecho }
+  - id: messenger-story-1
+    type: read-greek
+    prompt: "Chapter sixteen. ἄγγελος is a messenger. What does this mean?"
+    greek: ἡμέρα ἐστίν· ἄγγελος ἐν τῇ ἀγορᾷ τρέχει.
+    answers: ["It is day; a messenger is running in the agora."]
+    distractors: ["It is night; a messenger is running in the agora.", "It is day; a soldier is running in the agora.", "It is day; a messenger is waiting in the agora."]
+    itemRefs:
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: angelos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: article }
+  - id: messenger-story-2
+    type: read-greek
+    prompt: "ἀγγέλλω is “I announce”, νίκη victory. What does this mean?"
+    greek: ὁ ἄγγελος τοῖς πολίταις νίκην ἀγγέλλει.
+    answers: ["The messenger announces a victory to the citizens."]
+    distractors: ["The citizens announce a victory to the messenger.", "The messenger announces a battle to the citizens.", "The messenger announces a victory to the soldiers."]
+    itemRefs:
+      - { itemType: lemma, itemId: angelos }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: nike }
+      - { itemType: lemma, itemId: angello }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: messenger-story-3
+    type: read-greek
+    prompt: "ἐθέλω is “I want”; ζητεῖν, “to look for”, is an infinitive. What does this mean?"
+    greek: οἱ πολῖται χαίρουσιν· ὁ δὲ Μνησίθεος τὸν νεανίαν ζητεῖν ἐθέλει.
+    answers: ["The citizens are glad; but Mnesitheos wants to look for the young man."]
+    distractors: ["The citizens are glad; but Mnesitheos is looking for the young man.", "The citizens are glad; but the young man wants to look for Mnesitheos.", "The citizens are glad; but Mnesitheos does not want to look for the young man."]
+    itemRefs:
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: zeteo }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: messenger-story-4
+    type: read-greek
+    prompt: "δεῖ is “one must”. What does Myrrhine say?"
+    greek: ἡ Μυρρίνη λέγει· «δεῖ μένειν· ὁ γὰρ διδάσκαλος κάμνει.»
+    answers: ["Myrrhine says: “We must stay, for the teacher is ill.”"]
+    distractors: ["Myrrhine says: “We may go, for the teacher is ill.”", "Myrrhine says: “We must stay, for the teacher is sleeping.”", "Myrrhine says: “We want to stay, but the teacher is ill.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: kamno }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: messenger-story-5
+    type: read-greek
+    prompt: "ἔξεστι is “it is allowed, one may”; the person who may is in the dative. What does Kallias say?"
+    greek: ὁ δὲ Καλλίας λέγει· «ἔξεστι τῷ Μνησιθέῳ βαδίζειν· ἐγὼ γὰρ ἐνθάδε μένω.»
+    answers: ["But Kallias says: “Mnesitheos may go; for I am staying here.”"]
+    distractors: ["But Kallias says: “Mnesitheos must stay; for I am going.”", "But Kallias says: “I may go; for Mnesitheos is staying here.”", "But Kallias says: “Mnesitheos may go; but I am not staying here.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: exesti }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: messenger-story-6
+    type: read-greek
+    prompt: "The old teacher has heard. What does he say?"
+    greek: «βάδιζε, ὦ τέκνον· δεῖ γὰρ τοὺς φίλους ζητεῖν.»
+    answers: ["“Go, child; for one must look for one's friends.”"]
+    distractors: ["“Stay, child; for one must look for one's friends.”", "“Go, child; for your friends are looking for you.”", "“Go, child; for one may look for one's friends.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: zeteo }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: messenger-story-7
+    type: read-greek
+    prompt: "ταχέως is “quickly”. What does this mean?"
+    greek: ὁ οὖν Μνησίθεος ταχέως τρέχει· ἐθέλει γὰρ τὸν φίλον βλέπειν.
+    answers: ["So Mnesitheos runs quickly; for he wants to see his friend."]
+    distractors: ["So Mnesitheos runs quickly; for he sees his friend.", "So Mnesitheos walks slowly; for he wants to see his friend.", "So his friend runs quickly; for he wants to see Mnesitheos."]
+    itemRefs:
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: tacheos }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: messenger-story-8
+    type: read-greek
+    prompt: "οἴκαδε is “home”, “homeward”. What does this mean?"
+    greek: οἱ στρατιῶται οἴκαδε βαδίζουσιν· τὸν δὲ νεανίαν ὁ Μνησίθεος οὐχ εὑρίσκει.
+    answers: ["The soldiers are going home; but Mnesitheos does not find the young man."]
+    distractors: ["The soldiers are going home; and Mnesitheos finds the young man.", "The soldiers are going to battle; but Mnesitheos does not find the young man.", "The soldiers are going home; but the young man does not find Mnesitheos."]
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: oikade }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: heurisko }
+      - { itemType: pattern, itemId: negation }
+  - id: messenger-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “Mnesitheos wants to write.”"
+    greek: ὁ Μνησίθεος … ἐθέλει.
+    answers: ["γράφειν"]
+    distractors: ["γράφει", "γράφε", "γράφετε"]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: messenger-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “One must be wise.”"
+    greek: δεῖ σοφὸν …
+    answers: ["εἶναι"]
+    distractors: ["ἐστί", "εἰμί", "εἶ"]
+    itemRefs:
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: messenger-parse-1
+    type: parse
+    prompt: "Want to do what? Name the mood of the marked verb."
+    greek: ὁ Μνησίθεος τὸν φίλον βλέπειν ἐθέλει.
+    form: βλέπειν
+    answer: { mood: inf }
+    choices: { mood: [ind, imp, inf] }
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: messenger-parse-2
+    type: parse
+    prompt: "To whom is the victory announced? Name the form of the marked words."
+    greek: ὁ ἄγγελος τοῖς πολίταις νίκην ἀγγέλλει.
+    form: τοῖς πολίταις
+    answer: { case: dat, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: angelos }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: nike }
+      - { itemType: lemma, itemId: angello }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: messenger-fill-1
+    type: fill-ending
+    prompt: "Complete the verb: “to write”."
+    text: δεῖ τὴν ἐπιστολὴν γράφ[[ειν]].
+    distractors: [ει, ε, ετε]
+    translation: "The letter must be written."
+    itemRefs:
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: messenger-fill-2
+    type: fill-ending
+    prompt: "Complete the word: who may speak? The person is in the dative."
+    text: ἔξεστι τοῖς πολίτ[[αις]] ἐν τῇ ἀγορᾷ λέγειν.
+    distractors: [ας, ου, αι]
+    translation: "The citizens may speak in the agora."
+    itemRefs:
+      - { itemType: lemma, itemId: exesti }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: messenger-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: μὴ φεύγετε, ὦ στρατιῶται· ὁ γὰρ στρατηγὸς ἐνθάδε ἐστίν.
+    answers: ["Do not run away, soldiers; for the general is here."]
+    distractors: ["Run away, soldiers; for the general is here.", "Do not run away, soldier; for the general is here.", "Do not run away, soldiers; so the general is here."]
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: messenger-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: οἱ μὲν δοῦλοι τὴν θύραν ἀνοίγουσιν, ὁ δὲ δεσπότης οὐκ ἀκούει.
+    answers: ["The slaves open the door, but the master does not hear."]
+    distractors: ["The master opens the door, but the slaves do not hear.", "The slaves guard the door, but the master does not hear.", "The slaves open the door, and the master hears."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: anoigo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: despotes }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: negation }
+  - id: messenger-motto
+    type: read-greek
+    prompt: "The opening of a poem in the manner of Anacreon. θέλω is ἐθέλω; Ἀτρείδας are the sons of Atreus, Agamemnon and Menelaus; Κάδμον is Cadmus, who founded Thebes; ᾄδειν is “to sing (of)”. What does it mean?"
+    greek: θέλω λέγειν Ἀτρείδας, θέλω δὲ Κάδμον ᾄδειν.
+    answers: ["I want to tell of the sons of Atreus, and I want to sing of Cadmus."]
+    distractors: ["The sons of Atreus want to tell of Cadmus and to sing.", "I must tell of the sons of Atreus, and I must sing of Cadmus.", "I tell of the sons of Atreus, and I sing of Cadmus."]
+    itemRefs:
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: de }
+      - { itemType: pattern, itemId: present-infinitive }

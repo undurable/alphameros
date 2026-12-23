@@ -135,3 +135,13 @@ vocative:
     uguale al nominativo: ὦ φίλοι.
   columns: [chiamando una persona]
   rows: [nome in -ος, nome in -ης, nome in -ας, nome in -η, nome in -ον]
+present-infinitive:
+  title: "Scrivere: l'infinito"
+  explanation: >-
+    L'infinito presente finisce in -ειν: γράφειν, «scrivere»; i verbi in -έω
+    hanno -εῖν (ζητεῖν), e εἰμί ha εἶναι, «essere». Segue ἐθέλω, «voglio», e
+    due verbi senza persona: δεῖ, «bisogna», ed ἔξεστι, «è permesso, si può»,
+    che indica la persona al dativo: ἔξεστι τῷ Καλλίᾳ μένειν, «Callia può
+    rimanere».
+  columns: [esempio]
+  rows: ['infinito di γράφω', 'infinito di εἰμί', 'voglio scrivere', 'bisogna scrivere', 'si può scrivere']

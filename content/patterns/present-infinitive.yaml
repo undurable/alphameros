@@ -1,0 +1,21 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# The infinitive as a set phrase only (curriculum.md §4, stage 1, item 14); its
+# full treatment, with the aorist and the articular infinitive, is in stage 3.
+id: present-infinitive
+stage: 1
+title: 'To write: the infinitive'
+explanation: >-
+  The present infinitive ends in -ειν: γράφειν, “to write”; verbs in -έω have
+  -εῖν (ζητεῖν), and εἰμί has εἶναι, “to be”. It follows ἐθέλω, “I want”,
+  and two verbs that have no person: δεῖ, “one must”, and ἔξεστι, “it is
+  allowed, one may”, which names the person in the dative: ἔξεστι τῷ
+  Καλλίᾳ μένειν, “Kallias may stay”.
+table:
+  columns: [example]
+  rows:
+    - { label: 'infinitive of γράφω', forms: [γράφειν] }
+    - { label: 'infinitive of εἰμί', forms: [εἶναι] }
+    - { label: 'I want to write', forms: [ἐθέλω γράφειν] }
+    - { label: 'one must write', forms: [δεῖ γράφειν] }
+    - { label: 'one may write', forms: [ἔξεστι γράφειν] }
+related: [present-active, eimi-present]

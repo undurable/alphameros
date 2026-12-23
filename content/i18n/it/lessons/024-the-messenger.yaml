@@ -1,0 +1,70 @@
+# Italian: content/lessons/024-the-messenger.yaml. License: CC BY-SA 4.0.
+id: the-messenger
+title: Il messaggero
+objectives:
+  - "Dire «fare»: γράφειν, ζητεῖν, εἶναι"
+  - "Volere, dovere, potere: ἐθέλω γράφειν, δεῖ μένειν, ἔξεστι βαδίζειν"
+  - "Seguire la storia: notizie della battaglia"
+exercises:
+  messenger-match-1: { prompt: Abbina ogni parola al suo significato }
+  messenger-match-2: { prompt: Abbina ogni parola al suo significato }
+  messenger-story-1:
+    prompt: "Capitolo sedicesimo. ἄγγελος è un messaggero. Che cosa significa?"
+    answers: ["È giorno; un messaggero corre nell’agorà."]
+    distractors: ["È notte; un messaggero corre nell’agorà.", "È giorno; un soldato corre nell’agorà.", "È giorno; un messaggero aspetta nell’agorà."]
+  messenger-story-2:
+    prompt: "ἀγγέλλω è «annuncio», νίκη la vittoria. Che cosa significa?"
+    answers: ["Il messaggero annuncia ai cittadini una vittoria."]
+    distractors: ["I cittadini annunciano al messaggero una vittoria.", "Il messaggero annuncia ai cittadini una battaglia.", "Il messaggero annuncia ai soldati una vittoria."]
+  messenger-story-3:
+    prompt: "ἐθέλω è «voglio»; ζητεῖν, «cercare», è un infinito. Che cosa significa?"
+    answers: ["I cittadini si rallegrano; Mnesiteo invece vuole cercare il giovane."]
+    distractors: ["I cittadini si rallegrano; Mnesiteo invece cerca il giovane.", "I cittadini si rallegrano; il giovane invece vuole cercare Mnesiteo.", "I cittadini si rallegrano; Mnesiteo invece non vuole cercare il giovane."]
+  messenger-story-4:
+    prompt: "δεῖ è «bisogna». Che cosa dice Mirrine?"
+    answers: ["Mirrine dice: «Bisogna rimanere: il maestro infatti è malato.»"]
+    distractors: ["Mirrine dice: «Si può andare: il maestro infatti è malato.»", "Mirrine dice: «Bisogna rimanere: il maestro infatti dorme.»", "Mirrine dice: «Vogliamo rimanere, ma il maestro è malato.»"]
+  messenger-story-5:
+    prompt: "ἔξεστι è «è permesso, si può»; chi può è al dativo. Che cosa dice Callia?"
+    answers: ["Ma Callia dice: «Mnesiteo può andare: rimango io qui.»"]
+    distractors: ["Ma Callia dice: «Mnesiteo deve rimanere: vado io.»", "Ma Callia dice: «Io posso andare: Mnesiteo infatti rimane qui.»", "Ma Callia dice: «Mnesiteo può andare; ma io non rimango qui.»"]
+  messenger-story-6:
+    prompt: "Il vecchio maestro ha sentito. Che cosa dice?"
+    answers: ["«Va’, figlio: bisogna infatti cercare gli amici.»"]
+    distractors: ["«Rimani, figlio: bisogna infatti cercare gli amici.»", "«Va’, figlio: gli amici infatti ti cercano.»", "«Va’, figlio: si possono infatti cercare gli amici.»"]
+  messenger-story-7:
+    prompt: "ταχέως è «velocemente». Che cosa significa?"
+    answers: ["Mnesiteo dunque corre veloce: vuole infatti vedere l’amico."]
+    distractors: ["Mnesiteo dunque corre veloce: vede infatti l’amico.", "Mnesiteo dunque cammina piano: vuole infatti vedere l’amico.", "L’amico dunque corre veloce: vuole infatti vedere Mnesiteo."]
+  messenger-story-8:
+    prompt: "οἴκαδε è «a casa», «verso casa». Che cosa significa?"
+    answers: ["I soldati tornano a casa; ma Mnesiteo non trova il giovane."]
+    distractors: ["I soldati tornano a casa; e Mnesiteo trova il giovane.", "I soldati vanno in battaglia; ma Mnesiteo non trova il giovane.", "I soldati tornano a casa; ma il giovane non trova Mnesiteo."]
+  messenger-form-1:
+    prompt: "Completa la frase: «Mnesiteo vuole scrivere.»"
+    answers: ["γράφειν"]
+    distractors: ["γράφει", "γράφε", "γράφετε"]
+  messenger-form-2:
+    prompt: "Completa la frase: «Bisogna essere sapienti.»"
+    answers: ["εἶναι"]
+    distractors: ["ἐστί", "εἰμί", "εἶ"]
+  messenger-parse-1: { prompt: "Vuole fare che cosa? Indica il modo del verbo evidenziato." }
+  messenger-parse-2: { prompt: "A chi si annuncia la vittoria? Indica la forma delle parole evidenziate." }
+  messenger-fill-1:
+    prompt: "Completa il verbo: «scrivere»."
+    translation: "Bisogna scrivere la lettera."
+  messenger-fill-2:
+    prompt: "Completa la parola: chi può parlare? La persona è al dativo."
+    translation: "Ai cittadini è permesso parlare nell’agorà."
+  messenger-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Non scappate, soldati: il generale infatti è qui."]
+    distractors: ["Scappate, soldati: il generale infatti è qui.", "Non scappare, soldato: il generale infatti è qui.", "Non scappate, soldati: il generale dunque è qui."]
+  messenger-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["Gli schiavi aprono la porta, ma il padrone non sente."]
+    distractors: ["Il padrone apre la porta, ma gli schiavi non sentono.", "Gli schiavi fanno la guardia alla porta, ma il padrone non sente.", "Gli schiavi aprono la porta, e il padrone sente."]
+  messenger-motto:
+    prompt: "L’inizio di una poesia alla maniera di Anacreonte. θέλω è ἐθέλω; Ἀτρείδας sono i figli di Atreo, Agamennone e Menelao; Κάδμον è Cadmo, il fondatore di Tebe; ᾄδειν è «cantare». Che cosa significa?"
+    answers: ["Voglio narrare degli Atridi, voglio cantare Cadmo."]
+    distractors: ["Gli Atridi vogliono narrare di Cadmo e cantare.", "Devo narrare degli Atridi, devo cantare Cadmo.", "Narro degli Atridi, canto Cadmo."]

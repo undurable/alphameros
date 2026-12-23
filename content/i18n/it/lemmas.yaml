@@ -203,3 +203,12 @@ stratos: { gloss: 'esercito' }
 euche: { gloss: 'preghiera; voto, desiderio' }
 exo: { gloss: 'fuori; (con il genitivo) fuori da', derivatives: [esotico] }
 mala: { gloss: 'molto' }
+# 23-the-messenger
+ethelo: { gloss: 'voglio, sono disposto' }
+dei: { gloss: 'bisogna, è necessario' }
+exesti: { gloss: 'è permesso, è possibile' }
+angelos: { gloss: 'messaggero', derivatives: [angelo] }
+angello: { gloss: 'annuncio, riferisco' }
+nike: { gloss: 'vittoria' }
+oikade: { gloss: 'a casa, verso casa' }
+tacheos: { gloss: 'velocemente' }

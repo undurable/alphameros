@@ -1,0 +1,76 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: ethelo
+    greek: ἐθέλω
+    translit: ethelō
+    gloss: I want, I am willing
+    pos: verb
+    stage: 1
+    forms:
+      - greek: θέλω
+        translit: thelō
+        parse: shorter form, in poetry and later Greek
+    tags:
+      - lesson-24
+  - id: dei
+    greek: δεῖ
+    translit: dei
+    gloss: one must, it is necessary
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-24
+  - id: exesti
+    greek: ἔξεστι
+    translit: exesti
+    gloss: it is allowed, one may
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-24
+  - id: angelos
+    greek: ἄγγελος
+    translit: angelos
+    gloss: messenger
+    pos: noun
+    genitive: ἀγγέλου
+    gender: m
+    derivatives: [angel]
+    stage: 1
+    tags:
+      - lesson-24
+  - id: angello
+    greek: ἀγγέλλω
+    translit: angellō
+    gloss: I announce, report
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-24
+  - id: nike
+    greek: νίκη
+    translit: nikē
+    gloss: victory
+    pos: noun
+    genitive: νίκης
+    gender: f
+    stage: 1
+    tags:
+      - lesson-24
+  - id: oikade
+    greek: οἴκαδε
+    translit: oikade
+    gloss: home, homeward
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-24
+  - id: tacheos
+    greek: ταχέως
+    translit: tacheōs
+    gloss: quickly
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-24
