@@ -1,0 +1,272 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Consolidation lesson (decisions.md, 2026-12-23): no new pattern; the body and
+# the gods; the grammar exercises revisit the stage 1 patterns.
+# Story, chapter 18: in the doctor's house Mnesitheos finds the young soldier,
+# wounded in the shoulder; his voice wakes him, and the soldier still has the
+# poet's book. The doctor says Asclepius must be thanked; Myrrhine brings him
+# an offering.
+# Closing line: Socrates' last words, Plato, Phaedo 118a (ἔφη left out);
+# public domain (Burnet's Oxford text), edition to record in review.
+id: the-wound
+order: 26
+title: The wound
+objectives:
+  - "Name parts of the body and the things of a sacrifice"
+  - "Use what stage 1 has taught, together, in one story"
+  - "Follow the story: Mnesitheos finds his friend"
+lemmaIds: [plege, omos, daktylos, asklepios, bomos, thysia, therapeuo, egeiro]
+exercises:
+  - id: wound-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: plege }
+      - { itemType: lemma, itemId: omos }
+      - { itemType: lemma, itemId: daktylos }
+      - { itemType: lemma, itemId: asklepios }
+      - { itemType: lemma, itemId: bomos }
+  - id: wound-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: thysia }
+      - { itemType: lemma, itemId: therapeuo }
+      - { itemType: lemma, itemId: egeiro }
+      - { itemType: lemma, itemId: kline }
+      - { itemType: lemma, itemId: oikia }
+  - id: wound-story-1
+    type: read-greek
+    prompt: "Chapter eighteen. What does this mean?"
+    greek: ὁ Μνησίθεος ἐν τῇ οἰκίᾳ τοῦ ἰατροῦ ἐστιν· ὁ δὲ νεανίας ἐν τῇ κλίνῃ καθεύδει.
+    answers: ["Mnesitheos is in the doctor's house; and the young man is asleep in bed."]
+    distractors: ["Mnesitheos is in the doctor's house; and the young man is sitting on the couch.", "The doctor is in Mnesitheos's house; and the young man is asleep in bed.", "Mnesitheos is in the doctor's house; and the doctor is asleep in bed."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: kline }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: wound-story-2
+    type: read-greek
+    prompt: "πληγή is a blow, and so a wound; ὦμος is the shoulder. What does this mean?"
+    greek: ὁ νεανίας πληγὴν ἐν τῷ ὤμῳ ἔχει.
+    answers: ["The young man has a wound in his shoulder."]
+    distractors: ["The young man has a wound in his head.", "The young man has a book on his shoulder.", "The doctor has a wound in his shoulder."]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: plege }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: omos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: wound-story-3
+    type: read-greek
+    prompt: "θεραπεύω is “I serve”, and so “I take care of, treat” (therapy). What does this mean?"
+    greek: ὁ ἰατρὸς τὴν τοῦ νεανίου πληγὴν θεραπεύει.
+    answers: ["The doctor treats the young man's wound."]
+    distractors: ["The young man treats the doctor's wound.", "The doctor treats the young man's illness.", "The doctor looks at the young man's wound."]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: plege }
+      - { itemType: lemma, itemId: therapeuo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: article }
+  - id: wound-story-4
+    type: read-greek
+    prompt: "ἐγείρω is “I wake (someone)”. What does this mean?"
+    greek: ἡ φωνὴ τοῦ Μνησιθέου τὸν νεανίαν ἐγείρει.
+    answers: ["Mnesitheos's voice wakes the young man."]
+    distractors: ["The young man's voice wakes Mnesitheos.", "Mnesitheos's voice puts the young man to sleep.", "Mnesitheos's hand wakes the young man."]
+    itemRefs:
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: egeiro }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: wound-story-5
+    type: read-greek
+    prompt: "δάκτυλος is a finger; τοῖς δακτύλοις says with what. What does this mean?"
+    greek: ὁ νεανίας τὸ βιβλίον τοῖς δακτύλοις λαμβάνει καὶ λέγει· «ἔτι ἔχω τὸ βιβλίον, ὦ φίλε.»
+    answers: ["The young man takes the book in his fingers and says: “I still have the book, my friend.”"]
+    distractors: ["The young man takes the book in his fingers and says: “I no longer have the book, my friend.”", "The young man gives the book to his friend and says: “I still have the book.”", "Mnesitheos takes the book in his fingers and says: “I still have the book, my friend.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: daktylos }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: eti }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: vocative }
+  - id: wound-story-6
+    type: read-greek
+    prompt: "Ἀσκληπιός is Asclepius, the god of healing. What does Mnesitheos say?"
+    greek: ὁ Μνησίθεος χαίρει καὶ λέγει· «ὁ Ἀσκληπιὸς τοὺς ἀνθρώπους σῴζει.»
+    answers: ["Mnesitheos is glad and says: “Asclepius saves men.”"]
+    distractors: ["Mnesitheos is glad and says: “Men save Asclepius.”", "Mnesitheos is glad and says: “Asclepius saves the books.”", "Mnesitheos is afraid and says: “Asclepius saves men.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: asklepios }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: wound-story-7
+    type: read-greek
+    prompt: "What does the doctor answer?"
+    greek: ὁ ἰατρὸς λέγει· «δεῖ τῷ Ἀσκληπιῷ θύειν.»
+    answers: ["The doctor says: “We must sacrifice to Asclepius.”"]
+    distractors: ["The doctor says: “We may sacrifice to Asclepius.”", "The doctor says: “Asclepius must sacrifice.”", "The doctor says: “We must not sacrifice to Asclepius.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: asklepios }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: wound-story-8
+    type: read-greek
+    prompt: "θυσία is a sacrifice, an offering. What does this mean?"
+    greek: ἡ οὖν Μυρρίνη τῷ Ἀσκληπιῷ θυσίαν φέρει.
+    answers: ["So Myrrhine brings an offering to Asclepius."]
+    distractors: ["For Myrrhine brings an offering to Asclepius.", "So Asclepius brings an offering to Myrrhine.", "So Myrrhine brings a letter to Asclepius."]
+    itemRefs:
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: asklepios }
+      - { itemType: lemma, itemId: thysia }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: wound-parse-1
+    type: parse
+    prompt: "Where is the wound? Name the form of the marked words."
+    greek: ὁ νεανίας πληγὴν ἐν τῷ ὤμῳ ἔχει.
+    form: τῷ ὤμῳ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: plege }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: omos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: wound-parse-2
+    type: parse
+    prompt: "βωμός is an altar. Whose altar? Name the form of the marked words."
+    greek: ἡ Μυρρίνη τὸν βωμὸν τοῦ Ἀσκληπιοῦ βλέπει.
+    form: τοῦ Ἀσκληπιοῦ
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: bomos }
+      - { itemType: lemma, itemId: asklepios }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: wound-parse-3
+    type: parse
+    prompt: "Someone asks the doctor for help. Name the mood and number of the marked verb."
+    greek: θεράπευε τὸν νεανίαν, ὦ ἰατρέ.
+    form: θεράπευε
+    answer: { mood: imp, number: sg }
+    choices: { mood: [ind, imp, inf] }
+    itemRefs:
+      - { itemType: lemma, itemId: therapeuo }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: wound-fill-1
+    type: fill-ending
+    prompt: "Complete the word: more than one wound, and they are treated."
+    text: ὁ ἰατρὸς τὰς πληγ[[ὰς]] θεραπεύει.
+    distractors: [αὶ, ὴν, ῶν]
+    translation: "The doctor treats the wounds."
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: plege }
+      - { itemType: lemma, itemId: therapeuo }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: wound-fill-2
+    type: fill-ending
+    prompt: "Complete the word: with what does he take the pen?"
+    text: ὁ γραμματεὺς τὸν κάλαμον τοῖς δακτύλ[[οις]] λαμβάνει.
+    distractors: [ους, ων, οι]
+    translation: "The copyist takes the pen in his fingers."
+    itemRefs:
+      - { itemType: lemma, itemId: grammateus }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: daktylos }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: wound-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “One must wake the friend.”"
+    greek: δεῖ τὸν φίλον …
+    answers: ["ἐγείρειν"]
+    distractors: ["ἐγείρει", "ἔγειρε", "ἐγείρετε"]
+    itemRefs:
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: egeiro }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: wound-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: οἱ μὲν στρατιῶται οἴκαδε βαδίζουσιν, ὁ δὲ νεανίας ἐν τῇ κλίνῃ μένει.
+    answers: ["The soldiers are going home, but the young man stays in bed."]
+    distractors: ["The soldiers stay in bed, but the young man is going home.", "The soldiers are going home, and so is the young man.", "The soldier is going home, but the young men stay in bed."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: oikade }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: kline }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: wound-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: μὴ κάθευδε, ὦ νεανία· ὁ γὰρ ἰατρὸς ἥκει.
+    answers: ["Do not sleep, young man; for the doctor has come."]
+    distractors: ["Sleep, young man; for the doctor has come.", "Do not sleep, young man; so the doctor has come.", "The young man does not sleep; for the doctor has come."]
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: wound-motto
+    type: read-greek
+    prompt: "The last words of Socrates, in Plato's Phaedo. Κρίτων is his friend Crito, here called; ὀφείλομεν is “we owe”, ἀλεκτρυόνα “a cock”. What does he say?"
+    greek: ὦ Κρίτων, τῷ Ἀσκληπιῷ ὀφείλομεν ἀλεκτρυόνα.
+    answers: ["Crito, we owe a cock to Asclepius."]
+    distractors: ["Crito, Asclepius owes us a cock.", "Crito, we owe a cock to the doctor.", "Crito, we owe a book to Asclepius."]
+    itemRefs:
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: asklepios }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: vocative }

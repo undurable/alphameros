@@ -20,14 +20,14 @@ approval (SPEC §3).
   letters it is written with; lessons whose items all last 30 days are
   consolidated and stop asking (decisions.md, 2026-12-17).
 - **Oracle game (7b):** acts 1–2, for lessons 1–12.
-- **Now:** step 6, stage 1 content. Lessons 009–025 written (013, 018 and
-  023 are reading/check lessons); 011–025 are drafts waiting for philological
-  review. Next: lessons 026–030.
+- **Now:** step 6, stage 1 content. Lessons 009–026 written (013, 018 and
+  023 are reading/check lessons); 011–026 are drafts waiting for philological
+  review. Next: lessons 027–030.
 - **Paused:** audio (step 7), by the owner's decision (2026-12-17).
   `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
   branch `feat/audio-prototype`. One English-Erasmian convention for both
   languages when it resumes.
-- **Not yet:** stage 1 beyond lesson 025, oracle act 3, fragments, shared
+- **Not yet:** stage 1 beyond lesson 026, oracle act 3, fragments, shared
   lexicon.
 
 ## Overview
@@ -160,8 +160,9 @@ the door! (imperative and vocative), 023 read on! (reading/check), 024 the
 messenger (the infinitive as a set phrase). That completes the stage 1
 patterns. Lessons 025–027 and 029 consolidate (owner's decision,
 2026-12-23): no new pattern, frequent words from the stage 1 domains still
-missing, heavy reuse of the 14 patterns; 025 evening at home is written.
-Next: 026, 027, the reading/check lesson 028, 029, and the stage final at 30.
+missing, heavy reuse of the 14 patterns; 025 evening at home and 026 the
+wound are written. Next: 027, the reading/check lesson 028, 029, and the
+stage final at 30.
 
 ## 7. Audio
 

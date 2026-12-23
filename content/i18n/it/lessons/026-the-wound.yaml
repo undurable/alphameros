@@ -1,0 +1,67 @@
+# Italian: content/lessons/026-the-wound.yaml. License: CC BY-SA 4.0.
+id: the-wound
+title: La ferita
+objectives:
+  - "Nominare parti del corpo e le cose di un sacrificio"
+  - "Usare insieme, in una storia, ciò che lo stadio 1 ha insegnato"
+  - "Seguire la storia: Mnesiteo ritrova l’amico"
+exercises:
+  wound-match-1: { prompt: Abbina ogni parola al suo significato }
+  wound-match-2: { prompt: Abbina ogni parola al suo significato }
+  wound-story-1:
+    prompt: "Capitolo diciottesimo. Che cosa significa?"
+    answers: ["Mnesiteo è in casa del medico; il giovane dorme nel letto."]
+    distractors: ["Mnesiteo è in casa del medico; il giovane siede sul divano.", "Il medico è in casa di Mnesiteo; il giovane dorme nel letto.", "Mnesiteo è in casa del medico; il medico dorme nel letto."]
+  wound-story-2:
+    prompt: "πληγή è un colpo, e quindi una ferita; ὦμος è la spalla. Che cosa significa?"
+    answers: ["Il giovane ha una ferita alla spalla."]
+    distractors: ["Il giovane ha una ferita alla testa.", "Il giovane ha un libro sulla spalla.", "Il medico ha una ferita alla spalla."]
+  wound-story-3:
+    prompt: "θεραπεύω è «servo», e quindi «curo» (terapia). Che cosa significa?"
+    answers: ["Il medico cura la ferita del giovane."]
+    distractors: ["Il giovane cura la ferita del medico.", "Il medico cura la malattia del giovane.", "Il medico guarda la ferita del giovane."]
+  wound-story-4:
+    prompt: "ἐγείρω è «sveglio (qualcuno)». Che cosa significa?"
+    answers: ["La voce di Mnesiteo sveglia il giovane."]
+    distractors: ["La voce del giovane sveglia Mnesiteo.", "La voce di Mnesiteo fa addormentare il giovane.", "La mano di Mnesiteo sveglia il giovane."]
+  wound-story-5:
+    prompt: "δάκτυλος è il dito; τοῖς δακτύλοις dice con che cosa. Che cosa significa?"
+    answers: ["Il giovane prende il libro con le dita e dice: «Ho ancora il libro, amico.»"]
+    distractors: ["Il giovane prende il libro con le dita e dice: «Non ho più il libro, amico.»", "Il giovane dà il libro all’amico e dice: «Ho ancora il libro.»", "Mnesiteo prende il libro con le dita e dice: «Ho ancora il libro, amico.»"]
+  wound-story-6:
+    prompt: "Ἀσκληπιός è Asclepio, il dio della medicina. Che cosa dice Mnesiteo?"
+    answers: ["Mnesiteo si rallegra e dice: «Asclepio salva gli uomini.»"]
+    distractors: ["Mnesiteo si rallegra e dice: «Gli uomini salvano Asclepio.»", "Mnesiteo si rallegra e dice: «Asclepio salva i libri.»", "Mnesiteo ha paura e dice: «Asclepio salva gli uomini.»"]
+  wound-story-7:
+    prompt: "Che cosa risponde il medico?"
+    answers: ["Il medico dice: «Bisogna sacrificare ad Asclepio.»"]
+    distractors: ["Il medico dice: «Si può sacrificare ad Asclepio.»", "Il medico dice: «Asclepio deve sacrificare.»", "Il medico dice: «Non bisogna sacrificare ad Asclepio.»"]
+  wound-story-8:
+    prompt: "θυσία è un sacrificio, un’offerta. Che cosa significa?"
+    answers: ["Mirrine dunque porta un’offerta ad Asclepio."]
+    distractors: ["Mirrine infatti porta un’offerta ad Asclepio.", "Asclepio dunque porta un’offerta a Mirrine.", "Mirrine dunque porta una lettera ad Asclepio."]
+  wound-parse-1: { prompt: "Dov’è la ferita? Indica la forma delle parole evidenziate." }
+  wound-parse-2: { prompt: "βωμός è un altare. L’altare di chi? Indica la forma delle parole evidenziate." }
+  wound-parse-3: { prompt: "Qualcuno chiede aiuto al medico. Indica modo e numero del verbo evidenziato." }
+  wound-fill-1:
+    prompt: "Completa la parola: più di una ferita, e vengono curate."
+    translation: "Il medico cura le ferite."
+  wound-fill-2:
+    prompt: "Completa la parola: con che cosa prende la penna?"
+    translation: "Lo scriba prende la penna con le dita."
+  wound-form-1:
+    prompt: "Completa la frase: «Bisogna svegliare l’amico.»"
+    answers: ["ἐγείρειν"]
+    distractors: ["ἐγείρει", "ἔγειρε", "ἐγείρετε"]
+  wound-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["I soldati tornano a casa, ma il giovane rimane a letto."]
+    distractors: ["I soldati rimangono a letto, ma il giovane torna a casa.", "I soldati tornano a casa, e anche il giovane.", "Il soldato torna a casa, ma i giovani rimangono a letto."]
+  wound-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["Non dormire, giovane: è arrivato infatti il medico."]
+    distractors: ["Dormi, giovane: è arrivato infatti il medico.", "Non dormire, giovane: è arrivato dunque il medico.", "Il giovane non dorme: è arrivato infatti il medico."]
+  wound-motto:
+    prompt: "Le ultime parole di Socrate, nel Fedone di Platone. Κρίτων è il suo amico Critone, che viene chiamato; ὀφείλομεν è «dobbiamo, siamo debitori», ἀλεκτρυόνα «un gallo». Che cosa dice?"
+    answers: ["Critone, siamo debitori di un gallo ad Asclepio."]
+    distractors: ["Critone, Asclepio ci deve un gallo.", "Critone, siamo debitori di un gallo al medico.", "Critone, siamo debitori di un libro ad Asclepio."]

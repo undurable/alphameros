@@ -1,0 +1,82 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: plege
+    greek: πληγή
+    translit: plēgē
+    gloss: blow, stroke; wound
+    pos: noun
+    genitive: πληγῆς
+    gender: f
+    stage: 1
+    tags:
+      - lesson-26
+  - id: omos
+    greek: ὦμος
+    translit: ōmos
+    gloss: shoulder
+    pos: noun
+    genitive: ὤμου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-26
+  - id: daktylos
+    greek: δάκτυλος
+    translit: daktylos
+    gloss: finger
+    pos: noun
+    genitive: δακτύλου
+    gender: m
+    derivatives: [dactyl, pterodactyl]
+    stage: 1
+    tags:
+      - lesson-26
+  - id: asklepios
+    greek: Ἀσκληπιός
+    translit: Asklēpios
+    gloss: Asclepius (god of healing)
+    pos: noun
+    genitive: Ἀσκληπιοῦ
+    gender: m
+    stage: 1
+    tags:
+      - lesson-26
+      - name
+  - id: bomos
+    greek: βωμός
+    translit: bōmos
+    gloss: altar
+    pos: noun
+    genitive: βωμοῦ
+    gender: m
+    stage: 1
+    tags:
+      - lesson-26
+  - id: thysia
+    greek: θυσία
+    translit: thysia
+    gloss: sacrifice, offering
+    pos: noun
+    genitive: θυσίας
+    gender: f
+    stage: 1
+    tags:
+      - lesson-26
+  - id: therapeuo
+    greek: θεραπεύω
+    translit: therapeuō
+    gloss: I serve; I take care of, treat
+    pos: verb
+    derivatives: [therapy]
+    stage: 1
+    tags:
+      - lesson-26
+  - id: egeiro
+    greek: ἐγείρω
+    translit: egeirō
+    gloss: I wake, rouse
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-26

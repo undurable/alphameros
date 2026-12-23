@@ -222,3 +222,12 @@ sitos: { gloss: 'grano; cibo' }
 elaia: { gloss: 'oliva; ulivo' }
 orthros: { gloss: 'alba, primo mattino' }
 kathizo: { gloss: 'mi siedo; faccio sedere' }
+# 25-the-wound
+plege: { gloss: 'colpo; ferita' }
+omos: { gloss: 'spalla' }
+daktylos: { gloss: 'dito', derivatives: [dattilografia, pterodattilo] }
+asklepios: { gloss: 'Asclepio (dio della medicina)' }
+bomos: { gloss: 'altare' }
+thysia: { gloss: 'sacrificio, offerta' }
+therapeuo: { gloss: 'servo; curo', derivatives: [terapia] }
+egeiro: { gloss: 'sveglio, risveglio' }
