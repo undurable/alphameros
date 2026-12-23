@@ -1,0 +1,279 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Consolidation lesson (owner's decision, 2026-12-23): no new pattern; words of
+# the house and the time of day; the grammar exercises revisit the stage 1
+# patterns.
+# Story, chapter 17: Mnesitheos comes home without his friend and will not eat;
+# at dawn a servant of the doctor brings news: the young soldier is ill in the
+# doctor's house, but not dying.
+# Closing line: Pindar, Olympian 1.1 (public domain; edition to record in
+# review).
+id: evening-at-home
+order: 25
+title: Evening at home
+objectives:
+  - "Name the things of a house: οἰκία, κλίνη, λύχνος, δεῖπνον"
+  - "Use what stage 1 has taught, together, in one story"
+  - "Follow the story: news at dawn"
+lemmaIds: [oikia, oiketes, kline, lychnos, deipnon, sitos, elaia, orthros, kathizo]
+exercises:
+  - id: home-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: oiketes }
+      - { itemType: lemma, itemId: kline }
+      - { itemType: lemma, itemId: lychnos }
+      - { itemType: lemma, itemId: deipnon }
+  - id: home-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: sitos }
+      - { itemType: lemma, itemId: elaia }
+      - { itemType: lemma, itemId: orthros }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: lemma, itemId: hespera }
+  - id: home-story-1
+    type: read-greek
+    prompt: "Chapter seventeen. What does this mean?"
+    greek: ἑσπέρα ἐστίν· ὁ Μνησίθεος οἴκαδε βαδίζει· οὐ γὰρ εὑρίσκει τὸν φίλον.
+    answers: ["It is evening; Mnesitheos goes home, for he does not find his friend."]
+    distractors: ["It is evening; Mnesitheos goes home, for he has found his friend.", "It is morning; Mnesitheos goes home, for he does not find his friend.", "It is evening; his friend goes home, for he does not find Mnesitheos."]
+    itemRefs:
+      - { itemType: lemma, itemId: hespera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: oikade }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: heurisko }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: home-story-2
+    type: read-greek
+    prompt: "λύχνος is a lamp, δεῖπνον dinner. What does this mean?"
+    greek: ἐν τῇ οἰκίᾳ ἡ Μυρρίνη τὸν λύχνον καὶ τὸ δεῖπνον φέρει.
+    answers: ["In the house Myrrhine brings the lamp and the dinner."]
+    distractors: ["In the temple Myrrhine brings the lamp and the dinner.", "In the house Myrrhine brings the lamps and the wine.", "In the house the servant brings the lamp and the dinner."]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: lychnos }
+      - { itemType: lemma, itemId: deipnon }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: article }
+  - id: home-story-3
+    type: read-greek
+    prompt: "καθίζω is “I sit down”; σῖτος is grain, and so food; ἐλαία an olive. What does this mean?"
+    greek: ὁ δὲ Θεόδωρος καθίζει καὶ σῖτον καὶ ἐλαίας ἐσθίει.
+    answers: ["And Theodoros sits down and eats bread and olives."]
+    distractors: ["And Theodoros lies down and eats bread and olives.", "And Theodoros sits down and sells bread and olives.", "And Theodoros sits down and eats bread and an olive."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: lemma, itemId: sitos }
+      - { itemType: lemma, itemId: elaia }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: home-story-4
+    type: read-greek
+    prompt: "κλίνη is a couch or a bed. What does Myrrhine tell her brother?"
+    greek: «ἔσθιε τὸ δεῖπνον, ὦ Μνησίθεε, καὶ ἔπειτα ἐν τῇ κλίνῃ κάθευδε.»
+    answers: ["“Eat your dinner, Mnesitheos, and then sleep in bed.”"]
+    distractors: ["“Bring the dinner, Mnesitheos, and then sleep in bed.”", "“Eat your dinner, Mnesitheos, and then sit on the couch.”", "“Mnesitheos eats his dinner and then sleeps in bed.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: lemma, itemId: deipnon }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: epeita }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: kline }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: home-story-5
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ δὲ Μνησίθεος οὐκ ἐθέλει ἐσθίειν· φόβον γὰρ ἔχει.
+    answers: ["But Mnesitheos does not want to eat, for he is afraid."]
+    distractors: ["But Mnesitheos wants to eat, for he is afraid.", "But Mnesitheos does not want to sleep, for he is afraid.", "But Mnesitheos does not eat, so he is afraid."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: negation }
+  - id: home-story-6
+    type: read-greek
+    prompt: "ὄρθρος is dawn; οἰκέτης a servant of a household, a masculine in -ης. What does this mean?"
+    greek: ὄρθρος ἐστίν· ἥκει οἰκέτης τοῦ ἰατροῦ.
+    answers: ["It is dawn; a servant of the doctor arrives."]
+    distractors: ["It is evening; a servant of the doctor arrives.", "It is dawn; the doctor arrives with a servant.", "It is dawn; a servant arrives at the doctor's."]
+    itemRefs:
+      - { itemType: lemma, itemId: orthros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: oiketes }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: home-story-7
+    type: read-greek
+    prompt: "μέν… δέ again, with a different shade: “he is ill, yes, but…”. What does the servant say?"
+    greek: «ὁ νεανίας ἐν τῇ οἰκίᾳ τοῦ ἰατροῦ ἐστιν· κάμνει μέν, οὐκ ἀποθνῄσκει δέ.»
+    answers: ["“The young man is in the doctor's house; he is ill, but he is not dying.”"]
+    distractors: ["“The young man is in the doctor's house; he is not ill, but he is dying.”", "“The doctor is in the young man's house; he is ill, but he is not dying.”", "“The young man is in the doctor's house; he is ill, and he is dying.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: kamno }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: apothnesko }
+      - { itemType: lemma, itemId: de }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: negation }
+  - id: home-story-8
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ Μνησίθεος μάλα χαίρει καὶ ταχέως τρέχει.
+    answers: ["Mnesitheos is very glad and runs quickly."]
+    distractors: ["Mnesitheos is very afraid and runs quickly.", "Mnesitheos is very glad and walks slowly.", "The servant is very glad and runs quickly."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: mala }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: tacheos }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: home-parse-1
+    type: parse
+    prompt: "Where is the young man? After ι the singular keeps α. Name the form of the marked words."
+    greek: ὁ νεανίας ἐν τῇ οἰκίᾳ ἐστίν.
+    form: τῇ οἰκίᾳ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: home-parse-2
+    type: parse
+    prompt: "Who is carrying the grain? Name the form of the marked words."
+    greek: οἱ οἰκέται τὸν σῖτον φέρουσιν.
+    form: οἱ οἰκέται
+    answer: { case: nom, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: oiketes }
+      - { itemType: lemma, itemId: sitos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: home-parse-3
+    type: parse
+    prompt: "An invitation to one friend. Name the mood and number of the marked verb."
+    greek: κάθιζε, ὦ φίλε, καὶ ἔσθιε.
+    form: κάθιζε
+    answer: { mood: imp, number: sg }
+    choices: { mood: [ind, imp, inf] }
+    itemRefs:
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: home-fill-1
+    type: fill-ending
+    prompt: "Complete the word: more than one olive."
+    text: αἱ ἐλαῖ[[αι]] ἐν τοῖς ἀγροῖς εἰσιν.
+    distractors: [α, ας, ῶν]
+    translation: "The olive trees are in the fields."
+    itemRefs:
+      - { itemType: lemma, itemId: elaia }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: home-fill-2
+    type: fill-ending
+    prompt: "Complete the verb: “to eat”."
+    text: δεῖ τὸ δεῖπνον ἐσθί[[ειν]].
+    distractors: [ει, ε, ουσι]
+    translation: "One must eat dinner."
+    itemRefs:
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: deipnon }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: home-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “Myrrhine brings the lamps.” λύχνος is masculine."
+    greek: ἡ Μυρρίνη … φέρει.
+    answers: ["τοὺς λύχνους"]
+    distractors: ["οἱ λύχνοι", "τὸν λύχνον", "τὰς λύχνους"]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: lychnos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: second-declension-masculine }
+      - { itemType: pattern, itemId: article }
+  - id: home-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: μὴ τρέχε, ὦ Καλλία· ἔξεστι γὰρ ἐνθάδε μένειν.
+    answers: ["Do not run, Kallias; for you may stay here."]
+    distractors: ["Run, Kallias; for you must not stay here.", "Do not run, Kallias; for you must stay here.", "Kallias does not run; for he may stay here."]
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: exesti }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: home-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ οἰκέτης τῷ δεσπότῃ τὸ δεῖπνον φέρει, ὁ δὲ δεσπότης οὐκ ἐσθίει.
+    answers: ["The servant brings the master his dinner, but the master does not eat."]
+    distractors: ["The master brings the servant his dinner, but the servant does not eat.", "The servant brings the master his dinner, and the master eats.", "The servant brings the master his wine, but the master does not drink."]
+    itemRefs:
+      - { itemType: lemma, itemId: oiketes }
+      - { itemType: lemma, itemId: despotes }
+      - { itemType: lemma, itemId: deipnon }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: negation }
+  - id: home-motto
+    type: read-greek
+    prompt: "The first words of Pindar's first Olympian ode. ἄριστον is “best”. What do they mean?"
+    greek: ἄριστον μὲν ὕδωρ.
+    answers: ["Water is best."]
+    distractors: ["Wine is best.", "Water is bad.", "Water is the beginning."]
+    itemRefs:
+      - { itemType: lemma, itemId: hydor }
+      - { itemType: lemma, itemId: men }
+      - { itemType: pattern, itemId: postpositive-particles }

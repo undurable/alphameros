@@ -1,0 +1,92 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: oikia
+    greek: οἰκία
+    translit: oikia
+    gloss: house, home; household
+    pos: noun
+    genitive: οἰκίας
+    gender: f
+    stage: 1
+    tags:
+      - lesson-25
+  - id: oiketes
+    greek: οἰκέτης
+    translit: oiketēs
+    gloss: household slave, servant
+    pos: noun
+    genitive: οἰκέτου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-25
+  - id: kline
+    greek: κλίνη
+    translit: klinē
+    gloss: couch, bed
+    pos: noun
+    genitive: κλίνης
+    gender: f
+    derivatives: [clinic]
+    stage: 1
+    tags:
+      - lesson-25
+  - id: lychnos
+    greek: λύχνος
+    translit: lychnos
+    gloss: lamp
+    pos: noun
+    genitive: λύχνου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-25
+  - id: deipnon
+    greek: δεῖπνον
+    translit: deipnon
+    gloss: dinner, main meal
+    pos: noun
+    genitive: δείπνου
+    gender: n
+    stage: 1
+    tags:
+      - lesson-25
+  - id: sitos
+    greek: σῖτος
+    translit: sitos
+    gloss: grain; food
+    pos: noun
+    genitive: σίτου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-25
+  - id: elaia
+    greek: ἐλαία
+    translit: elaia
+    gloss: olive; olive tree
+    pos: noun
+    genitive: ἐλαίας
+    gender: f
+    stage: 1
+    tags:
+      - lesson-25
+  - id: orthros
+    greek: ὄρθρος
+    translit: orthros
+    gloss: dawn, early morning
+    pos: noun
+    genitive: ὄρθρου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-25
+  - id: kathizo
+    greek: καθίζω
+    translit: kathizō
+    gloss: I sit down; I seat
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-25

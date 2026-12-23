@@ -392,3 +392,17 @@ for a review before the next one.
   least `DECAY.consolidatedTau` (30 days) and the lesson has not faded past
   `FADE.lost`, it is shown as consolidated and never suggested for review:
   about four weeks without any practice before it asks again.
+
+## 2026-12-23 — Stage 1 ends with consolidation (owner's decision)
+
+Lesson 024 completes the fourteen stage 1 patterns of curriculum.md §4, but
+the stage runs to lesson 030.
+
+- **Lessons 025–027 and 029 consolidate.** No new pattern: frequent words
+  from the stage 1 domains not yet covered (household, the body, the gods,
+  the time of day), grammar exercises that revisit the stage 1 patterns, and
+  the story moving on. Lesson 028 stays a reading/check lesson.
+- **Not chosen:** bringing stage 2 patterns forward, or shortening stage 1
+  and renumbering.
+- **The stage final (030)** is planned with `read-greek` and `fill-ending`,
+  since `fill-lacuna` is Phase 3; it is upgraded when that exercise exists.

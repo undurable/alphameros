@@ -212,3 +212,13 @@ angello: { gloss: 'annuncio, riferisco' }
 nike: { gloss: 'vittoria' }
 oikade: { gloss: 'a casa, verso casa' }
 tacheos: { gloss: 'velocemente' }
+# 24-evening-at-home
+oikia: { gloss: 'casa; famiglia' }
+oiketes: { gloss: 'servo di casa' }
+kline: { gloss: 'letto, divano', derivatives: [clinica] }
+lychnos: { gloss: 'lucerna, lampada' }
+deipnon: { gloss: 'cena, pasto principale' }
+sitos: { gloss: 'grano; cibo' }
+elaia: { gloss: 'oliva; ulivo' }
+orthros: { gloss: 'alba, primo mattino' }
+kathizo: { gloss: 'mi siedo; faccio sedere' }

@@ -1,0 +1,67 @@
+# Italian: content/lessons/025-evening-at-home.yaml. License: CC BY-SA 4.0.
+id: evening-at-home
+title: Sera a casa
+objectives:
+  - "Nominare le cose di casa: οἰκία, κλίνη, λύχνος, δεῖπνον"
+  - "Usare insieme, in una storia, ciò che lo stadio 1 ha insegnato"
+  - "Seguire la storia: notizie all’alba"
+exercises:
+  home-match-1: { prompt: Abbina ogni parola al suo significato }
+  home-match-2: { prompt: Abbina ogni parola al suo significato }
+  home-story-1:
+    prompt: "Capitolo diciassettesimo. Che cosa significa?"
+    answers: ["È sera; Mnesiteo torna a casa: non trova infatti l’amico."]
+    distractors: ["È sera; Mnesiteo torna a casa: ha infatti trovato l’amico.", "È mattina; Mnesiteo torna a casa: non trova infatti l’amico.", "È sera; l’amico torna a casa: non trova infatti Mnesiteo."]
+  home-story-2:
+    prompt: "λύχνος è la lucerna, δεῖπνον la cena. Che cosa significa?"
+    answers: ["In casa Mirrine porta la lucerna e la cena."]
+    distractors: ["Nel tempio Mirrine porta la lucerna e la cena.", "In casa Mirrine porta le lucerne e il vino.", "In casa il servo porta la lucerna e la cena."]
+  home-story-3:
+    prompt: "καθίζω è «mi siedo»; σῖτος è il grano, e quindi il cibo; ἐλαία un’oliva. Che cosa significa?"
+    answers: ["E Teodoro si siede e mangia pane e olive."]
+    distractors: ["E Teodoro si sdraia e mangia pane e olive.", "E Teodoro si siede e vende pane e olive.", "E Teodoro si siede e mangia pane e un’oliva."]
+  home-story-4:
+    prompt: "κλίνη è un letto o un divano. Che cosa dice Mirrine al fratello?"
+    answers: ["«Mangia la cena, Mnesiteo, e poi dormi nel letto.»"]
+    distractors: ["«Porta la cena, Mnesiteo, e poi dormi nel letto.»", "«Mangia la cena, Mnesiteo, e poi siediti sul divano.»", "«Mnesiteo mangia la cena e poi dorme nel letto.»"]
+  home-story-5:
+    prompt: "Che cosa significa?"
+    answers: ["Ma Mnesiteo non vuole mangiare: ha infatti paura."]
+    distractors: ["Ma Mnesiteo vuole mangiare: ha infatti paura.", "Ma Mnesiteo non vuole dormire: ha infatti paura.", "Ma Mnesiteo non mangia, e quindi ha paura."]
+  home-story-6:
+    prompt: "ὄρθρος è l’alba; οἰκέτης un servo di casa, un maschile in -ης. Che cosa significa?"
+    answers: ["È l’alba; arriva un servo del medico."]
+    distractors: ["È sera; arriva un servo del medico.", "È l’alba; arriva il medico con un servo.", "È l’alba; arriva un servo dal medico."]
+  home-story-7:
+    prompt: "Ancora μέν… δέ, con una sfumatura diversa: «è malato, sì, ma…». Che cosa dice il servo?"
+    answers: ["«Il giovane è in casa del medico; è malato, ma non sta morendo.»"]
+    distractors: ["«Il giovane è in casa del medico; non è malato, ma sta morendo.»", "«Il medico è in casa del giovane; è malato, ma non sta morendo.»", "«Il giovane è in casa del medico; è malato, e sta morendo.»"]
+  home-story-8:
+    prompt: "Che cosa significa?"
+    answers: ["Mnesiteo è molto contento e corre veloce."]
+    distractors: ["Mnesiteo ha molta paura e corre veloce.", "Mnesiteo è molto contento e cammina piano.", "Il servo è molto contento e corre veloce."]
+  home-parse-1: { prompt: "Dov’è il giovane? Dopo ι il singolare conserva α. Indica la forma delle parole evidenziate." }
+  home-parse-2: { prompt: "Chi porta il grano? Indica la forma delle parole evidenziate." }
+  home-parse-3: { prompt: "Un invito a un amico. Indica modo e numero del verbo evidenziato." }
+  home-fill-1:
+    prompt: "Completa la parola: più di un’oliva."
+    translation: "Gli ulivi sono nei campi."
+  home-fill-2:
+    prompt: "Completa il verbo: «mangiare»."
+    translation: "Bisogna mangiare la cena."
+  home-form-1:
+    prompt: "Completa la frase: «Mirrine porta le lucerne.» λύχνος è maschile."
+    answers: ["τοὺς λύχνους"]
+    distractors: ["οἱ λύχνοι", "τὸν λύχνον", "τὰς λύχνους"]
+  home-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Non correre, Callia: puoi infatti rimanere qui."]
+    distractors: ["Corri, Callia: non devi infatti rimanere qui.", "Non correre, Callia: devi infatti rimanere qui.", "Callia non corre: può infatti rimanere qui."]
+  home-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["Il servo porta la cena al padrone, ma il padrone non mangia."]
+    distractors: ["Il padrone porta la cena al servo, ma il servo non mangia.", "Il servo porta la cena al padrone, e il padrone mangia.", "Il servo porta il vino al padrone, ma il padrone non beve."]
+  home-motto:
+    prompt: "Le prime parole della prima Olimpica di Pindaro. ἄριστον è «la cosa migliore». Che cosa significano?"
+    answers: ["Ottima è l’acqua."]
+    distractors: ["Ottimo è il vino.", "L’acqua è cattiva.", "L’acqua è il principio."]
