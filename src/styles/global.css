@@ -70,6 +70,11 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  /* Installed app runs fullscreen (manifest display_override): keep content
+     clear of the camera cutout and rounded corners. Zero in a browser tab. */
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   display: flex;
   flex-direction: column;
 }
