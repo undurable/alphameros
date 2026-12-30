@@ -1,0 +1,91 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: para
+    greek: παρά
+    translit: para
+    gloss: from someone (with the genitive); at someone's side (with the dative); to someone (with the accusative)
+    pos: prep
+    derivatives: [parallel, paragraph]
+    stage: 2
+    tags:
+      - lesson-37
+  - id: pros
+    greek: πρός
+    translit: pros
+    gloss: to, towards (with the accusative)
+    pos: prep
+    derivatives: [prosody, prosthesis]
+    stage: 2
+    tags:
+      - lesson-37
+  - id: epi
+    greek: ἐπί
+    translit: epi
+    gloss: on (with the genitive); against, onto (with the accusative)
+    pos: prep
+    derivatives: [epigraph, epidemic]
+    stage: 2
+    tags:
+      - lesson-37
+  - id: hypo
+    greek: ὑπό
+    translit: hypo
+    gloss: under (with the dative)
+    pos: prep
+    derivatives: [hypothesis, hypodermic]
+    stage: 2
+    tags:
+      - lesson-37
+  - id: peri
+    greek: περί
+    translit: peri
+    gloss: about (with the genitive); around (with the accusative)
+    pos: prep
+    derivatives: [perimeter, periscope]
+    stage: 2
+    tags:
+      - lesson-37
+  - id: trapeza
+    greek: τράπεζα
+    translit: trapeza
+    gloss: table
+    pos: noun
+    genitive: τραπέζης
+    gender: f
+    derivatives: [trapeze, trapezium]
+    stage: 2
+    tags:
+      - lesson-37
+  - id: stege
+    greek: στέγη
+    translit: stegē
+    gloss: roof
+    pos: noun
+    genitive: στέγης
+    gender: f
+    derivatives: [stegosaurus]
+    stage: 2
+    tags:
+      - lesson-37
+  - id: xenia
+    greek: ξενία
+    translit: xenia
+    gloss: hospitality
+    pos: noun
+    genitive: ξενίας
+    gender: f
+    stage: 2
+    tags:
+      - lesson-37
+  - id: lyra
+    greek: λύρα
+    translit: lyra
+    gloss: lyre
+    pos: noun
+    genitive: λύρας
+    gender: f
+    derivatives: [lyre, lyric]
+    stage: 2
+    tags:
+      - lesson-37

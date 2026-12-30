@@ -1,0 +1,297 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 29: dinner in the stranger's house. He talks about his island
+# and shows the friends an old book without an ending.
+# ὑπό with the genitive ("by") waits for the passive (curriculum.md, stage 2,
+# pattern 9).
+# Closing line: περὶ μὲν θεῶν οὐκ ἔχω εἰδέναι, Protagoras, DK 80 B 4 (Diogenes
+# Laertius 9.51), first words; public domain (Diels), edition to record in
+# review.
+id: the-strangers-table
+order: 37
+title: The stranger's table
+objectives:
+  - "Use παρά, πρός, ἐπί, ὑπό and περί, which can take three cases"
+  - "Tell apart from someone, at someone's house and to someone"
+  - "Follow the story: dinner with the stranger, and an old book"
+lemmaIds: [para, pros, epi, hypo, peri, trapeza, stege, xenia, lyra]
+patternIds: [prepositions-three-cases]
+exercises:
+  - id: supper-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: epi }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: peri }
+  - id: supper-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: trapeza }
+      - { itemType: lemma, itemId: stege }
+      - { itemType: lemma, itemId: xenia }
+      - { itemType: lemma, itemId: lyra }
+      - { itemType: lemma, itemId: lychnos }
+  - id: supper-story-1
+    type: read-greek
+    prompt: "Chapter twenty-nine. παρά with the accusative is “to” a person. What does this mean?"
+    greek: οἱ ἑταῖροι παρὰ τὸν ξένον ἥκουσιν.
+    answers: ["The companions have come to the stranger."]
+    distractors: ["The companions have come from the stranger.", "The companions are speaking against the stranger.", "The strangers have come to their companion."]
+    itemRefs:
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: supper-story-2
+    type: read-greek
+    prompt: "ξενία is hospitality; you speak πρός someone, with the accusative. What does this mean?"
+    greek: ὁ ξένος πρὸς τὸν Μνησίθεον λέγει· «χαῖρε, ὦ φίλε· δῶρον γὰρ θεῶν ἡ ξενία.»
+    answers: ["The stranger says to Mnesitheos: “Welcome, friend; for hospitality is a gift of the gods.”"]
+    distractors: ["Mnesitheos says to the stranger: “Welcome, friend; for hospitality is a gift of the gods.”", "The stranger says to Mnesitheos: “Welcome, friend; for the gift is for the gods.”", "The stranger says about Mnesitheos: “My friend has the hospitality of the gods.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: chaire }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: xenia }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: vocative }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: supper-story-3
+    type: read-greek
+    prompt: "ἐπί with the genitive is “on”; τράπεζα is a table. What does this mean?"
+    greek: ἐπὶ τῆς τραπέζης ἄρτος καὶ ἐλαῖαί εἰσιν.
+    answers: ["On the table there are bread and olives."]
+    distractors: ["Under the table there are bread and olives.", "On the table there are wine and olives.", "Around the table there are olive trees."]
+    itemRefs:
+      - { itemType: lemma, itemId: epi }
+      - { itemType: lemma, itemId: trapeza }
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: elaia }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: supper-story-4
+    type: read-greek
+    prompt: "ὑπό with the dative is “under”; στέγη is the roof, λύρα a lyre. What does this mean?"
+    greek: οἱ φίλοι ὑπὸ τῇ στέγῃ καθίζουσιν· οἰκέτης δὲ λύραν φέρει.
+    answers: ["The friends sit under the roof, and a servant brings a lyre."]
+    distractors: ["The friends sit on the roof, and a servant brings a lyre.", "The friends sit under the roof, and a servant brings a table.", "The servants sit under the roof, and a friend brings a lyre."]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: stege }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: lemma, itemId: oiketes }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: lyra }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: supper-story-5
+    type: read-greek
+    prompt: "περί with the genitive is “about”. Mind μετά too. What does this mean?"
+    greek: μετὰ τὸ δεῖπνον ὁ ξένος περὶ τῆς νήσου λέγει.
+    answers: ["After dinner the stranger talks about the island."]
+    distractors: ["During dinner the stranger talks about the sea.", "After dinner the stranger goes to the island.", "After dinner the stranger speaks against the island."]
+    itemRefs:
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: deipnon }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: supper-story-6
+    type: read-greek
+    prompt: "παρά with the genitive is “from” a person. What does the stranger say?"
+    greek: «παρὰ τοῦ ἀδελφοῦ παλαιὸν βιβλίον ἔχω.»
+    answers: ["“I have an old book from my brother.”"]
+    distractors: ["“My brother has an old book.”", "“I have an old book about my brother.”", "“I am taking an old book to my brother.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: supper-story-7
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ μαθητὴς τὸν λύχνον πρὸς τὸ βιβλίον φέρει καὶ τὰ γράμματα θαυμάζει.
+    answers: ["The pupil brings the lamp to the book and admires the letters."]
+    distractors: ["The pupil brings the book to the lamp and reads the letters.", "The pupil takes the lamp away from the book and hides the letters.", "The pupil puts the lamp on the table and writes letters."]
+    itemRefs:
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: lychnos }
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: supper-story-8
+    type: read-greek
+    prompt: "What does Mnesitheos say about the book?"
+    greek: «περὶ ἀρετῆς ἐστιν ὁ λόγος, ἀλλὰ τελευτὴν οὐκ ἔχει.»
+    answers: ["“The text is about virtue, but it does not have an ending.”"]
+    distractors: ["“The text is about death, but it does not have a beginning.”", "“Virtue has no words, but it has an end.”", "“The text is about virtue, and its ending is beautiful.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: arete }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: teleute }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: negation }
+  - id: supper-story-9
+    type: read-greek
+    prompt: "παρά with the dative is “at someone's house”. What does this mean?"
+    greek: νύξ ἐστιν· οἱ ἑταῖροι παρὰ τῷ ξένῳ μένουσιν.
+    answers: ["It is night; the companions stay at the stranger's house."]
+    distractors: ["It is night; the companions leave the stranger's house.", "It is night; the companions walk to the stranger's house.", "It is night; the stranger stays at his companions' house."]
+    itemRefs:
+      - { itemType: lemma, itemId: nyx }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: supper-parse-1
+    type: parse
+    prompt: "With ἐπί the army goes “against”. Name the form of the marked words."
+    greek: ὁ στρατηγὸς τὸν στρατὸν ἐπὶ τὴν κώμην ἄγει.
+    form: τὴν κώμην
+    answer: { case: acc, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: stratos }
+      - { itemType: lemma, itemId: epi }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: supper-parse-2
+    type: parse
+    prompt: "Under what? Name the form of the marked words."
+    greek: τὰ πρόβατα ὑπὸ τοῖς δένδροις καθεύδει.
+    form: τοῖς δένδροις
+    answer: { case: dat, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: probaton }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: dendron }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: supper-fill-1
+    type: fill-ending
+    prompt: "Complete the word: from whom?"
+    text: ὁ παῖς τὴν ἐπιστολὴν παρὰ τοῦ διδασκάλ[[ου]] λαμβάνει.
+    distractors: [ον, ῳ, ος]
+    translation: "The child gets the letter from the teacher."
+    itemRefs:
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: supper-inflect-1
+    type: inflect
+    prompt: "περὶ τῆς …, “about the battle”: write the form of the noun."
+    greek: μάχη
+    parse: { case: gen, number: sg }
+    forms: [μάχης]
+    itemRefs:
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: mache }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: supper-inflect-2
+    type: inflect
+    prompt: "παρὰ τῷ …, “at the doctor's”: write the form of the noun."
+    greek: ἰατρός
+    parse: { case: dat, number: sg }
+    forms: [ἰατρῷ]
+    itemRefs:
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: supper-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The sailors have come to the doctor.”"
+    greek: οἱ ναῦται … ἥκουσιν.
+    answers: ["παρὰ τὸν ἰατρὸν"]
+    distractors: ["παρὰ τοῦ ἰατροῦ", "παρὰ τῷ ἰατρῷ", "περὶ τοῦ ἰατροῦ"]
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: supper-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The teacher speaks about the law.”"
+    greek: ὁ διδάσκαλος … λέγει.
+    answers: ["περὶ τοῦ νόμου"]
+    distractors: ["πρὸς τὸν νόμον", "ὑπὸ τῷ νόμῳ", "κατὰ τοῦ νόμου"]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: supper-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: διὰ τὴν νόσον ὁ γεωργὸς ἐν τῇ κλίνῃ μένει.
+    answers: ["Because of his illness the farmer stays in bed."]
+    distractors: ["After his illness the farmer leaves his bed.", "Because of the war the farmer stays in the field.", "The farmer's illness is not terrible, but he stays in bed."]
+    itemRefs:
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: nosos }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: kline }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: supper-motto
+    type: read-greek
+    prompt: "Protagoras, the first words of his book on the gods. οὐκ ἔχω with an infinitive is “I am not able to”; εἰδέναι, “to know”. What does he say?"
+    greek: περὶ μὲν θεῶν οὐκ ἔχω εἰδέναι.
+    answers: ["About the gods I am not able to know."]
+    distractors: ["The gods are not able to know about me.", "I do not want to speak against the gods.", "From the gods I have learned everything."]
+    itemRefs:
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: negation }

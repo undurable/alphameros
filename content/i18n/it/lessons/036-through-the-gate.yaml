@@ -1,0 +1,68 @@
+# Italian: content/lessons/036-through-the-gate.yaml. License: CC BY-SA 4.0.
+id: through-the-gate
+title: Attraverso la porta
+objectives:
+  - "Usare διά, κατά, μετά e ὑπέρ, ognuna con due casi"
+  - "Vedere come il caso cambia il significato: «con» o «dopo», «attraverso» o «a causa di»"
+  - "Seguire la storia: in cammino verso la casa dello straniero"
+exercises:
+  gate-match-1: { prompt: Abbina ogni parola al suo significato }
+  gate-match-2: { prompt: Abbina ogni parola al suo significato }
+  gate-story-1:
+    prompt: "Capitolo ventottesimo. Con il genitivo μετά è «con» e διά «attraverso». Che cosa significa?"
+    answers: ["L’allievo passa attraverso la porta con Mnesiteo."]
+    distractors: ["L’allievo passa attraverso la porta dopo Mnesiteo.", "L’allievo aspetta davanti alla porta con Mnesiteo.", "Mnesiteo passa attraverso la porta senza l’allievo."]
+  gate-story-2:
+    prompt: "κατά con l’accusativo è «lungo»; κῆπος è un giardino. Che cosa significa?"
+    answers: ["Lungo la strada ci sono bei giardini."]
+    distractors: ["Al di là della strada ci sono bei giardini.", "La strada attraverso i giardini è bella.", "Lungo la strada ci sono piccole case."]
+  gate-story-3:
+    prompt: "ὑπέρ con il genitivo è «sopra»; κώμη è un villaggio, νεφέλη una nuvola. Che cosa significa?"
+    answers: ["Sopra il villaggio c’è una grande nuvola."]
+    distractors: ["Al di là del villaggio c’è un grande fiume.", "Sopra il grande villaggio c’è una nuvola.", "Nel villaggio c’è un grande giardino."]
+  gate-story-4:
+    prompt: "ἄνεμος è il vento, ἰσχυρός «forte». Con l’accusativo διά è «a causa di». Che cosa significa?"
+    answers: ["Il vento è forte, e a causa del vento l’allievo non vuole camminare."]
+    distractors: ["Il vento è forte, ma l’allievo vuole camminare attraverso il vento.", "Il vento non è forte, e l’allievo vuole camminare.", "Il vento è forte, e dopo il vento l’allievo vuole camminare."]
+  gate-story-5:
+    prompt: "Con l’accusativo μετά è «dopo». Che cosa dice Mnesiteo?"
+    answers: ["«Non fuggire, compagno: dopo il vento infatti viene il sole.»"]
+    distractors: ["«Non fuggire, compagno: il sole infatti viene con il vento.»", "«Fuggi, compagno: il vento infatti viene dopo il sole.»", "«Non fuggire, compagno: a causa del vento infatti non c’è il sole.»"]
+  gate-story-6:
+    prompt: "ὑπέρ con l’accusativo è «al di là di». Che cosa significa?"
+    answers: ["La casa dello straniero è al di là del fiume."]
+    distractors: ["La casa dello straniero è davanti al fiume.", "Lo straniero va dalla casa al fiume.", "Il fiume dello straniero è al di là della casa."]
+  gate-story-7:
+    prompt: "κατά con il genitivo è «contro». Un contadino ferma i due amici. Che cosa dice?"
+    answers: ["«I cittadini parlano contro lo straniero: infatti è un barbaro.»"]
+    distractors: ["«I cittadini parlano con lo straniero: infatti è un barbaro.»", "«Lo straniero parla contro i cittadini: infatti è un barbaro.»", "«I cittadini parlano in favore dello straniero: infatti è ricco.»"]
+  gate-story-8:
+    prompt: "Con l’accusativo κατά è anche «secondo». Che cosa risponde Mnesiteo?"
+    answers: ["«Secondo l’usanza gli stranieri sono amici.»"]
+    distractors: ["«L’usanza è contro gli stranieri e gli amici.»", "«A causa dell’usanza gli stranieri non sono amici.»", "«Dopo la legge gli amici sono stranieri.»"]
+  gate-parse-1: { prompt: "È «attraverso» o «a causa di»? Guarda il caso e indica la forma delle parole evidenziate." }
+  gate-parse-2: { prompt: "È «con» o «dopo»? Indica la forma delle parole evidenziate." }
+  gate-fill-1:
+    prompt: "Completa la parola: attraverso che cosa?"
+    translation: "I soldati camminano attraverso il villaggio."
+  gate-fill-2:
+    prompt: "Completa la parola: dopo che cosa?"
+    translation: "Dopo cena gli amici bevono vino."
+  gate-inflect-1: { prompt: "μετὰ τοῦ …, «con il fratello»: scrivi la forma del nome." }
+  gate-inflect-2: { prompt: "διὰ τὴν …, «a causa della nuvola»: scrivi la forma del nome." }
+  gate-form-1:
+    prompt: "Completa la frase: «A causa della guerra il contadino lascia il campo.»"
+    answers: ["διὰ τὸν πόλεμον"]
+    distractors: ["διὰ τοῦ πολέμου", "μετὰ τὸν πόλεμον", "κατὰ τοῦ πολέμου"]
+  gate-form-2:
+    prompt: "Completa la frase: «Il medico cammina con la sorella.»"
+    answers: ["μετὰ τῆς ἀδελφῆς"]
+    distractors: ["μετὰ τὴν ἀδελφὴν", "κατὰ τῆς ἀδελφῆς", "διὰ τὴν ἀδελφὴν"]
+  gate-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["La prima parola è facile, ma la fine è difficile."]
+    distractors: ["La prima parola è difficile, ma la fine è facile.", "La parola facile è la prima, e quella difficile l’ultima.", "La prima parola è facile, e anche la fine."]
+  gate-motto:
+    prompt: "Aristotele sull’origine della filosofia. τὸ θαυμάζειν è «il meravigliarsi»; ἤρξαντο φιλοσοφεῖν, «cominciarono a filosofare». Che cosa dice?"
+    answers: ["Infatti gli uomini, sia ora sia all’inizio, cominciarono a filosofare a causa della meraviglia."]
+    distractors: ["Infatti gli uomini, sia ora sia all’inizio, cominciarono a meravigliarsi a causa della filosofia.", "Infatti dopo la meraviglia gli uomini non filosofano più, ora come all’inizio.", "Infatti gli uomini, sia ora sia all’inizio, cominciarono a filosofare a causa della paura."]

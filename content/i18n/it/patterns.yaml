@@ -181,3 +181,72 @@ prepositions-one-case:
     il dativo.
   columns: [esempio]
   rows: [in casa, verso casa, fuori dalla casa, via dalla casa, davanti alla casa, con la sorella]
+prepositions-two-cases:
+  title: 'Con o dopo: preposizioni con due casi'
+  explanation: >-
+    Queste vogliono il genitivo o l'accusativo, e il caso cambia il
+    significato. μετά è «con» o «dopo»; διά, «attraverso» o «a causa di»;
+    κατά, «contro» o «lungo, secondo»; ὑπέρ, «sopra, in favore di» o «al di là
+    di». Perciò imparale a coppie, come nella tabella: prima il genitivo, poi
+    l'accusativo.
+  columns: [esempio]
+  rows:
+    [
+      con gli amici,
+      dopo la cena,
+      attraverso la porta,
+      a causa del vento,
+      contro lo straniero,
+      lungo la strada,
+      sopra il villaggio,
+      al di là del fiume,
+    ]
+prepositions-three-cases:
+  title: 'Da, presso, verso: preposizioni con tre casi'
+  explanation: >-
+    παρά mostra bene l'idea: con il genitivo «da parte di» qualcuno, con il
+    dativo «presso, a casa di» qualcuno, con l'accusativo «verso» qualcuno. Le
+    altre si imparano negli usi più comuni: ἐπί «su» (genitivo) o «contro»
+    (accusativo), ὑπό «sotto» (dativo), περί «a proposito di» (genitivo) o
+    «intorno a» (accusativo), πρός «a, verso» (accusativo).
+  columns: [esempio]
+  rows:
+    [
+      da parte del maestro,
+      a casa del maestro,
+      verso il maestro,
+      sulla tavola,
+      contro il villaggio,
+      sotto il tetto,
+      sulla guerra (argomento),
+      verso il mare,
+    ]
+personal-pronouns:
+  title: 'Io, me, a me: i pronomi personali'
+  explanation: >-
+    La tabella dà le forme piene. Quando non sono messi in rilievo, «me» e «te»
+    hanno forme brevi che si appoggiano alla parola precedente: μου, μοι, με;
+    σου, σοι, σε. Per «mio» e «tuo» il greco ha anche gli aggettivi, che
+    stanno fra l'articolo e il nome: ὁ ἐμὸς φίλος, ἡ σὴ οἰκία, τὸ ἡμέτερον
+    πλοῖον, ὁ ὑμέτερος νόμος.
+  columns: [io, noi, tu, voi]
+  rows: [nominativo, genitivo, dativo, accusativo]
+autos:
+  title: 'αὐτός: in persona, lo stesso, lui'
+  explanation: >-
+    Tre significati, e decide il posto. Fuori dal gruppo di articolo e nome:
+    «stesso, in persona», αὐτὸς ὁ διδάσκαλος. Subito dopo l'articolo: «lo
+    stesso», ὁ αὐτὸς διδάσκαλος. Da solo, in ogni caso tranne il nominativo:
+    «lui, lei, lo, la, loro», e αὐτοῦ, αὐτῆς sono «di lui, di lei». Ha le
+    desinenze di καλός, ma il neutro è αὐτό, come τό.
+  columns: [esempio]
+  rows:
+    [
+      il maestro in persona,
+      lo stesso maestro,
+      vedo lui,
+      vedo lei,
+      vedo la cosa (neutro),
+      il libro di lui,
+      il libro di lei,
+    ]

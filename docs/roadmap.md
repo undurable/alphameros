@@ -21,13 +21,13 @@ approval (SPEC §3).
   consolidated and stop asking (decisions.md, 2026-12-17).
 - **Oracle game (7b):** acts 1–2, for lessons 1–12.
 - **Now:** stage 1 is written (lessons 009–030), and stage 2 has begun:
-  lessons 031–035 (035 is a reading/check lesson). Lessons 011–035 are drafts
-  waiting for philological review. Next: lessons 036–040.
+  lessons 031–040 (035 and 040 are reading/check lessons). Lessons 011–040 are
+  drafts waiting for philological review. Next: lessons 041–045.
 - **Paused:** audio (step 7), by the owner's decision (2026-12-17).
   `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
   branch `feat/audio-prototype`. One English-Erasmian convention for both
   languages when it resumes.
-- **Not yet:** stage 2 beyond lesson 035, oracle act 3, fragments, shared
+- **Not yet:** stage 2 beyond lesson 040, oracle act 3, fragments, shared
   lexicon.
 
 ## Overview
@@ -256,8 +256,11 @@ type from curriculum.md §7, which reuses the same viewer. Stage 2 content.
 Stage 2 lessons written so far, with the exercise types that exist: 031 the
 workshop (adjectives in -ος, -η/-α, -ον), 032 the rich stranger (attributive
 and predicate position), 033 the wise barbarian (two-ending adjectives), 034 to
-the ship (ἐν, εἰς, ἐκ, ἀπό, σύν, πρό), 035 the first book (reading/check).
-Next: prepositions with two and three cases, personal pronouns, αὐτός.
+the ship (ἐν, εἰς, ἐκ, ἀπό, σύν, πρό), 035 the first book (reading/check), 036
+through the gate (διά, κατά, μετά, ὑπέρ), 037 the stranger's table (παρά, πρός,
+ἐπί, ὑπό, περί), 038 you and I (personal pronouns, possessives), 039 the same
+letters (αὐτός), 040 the decision (reading/check). Next: the middle-passive and
+deponent verbs, the agent with ὑπό.
 
 ## 9. Phase 4: shared lexicon
 

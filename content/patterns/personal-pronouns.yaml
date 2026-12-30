@@ -1,0 +1,23 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: personal-pronouns
+stage: 2
+title: 'I, me, to me: the personal pronouns'
+explanation: >-
+  The table has the full forms. When there is no stress on them, “me” and
+  “you” (one person) are short and lean on the word before: μου, μοι, με;
+  σου, σοι, σε. For “my” and “your” Greek also has adjectives, which go
+  between the article and the noun: ὁ ἐμὸς φίλος, ἡ σὴ οἰκία, τὸ ἡμέτερον
+  πλοῖον, ὁ ὑμέτερος νόμος.
+table:
+  columns: [I, we, you (one person), you (more than one)]
+  columnParse:
+    - { person: '1', number: sg }
+    - { person: '1', number: pl }
+    - { person: '2', number: sg }
+    - { person: '2', number: pl }
+  rows:
+    - { label: nominative, parse: { case: nom }, forms: [ἐγώ, ἡμεῖς, σύ, ὑμεῖς] }
+    - { label: genitive, parse: { case: gen }, forms: [ἐμοῦ, ἡμῶν, σοῦ, ὑμῶν] }
+    - { label: dative, parse: { case: dat }, forms: [ἐμοί, ἡμῖν, σοί, ὑμῖν] }
+    - { label: accusative, parse: { case: acc }, forms: [ἐμέ, ἡμᾶς, σέ, ὑμᾶς] }
+related: [present-active, adjective-position]

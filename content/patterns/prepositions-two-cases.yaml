@@ -1,0 +1,22 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows a phrase and asks what it means.
+id: prepositions-two-cases
+stage: 2
+title: 'With or after: prepositions with two cases'
+explanation: >-
+  These take the genitive or the accusative, and the case changes the meaning.
+  μετά is “with” or “after”; διά, “through” or “because of”; κατά, “against”
+  or “along, according to”; ὑπέρ, “above, for the sake of” or “beyond”. So
+  learn them in pairs, as in the table: genitive first, then accusative.
+table:
+  columns: [example]
+  rows:
+    - { label: with the friends, forms: [μετὰ τῶν φίλων] }
+    - { label: after the dinner, forms: [μετὰ τὸ δεῖπνον] }
+    - { label: through the gate, forms: [διὰ τῆς πύλης] }
+    - { label: because of the wind, forms: [διὰ τὸν ἄνεμον] }
+    - { label: against the stranger, forms: [κατὰ τοῦ ξένου] }
+    - { label: along the road, forms: [κατὰ τὴν ὁδόν] }
+    - { label: above the village, forms: [ὑπὲρ τῆς κώμης] }
+    - { label: beyond the river, forms: [ὑπὲρ τὸν ποταμόν] }
+related: [prepositions-one-case, genitive-and-dative]

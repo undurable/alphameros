@@ -1,0 +1,289 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 30: in the morning the stranger makes his offer: gold, if the
+# friends copy the books of his island. The pupil is ready to go; Mnesitheos
+# thinks of his old teacher.
+# Closing line: δός μοι ποῦ στῶ, καὶ κινῶ τὴν γῆν, Archimedes in Pappus,
+# Collection 8 (p. 1060 Hultsch); the sources vary, so wording and edition are
+# to verify in review; public domain.
+id: you-and-i
+order: 38
+title: You and I
+objectives:
+  - "Say me, you, us in every case: με, σοι, ἡμῖν"
+  - "Say my, your, our: ἐμός, σός, ἡμέτερος, ὑμέτερος"
+  - "Follow the story: the stranger makes an offer"
+lemmaIds: [emos, sos, hemeteros, hymeteros, parecho, symbouleuo, aresko, chrysos, chora]
+patternIds: [personal-pronouns]
+exercises:
+  - id: offer-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: sos }
+      - { itemType: lemma, itemId: hemeteros }
+      - { itemType: lemma, itemId: hymeteros }
+      - { itemType: lemma, itemId: ego }
+  - id: offer-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: parecho }
+      - { itemType: lemma, itemId: symbouleuo }
+      - { itemType: lemma, itemId: aresko }
+      - { itemType: lemma, itemId: chrysos }
+      - { itemType: lemma, itemId: chora }
+  - id: offer-story-1
+    type: read-greek
+    prompt: "Chapter thirty. μοι is “to me”; ἀρέσκει with the dative is “pleases”; ὑμέτερος is “your”, of more than one person. What does the stranger say?"
+    greek: «τὸ ὑμέτερον βιβλίον μοι ἀρέσκει.»
+    answers: ["“I like your book.”"]
+    distractors: ["“You like my book.”", "“He likes your book.”", "“I like our book.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: hymeteros }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: aresko }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: offer-story-2
+    type: read-greek
+    prompt: "ἐμός is “my”; χώρα is a country. What does he say about his home?"
+    greek: «ἡ ἐμὴ χώρα νῆσός ἐστιν· ἐν δὲ τῇ νήσῳ παλαιὰ βιβλία ἔχομεν.»
+    answers: ["“My country is an island, and on the island we have old books.”"]
+    distractors: ["“Your country is an island, and on the island you have old books.”", "“My country is not an island, but we have old books.”", "“Our island is beautiful, and I have new books on the island.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: chora }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: offer-story-3
+    type: read-greek
+    prompt: "ἡμέτερος is “our”; ἡμῖν, “for us”. What does the stranger ask?"
+    greek: «ὁ χρόνος τοὺς ἡμετέρους λόγους κρύπτει· γράφετε οὖν ἡμῖν νέα βιβλία.»
+    answers: ["“Time is hiding our words; so write new books for us.”"]
+    distractors: ["“Time is hiding your words; so we are writing new books for you.”", "“Time is hiding our words; so he is writing new books for us.”", "“Time is saving our words; so do not write new books for us.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: chronos }
+      - { itemType: lemma, itemId: hemeteros }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: neos }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: offer-story-4
+    type: read-greek
+    prompt: "χρυσός is gold; παρέχω is “I offer”. What is the bargain?"
+    greek: «ἐγὼ μὲν ὑμῖν χρυσὸν παρέχω, ὑμεῖς δὲ ἐμοὶ τὴν τέχνην.»
+    answers: ["“I offer you gold, and you offer me your craft.”"]
+    distractors: ["“You offer me gold, and I offer you my craft.”", "“I offer you my craft, and you offer me yours.”", "“We offer him gold, and he offers us his craft.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: chrysos }
+      - { itemType: lemma, itemId: parecho }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: techne }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: offer-story-5
+    type: read-greek
+    prompt: "συμβουλεύω is “I advise”, with the dative; τί is “what?”. What does the pupil say?"
+    greek: «ἐγὼ μὲν ἐθέλω· σὺ δέ, ὦ Μνησίθεε, τί μοι συμβουλεύεις;»
+    answers: ["“I am willing; but you, Mnesitheos, what do you advise me?”"]
+    distractors: ["“You are willing; but what do I advise you, Mnesitheos?”", "“I am not willing; and you, Mnesitheos, what do you want?”", "“I am willing; but who is advising you, Mnesitheos?”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: tis }
+      - { itemType: lemma, itemId: symbouleuo }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: vocative }
+      - { itemType: pattern, itemId: present-active }
+  - id: offer-story-6
+    type: read-greek
+    prompt: "What does Mnesitheos answer?"
+    greek: «ὁ ἐμὸς διδάσκαλος κάμνει, καὶ ἐμοὶ πιστεύει.»
+    answers: ["“My teacher is tired, and he trusts me.”"]
+    distractors: ["“Your teacher is tired, and he trusts you.”", "“My teacher is tired, but I trust him.”", "“My teacher is not ill, and he trusts us.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: kamno }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: pisteuo }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: offer-story-7
+    type: read-greek
+    prompt: "ἡμᾶς is “us”. What does the stranger say?"
+    greek: «τὸ πλοῖον ἡμᾶς μένει· αὔριον οὖν μοι λέγε τὴν γνώμην.»
+    answers: ["“The ship is waiting for us; so tell me your decision tomorrow.”"]
+    distractors: ["“The ship is waiting for you; so I will tell you my decision tomorrow.”", "“We are waiting for the ship; so tell us your decision now.”", "“The ship is not waiting for us; so tell me the truth.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: aurion }
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: gnome }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: offer-story-8
+    type: read-greek
+    prompt: "On the way home. μετὰ σοῦ: with whom? What does the pupil say?"
+    greek: «μετὰ σοῦ ὁ κίνδυνος καλός ἐστιν, ὦ ἑταῖρε.»
+    answers: ["“With you danger is a fine thing, comrade.”"]
+    distractors: ["“After you comes danger, comrade.”", "“With me danger is a fine thing, comrade.”", "“With you danger is terrible, comrade.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: kindynos }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: offer-parse-1
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: ὁ στρατηγὸς ὑμᾶς φυλάττει.
+    form: ὑμᾶς
+    answer: { person: '2', case: acc, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: offer-parse-2
+    type: parse
+    prompt: "βοηθέω takes the dative. Name the form of the marked word."
+    greek: ὁ ἰατρὸς ἡμῖν βοηθεῖ.
+    form: ἡμῖν
+    answer: { person: '1', case: dat, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: boetheo }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: offer-fill-1
+    type: fill-ending
+    prompt: "Complete “our”: remember the feminine after ρ."
+    text: ἡ ἡμετέρ[[α]] χώρα καλή ἐστιν.
+    distractors: [η, ος, ον]
+    translation: "Our country is beautiful."
+    itemRefs:
+      - { itemType: lemma, itemId: hemeteros }
+      - { itemType: lemma, itemId: chora }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: offer-fill-2
+    type: fill-ending
+    prompt: "Complete “your”."
+    text: τοὺς σ[[οὺς]] φίλους οὐ γιγνώσκω.
+    distractors: [οῖς, ῶν, οὶ]
+    translation: "I do not know your friends."
+    itemRefs:
+      - { itemType: lemma, itemId: sos }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: offer-inflect-1
+    type: inflect
+    prompt: "Write “to me”. The long form and the short one are both right."
+    greek: ἐγώ
+    parse: { case: dat, number: sg }
+    forms: [ἐμοί, μοι]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: offer-inflect-2
+    type: inflect
+    prompt: "“I hear, I see, I trust…” Write “you” as an object, for more than one person."
+    greek: ὑμεῖς
+    parse: { case: acc, number: pl }
+    forms: [ὑμᾶς]
+    itemRefs:
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: offer-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The merchant sends us the wine.”"
+    greek: ὁ ἔμπορος … τὸν οἶνον πέμπει.
+    answers: ["ἡμῖν"]
+    distractors: ["ἡμᾶς", "ὑμῖν", "ἡμεῖς"]
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: pempo }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: offer-position-1
+    type: read-greek
+    prompt: "Phrase or sentence? Mind the place of ἐμός."
+    greek: ὁ ἀγρὸς ἐμός ἐστιν.
+    answers: ["The field is mine."]
+    distractors: ["my field", "The field is yours.", "our field"]
+    itemRefs:
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: offer-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: οἱ ναῦται διὰ τῆς κώμης πρὸς τὴν θάλατταν τρέχουσιν.
+    answers: ["The sailors run through the village towards the sea."]
+    distractors: ["The sailors run from the sea to the village.", "Because of the village the sailors run away from the sea.", "The sailors walk along the sea towards the village."]
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: thalassa }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: offer-motto
+    type: read-greek
+    prompt: "Archimedes on the lever. δός is “give!”; ποῦ στῶ, “where I may stand”; κινῶ, “I move” (kinetic). What does he say?"
+    greek: δός μοι ποῦ στῶ, καὶ κινῶ τὴν γῆν.
+    answers: ["Give me a place to stand, and I move the earth."]
+    distractors: ["Give me the earth, and I stand still.", "He gives you a place to stand, and you move the earth.", "Give us a place to stand, and the earth moves us."]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: pou }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: ge }
+      - { itemType: pattern, itemId: personal-pronouns }

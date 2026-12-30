@@ -1,0 +1,71 @@
+# Italian: content/lessons/040-the-decision.yaml. License: CC BY-SA 4.0.
+id: the-decision
+title: La decisione
+objectives:
+  - "Leggere un capitolo più lungo: restare o partire"
+  - "Ripassare le preposizioni, i pronomi e αὐτός"
+  - "Un precetto di Delfi sugli amici"
+exercises:
+  decision-match-1: { prompt: Abbina ogni parola al suo significato }
+  decision-story-1:
+    prompt: "Capitolo trentaduesimo. βουλή è il consiglio. Che cosa significa?"
+    answers: ["È notte; Mnesiteo cerca un consiglio sull’isola."]
+    distractors: ["È notte; Mnesiteo cerca l’isola in un libro.", "È notte; Mnesiteo dà un consiglio allo straniero dell’isola.", "È notte; Mnesiteo cammina intorno all’isola."]
+  decision-story-2:
+    prompt: "Che cosa significa?"
+    answers: ["Callia gli dice: «Va’ nell’isola con lo straniero.»"]
+    distractors: ["Callia gli dice: «Va’ nell’isola dopo lo straniero.»", "Lui dice a Callia: «Va’ nell’isola con lo straniero.»", "Callia stesso dice: «Vado nell’isola con lo straniero.»"]
+  decision-story-3:
+    prompt: "Che cosa significa?"
+    answers: ["Ma Mirrina dice: «Lasci il tuo maestro a causa dell’oro?»"]
+    distractors: ["Ma Mirrina dice: «Lasci l’oro a causa del tuo maestro?»", "Ma Mirrina dice: «Il tuo maestro ti lascia a causa dell’oro?»", "Ma Mirrina dice: «Porti l’oro al tuo maestro?»"]
+  decision-story-4:
+    prompt: "Che cosa significa?"
+    answers: ["Mnesiteo si siede accanto al maestro e parla della nave."]
+    distractors: ["Mnesiteo si siede nella nave e parla del maestro.", "Mnesiteo viene dal maestro e parla della nave.", "Il maestro si siede accanto a Mnesiteo e parla della nave."]
+  decision-story-5:
+    prompt: "ἐλεύθερος è «libero». Che cosa dice Teodoro?"
+    answers: ["«Sei libero, figlio: i libri infatti ti aspettano.»"]
+    distractors: ["«Sono libero, figlio: i libri infatti mi aspettano.»", "«Sei libero, figlio: tu infatti aspetti i libri.»", "«Non sei libero, figlio: i libri infatti ci aspettano.»"]
+  decision-story-6:
+    prompt: "ἄριστος è «il migliore» (aristocrazia). Che cosa aggiunge?"
+    answers: ["«Tu infatti sei il migliore dei miei allievi.»"]
+    distractors: ["«Io infatti sono il migliore dei tuoi maestri.»", "«I miei allievi infatti sono i migliori.»", "«Tu infatti sei il primo dei nostri allievi.»"]
+  decision-story-7:
+    prompt: "Che cosa dice l’allievo?"
+    answers: ["«Io rimango con Teodoro e mi prendo cura di lui.»"]
+    distractors: ["«Io rimango con Teodoro, e lui si prende cura di me.»", "«Teodoro stesso rimane con me e si prende cura di te.»", "«Io vado da Teodoro e parlo di lui.»"]
+  decision-story-8:
+    prompt: "ὅρκος è un giuramento. Che cosa significa?"
+    answers: ["Il giovane dice loro: «La mia parola è un giuramento.»"]
+    distractors: ["Il giovane gli dice: «La tua parola è un giuramento.»", "Loro dicono al giovane: «La nostra parola è un giuramento.»", "Il giovane dice loro: «Un giuramento è solo una parola.»"]
+  decision-story-9:
+    prompt: "Che cosa significa?"
+    answers: ["È l’alba; Mnesiteo in persona viene dallo straniero e dice: «Vengo con te.»"]
+    distractors: ["È l’alba; Mnesiteo torna dalla casa dello straniero e dice: «Lui viene con te.»", "È l’alba; lo straniero in persona viene da Mnesiteo e dice: «Vengo con te.»", "È l’alba; Mnesiteo viene dallo straniero e dice: «Parti senza di me.»"]
+  decision-parse-1: { prompt: "Indica la forma delle parole evidenziate." }
+  decision-parse-2: { prompt: "Indica la forma della parola evidenziata." }
+  decision-fill-1:
+    prompt: "Completa l’aggettivo."
+    translation: "Gli amici hanno il consiglio migliore."
+  decision-fill-2:
+    prompt: "Completa la parola: da chi? È un maschile in -ης."
+    translation: "Lo schiavo viene da parte del padrone."
+  decision-inflect-1: { prompt: "διὰ τὸν …, «a causa del giuramento»: scrivi la forma del nome." }
+  decision-inflect-2: { prompt: "μετὰ …, «con te»: scrivi la forma che μετά richiede." }
+  decision-position-1:
+    prompt: "Guarda il posto di αὐτός. Scegli il significato giusto."
+    answers: ["lo stesso consiglio"]
+    distractors: ["il consiglio in sé", "il consiglio di lei", "il consiglio migliore"]
+  decision-form-1:
+    prompt: "Completa la frase: «Dopo la guerra i soldati sono liberi.»"
+    answers: ["μετὰ τὸν πόλεμον"]
+    distractors: ["μετὰ τοῦ πολέμου", "διὰ τοῦ πολέμου", "περὶ τοῦ πολέμου"]
+  decision-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Secondo la legge i cittadini liberi parlano nell’agorà."]
+    distractors: ["I cittadini liberi parlano contro la legge nell’agorà.", "A causa della legge i cittadini nell’agorà sono liberi.", "Secondo la legge i cittadini sono liberi di lasciare l’agorà."]
+  decision-motto:
+    prompt: "Uno dei precetti di Delfi: un ordine, con il dativo. Che cosa significa?"
+    answers: ["Aiuta gli amici."]
+    distractors: ["Gli amici aiutano.", "Il tuo amico ti aiuta.", "Non chiedere aiuto agli amici."]

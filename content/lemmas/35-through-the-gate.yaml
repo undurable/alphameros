@@ -1,0 +1,88 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: dia
+    greek: διά
+    translit: dia
+    gloss: through (with the genitive); because of (with the accusative)
+    pos: prep
+    derivatives: [diameter, dialogue]
+    stage: 2
+    tags:
+      - lesson-36
+  - id: kata
+    greek: κατά
+    translit: kata
+    gloss: against (with the genitive); along, according to (with the accusative)
+    pos: prep
+    derivatives: [catalogue, catastrophe]
+    stage: 2
+    tags:
+      - lesson-36
+  - id: meta
+    greek: μετά
+    translit: meta
+    gloss: with (with the genitive); after (with the accusative)
+    pos: prep
+    derivatives: [method, metaphysics]
+    stage: 2
+    tags:
+      - lesson-36
+  - id: hyper
+    greek: ὑπέρ
+    translit: hyper
+    gloss: above, for the sake of (with the genitive); beyond (with the accusative)
+    pos: prep
+    derivatives: [hyperbole, hyperactive]
+    stage: 2
+    tags:
+      - lesson-36
+  - id: kome
+    greek: κώμη
+    translit: kōmē
+    gloss: village
+    pos: noun
+    genitive: κώμης
+    gender: f
+    stage: 2
+    tags:
+      - lesson-36
+  - id: kepos
+    greek: κῆπος
+    translit: kēpos
+    gloss: garden
+    pos: noun
+    genitive: κήπου
+    gender: m
+    stage: 2
+    tags:
+      - lesson-36
+  - id: nephele
+    greek: νεφέλη
+    translit: nephelē
+    gloss: cloud
+    pos: noun
+    genitive: νεφέλης
+    gender: f
+    stage: 2
+    tags:
+      - lesson-36
+  - id: anemos
+    greek: ἄνεμος
+    translit: anemos
+    gloss: wind
+    pos: noun
+    genitive: ἀνέμου
+    gender: m
+    derivatives: [anemometer, anemone]
+    stage: 2
+    tags:
+      - lesson-36
+  - id: ischyros
+    greek: ἰσχυρός
+    translit: ischyros
+    gloss: strong
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-36

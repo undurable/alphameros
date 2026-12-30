@@ -1,0 +1,40 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: boule
+    greek: βουλή
+    translit: boulē
+    gloss: advice, plan; council
+    pos: noun
+    genitive: βουλῆς
+    gender: f
+    stage: 2
+    tags:
+      - lesson-40
+  - id: horkos
+    greek: ὅρκος
+    translit: horkos
+    gloss: oath
+    pos: noun
+    genitive: ὅρκου
+    gender: m
+    stage: 2
+    tags:
+      - lesson-40
+  - id: eleutheros
+    greek: ἐλεύθερος
+    translit: eleutheros
+    gloss: free
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-40
+  - id: aristos
+    greek: ἄριστος
+    translit: aristos
+    gloss: best, excellent
+    pos: adj
+    derivatives: [aristocracy]
+    stage: 2
+    tags:
+      - lesson-40

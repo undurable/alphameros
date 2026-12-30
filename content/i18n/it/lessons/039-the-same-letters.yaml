@@ -1,0 +1,71 @@
+# Italian: content/lessons/039-the-same-letters.yaml. License: CC BY-SA 4.0.
+id: the-same-letters
+title: Le stesse lettere
+objectives:
+  - "Distinguere αὐτὸς ὁ διδάσκαλος, il maestro stesso, e ὁ αὐτὸς διδάσκαλος, lo stesso maestro"
+  - "Dire lo, la, gli, le, di lui e di lei con αὐτός"
+  - "Seguire la storia: Teodoro riconosce le lettere del libro antico"
+exercises:
+  same-match-1: { prompt: Abbina ogni parola al suo significato }
+  same-match-2: { prompt: Abbina ogni parola al suo significato }
+  same-story-1:
+    prompt: "Capitolo trentunesimo. Fuori dal gruppo di articolo e nome, αὐτός è «stesso, in persona». Che cosa significa?"
+    answers: ["Lo straniero in persona viene e porta il libro antico."]
+    distractors: ["Viene lo stesso straniero e porta il libro antico.", "Lo straniero viene e gli porta il libro antico.", "Viene un altro straniero e porta un libro nuovo."]
+  same-story-2:
+    prompt: "Da solo, non al nominativo, αὐτός è «lui, lei, lo, la»; il neutro è αὐτό, come τό. εὐθύς è «subito». Che cosa significa?"
+    answers: ["Teodoro lo prende e subito legge."]
+    distractors: ["Teodoro stesso prende il libro, ma non legge.", "Teodoro lo prende per mano e subito legge.", "Teodoro lo prende e subito lo nasconde."]
+  same-story-3:
+    prompt: "ὅμοιος è «simile», con il dativo. Che cosa dice Teodoro?"
+    answers: ["«Le lettere sono simili alle mie.»"]
+    distractors: ["«Le lettere sono simili alle tue.»", "«Le lettere non sono mie.»", "«Le mie lettere sono belle.»"]
+  same-story-4:
+    prompt: "Subito dopo l’articolo, αὐτός è «lo stesso». δῆλος è «chiaro», ἄλλος «altro». Che cosa vede?"
+    answers: ["«È chiaro: l’arte è la stessa, ma il copista è un altro.»"]
+    distractors: ["«È chiaro: il copista è lo stesso, ma l’arte è un’altra.»", "«È chiaro: l’arte in sé è difficile, e anche quella del copista.»", "«Non è chiaro: l’arte di lei è un’altra, e anche il copista.»"]
+  same-story-5:
+    prompt: "αὐτοῦ, il genitivo, è «di lui, suo». Che cosa ricorda Teodoro?"
+    answers: ["«È il mio maestro: sento ancora la sua voce.»"]
+    distractors: ["«È il mio maestro: lui sente ancora la mia voce.»", "«È il tuo maestro: non sento più la sua voce.»", "«È lo stesso maestro: sento ancora la voce di lei.»"]
+  same-story-6:
+    prompt: "Che cosa rivela lo straniero?"
+    answers: ["«Nell’isola abbiamo altri libri dello stesso maestro.»"]
+    distractors: ["«Nell’isola abbiamo gli stessi libri di un altro maestro.»", "«Nell’isola il maestro stesso ha altri libri.»", "«In un’altra isola abbiamo il libro del suo maestro.»"]
+  same-story-7:
+    prompt: "ὀλίγοι sono «pochi»; τόπος è un luogo. Che cosa aggiunge?"
+    answers: ["«Pochi conoscono il luogo; ma io vi ci porto.»"]
+    distractors: ["«Pochi conoscono il luogo; ma voi mi ci portate.»", "«Molti conoscono il luogo; ma io vi porto in un altro.»", "«Pochi lo conoscono; ma io lo porto da voi.»"]
+  same-story-8:
+    prompt: "αὐτῷ è «a lui, gli». Che cosa significa?"
+    answers: ["Mnesiteo guarda il maestro e gli dice: «Io non ti lascio.»"]
+    distractors: ["Mnesiteo guarda il maestro e gli dice: «Tu non mi lasci.»", "Il maestro guarda Mnesiteo e gli dice: «Io non ti lascio.»", "Mnesiteo stesso guarda il maestro e dice: «Io ti lascio.»"]
+  same-parse-1: { prompt: "Chi ammirano? Indica la forma della parola evidenziata." }
+  same-fill-1:
+    prompt: "Completa «la stessa»."
+    translation: "Le fanciulle imparano la stessa canzone."
+  same-fill-2:
+    prompt: "ἄλλος ha il neutro come αὐτό. Completalo."
+    translation: "Il mercante compra un’altra nave."
+  same-inflect-1: { prompt: "Scrivi «a lei»." }
+  same-inflect-2: { prompt: "Scrivi «loro, li» come complemento oggetto." }
+  same-position-1:
+    prompt: "Guarda il posto di αὐτός. Scegli il significato giusto."
+    answers: ["il generale in persona"]
+    distractors: ["lo stesso generale", "il suo generale", "un altro generale"]
+  same-position-2:
+    prompt: "E adesso?"
+    answers: ["lo stesso generale"]
+    distractors: ["il generale in persona", "il suo generale", "un altro generale"]
+  same-form-1:
+    prompt: "Completa la frase: «Gli schiavi portano il vino di lui.»"
+    answers: ["αὐτοῦ"]
+    distractors: ["αὐτῷ", "αὐτὸν", "αὐτῆς"]
+  same-review-1:
+    prompt: "ἴδιος è «proprio, privato», il contrario di κοινός. Che cosa significa?"
+    answers: ["I buoni cittadini custodiscono non le cose proprie ma quelle comuni."]
+    distractors: ["I buoni cittadini custodiscono non le cose comuni ma le proprie.", "I cittadini custodiscono le cose buone, le proprie e le comuni.", "I buoni cittadini non hanno in comune nulla di proprio."]
+  same-motto:
+    prompt: "Gli allievi di Pitagora chiudevano così ogni discussione. ἔφα è «disse». Che cosa significa?"
+    answers: ["L’ha detto lui in persona."]
+    distractors: ["Ha detto lo stesso.", "Gliel’ho detto io.", "L’ha detto un altro."]

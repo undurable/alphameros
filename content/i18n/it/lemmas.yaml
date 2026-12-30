@@ -300,3 +300,47 @@ protos: { gloss: 'primo', derivatives: [prototipo, protone] }
 ede: { gloss: 'già, ormai' }
 kindynos: { gloss: 'pericolo, rischio' }
 hetairos: { gloss: 'compagno' }
+# 35-through-the-gate
+dia: { gloss: 'attraverso (con il genitivo); a causa di (con l’accusativo)', derivatives: [diametro, dialogo] }
+kata: { gloss: 'contro (con il genitivo); lungo, secondo (con l’accusativo)', derivatives: [catalogo, catastrofe] }
+meta: { gloss: 'con (con il genitivo); dopo (con l’accusativo)', derivatives: [metodo, metafisica] }
+hyper: { gloss: 'sopra, in favore di (con il genitivo); al di là di (con l’accusativo)', derivatives: [iperbole, iperattivo] }
+kome: { gloss: 'villaggio' }
+kepos: { gloss: 'giardino, orto' }
+nephele: { gloss: 'nuvola' }
+anemos: { gloss: 'vento', derivatives: [anemometro, anemone] }
+ischyros: { gloss: 'forte' }
+# 36-the-strangers-table
+para: { gloss: 'da qualcuno (con il genitivo); presso (con il dativo); verso qualcuno (con l’accusativo)', derivatives: [parallelo, paragrafo] }
+pros: { gloss: 'a, verso (con l’accusativo)', derivatives: [prosodia, protesi] }
+epi: { gloss: 'su (con il genitivo); contro, sopra (con l’accusativo)', derivatives: [epigrafe, epidemia] }
+hypo: { gloss: 'sotto (con il dativo)', derivatives: [ipotesi, ipodermico] }
+peri: { gloss: 'su, a proposito di (con il genitivo); intorno a (con l’accusativo)', derivatives: [perimetro, periscopio] }
+trapeza: { gloss: 'tavola', derivatives: [trapezio] }
+stege: { gloss: 'tetto', derivatives: [stegosauro] }
+xenia: { gloss: 'ospitalità' }
+lyra: { gloss: 'lira (lo strumento)', derivatives: [lira, lirico] }
+# 37-you-and-i
+emos: { gloss: 'mio' }
+sos: { gloss: 'tuo' }
+hemeteros: { gloss: 'nostro' }
+hymeteros: { gloss: 'vostro' }
+parecho: { gloss: 'offro, fornisco' }
+symbouleuo: { gloss: 'consiglio (+ dativo)' }
+aresko: { gloss: 'piaccio (+ dativo)' }
+chrysos: { gloss: 'oro', derivatives: [crisantemo, crisalide] }
+chora: { gloss: 'paese, regione; luogo' }
+# 38-the-same-letters
+autos: { gloss: 'stesso, in persona; lo stesso (dopo l’articolo); lui, lei', derivatives: [autografo, automatico] }
+allos: { gloss: 'altro', derivatives: [allergia, allofono] }
+homoios: { gloss: 'simile (con il dativo)', derivatives: [omeopatia] }
+delos: { gloss: 'chiaro, evidente' }
+idios: { gloss: 'proprio, privato', derivatives: [idioma, idiosincrasia] }
+oligos: { gloss: 'poco; (plurale) pochi', derivatives: [oligarchia] }
+topos: { gloss: 'luogo', derivatives: [topografia, utopia] }
+euthys: { gloss: 'subito' }
+# 39-the-decision
+boule: { gloss: 'consiglio, piano; assemblea' }
+horkos: { gloss: 'giuramento' }
+eleutheros: { gloss: 'libero' }
+aristos: { gloss: 'il migliore, ottimo', derivatives: [aristocrazia] }
