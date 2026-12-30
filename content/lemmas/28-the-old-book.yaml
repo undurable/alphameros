@@ -1,0 +1,78 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: kopto
+    greek: κόπτω
+    translit: koptō
+    gloss: I strike, cut; I knock (at a door)
+    pos: verb
+    derivatives: [comma, syncope]
+    stage: 1
+    tags:
+      - lesson-29
+  - id: isos-adv
+    greek: ἴσως
+    translit: isōs
+    gloss: perhaps
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-29
+  - id: bibliopoles
+    greek: βιβλιοπώλης
+    translit: bibliopōlēs
+    gloss: bookseller
+    pos: noun
+    genitive: βιβλιοπώλου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-29
+  - id: aisopos
+    greek: Αἴσωπος
+    translit: Aisōpos
+    gloss: Aesop
+    pos: noun
+    genitive: Αἰσώπου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-29
+      - name
+  - id: drachme
+    greek: δραχμή
+    translit: drachmē
+    gloss: drachma (a coin)
+    pos: noun
+    genitive: δραχμῆς
+    gender: f
+    derivatives: [drachma, dram]
+    stage: 1
+    tags:
+      - lesson-29
+  - id: krypto
+    greek: κρύπτω
+    translit: kryptō
+    gloss: I hide, conceal
+    pos: verb
+    derivatives: [crypt, cryptic]
+    stage: 1
+    tags:
+      - lesson-29
+  - id: leipo
+    greek: λείπω
+    translit: leipō
+    gloss: I leave, leave behind
+    pos: verb
+    derivatives: [ellipsis, eclipse]
+    stage: 1
+    tags:
+      - lesson-29
+  - id: aurion
+    greek: αὔριον
+    translit: aurion
+    gloss: tomorrow
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-29

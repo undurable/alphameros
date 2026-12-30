@@ -1,0 +1,286 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Consolidation lesson (decisions.md, 2026-12-23): no new pattern; frequent verbs
+# and the bookseller's trade; the grammar exercises revisit the stage 1
+# patterns.
+# Story, chapter 21: Mnesitheos knocks at Kallias's door at dawn; a bookseller
+# in the agora has an old book of Aesop, but time has hidden some of its
+# letters. Mnesitheos copies the fable by night. The missing letters are filled
+# in by the learner in lesson 030.
+# To check in review: a book of Aesop on sale at Athens in the 4th century (the
+# first collection we hear of is that of Demetrius of Phalerum, about 300 BC;
+# Plato, Phaedo 61b, has Socrates know the fables by heart).
+# Closing line: Heraclitus, DK 22 B 123 (public domain; edition to record in
+# review).
+id: the-old-book
+order: 29
+title: The old book
+objectives:
+  - "Use new everyday verbs: κόπτω, κρύπτω, λείπω"
+  - "Use what stage 1 has taught, together, in one story"
+  - "Follow the story: a book with missing letters"
+lemmaIds: [kopto, isos-adv, bibliopoles, aisopos, drachme, krypto, leipo, aurion]
+exercises:
+  - id: oldbook-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: kopto }
+      - { itemType: lemma, itemId: isos-adv }
+      - { itemType: lemma, itemId: bibliopoles }
+      - { itemType: lemma, itemId: aisopos }
+  - id: oldbook-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: drachme }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: lemma, itemId: aurion }
+      - { itemType: lemma, itemId: palin }
+  - id: oldbook-story-1
+    type: read-greek
+    prompt: "Chapter twenty-one. κόπτω is “I strike”, and with a door “I knock”. What does this mean?"
+    greek: ὄρθρος ἐστίν· ὁ Μνησίθεος τὴν θύραν τοῦ Καλλίου κόπτει.
+    answers: ["It is dawn; Mnesitheos knocks at Kallias's door."]
+    distractors: ["It is dawn; Kallias knocks at Mnesitheos's door.", "It is dawn; Mnesitheos opens Kallias's door.", "It is noon; Mnesitheos knocks at Kallias's door."]
+    itemRefs:
+      - { itemType: lemma, itemId: orthros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: kopto }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: oldbook-story-2
+    type: read-greek
+    prompt: "ἴσως is “perhaps”. βιβλιοπώλης is a man who sells (πωλέω) books, a masculine in -ης. What does Kallias say?"
+    greek: ὁ Καλλίας λέγει· «ἴσως ὁ βιβλιοπώλης τὸν μῦθον ἔχει.»
+    answers: ["Kallias says: “Perhaps the bookseller has the story.”"]
+    distractors: ["Kallias says: “The bookseller no longer has the story.”", "Kallias says: “Perhaps the poet has the story.”", "The bookseller says: “Perhaps Kallias has the story.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: isos-adv }
+      - { itemType: lemma, itemId: bibliopoles }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: oldbook-story-3
+    type: read-greek
+    prompt: "Αἴσωπος is Aesop, the teller of fables. What does this mean?"
+    greek: ὁ βιβλιοπώλης ἐν τῇ ἀγορᾷ ἐστιν· βιβλίον τοῦ Αἰσώπου πωλεῖ.
+    answers: ["The bookseller is in the agora; he is selling a book of Aesop."]
+    distractors: ["The bookseller is in the agora; he is buying a book of Aesop.", "Aesop is in the agora; he is selling a book.", "The bookseller is in the temple; he is selling a book of Aesop."]
+    itemRefs:
+      - { itemType: lemma, itemId: bibliopoles }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: aisopos }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: oldbook-story-4
+    type: read-greek
+    prompt: "κρύπτω is “I hide” (crypt); τὰ γράμματα are the letters. What does the bookseller say?"
+    greek: «τὸ βιβλίον παλαιόν ἐστιν· ὁ χρόνος τὰ γράμματα κρύπτει.»
+    answers: ["“The book is old; time is hiding the letters.”"]
+    distractors: ["“The book is new; time does not hide the letters.”", "“The book is old; the copyist is hiding the letters.”", "“The book is old; the letters save time.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: chronos }
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: oldbook-story-5
+    type: read-greek
+    prompt: "δραχμή is a drachma, about a day's pay for a skilled worker. What does this mean?"
+    greek: ὁ μὲν βιβλιοπώλης δραχμὴν λαμβάνει, ὁ δὲ Μνησίθεος τὸ βιβλίον.
+    answers: ["The bookseller takes a drachma, and Mnesitheos takes the book."]
+    distractors: ["Mnesitheos takes a drachma, and the bookseller takes the book.", "The bookseller takes a drachma, but Mnesitheos does not take the book.", "The bookseller takes the wage, and Mnesitheos takes the letter."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: bibliopoles }
+      - { itemType: lemma, itemId: drachme }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+  - id: oldbook-story-6
+    type: read-greek
+    prompt: "λείπω is “I leave” (what is left out is an ellipsis). What does this mean?"
+    greek: ἔπειτα τὴν ἀγορὰν λείπει καὶ ταχέως οἴκαδε βαδίζει.
+    answers: ["Then he leaves the agora and goes home quickly."]
+    distractors: ["Then he looks for the agora and goes home quickly.", "Then he leaves the house and goes quickly to the agora.", "Then he stays in the agora and does not go home."]
+    itemRefs:
+      - { itemType: lemma, itemId: epeita }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: lemma, itemId: tacheos }
+      - { itemType: lemma, itemId: oikade }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: oldbook-story-7
+    type: read-greek
+    prompt: "αὔριον is “tomorrow”. In the evening, what does Myrrhine say?"
+    greek: «ὁ διδάσκαλος καθεύδει, ὦ Μνησίθεε· αὔριον τὸν μῦθον ἀναγίγνωσκε.»
+    answers: ["“The teacher is asleep, Mnesitheos; read the story tomorrow.”"]
+    distractors: ["“The teacher is asleep, Mnesitheos; read the story now.”", "“The teacher is reading, Mnesitheos; go to sleep.”", "“The teacher is asleep; Mnesitheos is reading the story.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: aurion }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: oldbook-story-8
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ δὲ Μνησίθεος οὐ καθεύδει, ἀλλὰ τὸν μῦθον γράφει· ἐθέλει γὰρ τοὺς λόγους σῴζειν.
+    answers: ["But Mnesitheos does not sleep; he writes out the story, for he wants to save the words."]
+    distractors: ["But Mnesitheos does not write; he sleeps, for he wants to save the lamp.", "But Mnesitheos does not sleep; he writes out the story, so he must save the words.", "But Mnesitheos does not sleep; he hides the story, for he wants to save the words."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: oldbook-parse-1
+    type: parse
+    prompt: "To whom does he bring the drachma? Name the form of the marked words."
+    greek: ὁ δοῦλος τῷ βιβλιοπώλῃ δραχμὴν φέρει.
+    form: τῷ βιβλιοπώλῃ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: bibliopoles }
+      - { itemType: lemma, itemId: drachme }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: oldbook-parse-2
+    type: parse
+    prompt: "Advice to friends. Name the mood and number of the marked verb."
+    greek: μὴ κρύπτετε τὴν ἀλήθειαν, ὦ φίλοι.
+    form: κρύπτετε
+    answer: { mood: imp, number: pl }
+    choices: { mood: [ind, imp, inf] }
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: lemma, itemId: aletheia }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: oldbook-parse-3
+    type: parse
+    prompt: "Whose stories? Name the form of the marked words."
+    greek: τοὺς τοῦ Αἰσώπου μύθους ἀναγιγνώσκομεν.
+    form: τοῦ Αἰσώπου
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: aisopos }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: article }
+  - id: oldbook-fill-1
+    type: fill-ending
+    prompt: "Complete the word: more than one drachma, and he does not have them."
+    text: ὁ γραμματεὺς πολλὰς δραχμ[[ὰς]] οὐκ ἔχει.
+    distractors: [αὶ, ὴν, ῶν]
+    translation: "The copyist does not have many drachmas."
+    itemRefs:
+      - { itemType: lemma, itemId: grammateus }
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: drachme }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: first-declension-feminine }
+      - { itemType: pattern, itemId: negation }
+  - id: oldbook-fill-2
+    type: fill-ending
+    prompt: "Complete the verb: who is knocking? ἡμεῖς tells you."
+    text: ἡμεῖς μὲν κόπτ[[ομεν]], ὑμεῖς δὲ οὐκ ἀκούετε.
+    distractors: [ετε, ουσι, ειν]
+    translation: "We are knocking, but you do not hear."
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: kopto }
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: present-active }
+  - id: oldbook-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “One must not leave one's friends.”"
+    greek: οὐ δεῖ τοὺς φίλους …
+    answers: ["λείπειν"]
+    distractors: ["λείπει", "λεῖπε", "λείπετε"]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: oldbook-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἡ κόρη τοῖς δακτύλοις τὸ πρόσωπον κρύπτει.
+    answers: ["The girl hides her face with her fingers."]
+    distractors: ["The girl hides her fingers.", "The girl sees the face of the goddess.", "The girls hide their faces with their fingers."]
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: daktylos }
+      - { itemType: lemma, itemId: prosopon }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: oldbook-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ νεανίας τὰ μὲν ὅπλα λείπει, τὸν δὲ φίλον οὐ λείπει.
+    answers: ["The young man leaves his weapons, but he does not leave his friend."]
+    distractors: ["The young man leaves his friend, but he does not leave his weapons.", "The young man leaves his weapons and his friend.", "The friend leaves the weapons, but he does not leave the young man."]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: hoplon }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: second-declension-neuter }
+      - { itemType: pattern, itemId: negation }
+  - id: oldbook-motto
+    type: read-greek
+    prompt: "A saying of Heraclitus. φύσις is nature; κρύπτεσθαι, from κρύπτω, is “to hide oneself”; φιλεῖ with an infinitive is “loves to”. What does it mean?"
+    greek: φύσις κρύπτεσθαι φιλεῖ.
+    answers: ["Nature loves to hide."]
+    distractors: ["Nature hides her friends.", "Nature loves the truth.", "A friend must not hide."]
+    itemRefs:
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: lemma, itemId: phileo }
+      - { itemType: pattern, itemId: present-infinitive }

@@ -1,0 +1,29 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: skapto
+    greek: σκάπτω
+    translit: skaptō
+    gloss: I dig
+    pos: verb
+    stage: 1
+    tags:
+      - lesson-30
+  - id: pantachou
+    greek: πανταχοῦ
+    translit: pantachou
+    gloss: everywhere
+    pos: adv
+    stage: 1
+    tags:
+      - lesson-30
+  - id: kamatos
+    greek: κάματος
+    translit: kamatos
+    gloss: toil, hard work; weariness
+    pos: noun
+    genitive: καμάτου
+    gender: m
+    stage: 1
+    tags:
+      - lesson-30

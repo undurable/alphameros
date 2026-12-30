@@ -1,0 +1,65 @@
+# Italian: content/lessons/030-the-treasure.yaml. License: CC BY-SA 4.0.
+id: the-treasure
+title: Il tesoro
+objectives:
+  - "Leggere per intero una favola di Esopo, adattata"
+  - "Colmare le lacune di un vecchio libro con le desinenze dello stadio 1"
+  - "Concludere lo stadio 1: la storia è salva"
+exercises:
+  treasure-match-1: { prompt: Abbina ogni parola al suo significato }
+  treasure-story-1:
+    prompt: "Capitolo ventiduesimo, l’ultimo di questo stadio. Che cosa significa?"
+    answers: ["È giorno; Mnesiteo legge al maestro la favola di Esopo."]
+    distractors: ["È giorno; il maestro legge a Mnesiteo la favola di Esopo.", "È giorno; Mnesiteo legge a Esopo la favola del maestro.", "È notte; Mnesiteo scrive per il maestro la favola di Esopo."]
+  treasure-fable-1:
+    prompt: "Comincia la favola. Che cosa significa?"
+    answers: ["Un contadino sta morendo e dice ai figli: «Figli, tra le viti c’è un tesoro.»"]
+    distractors: ["Un contadino sta morendo e dice ai figli: «Figli, tra le viti non c’è nessun tesoro.»", "I figli di un contadino stanno morendo, e lui dice: «Tra le viti c’è un tesoro.»", "Un contadino sta morendo e dice ai figli: «Figli, nascondete il tesoro tra le viti.»"]
+  treasure-lacuna-1:
+    prompt: "Qui il tempo ha nascosto alcune lettere. Tra che cosa è il tesoro? Completa la parola."
+    translation: "Tra le viti c’è un tesoro."
+  treasure-fable-2:
+    prompt: "σκάπτω è «scavo»; πανταχοῦ è «dappertutto». Che cosa fanno i figli?"
+    answers: ["I figli dunque scavano dappertutto: cercano infatti il tesoro."]
+    distractors: ["I figli dunque scavano dappertutto: nascondono infatti il tesoro.", "I figli infatti seminano dappertutto: cercano dunque il tesoro.", "I figli dunque corrono dappertutto: hanno infatti il tesoro."]
+  treasure-lacuna-2:
+    prompt: "Un’altra lacuna. Che cosa non trovano? Completa la parola."
+    translation: "Ma i figli non trovano il tesoro."
+  treasure-fable-3:
+    prompt: "La terra è stata scavata bene. Che cosa succede?"
+    answers: ["Ma le viti portano molto frutto, e i figli si rallegrano."]
+    distractors: ["Ma le viti non portano frutto, e i figli hanno paura.", "Ma i figli portano molto frutto, e il contadino si rallegra.", "Ma la vite porta poco frutto, e i figli si rallegrano."]
+  treasure-lacuna-3:
+    prompt: "L’ultima lacuna. Chi porta il frutto? Completa il verbo."
+    translation: "Le viti portano molto frutto."
+  treasure-moral:
+    prompt: "La morale, con le parole della favola antica. κάματος è la fatica. Che cosa insegna la storia?"
+    answers: ["La fatica è un tesoro per gli uomini."]
+    distractors: ["Un tesoro è una fatica per gli uomini.", "La fatica è una malattia per gli uomini.", "Gli uomini nascondono i loro tesori."]
+  treasure-story-2:
+    prompt: "Il vecchio maestro ha ascoltato la fine. Che cosa significa?"
+    answers: ["Teodoro è molto contento e dice: «Ora abbiamo anche la fine.»"]
+    distractors: ["Teodoro è molto contento e dice: «Ora non abbiamo più la fine.»", "Teodoro non è contento e dice: «Cerchiamo ancora la fine.»", "Teodoro è molto contento e dice: «Ora avete anche il tesoro.»"]
+  treasure-story-3:
+    prompt: "Che cosa chiede al suo allievo?"
+    answers: ["«E tu, Mnesiteo, custodisci la storia: la memoria infatti è un tesoro.»"]
+    distractors: ["«E tu, Mnesiteo, custodisci la storia: il lavoro infatti è un tesoro.»", "«E Mnesiteo custodisce la storia: la memoria dunque è un tesoro.»", "«E tu, Mnesiteo, non nascondere la storia: l’oblio infatti è una malattia.»"]
+  treasure-parse-1: { prompt: "ἄμπελοι finisce come λόγοι, ma guarda l’articolo. Indica la forma delle parole evidenziate." }
+  treasure-parse-2: { prompt: "Il contadino chiama i figli. Indica modo e numero del verbo evidenziato." }
+  treasure-parse-3: { prompt: "Le parole di chi? Indica la forma delle parole evidenziate." }
+  treasure-form-1:
+    prompt: "Completa la frase: «I figli vogliono scavare.» Un neutro plurale, un verbo al singolare."
+    answers: ["ἐθέλει"]
+    distractors: ["ἐθέλουσιν", "ἐθέλειν", "ἐθέλετε"]
+  treasure-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Non siamo stranieri, Teodoro, ma amici."]
+    distractors: ["Non siete stranieri, Teodoro, ma amici.", "Non siamo amici, Teodoro, ma stranieri.", "Non sono stranieri, Teodoro, ma amici."]
+  treasure-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["Il tempo nasconde le lettere, ma lo scriba salva le parole."]
+    distractors: ["Il tempo salva le lettere, ma lo scriba nasconde le parole.", "Lo scriba nasconde le lettere, ma il tempo salva le parole.", "Il tempo nasconde le lettere, e lo scriba non trova più le parole."]
+  treasure-motto:
+    prompt: "Verso la fine della Repubblica di Platone, dopo il mito di Er. ἐσώθη, da σῴζω, è «fu salvato»; ἀπώλετο è «andò perduto». Che cosa significa?"
+    answers: ["Il racconto fu salvato e non andò perduto."]
+    distractors: ["Il racconto andò perduto e non fu salvato.", "Il tesoro fu salvato e non andò perduto.", "Il racconto fu salvato, ma la fine andò perduta."]

@@ -1,0 +1,86 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: hygieia
+    greek: ὑγίεια
+    translit: hygieia
+    gloss: health
+    pos: noun
+    genitive: ὑγιείας
+    gender: f
+    derivatives: [hygiene]
+    stage: 1
+    tags:
+      - lesson-27
+  - id: potamos
+    greek: ποταμός
+    translit: potamos
+    gloss: river
+    pos: noun
+    genitive: ποταμοῦ
+    gender: m
+    derivatives: [hippopotamus, Mesopotamia]
+    stage: 1
+    tags:
+      - lesson-27
+  - id: probaton
+    greek: πρόβατον
+    translit: probaton
+    gloss: sheep
+    pos: noun
+    genitive: προβάτου
+    gender: n
+    stage: 1
+    tags:
+      - lesson-27
+  - id: mesembria
+    greek: μεσημβρία
+    translit: mesēmbria
+    gloss: noon, midday; south
+    pos: noun
+    genitive: μεσημβρίας
+    gender: f
+    stage: 1
+    tags:
+      - lesson-27
+  - id: skia
+    greek: σκιά
+    translit: skia
+    gloss: shadow, shade
+    pos: noun
+    genitive: σκιᾶς
+    gender: f
+    stage: 1
+    tags:
+      - lesson-27
+  - id: ampelos
+    greek: ἄμπελος
+    translit: ampelos
+    gloss: vine, grapevine
+    pos: noun
+    genitive: ἀμπέλου
+    gender: f
+    derivatives: [ampelography]
+    stage: 1
+    tags:
+      - lesson-27
+  - id: karpos
+    greek: καρπός
+    translit: karpos
+    gloss: fruit; crop, harvest
+    pos: noun
+    genitive: καρποῦ
+    gender: m
+    derivatives: [pericarp]
+    stage: 1
+    tags:
+      - lesson-27
+  - id: speiro
+    greek: σπείρω
+    translit: speirō
+    gloss: I sow
+    pos: verb
+    derivatives: [diaspora]
+    stage: 1
+    tags:
+      - lesson-27

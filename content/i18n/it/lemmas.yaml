@@ -231,3 +231,30 @@ bomos: { gloss: 'altare' }
 thysia: { gloss: 'sacrificio, offerta' }
 therapeuo: { gloss: 'servo; curo', derivatives: [terapia] }
 egeiro: { gloss: 'sveglio, risveglio' }
+# 26-in-the-country
+hygieia: { gloss: 'salute', derivatives: [igiene] }
+potamos: { gloss: 'fiume', derivatives: [ippopotamo, Mesopotamia] }
+probaton: { gloss: 'pecora' }
+mesembria: { gloss: 'mezzogiorno; sud' }
+skia: { gloss: 'ombra' }
+ampelos: { gloss: 'vite', derivatives: [ampelografia] }
+karpos: { gloss: 'frutto; raccolto', derivatives: [pericarpo] }
+speiro: { gloss: 'semino', derivatives: [diaspora] }
+# 27-the-unfinished-story
+mythos: { gloss: 'racconto, favola; mito', derivatives: [mito, mitologia] }
+thesauros: { gloss: 'tesoro; deposito', derivatives: [tesoro] }
+teleute: { gloss: 'fine' }
+palin: { gloss: 'indietro; di nuovo', derivatives: [palindromo, palinsesto] }
+# 28-the-old-book
+kopto: { gloss: 'batto, taglio; busso', derivatives: [sincope] }
+isos-adv: { gloss: 'forse' }
+bibliopoles: { gloss: 'libraio' }
+aisopos: { gloss: 'Esopo' }
+drachme: { gloss: 'dracma (moneta)', derivatives: [dracma] }
+krypto: { gloss: 'nascondo', derivatives: [cripta, criptico] }
+leipo: { gloss: 'lascio, abbandono', derivatives: [ellissi, eclissi] }
+aurion: { gloss: 'domani' }
+# 29-the-treasure
+skapto: { gloss: 'scavo, zappo' }
+pantachou: { gloss: 'dappertutto' }
+kamatos: { gloss: 'fatica; stanchezza' }

@@ -1,0 +1,44 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: mythos
+    greek: μῦθος
+    translit: mythos
+    gloss: story, tale; myth
+    pos: noun
+    genitive: μύθου
+    gender: m
+    derivatives: [myth, mythology]
+    stage: 1
+    tags:
+      - lesson-28
+  - id: thesauros
+    greek: θησαυρός
+    translit: thēsauros
+    gloss: treasure; storehouse
+    pos: noun
+    genitive: θησαυροῦ
+    gender: m
+    derivatives: [treasure, thesaurus]
+    stage: 1
+    tags:
+      - lesson-28
+  - id: teleute
+    greek: τελευτή
+    translit: teleutē
+    gloss: end
+    pos: noun
+    genitive: τελευτῆς
+    gender: f
+    stage: 1
+    tags:
+      - lesson-28
+  - id: palin
+    greek: πάλιν
+    translit: palin
+    gloss: back; again
+    pos: adv
+    derivatives: [palindrome, palimpsest]
+    stage: 1
+    tags:
+      - lesson-28

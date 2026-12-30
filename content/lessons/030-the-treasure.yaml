@@ -1,0 +1,286 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Stage final (curriculum.md §3): an Aesop fable, adapted, and a cumulative
+# review of stage 1. The gaps in the old book are fill-ending exercises for now
+# (decisions.md, 2026-12-23); upgrade them when fill-lacuna exists.
+# Story, chapter 22: Mnesitheos reads the whole fable to Theodoros, and the old
+# teacher gives it to him to keep.
+# The fable: Aesop, The farmer and his children (Halm 98, Perry 42, Chambry
+# 83), adapted to the grammar of stage 1 (present tense; τέκνα for παῖδες). Its
+# moral, treasure-moral, is the original wording: ὁ μῦθος δηλοῖ ὅτι ὁ κάματος
+# θησαυρός ἐστι τοῖς ἀνθρώποις. Public domain; edition to record in review.
+# Closing line: Plato, Republic 10, 621b (καὶ οὕτως, ὦ Γλαύκων, μῦθος ἐσώθη καὶ
+# οὐκ ἀπώλετο); public domain (Burnet's Oxford text), edition to record in
+# review.
+id: the-treasure
+order: 30
+title: The treasure
+objectives:
+  - "Read a whole fable of Aesop, adapted"
+  - "Fill the gaps of an old book with the endings of stage 1"
+  - "Finish stage 1: the story is saved"
+lemmaIds: [skapto, pantachou, kamatos]
+exercises:
+  - id: treasure-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: skapto }
+      - { itemType: lemma, itemId: pantachou }
+      - { itemType: lemma, itemId: kamatos }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: ampelos }
+  - id: treasure-story-1
+    type: read-greek
+    prompt: "Chapter twenty-two, the last of this stage. What does this mean?"
+    greek: ἡμέρα ἐστίν· ὁ Μνησίθεος τῷ διδασκάλῳ τὸν τοῦ Αἰσώπου μῦθον ἀναγιγνώσκει.
+    answers: ["It is day; Mnesitheos reads Aesop's story to the teacher."]
+    distractors: ["It is day; the teacher reads Aesop's story to Mnesitheos.", "It is day; Mnesitheos reads the teacher's story to Aesop.", "It is night; Mnesitheos writes Aesop's story for the teacher."]
+    itemRefs:
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: aisopos }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: article }
+  - id: treasure-fable-1
+    type: read-greek
+    prompt: "The fable begins. What does this mean?"
+    greek: γεωργὸς ἀποθνῄσκει καὶ τοῖς τέκνοις λέγει· «ὦ τέκνα, ἐν ταῖς ἀμπέλοις θησαυρός ἐστιν.»
+    answers: ["A farmer is dying and says to his children: “Children, there is a treasure among the vines.”"]
+    distractors: ["A farmer is dying and says to his children: “Children, there is no treasure among the vines.”", "A farmer's children are dying, and he says: “There is a treasure among the vines.”", "A farmer is dying and says to his children: “Children, hide the treasure among the vines.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: apothnesko }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: ampelos }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: vocative }
+  - id: treasure-lacuna-1
+    type: fill-ending
+    prompt: "Here time has hidden some letters. Among what is the treasure? Complete the word."
+    text: ἐν ταῖς ἀμπέλ[[οις]] θησαυρός ἐστιν.
+    distractors: [αις, ους, οι]
+    translation: "There is a treasure among the vines."
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: ampelos }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: article }
+  - id: treasure-fable-2
+    type: read-greek
+    prompt: "σκάπτω is “I dig”; πανταχοῦ is “everywhere”. What do the children do?"
+    greek: τὰ οὖν τέκνα πανταχοῦ σκάπτει· τὸν γὰρ θησαυρὸν ζητεῖ.
+    answers: ["So the children dig everywhere; for they are looking for the treasure."]
+    distractors: ["So the children dig everywhere; for they are hiding the treasure.", "For the children sow everywhere; so they are looking for the treasure.", "So the children run everywhere; for they have the treasure."]
+    itemRefs:
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: pantachou }
+      - { itemType: lemma, itemId: skapto }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: zeteo }
+      - { itemType: pattern, itemId: second-declension-neuter }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: treasure-lacuna-2
+    type: fill-ending
+    prompt: "Another gap. What do they not find? Complete the word."
+    text: τὰ δὲ τέκνα τὸν θησαυρ[[ὸν]] οὐχ εὑρίσκει.
+    distractors: [ὸς, οῦ, οὺς]
+    translation: "But the children do not find the treasure."
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: heurisko }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: negation }
+  - id: treasure-fable-3
+    type: read-greek
+    prompt: "The ground has been dug well. What happens?"
+    greek: αἱ δὲ ἄμπελοι πολὺν καρπὸν φέρουσιν, καὶ τὰ τέκνα χαίρει.
+    answers: ["But the vines bear much fruit, and the children are glad."]
+    distractors: ["But the vines do not bear fruit, and the children are afraid.", "But the children bring much fruit, and the farmer is glad.", "But the vine bears little fruit, and the children are glad."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: ampelos }
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: karpos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: pattern, itemId: second-declension-neuter }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: treasure-lacuna-3
+    type: fill-ending
+    prompt: "The last gap. Who bears the fruit? Complete the verb."
+    text: αἱ ἄμπελοι πολὺν καρπὸν φέρ[[ουσιν]].
+    distractors: [ει, ετε, ειν]
+    translation: "The vines bear much fruit."
+    itemRefs:
+      - { itemType: lemma, itemId: ampelos }
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: karpos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: treasure-moral
+    type: read-greek
+    prompt: "The moral, in the words of the ancient fable. κάματος is toil, hard work. What does the story teach?"
+    greek: ὁ κάματος θησαυρός ἐστι τοῖς ἀνθρώποις.
+    answers: ["Hard work is a treasure for people."]
+    distractors: ["A treasure is hard work for people.", "Hard work is an illness for people.", "People hide their treasures."]
+    itemRefs:
+      - { itemType: lemma, itemId: kamatos }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: treasure-story-2
+    type: read-greek
+    prompt: "The old teacher has heard the end. What does this mean?"
+    greek: ὁ Θεόδωρος μάλα χαίρει καὶ λέγει· «νῦν καὶ τὴν τελευτὴν ἔχομεν.»
+    answers: ["Theodoros is very glad and says: “Now we have the end too.”"]
+    distractors: ["Theodoros is very glad and says: “Now we no longer have the end.”", "Theodoros is not glad and says: “We are still looking for the end.”", "Theodoros is very glad and says: “Now you have the treasure too.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: mala }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: teleute }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: present-active }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: treasure-story-3
+    type: read-greek
+    prompt: "What does he ask of his pupil?"
+    greek: «σὺ δέ, ὦ Μνησίθεε, τὸν μῦθον φύλαττε· ἡ γὰρ μνήμη θησαυρός ἐστιν.»
+    answers: ["“And you, Mnesitheos, keep the story safe; for memory is a treasure.”"]
+    distractors: ["“And you, Mnesitheos, keep the story safe; for work is a treasure.”", "“And Mnesitheos keeps the story safe; so memory is a treasure.”", "“And you, Mnesitheos, do not hide the story; for forgetting is an illness.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: mneme }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: treasure-parse-1
+    type: parse
+    prompt: "ἄμπελοι ends like λόγοι, but look at the article. Name the form of the marked words."
+    greek: αἱ ἄμπελοι καρπὸν φέρουσιν.
+    form: αἱ ἄμπελοι
+    answer: { case: nom, number: pl, gender: f }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: ampelos }
+      - { itemType: lemma, itemId: karpos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: article }
+  - id: treasure-parse-2
+    type: parse
+    prompt: "The farmer calls to his children. Name the mood and number of the marked verb."
+    greek: σκάπτετε, ὦ τέκνα· θησαυρὸς γάρ ἐστιν ἐνθάδε.
+    form: σκάπτετε
+    answer: { mood: imp, number: pl }
+    choices: { mood: [ind, imp, inf] }
+    itemRefs:
+      - { itemType: lemma, itemId: skapto }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: treasure-parse-3
+    type: parse
+    prompt: "Whose words? Name the form of the marked words."
+    greek: ὁ Μνησίθεος τοὺς λόγους τῶν ποιητῶν σῴζει.
+    form: τῶν ποιητῶν
+    answer: { case: gen, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: treasure-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The children want to dig.” One neuter plural, one singular verb."
+    greek: τὰ τέκνα σκάπτειν …
+    answers: ["ἐθέλει"]
+    distractors: ["ἐθέλουσιν", "ἐθέλειν", "ἐθέλετε"]
+    itemRefs:
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: skapto }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: pattern, itemId: second-declension-neuter }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: treasure-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: οὐκ ἐσμὲν ξένοι, ὦ Θεόδωρε, ἀλλὰ φίλοι.
+    answers: ["We are not strangers, Theodoros, but friends."]
+    distractors: ["You are not strangers, Theodoros, but friends.", "We are not friends, Theodoros, but strangers.", "They are not strangers, Theodoros, but friends."]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: vocative }
+  - id: treasure-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ μὲν χρόνος τὰ γράμματα κρύπτει, ὁ δὲ γραμματεὺς τοὺς λόγους σῴζει.
+    answers: ["Time hides the letters, but the copyist saves the words."]
+    distractors: ["Time saves the letters, but the copyist hides the words.", "The copyist hides the letters, but time saves the words.", "Time hides the letters, and the copyist no longer finds the words."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: chronos }
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: grammateus }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+  - id: treasure-motto
+    type: read-greek
+    prompt: "Near the end of Plato's Republic, after the myth of Er. ἐσώθη, from σῴζω, is “was saved”; ἀπώλετο is “was lost, perished”. What does it mean?"
+    greek: μῦθος ἐσώθη καὶ οὐκ ἀπώλετο.
+    answers: ["The story was saved and was not lost."]
+    distractors: ["The story was lost and was not saved.", "The treasure was saved and was not lost.", "The story was saved, but its end was lost."]
+    itemRefs:
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: sozo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: pattern, itemId: negation }

@@ -1,0 +1,289 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Consolidation lesson (decisions.md, 2026-12-23): no new pattern; the farm and
+# the time of day; the grammar exercises revisit the stage 1 patterns.
+# Story, chapter 19: the wound is healing; the doctor sends the young soldier to
+# his brother's farm (lesson 015) to get his strength back, and Mnesitheos goes
+# with him. By the river, at noon, there is peace.
+# Closing line: the first line of an Attic drinking song (PMG 890), quoted in
+# part by Plato, Gorgias 451e; public domain. The sources vary between θνητῷ
+# and θνατῷ: reading and edition to verify in review.
+id: in-the-country
+order: 27
+title: In the country
+objectives:
+  - "Name what is on a farm: ποταμός, πρόβατον, ἄμπελος, καρπός"
+  - "Use what stage 1 has taught, together, in one story"
+  - "Follow the story: the young soldier gets well"
+lemmaIds: [hygieia, potamos, probaton, mesembria, skia, ampelos, karpos, speiro]
+exercises:
+  - id: country-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: hygieia }
+      - { itemType: lemma, itemId: potamos }
+      - { itemType: lemma, itemId: probaton }
+      - { itemType: lemma, itemId: mesembria }
+      - { itemType: lemma, itemId: skia }
+  - id: country-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: ampelos }
+      - { itemType: lemma, itemId: karpos }
+      - { itemType: lemma, itemId: speiro }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: agros }
+  - id: country-story-1
+    type: read-greek
+    prompt: "Chapter nineteen. What does this mean?"
+    greek: ὁ ἰατρὸς τὴν πληγὴν βλέπει καὶ λέγει· «οὐκέτι κακή ἐστιν.»
+    answers: ["The doctor looks at the wound and says: “It is no longer bad.”"]
+    distractors: ["The doctor looks at the wound and says: “It is still bad.”", "The young man looks at the wound and says: “It is no longer bad.”", "The doctor treats the wound and says: “It is not small.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: plege }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: kakos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: country-story-2
+    type: read-greek
+    prompt: "ὑγίεια is health (hygiene). What does the doctor tell the young man?"
+    greek: «δεῖ ἐν τοῖς ἀγροῖς μένειν· οἱ γὰρ ἀγροὶ τὴν ὑγίειαν φυλάττουσιν.»
+    answers: ["“You must stay in the country; for the fields keep one healthy.”"]
+    distractors: ["“You may stay in the country; for the fields keep one healthy.”", "“You must stay in the country; so the fields keep one healthy.”", "“You must not stay in the country; for the fields bring illness.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: hygieia }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: country-story-3
+    type: read-greek
+    prompt: "The farmer is the doctor's brother. What does this mean?"
+    greek: ὁ οὖν Μνησίθεος τὸν νεανίαν ἄγει· ὁ δὲ γεωργὸς τὴν θύραν ἀνοίγει καὶ χαίρει.
+    answers: ["So Mnesitheos brings the young man; and the farmer opens the door and is glad."]
+    distractors: ["So the young man brings Mnesitheos; and the farmer opens the door and is glad.", "For Mnesitheos brings the young man; and the farmer guards the door and is glad.", "So Mnesitheos brings the farmer; and the young man opens the door and is glad."]
+    itemRefs:
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: anoigo }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: country-story-4
+    type: read-greek
+    prompt: "ποταμός is a river (hippopotamus, “river horse”); πρόβατα are sheep. What does this mean?"
+    greek: ἐν τοῖς ἀγροῖς ποταμός ἐστι καὶ πολλὰ πρόβατα.
+    answers: ["In the fields there are a river and many sheep."]
+    distractors: ["In the fields there are a river and many horses.", "In the river there are many sheep.", "In the fields there are a house and many sheep."]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: potamos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: probaton }
+      - { itemType: pattern, itemId: second-declension-neuter }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: country-story-5
+    type: read-greek
+    prompt: "μεσημβρία is noon, the middle of the day (ἡμέρα); σκιά is shade. What does this mean?"
+    greek: μεσημβρία ἐστίν· οἱ φίλοι ἐν τῇ σκιᾷ καθίζουσι καὶ τὸ ὕδωρ τοῦ ποταμοῦ πίνουσιν.
+    answers: ["It is noon; the friends sit in the shade and drink the water of the river."]
+    distractors: ["It is evening; the friends sit in the shade and drink the water of the river.", "It is noon; the friends sleep in the shade and drink wine.", "It is noon; the friend sits in the river and drinks the water."]
+    itemRefs:
+      - { itemType: lemma, itemId: mesembria }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: skia }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: lemma, itemId: hydor }
+      - { itemType: lemma, itemId: potamos }
+      - { itemType: lemma, itemId: pino }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: present-active }
+  - id: country-story-6
+    type: read-greek
+    prompt: "ἄμπελος is a vine: it ends in -ος but is feminine, like ὁδός. καρπός is fruit, a crop. What does the farmer say?"
+    greek: «αἱ μὲν ἄμπελοι καλαί εἰσιν, ὁ δὲ καρπὸς ἔτι μικρός ἐστιν.»
+    answers: ["“The vines are beautiful, but the fruit is still small.”"]
+    distractors: ["“The vines are beautiful, but the fruit is no longer small.”", "“The vines are small, but the fruit is beautiful.”", "“The vine is beautiful, and the fruit is already big.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: ampelos }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: karpos }
+      - { itemType: lemma, itemId: eti }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: article }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: country-story-7
+    type: read-greek
+    prompt: "σπείρω is “I sow” (diaspora). What does the farmer say?"
+    greek: «ἐγὼ μὲν σπείρω, ἡ δὲ γῆ τὸν καρπὸν φέρει.»
+    answers: ["“I sow, but it is the earth that bears the crop.”"]
+    distractors: ["“I sow, but the earth does not bear a crop.”", "“You sow, but it is the earth that bears the crop.”", "“I carry the crop, and the earth is good.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: speiro }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: ge }
+      - { itemType: lemma, itemId: karpos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: present-active }
+  - id: country-story-8
+    type: read-greek
+    prompt: "What does the young soldier say?"
+    greek: «εἰρήνη ἐστὶν ἐνθάδε, ὦ φίλε· οὐκέτι φόβον ἔχω.»
+    answers: ["“There is peace here, my friend; I am no longer afraid.”"]
+    distractors: ["“There is war here, my friend; I am still afraid.”", "“There is peace here, my friend; you are no longer afraid.”", "“There is peace here, my friends; I still have the book.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: eirene }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: vocative }
+  - id: country-parse-1
+    type: parse
+    prompt: "Where are the sheep asleep? Name the form of the marked words."
+    greek: τὰ πρόβατα ἐν τῇ σκιᾷ καθεύδει.
+    form: τῇ σκιᾷ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: probaton }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: skia }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: country-parse-2
+    type: parse
+    prompt: "A neuter looks the same as subject and object: let the sentence decide. Name the form of the marked words."
+    greek: ὁ γεωργὸς τὰ πρόβατα ἄγει.
+    form: τὰ πρόβατα
+    answer: { case: acc, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: probaton }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: country-parse-3
+    type: parse
+    prompt: "Who is sowing? Name the person and number of the marked verb."
+    greek: νῦν τὸν σῖτον σπείρομεν.
+    form: σπείρομεν
+    answer: { person: '1', number: pl }
+    choices: { person: ['1', '2', '3'] }
+    itemRefs:
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: sitos }
+      - { itemType: lemma, itemId: speiro }
+      - { itemType: pattern, itemId: present-active }
+  - id: country-fill-1
+    type: fill-ending
+    prompt: "Complete the word: more than one vine, and they are looked at. The endings are those of λόγος."
+    text: ὁ γεωργὸς τὰς ἀμπέλ[[ους]] βλέπει.
+    distractors: [ας, οι, ον]
+    translation: "The farmer looks at the vines."
+    itemRefs:
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: ampelos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: article }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: country-fill-2
+    type: fill-ending
+    prompt: "Complete the word: the water of what?"
+    text: τὸ ὕδωρ τοῦ ποταμ[[οῦ]] καλόν ἐστιν.
+    distractors: [ὸς, ὸν, ῷ]
+    translation: "The water of the river is good."
+    itemRefs:
+      - { itemType: lemma, itemId: hydor }
+      - { itemType: lemma, itemId: potamos }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: country-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The farmer is not sowing now.”"
+    greek: νῦν ὁ γεωργὸς … σπείρει.
+    answers: ["οὐ"]
+    distractors: ["οὐκ", "οὐχ", "μή"]
+    itemRefs:
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: speiro }
+      - { itemType: pattern, itemId: negation }
+  - id: country-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἡ Μυρρίνη τῷ Ἀσκληπιῷ θύει· ὁ γὰρ νεανίας οὐκέτι κάμνει.
+    answers: ["Myrrhine sacrifices to Asclepius; for the young man is no longer ill."]
+    distractors: ["Myrrhine sacrifices to Asclepius; for the young man is still ill.", "Myrrhine sacrifices to Asclepius; so the young man is no longer ill.", "The young man sacrifices to Asclepius; for Myrrhine is no longer ill."]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: asklepios }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: kamno }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: negation }
+  - id: country-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἔγειρε τοὺς οἰκέτας, ὦ Μυρρίνη· ὄρθρος γάρ ἐστιν.
+    answers: ["Wake the servants, Myrrhine; for it is dawn."]
+    distractors: ["Do not wake the servants, Myrrhine; for it is night.", "Myrrhine wakes the servants; for it is dawn.", "Wake the servant, Myrrhine; for it is dawn."]
+    itemRefs:
+      - { itemType: lemma, itemId: egeiro }
+      - { itemType: lemma, itemId: oiketes }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: orthros }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: country-motto
+    type: read-greek
+    prompt: "The opening of an old Athenian drinking song. ὑγιαίνειν, “to be healthy”, goes with ὑγίεια; ἄριστον is “best”; ἀνδρί is “for a man”. What does it mean?"
+    greek: ὑγιαίνειν μὲν ἄριστον ἀνδρὶ θνητῷ.
+    answers: ["Health is best for a mortal man."]
+    distractors: ["Wisdom is best for a mortal man.", "Health is best for an immortal god.", "A mortal man is never healthy."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: thnetos }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: genitive-and-dative }
