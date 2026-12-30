@@ -254,3 +254,7 @@ drachme: { gloss: 'dracma (moneta)', derivatives: [dracma] }
 krypto: { gloss: 'nascondo', derivatives: [cripta, criptico] }
 leipo: { gloss: 'lascio, abbandono', derivatives: [ellissi, eclissi] }
 aurion: { gloss: 'domani' }
+# 29-the-treasure
+skapto: { gloss: 'scavo, zappo' }
+pantachou: { gloss: 'dappertutto' }
+kamatos: { gloss: 'fatica; stanchezza' }
