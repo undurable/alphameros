@@ -48,6 +48,7 @@ exercises:
   harbour-fill-2:
     prompt: "Completa la parola: verso dove? νῆσος ha le desinenze di λόγος."
     translation: "I marinai vanno nell’isola."
+  harbour-inflect-1: { prompt: "εἰς τὴν …: scrivi la forma del nome che εἰς richiede." }
   harbour-form-1:
     prompt: "Completa la frase: «Lo schiavo corre via dal fiume.»"
     answers: ["ἀπὸ τοῦ ποταμοῦ"]

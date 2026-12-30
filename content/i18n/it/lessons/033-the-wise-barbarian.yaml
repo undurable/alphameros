@@ -51,6 +51,7 @@ exercises:
   barbarian-fill-3:
     prompt: "Questo ha tre uscite, come καλός. Completa l’aggettivo."
     translation: "La dea è potente."
+  barbarian-inflect-1: { prompt: "Questo aggettivo ha due uscite. Scrivi la forma." }
   barbarian-form-1:
     prompt: "Completa la frase: «La legge ingiusta è cattiva.»"
     answers: ["ἄδικος"]

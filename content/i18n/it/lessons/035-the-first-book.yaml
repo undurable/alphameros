@@ -51,6 +51,8 @@ exercises:
   firstbook-fill-2:
     prompt: "Completa la parola: con chi?"
     translation: "Il generale cammina con i compagni."
+  firstbook-inflect-1: { prompt: "σὺν τῷ …: scrivi la forma del nome che σύν richiede." }
+  firstbook-inflect-2: { prompt: "Scrivi questa forma dell’aggettivo." }
   firstbook-position-1:
     prompt: "Espressione o frase? Scegli il significato giusto."
     answers: ["il parere giusto"]

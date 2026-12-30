@@ -226,6 +226,15 @@ exercises:
       - { itemType: lemma, itemId: dynatos }
       - { itemType: lemma, itemId: eimi }
       - { itemType: pattern, itemId: adjective-agreement }
+  - id: barbarian-inflect-1
+    type: inflect
+    prompt: "This adjective has two endings. Write the form."
+    greek: ἀδύνατος
+    parse: { case: nom, number: pl, gender: f }
+    forms: [ἀδύνατοι]
+    itemRefs:
+      - { itemType: lemma, itemId: adynatos }
+      - { itemType: pattern, itemId: two-ending-adjectives }
   - id: barbarian-form-1
     type: read-greek
     prompt: "Complete the sentence: “The unjust law is bad.”"
