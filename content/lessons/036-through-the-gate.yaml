@@ -1,0 +1,292 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 28: Mnesitheos and his pupil leave the city to take the finished
+# book to the rich stranger, who lives beyond the river; on the road a farmer
+# warns them about him.
+# Closing line: διὰ γὰρ τὸ θαυμάζειν οἱ ἄνθρωποι καὶ νῦν καὶ τὸ πρῶτον ἤρξαντο
+# φιλοσοφεῖν, Aristotle, Metaphysics 1.2, 982b12-13; public domain, edition to
+# record in review.
+id: through-the-gate
+order: 36
+title: Through the gate
+objectives:
+  - "Use διά, κατά, μετά and ὑπέρ, each with two cases"
+  - "See how the case changes the meaning: “with” or “after”, “through” or “because of”"
+  - "Follow the story: a walk to the stranger's house"
+lemmaIds: [dia, kata, meta, hyper, kome, kepos, nephele, anemos, ischyros]
+patternIds: [prepositions-two-cases]
+exercises:
+  - id: gate-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: kata }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: hyper }
+      - { itemType: lemma, itemId: syn }
+  - id: gate-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: kepos }
+      - { itemType: lemma, itemId: nephele }
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: ischyros }
+  - id: gate-story-1
+    type: read-greek
+    prompt: "Chapter twenty-eight. With the genitive, μετά is “with” and διά “through”. What does this mean?"
+    greek: ὁ μαθητὴς μετὰ τοῦ Μνησιθέου διὰ τῆς πύλης βαδίζει.
+    answers: ["The pupil walks through the gate with Mnesitheos."]
+    distractors: ["The pupil walks through the gate after Mnesitheos.", "The pupil waits in front of the gate with Mnesitheos.", "Mnesitheos walks through the gate without his pupil."]
+    itemRefs:
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: pyle }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: gate-story-2
+    type: read-greek
+    prompt: "κατά with the accusative is “along”; κῆπος is a garden. What does this mean?"
+    greek: κατὰ τὴν ὁδὸν καλοὶ κῆποί εἰσιν.
+    answers: ["Along the road there are beautiful gardens."]
+    distractors: ["Beyond the road there are beautiful gardens.", "The road through the gardens is beautiful.", "Along the road there are small houses."]
+    itemRefs:
+      - { itemType: lemma, itemId: kata }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: kepos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: gate-story-3
+    type: read-greek
+    prompt: "ὑπέρ with the genitive is “above”; κώμη is a village, νεφέλη a cloud. What does this mean?"
+    greek: ὑπὲρ τῆς κώμης μεγάλη νεφέλη ἐστίν.
+    answers: ["Above the village there is a big cloud."]
+    distractors: ["Beyond the village there is a big river.", "Above the big village there is a cloud.", "In the village there is a big garden."]
+    itemRefs:
+      - { itemType: lemma, itemId: hyper }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: nephele }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: gate-story-4
+    type: read-greek
+    prompt: "ἄνεμος is the wind, ἰσχυρός “strong”. With the accusative, διά is “because of”. What does this mean?"
+    greek: ὁ ἄνεμος ἰσχυρός ἐστιν, καὶ ὁ μαθητὴς διὰ τὸν ἄνεμον βαδίζειν οὐκ ἐθέλει.
+    answers: ["The wind is strong, and because of the wind the pupil does not want to walk."]
+    distractors: ["The wind is strong, but the pupil wants to walk through the wind.", "The wind is not strong, and the pupil wants to walk.", "The wind is strong, and after the wind the pupil wants to walk."]
+    itemRefs:
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: ischyros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: negation }
+  - id: gate-story-5
+    type: read-greek
+    prompt: "With the accusative, μετά is “after”. What does Mnesitheos say?"
+    greek: «μὴ φεῦγε, ὦ ἑταῖρε· μετὰ γὰρ τὸν ἄνεμον ὁ ἥλιος ἥκει.»
+    answers: ["“Do not run away, comrade; for after the wind comes the sun.”"]
+    distractors: ["“Do not run away, comrade; for the sun comes with the wind.”", "“Run away, comrade; for the wind comes after the sun.”", "“Do not run away, comrade; for because of the wind there is no sun.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: helios }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: gate-story-6
+    type: read-greek
+    prompt: "ὑπέρ with the accusative is “beyond”. What does this mean?"
+    greek: ἡ οἰκία τοῦ ξένου ὑπὲρ τὸν ποταμόν ἐστιν.
+    answers: ["The stranger's house is beyond the river."]
+    distractors: ["The stranger's house is in front of the river.", "The stranger is going from the house to the river.", "The stranger's river is beyond the house."]
+    itemRefs:
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: hyper }
+      - { itemType: lemma, itemId: potamos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: gate-story-7
+    type: read-greek
+    prompt: "κατά with the genitive is “against”. A farmer stops the two friends. What does he say?"
+    greek: «οἱ πολῖται κατὰ τοῦ ξένου λέγουσιν· βάρβαρος γάρ ἐστιν.»
+    answers: ["“The citizens speak against the stranger; for he is not a Greek.”"]
+    distractors: ["“The citizens speak with the stranger; for he is not a Greek.”", "“The stranger speaks against the citizens; for he is not a Greek.”", "“The citizens speak for the stranger; for he is rich.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: kata }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: barbaros }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: gate-story-8
+    type: read-greek
+    prompt: "With the accusative, κατά is also “according to”. What does Mnesitheos answer?"
+    greek: «κατὰ τὸν νόμον οἱ ξένοι φίλοι εἰσίν.»
+    answers: ["“According to the custom, strangers are friends.”"]
+    distractors: ["“The custom is against strangers and friends.”", "“Because of the custom, strangers are not friends.”", "“After the law, friends are strangers.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: kata }
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: gate-parse-1
+    type: parse
+    prompt: "Is it “through” or “because of”? Look at the case, and name the form of the marked words."
+    greek: ὁ δοῦλος διὰ τὸν φόβον τρέχει.
+    form: τὸν φόβον
+    answer: { case: acc, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: gate-parse-2
+    type: parse
+    prompt: "Is it “with” or “after”? Name the form of the marked words."
+    greek: ἡ Μυρρίνη μετὰ τῶν κορῶν θύει.
+    form: τῶν κορῶν
+    answer: { case: gen, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: gate-fill-1
+    type: fill-ending
+    prompt: "Complete the word: through what?"
+    text: οἱ στρατιῶται διὰ τῆς κώμ[[ης]] βαδίζουσιν.
+    distractors: [ην, η, ῃ]
+    translation: "The soldiers walk through the village."
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: gate-fill-2
+    type: fill-ending
+    prompt: "Complete the word: after what?"
+    text: μετὰ τὸ δεῖπν[[ον]] οἱ φίλοι οἶνον πίνουσιν.
+    distractors: [ου, ῳ, α]
+    translation: "After dinner the friends drink wine."
+    itemRefs:
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: deipnon }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: pino }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: gate-inflect-1
+    type: inflect
+    prompt: "μετὰ τοῦ …, “with the brother”: write the form of the noun."
+    greek: ἀδελφός
+    parse: { case: gen, number: sg }
+    forms: [ἀδελφοῦ]
+    itemRefs:
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: gate-inflect-2
+    type: inflect
+    prompt: "διὰ τὴν …, “because of the cloud”: write the form of the noun."
+    greek: νεφέλη
+    parse: { case: acc, number: sg }
+    forms: [νεφέλην]
+    itemRefs:
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: nephele }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: gate-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “Because of the war the farmer leaves his field.”"
+    greek: … ὁ γεωργὸς τὸν ἀγρὸν λείπει.
+    answers: ["διὰ τὸν πόλεμον"]
+    distractors: ["διὰ τοῦ πολέμου", "μετὰ τὸν πόλεμον", "κατὰ τοῦ πολέμου"]
+    itemRefs:
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: gate-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The doctor walks with his sister.”"
+    greek: ὁ ἰατρὸς … βαδίζει.
+    answers: ["μετὰ τῆς ἀδελφῆς"]
+    distractors: ["μετὰ τὴν ἀδελφὴν", "κατὰ τῆς ἀδελφῆς", "διὰ τὴν ἀδελφὴν"]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: gate-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ πρῶτος λόγος ῥᾴδιός ἐστιν, ἡ δὲ τελευτὴ χαλεπή.
+    answers: ["The first word is easy, but the end is difficult."]
+    distractors: ["The first word is difficult, but the end is easy.", "The easy word is the first, and the difficult one is the last.", "The first word is easy, and so is the end."]
+    itemRefs:
+      - { itemType: lemma, itemId: protos }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: rhadios }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: teleute }
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: gate-motto
+    type: read-greek
+    prompt: "Aristotle on where philosophy comes from. τὸ θαυμάζειν is “wondering”; ἤρξαντο φιλοσοφεῖν, “began to do philosophy”. What does he say?"
+    greek: διὰ γὰρ τὸ θαυμάζειν οἱ ἄνθρωποι καὶ νῦν καὶ τὸ πρῶτον ἤρξαντο φιλοσοφεῖν.
+    answers: ["For it is because of wonder that people, both now and at first, began to do philosophy."]
+    distractors: ["For it is because of philosophy that people, both now and at first, began to wonder.", "For after wondering, people no longer do philosophy, now as at first.", "For it is through fear that people, both now and at first, began to do philosophy."]
+    itemRefs:
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: protos }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: present-infinitive }

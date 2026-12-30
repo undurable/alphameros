@@ -181,3 +181,23 @@ prepositions-one-case:
     il dativo.
   columns: [esempio]
   rows: [in casa, verso casa, fuori dalla casa, via dalla casa, davanti alla casa, con la sorella]
+prepositions-two-cases:
+  title: 'Con o dopo: preposizioni con due casi'
+  explanation: >-
+    Queste vogliono il genitivo o l'accusativo, e il caso cambia il
+    significato. μετά è «con» o «dopo»; διά, «attraverso» o «a causa di»;
+    κατά, «contro» o «lungo, secondo»; ὑπέρ, «sopra, in favore di» o «al di là
+    di». Perciò imparale a coppie, come nella tabella: prima il genitivo, poi
+    l'accusativo.
+  columns: [esempio]
+  rows:
+    [
+      con gli amici,
+      dopo la cena,
+      attraverso la porta,
+      a causa del vento,
+      contro lo straniero,
+      lungo la strada,
+      sopra il villaggio,
+      al di là del fiume,
+    ]
