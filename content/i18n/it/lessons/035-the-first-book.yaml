@@ -1,0 +1,69 @@
+# Italian: content/lessons/035-the-first-book.yaml. License: CC BY-SA 4.0.
+id: the-first-book
+title: Il primo libro
+objectives:
+  - "Leggere un capitolo più lungo: una notte di pericolo nella bottega"
+  - "Ripassare gli aggettivi e le preposizioni"
+  - "Un detto di Socrate sul rischio"
+exercises:
+  firstbook-match-1: { prompt: Abbina ogni parola al suo significato }
+  firstbook-story-1:
+    prompt: "Capitolo ventisettesimo. Che cosa significa?"
+    answers: ["È notte; l’allievo scrive da solo nella bottega tranquilla."]
+    distractors: ["È notte; l’allievo dorme da solo nella bottega tranquilla.", "È notte; solo la bottega è tranquilla, e l’allievo scrive a casa.", "È giorno; l’allievo scrive con gli amici nella bottega."]
+  firstbook-story-2:
+    prompt: "πρῶτος è «primo» (prototipo); ἤδη è «già». Che cosa significa?"
+    answers: ["Il suo primo libro ha già la fine."]
+    distractors: ["Il suo primo libro non ha ancora la fine.", "La fine del libro è la prima cosa che scrive.", "Il suo ultimo libro ha già l’inizio."]
+  firstbook-story-3:
+    prompt: "Che cosa significa?"
+    answers: ["Ma arriva il sonno, e il giovane dorme davanti alla lucerna."]
+    distractors: ["Ma il sonno non arriva, e il giovane siede davanti alla lucerna.", "Ma il giovane porta la lucerna fuori dalla bottega.", "Ma arriva il sonno, e il giovane dorme nel suo letto."]
+  firstbook-story-4:
+    prompt: "ἑταῖρος è un compagno. Che cosa significa?"
+    answers: ["Mnesiteo corre nella bottega e sveglia il compagno."]
+    distractors: ["Mnesiteo corre fuori dalla bottega e abbandona il compagno.", "Il compagno corre nella bottega e sveglia Mnesiteo.", "Mnesiteo corre nella bottega e sveglia i compagni."]
+  firstbook-story-5:
+    prompt: "κίνδυνος è il pericolo. La lucerna ha dato fuoco al papiro. Che cosa grida Mnesiteo?"
+    answers: ["«Il pericolo è grande, compagno: prendi i libri!»"]
+    distractors: ["«Il grande pericolo è passato, compagno: lascia i libri!»", "«Il pericolo è piccolo, compagno: leggi i libri!»", "«Il pericolo è grande, compagno: lui prende i libri!»"]
+  firstbook-story-6:
+    prompt: "Che cosa significa?"
+    answers: ["L’allievo porta i libri fuori dalla bottega, e Mnesiteo porta acqua dalla casa."]
+    distractors: ["L’allievo porta i libri dentro la bottega, e Mnesiteo porta acqua verso la casa.", "L’allievo porta acqua dalla casa, e Mnesiteo porta i libri fuori dalla bottega.", "L’allievo porta i libri fuori dalla casa, e Mnesiteo beve acqua."]
+  firstbook-story-7:
+    prompt: "Ora il pericolo è passato. Che cosa significa?"
+    answers: ["I fogli non sono più bianchi, ma i libri sono puliti."]
+    distractors: ["I fogli sono ancora bianchi, ma i libri non sono puliti.", "I fogli bianchi sono puliti, e anche i libri.", "I libri non sono più puliti, ma i fogli sono bianchi."]
+  firstbook-story-8:
+    prompt: "Il giovane si vergogna. Che cosa gli dice Mnesiteo?"
+    answers: ["«L’arte è difficile, ma tu sei degno dell’arte.»"]
+    distractors: ["«L’arte è facile, ma tu non sei degno dell’arte.»", "«L’arte difficile non è degna di te.»", "«L’arte è difficile, e tu sei un cattivo allievo.»"]
+  firstbook-story-9:
+    prompt: "Che cosa significa?"
+    answers: ["È l’alba; Teodoro legge il primo libro dell’allievo e si rallegra."]
+    distractors: ["È l’alba; l’allievo legge il primo libro di Teodoro e si rallegra.", "È l’alba; Teodoro è il primo a leggere il libro, e ha paura.", "È sera; Teodoro nasconde il primo libro dell’allievo."]
+  firstbook-parse-1: { prompt: "Indica la forma delle parole evidenziate." }
+  firstbook-parse-2: { prompt: "Lascia che sia il nome a darti il genere. Indica la forma della parola evidenziata." }
+  firstbook-fill-1:
+    prompt: "Completa l’aggettivo."
+    translation: "Il primo giorno è difficile."
+  firstbook-fill-2:
+    prompt: "Completa la parola: con chi?"
+    translation: "Il generale cammina con i compagni."
+  firstbook-position-1:
+    prompt: "Espressione o frase? Scegli il significato giusto."
+    answers: ["il parere giusto"]
+    distractors: ["Il parere è giusto.", "il parere del giusto", "I pareri sono giusti."]
+  firstbook-form-1:
+    prompt: "Completa la frase: «Le fanciulle entrano nel tempio.»"
+    answers: ["εἰς τὸ ἱερὸν"]
+    distractors: ["ἐκ τοῦ ἱεροῦ", "ἐν τῷ ἱερῷ", "πρὸ τοῦ ἱεροῦ"]
+  firstbook-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Non è facile nascondere la verità."]
+    distractors: ["Non è giusto nascondere la verità.", "È facile nascondere la verità.", "La verità non è facile da dire."]
+  firstbook-motto:
+    prompt: "Socrate, nel suo ultimo giorno, sul credere che l’anima viva ancora. Bada al posto dell’aggettivo. Che cosa dice?"
+    answers: ["Il rischio infatti è bello."]
+    distractors: ["Il bel pericolo infatti", "La bellezza infatti è un pericolo.", "Il pericolo dunque è terribile."]

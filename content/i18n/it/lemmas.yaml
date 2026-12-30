@@ -295,3 +295,8 @@ baino: { gloss: 'vado, cammino' }
 pyle: { gloss: 'porta (di una città)' }
 nautes: { gloss: 'marinaio', derivatives: [nautico, astronauta] }
 nesos: { gloss: 'isola', derivatives: [Polinesia] }
+# 34-the-first-book
+protos: { gloss: 'primo', derivatives: [prototipo, protone] }
+ede: { gloss: 'già, ormai' }
+kindynos: { gloss: 'pericolo, rischio' }
+hetairos: { gloss: 'compagno' }
