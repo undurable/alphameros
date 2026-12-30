@@ -240,3 +240,8 @@ skia: { gloss: 'ombra' }
 ampelos: { gloss: 'vite', derivatives: [ampelografia] }
 karpos: { gloss: 'frutto; raccolto', derivatives: [pericarpo] }
 speiro: { gloss: 'semino', derivatives: [diaspora] }
+# 27-the-unfinished-story
+mythos: { gloss: 'racconto, favola; mito', derivatives: [mito, mitologia] }
+thesauros: { gloss: 'tesoro; deposito', derivatives: [tesoro] }
+teleute: { gloss: 'fine' }
+palin: { gloss: 'indietro; di nuovo', derivatives: [palindromo, palinsesto] }

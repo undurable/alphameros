@@ -1,0 +1,319 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Reading/check lesson (curriculum.md §3): no new grammar, four new lemmas,
+# cumulative review of lessons 024–027 (the infinitive after ἐθέλω, δεῖ and
+# ἔξεστι; the house, the body, the gods, the farm).
+# Story, chapter 20: the young soldier comes back to the house. Theodoros does
+# not know him but welcomes him, and begins to tell a fable; he cannot find its
+# end. Mnesitheos decides to look for it in the books. The fable is Aesop's
+# Farmer and his children, read whole in lesson 030.
+# Closing line: Aristotle, Nicomachean Ethics 9.4, 1166a31–32 (ἔστι γὰρ ὁ φίλος
+# ἄλλος αὐτός); public domain, edition to record in review.
+id: the-unfinished-story
+order: 28
+title: The unfinished story
+objectives:
+  - "Read a longer chapter: the old teacher begins a story"
+  - "Review the infinitive, the cases and the words of the last four lessons"
+  - "A saying of Aristotle about friends"
+lemmaIds: [mythos, thesauros, teleute, palin]
+exercises:
+  - id: unfinished-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: teleute }
+      - { itemType: lemma, itemId: palin }
+      - { itemType: lemma, itemId: arche }
+  - id: unfinished-story-1
+    type: read-greek
+    prompt: "Chapter twenty. πάλιν is “back, again”. What does this mean?"
+    greek: ἑσπέρα ἐστίν· ὁ νεανίας καὶ ὁ Μνησίθεος πάλιν ἐν τῇ οἰκίᾳ εἰσίν.
+    answers: ["It is evening; the young man and Mnesitheos are back in the house."]
+    distractors: ["It is evening; the young man and Mnesitheos are still in the fields.", "It is dawn; the young man and Mnesitheos are back in the house.", "It is evening; the young man and Mnesitheos are no longer in the house."]
+    itemRefs:
+      - { itemType: lemma, itemId: hespera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: palin }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: unfinished-story-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἡ Μυρρίνη τὸν λύχνον φέρει, καὶ οἱ φίλοι καθίζουσιν.
+    answers: ["Myrrhine brings the lamp, and the friends sit down."]
+    distractors: ["Myrrhine brings the dinner, and the friends sit down.", "Myrrhine brings the lamp, and the friends go to sleep.", "The friends bring the lamp, and Myrrhine sits down."]
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: lychnos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: pattern, itemId: second-declension-masculine }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: unfinished-story-3
+    type: read-greek
+    prompt: "What does the young man say?"
+    greek: ὁ νεανίας λέγει· «χαῖρε, ὦ διδάσκαλε· πάλιν ὑγίειαν ἔχω.»
+    answers: ["The young man says: “Greetings, teacher; I have my health again.”"]
+    distractors: ["The young man says: “Greetings, teacher; I am still ill.”", "The teacher says: “Greetings, young man; you have your health again.”", "The young man says: “Greetings, teacher; I have the book again.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: chaire }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: palin }
+      - { itemType: lemma, itemId: hygieia }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: vocative }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: unfinished-story-4
+    type: read-greek
+    prompt: "Theodoros does not remember the young man. What does this mean?"
+    greek: ὁ δὲ Θεόδωρος τὸν νεανίαν οὐ γιγνώσκει, ἀλλὰ λέγει· «κάθιζε, ὦ ξένε, καὶ ἄκουε.»
+    answers: ["But Theodoros does not recognise the young man, yet says: “Sit down, stranger, and listen.”"]
+    distractors: ["But Theodoros recognises the young man and says: “Sit down, friend, and listen.”", "But the young man does not recognise Theodoros, yet says: “Sit down, stranger, and listen.”", "But Theodoros does not recognise the young man, and says: “Do not sit down, stranger.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: unfinished-story-5
+    type: read-greek
+    prompt: "μῦθος is a story, a tale (myth). What does the old man want?"
+    greek: «μῦθον λέγειν ἐθέλω, ὦ τέκνα.»
+    answers: ["“I want to tell a story, children.”"]
+    distractors: ["“I want to hear a story, children.”", "“You must tell a story, children.”", "“The children want to tell a story.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: vocative }
+  - id: unfinished-story-6
+    type: read-greek
+    prompt: "θησαυρός is a treasure (thesaurus). How does the story begin?"
+    greek: «γεωργὸς τοῖς τέκνοις λέγει· θησαυρός ἐστιν ἐν ταῖς ἀμπέλοις…»
+    answers: ["“A farmer says to his children: there is a treasure among the vines…”"]
+    distractors: ["“The children say to a farmer: there is a treasure among the vines…”", "“A farmer says to his children: there is a treasure in the river…”", "“A farmer says to his children: there is fruit on the vines…”"]
+    itemRefs:
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: ampelos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: article }
+  - id: unfinished-story-7
+    type: read-greek
+    prompt: "τελευτή is the end, the opposite of ἀρχή. What happens?"
+    greek: ἔπειτα ὁ διδάσκαλος οὐκέτι λέγει· τὴν γὰρ τελευτὴν τοῦ μύθου οὐχ εὑρίσκει.
+    answers: ["Then the teacher speaks no more; for he does not find the end of the story."]
+    distractors: ["Then the teacher speaks no more; for he does not find the beginning of the story.", "Then the teacher still speaks; for he finds the end of the story.", "Then the teacher speaks no more; so he does not find the end of the book."]
+    itemRefs:
+      - { itemType: lemma, itemId: epeita }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: teleute }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: heurisko }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: unfinished-story-8
+    type: read-greek
+    prompt: "What does Theodoros say?"
+    greek: «τὴν μὲν ἀρχὴν ἔχω, ὦ τέκνα, τὴν δὲ τελευτὴν ἡ λήθη ἔχει.»
+    answers: ["“I have the beginning, children, but forgetfulness has the end.”"]
+    distractors: ["“I have the end, children, but forgetfulness has the beginning.”", "“I have the beginning, children, and memory has the end.”", "“You have the beginning, children, but I have the end.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: arche }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: teleute }
+      - { itemType: lemma, itemId: lethe }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: first-declension-feminine }
+      - { itemType: pattern, itemId: vocative }
+  - id: unfinished-story-9
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ μὲν νεανίας τὸν μῦθον οὐ γιγνώσκει, οὐδὲ ἡ Μυρρίνη.
+    answers: ["The young man does not know the story, nor does Myrrhine."]
+    distractors: ["The young man does not know the story, but Myrrhine does.", "The young man knows the story, and so does Myrrhine.", "The young man does not know Myrrhine, nor the story."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: lemma, itemId: oude }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: pattern, itemId: negation }
+  - id: unfinished-story-10
+    type: read-greek
+    prompt: "What does Mnesitheos decide?"
+    greek: ὁ δὲ Μνησίθεος λέγει· «δεῖ τὴν τελευτὴν ζητεῖν· οἱ γὰρ μῦθοι ἐν τοῖς βιβλίοις μένουσιν.»
+    answers: ["And Mnesitheos says: “We must look for the end; for stories remain in books.”"]
+    distractors: ["And Mnesitheos says: “We may look for the end; for stories remain in books.”", "And Mnesitheos says: “We must write the end; for stories do not remain in books.”", "And Mnesitheos says: “We must look for the teacher; for he remains among his books.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: dei }
+      - { itemType: lemma, itemId: teleute }
+      - { itemType: lemma, itemId: zeteo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: unfinished-parse-1
+    type: parse
+    prompt: "The end of what? Name the form of the marked words."
+    greek: ὁ Μνησίθεος τὴν τελευτὴν τοῦ μύθου ζητεῖ.
+    form: τοῦ μύθου
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: teleute }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: zeteo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: unfinished-parse-2
+    type: parse
+    prompt: "Name the mood of the marked verb."
+    greek: ἔξεστι τῷ νεανίᾳ ἐνθάδε καθεύδειν.
+    form: καθεύδειν
+    answer: { mood: inf }
+    choices: { mood: [ind, imp, inf] }
+    itemRefs:
+      - { itemType: lemma, itemId: exesti }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: unfinished-parse-3
+    type: parse
+    prompt: "To whom does the farmer speak? Name the form of the marked words."
+    greek: ὁ γεωργὸς τοῖς τέκνοις μῦθον λέγει.
+    form: τοῖς τέκνοις
+    answer: { case: dat, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: second-declension-neuter }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: unfinished-fill-1
+    type: fill-ending
+    prompt: "Complete the word: more than one treasure, and they are the subject."
+    text: οἱ θησαυρ[[οὶ]] τῆς θεᾶς ἐν τῷ ἱερῷ εἰσιν.
+    distractors: [οὺς, ὸς, ῶν]
+    translation: "The goddess's treasures are in the temple."
+    itemRefs:
+      - { itemType: lemma, itemId: thesauros }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: unfinished-fill-2
+    type: fill-ending
+    prompt: "Complete the word: who may sit down? The person is in the dative."
+    text: ἔξεστι τῷ νεανί[[ᾳ]] καθίζειν.
+    distractors: [ας, αν, ου]
+    translation: "The young man may sit down."
+    itemRefs:
+      - { itemType: lemma, itemId: exesti }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: unfinished-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “Come here, doctor!”"
+    greek: βάδιζε δεῦρο, ὦ …
+    answers: ["ἰατρέ"]
+    distractors: ["ἰατρός", "ἰατρόν", "ἰατροῦ"]
+    itemRefs:
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: lemma, itemId: deuro }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: pattern, itemId: vocative }
+  - id: unfinished-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: οἱ μὲν οἰκέται τὰ πρόβατα ἄγουσιν, ὁ δὲ γεωργὸς ἐν τῇ σκιᾷ καθεύδει.
+    answers: ["The servants lead the sheep, but the farmer is asleep in the shade."]
+    distractors: ["The servants are asleep in the shade, but the farmer leads the sheep.", "The servant leads the sheep, but the farmers are asleep in the shade.", "The servants lead the horses, but the farmer is sitting in the shade."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: oiketes }
+      - { itemType: lemma, itemId: probaton }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: skia }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: unfinished-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ ἰατρὸς τὰς πληγὰς τῶν στρατιωτῶν θεραπεύει.
+    answers: ["The doctor treats the soldiers' wounds."]
+    distractors: ["The doctor treats the soldier's wound.", "The soldiers look at the doctor's wounds.", "The doctor treats the farmers' wounds."]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: plege }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: therapeuo }
+      - { itemType: pattern, itemId: first-declension-feminine }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: unfinished-motto
+    type: read-greek
+    prompt: "Aristotle on friendship. ἄλλος is “another, other”; αὐτός is “self”. What does it mean?"
+    greek: ἔστι γὰρ ὁ φίλος ἄλλος αὐτός.
+    answers: ["For a friend is another self."]
+    distractors: ["For a friend is always a stranger.", "So a friend has another friend.", "For a friend is no longer the same."]
+    itemRefs:
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: postpositive-particles }

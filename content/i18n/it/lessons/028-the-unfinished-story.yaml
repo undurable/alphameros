@@ -1,0 +1,74 @@
+# Italian: content/lessons/028-the-unfinished-story.yaml. License: CC BY-SA 4.0.
+id: the-unfinished-story
+title: La storia senza fine
+objectives:
+  - "Leggere un capitolo più lungo: il vecchio maestro comincia una storia"
+  - "Ripassare l’infinito, i casi e le parole delle ultime quattro lezioni"
+  - "Un detto di Aristotele sugli amici"
+exercises:
+  unfinished-match-1: { prompt: Abbina ogni parola al suo significato }
+  unfinished-story-1:
+    prompt: "Capitolo ventesimo. πάλιν è «di nuovo, indietro». Che cosa significa?"
+    answers: ["È sera; il giovane e Mnesiteo sono di nuovo in casa."]
+    distractors: ["È sera; il giovane e Mnesiteo sono ancora nei campi.", "È l’alba; il giovane e Mnesiteo sono di nuovo in casa.", "È sera; il giovane e Mnesiteo non sono più in casa."]
+  unfinished-story-2:
+    prompt: "Che cosa significa?"
+    answers: ["Mirrine porta la lucerna, e gli amici si siedono."]
+    distractors: ["Mirrine porta la cena, e gli amici si siedono.", "Mirrine porta la lucerna, e gli amici dormono.", "Gli amici portano la lucerna, e Mirrine si siede."]
+  unfinished-story-3:
+    prompt: "Che cosa dice il giovane?"
+    answers: ["Il giovane dice: «Salve, maestro: ho di nuovo la salute.»"]
+    distractors: ["Il giovane dice: «Salve, maestro: sono ancora malato.»", "Il maestro dice: «Salve, giovane: hai di nuovo la salute.»", "Il giovane dice: «Salve, maestro: ho di nuovo il libro.»"]
+  unfinished-story-4:
+    prompt: "Teodoro non ricorda il giovane. Che cosa significa?"
+    answers: ["Teodoro però non riconosce il giovane, ma dice: «Siediti, straniero, e ascolta.»"]
+    distractors: ["Teodoro però riconosce il giovane e dice: «Siediti, amico, e ascolta.»", "Il giovane però non riconosce Teodoro, ma dice: «Siediti, straniero, e ascolta.»", "Teodoro però non riconosce il giovane e dice: «Non sederti, straniero.»"]
+  unfinished-story-5:
+    prompt: "μῦθος è un racconto, una favola (mito). Che cosa vuole il vecchio?"
+    answers: ["«Voglio raccontare una storia, figli.»"]
+    distractors: ["«Voglio ascoltare una storia, figli.»", "«Bisogna raccontare una storia, figli.»", "«I figli vogliono raccontare una storia.»"]
+  unfinished-story-6:
+    prompt: "θησαυρός è un tesoro. Come comincia la storia?"
+    answers: ["«Un contadino dice ai figli: c’è un tesoro tra le viti…»"]
+    distractors: ["«I figli dicono a un contadino: c’è un tesoro tra le viti…»", "«Un contadino dice ai figli: c’è un tesoro nel fiume…»", "«Un contadino dice ai figli: c’è frutto sulle viti…»"]
+  unfinished-story-7:
+    prompt: "τελευτή è la fine, il contrario di ἀρχή. Che cosa succede?"
+    answers: ["Poi il maestro non parla più: non trova infatti la fine della storia."]
+    distractors: ["Poi il maestro non parla più: non trova infatti l’inizio della storia.", "Poi il maestro parla ancora: trova infatti la fine della storia.", "Poi il maestro non parla più: non trova dunque la fine del libro."]
+  unfinished-story-8:
+    prompt: "Che cosa dice Teodoro?"
+    answers: ["«Io ho l’inizio, figli, ma la fine ce l’ha l’oblio.»"]
+    distractors: ["«Io ho la fine, figli, ma l’inizio ce l’ha l’oblio.»", "«Io ho l’inizio, figli, e la fine ce l’ha la memoria.»", "«Voi avete l’inizio, figli, ma la fine ce l’ho io.»"]
+  unfinished-story-9:
+    prompt: "Che cosa significa?"
+    answers: ["Il giovane non conosce la storia, e nemmeno Mirrine."]
+    distractors: ["Il giovane non conosce la storia, ma Mirrine sì.", "Il giovane conosce la storia, e anche Mirrine.", "Il giovane non conosce Mirrine, e nemmeno la storia."]
+  unfinished-story-10:
+    prompt: "Che cosa decide Mnesiteo?"
+    answers: ["E Mnesiteo dice: «Bisogna cercare la fine: le storie infatti rimangono nei libri.»"]
+    distractors: ["E Mnesiteo dice: «Si può cercare la fine: le storie infatti rimangono nei libri.»", "E Mnesiteo dice: «Bisogna scrivere la fine: le storie infatti non rimangono nei libri.»", "E Mnesiteo dice: «Bisogna cercare il maestro: infatti rimane tra i libri.»"]
+  unfinished-parse-1: { prompt: "La fine di che cosa? Indica la forma delle parole evidenziate." }
+  unfinished-parse-2: { prompt: "Indica il modo del verbo evidenziato." }
+  unfinished-parse-3: { prompt: "A chi parla il contadino? Indica la forma delle parole evidenziate." }
+  unfinished-fill-1:
+    prompt: "Completa la parola: più di un tesoro, e sono il soggetto."
+    translation: "I tesori della dea sono nel tempio."
+  unfinished-fill-2:
+    prompt: "Completa la parola: chi può sedersi? La persona è al dativo."
+    translation: "Il giovane può sedersi."
+  unfinished-form-1:
+    prompt: "Completa la frase: «Vieni qui, medico!»"
+    answers: ["ἰατρέ"]
+    distractors: ["ἰατρός", "ἰατρόν", "ἰατροῦ"]
+  unfinished-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["I servi conducono le pecore, ma il contadino dorme all’ombra."]
+    distractors: ["I servi dormono all’ombra, ma il contadino conduce le pecore.", "Il servo conduce le pecore, ma i contadini dormono all’ombra.", "I servi conducono i cavalli, ma il contadino siede all’ombra."]
+  unfinished-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["Il medico cura le ferite dei soldati."]
+    distractors: ["Il medico cura la ferita del soldato.", "I soldati guardano le ferite del medico.", "Il medico cura le ferite dei contadini."]
+  unfinished-motto:
+    prompt: "Aristotele sull’amicizia. ἄλλος è «altro»; αὐτός è «stesso», «sé». Che cosa significa?"
+    answers: ["L’amico infatti è un altro sé stesso."]
+    distractors: ["L’amico infatti è sempre uno straniero.", "L’amico dunque ha un altro amico.", "L’amico infatti non è più lo stesso."]
