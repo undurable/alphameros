@@ -1,0 +1,80 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: emos
+    greek: ἐμός
+    translit: emos
+    gloss: my, mine
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-38
+  - id: sos
+    greek: σός
+    translit: sos
+    gloss: your, yours (one person's)
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-38
+  - id: hemeteros
+    greek: ἡμέτερος
+    translit: hēmeteros
+    gloss: our, ours
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-38
+  - id: hymeteros
+    greek: ὑμέτερος
+    translit: hymeteros
+    gloss: your, yours (more than one person's)
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-38
+  - id: parecho
+    greek: παρέχω
+    translit: parechō
+    gloss: I offer, I provide
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-38
+  - id: symbouleuo
+    greek: συμβουλεύω
+    translit: symbouleuō
+    gloss: I advise (+ dative)
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-38
+  - id: aresko
+    greek: ἀρέσκω
+    translit: areskō
+    gloss: I please (+ dative)
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-38
+  - id: chrysos
+    greek: χρυσός
+    translit: chrysos
+    gloss: gold
+    pos: noun
+    genitive: χρυσοῦ
+    gender: m
+    derivatives: [chrysanthemum, chrysalis]
+    stage: 2
+    tags:
+      - lesson-38
+  - id: chora
+    greek: χώρα
+    translit: chōra
+    gloss: country, land; place
+    pos: noun
+    genitive: χώρας
+    gender: f
+    stage: 2
+    tags:
+      - lesson-38

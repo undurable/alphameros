@@ -320,3 +320,13 @@ trapeza: { gloss: 'tavola', derivatives: [trapezio] }
 stege: { gloss: 'tetto', derivatives: [stegosauro] }
 xenia: { gloss: 'ospitalità' }
 lyra: { gloss: 'lira (lo strumento)', derivatives: [lira, lirico] }
+# 37-you-and-i
+emos: { gloss: 'mio' }
+sos: { gloss: 'tuo' }
+hemeteros: { gloss: 'nostro' }
+hymeteros: { gloss: 'vostro' }
+parecho: { gloss: 'offro, fornisco' }
+symbouleuo: { gloss: 'consiglio (+ dativo)' }
+aresko: { gloss: 'piaccio (+ dativo)' }
+chrysos: { gloss: 'oro', derivatives: [crisantemo, crisalide] }
+chora: { gloss: 'paese, regione; luogo' }

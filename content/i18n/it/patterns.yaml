@@ -221,3 +221,13 @@ prepositions-three-cases:
       sulla guerra (argomento),
       verso il mare,
     ]
+personal-pronouns:
+  title: 'Io, me, a me: i pronomi personali'
+  explanation: >-
+    La tabella dà le forme piene. Quando non sono messi in rilievo, «me» e «te»
+    hanno forme brevi che si appoggiano alla parola precedente: μου, μοι, με;
+    σου, σοι, σε. Per «mio» e «tuo» il greco ha anche gli aggettivi, che
+    stanno fra l'articolo e il nome: ὁ ἐμὸς φίλος, ἡ σὴ οἰκία, τὸ ἡμέτερον
+    πλοῖον, ὁ ὑμέτερος νόμος.
+  columns: [io, noi, tu, voi]
+  rows: [nominativo, genitivo, dativo, accusativo]

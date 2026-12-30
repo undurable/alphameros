@@ -1,0 +1,68 @@
+# Italian: content/lessons/038-you-and-i.yaml. License: CC BY-SA 4.0.
+id: you-and-i
+title: Tu e io
+objectives:
+  - "Dire me, te, noi in ogni caso: με, σοι, ἡμῖν"
+  - "Dire mio, tuo, nostro, vostro: ἐμός, σός, ἡμέτερος, ὑμέτερος"
+  - "Seguire la storia: lo straniero fa una proposta"
+exercises:
+  offer-match-1: { prompt: Abbina ogni parola al suo significato }
+  offer-match-2: { prompt: Abbina ogni parola al suo significato }
+  offer-story-1:
+    prompt: "Capitolo trentesimo. μοι è «a me, mi»; ἀρέσκει con il dativo è «piace»; ὑμέτερος è «vostro». Che cosa dice lo straniero?"
+    answers: ["«Il vostro libro mi piace.»"]
+    distractors: ["«Il mio libro vi piace.»", "«Il vostro libro gli piace.»", "«Il nostro libro mi piace.»"]
+  offer-story-2:
+    prompt: "ἐμός è «mio»; χώρα è un paese. Che cosa dice della sua patria?"
+    answers: ["«Il mio paese è un’isola, e nell’isola abbiamo libri antichi.»"]
+    distractors: ["«Il tuo paese è un’isola, e nell’isola avete libri antichi.»", "«Il mio paese non è un’isola, ma abbiamo libri antichi.»", "«La nostra isola è bella, e nell’isola ho libri nuovi.»"]
+  offer-story-3:
+    prompt: "ἡμέτερος è «nostro»; ἡμῖν, «per noi, ci». Che cosa chiede lo straniero?"
+    answers: ["«Il tempo nasconde le nostre parole: scriveteci dunque libri nuovi.»"]
+    distractors: ["«Il tempo nasconde le vostre parole: vi scriviamo dunque libri nuovi.»", "«Il tempo nasconde le nostre parole: dunque ci scrive libri nuovi.»", "«Il tempo salva le nostre parole: dunque non scriveteci libri nuovi.»"]
+  offer-story-4:
+    prompt: "χρυσός è l’oro; παρέχω è «offro». Qual è il patto?"
+    answers: ["«Io offro a voi l’oro, e voi a me la vostra arte.»"]
+    distractors: ["«Voi offrite a me l’oro, e io a voi la mia arte.»", "«Io offro a voi la mia arte, e voi a me la vostra.»", "«Noi offriamo a lui l’oro, e lui a noi la sua arte.»"]
+  offer-story-5:
+    prompt: "συμβουλεύω è «consiglio», con il dativo; τί è «che cosa?». Che cosa dice l’allievo?"
+    answers: ["«Io voglio; ma tu, Mnesiteo, che cosa mi consigli?»"]
+    distractors: ["«Tu vuoi; ma io che cosa ti consiglio, Mnesiteo?»", "«Io non voglio; e tu, Mnesiteo, che cosa vuoi?»", "«Io voglio; ma chi ti consiglia, Mnesiteo?»"]
+  offer-story-6:
+    prompt: "Che cosa risponde Mnesiteo?"
+    answers: ["«Il mio maestro è stanco, e si fida di me.»"]
+    distractors: ["«Il tuo maestro è stanco, e si fida di te.»", "«Il mio maestro è stanco, ma io mi fido di lui.»", "«Il mio maestro non è malato, e si fida di noi.»"]
+  offer-story-7:
+    prompt: "ἡμᾶς è «noi, ci» all’accusativo. Che cosa dice lo straniero?"
+    answers: ["«La nave ci aspetta: domani dunque dimmi la tua decisione.»"]
+    distractors: ["«La nave vi aspetta: domani dunque vi dico la mia decisione.»", "«Noi aspettiamo la nave: dunque dicci ora la tua decisione.»", "«La nave non ci aspetta: dunque dimmi la verità.»"]
+  offer-story-8:
+    prompt: "Sulla via di casa. μετὰ σοῦ: con chi? Che cosa dice l’allievo?"
+    answers: ["«Con te il pericolo è bello, compagno.»"]
+    distractors: ["«Dopo di te viene il pericolo, compagno.»", "«Con me il pericolo è bello, compagno.»", "«Con te il pericolo è terribile, compagno.»"]
+  offer-parse-1: { prompt: "Indica la forma della parola evidenziata." }
+  offer-parse-2: { prompt: "βοηθέω vuole il dativo. Indica la forma della parola evidenziata." }
+  offer-fill-1:
+    prompt: "Completa «nostro»: ricorda il femminile dopo ρ."
+    translation: "Il nostro paese è bello."
+  offer-fill-2:
+    prompt: "Completa «tuo»."
+    translation: "Non conosco i tuoi amici."
+  offer-inflect-1: { prompt: "Scrivi «a me». Vanno bene sia la forma lunga sia la breve." }
+  offer-inflect-2: { prompt: "Scrivi «voi» come complemento oggetto." }
+  offer-form-1:
+    prompt: "Completa la frase: «Il mercante ci manda il vino.»"
+    answers: ["ἡμῖν"]
+    distractors: ["ἡμᾶς", "ὑμῖν", "ἡμεῖς"]
+  offer-position-1:
+    prompt: "Espressione o frase? Bada al posto di ἐμός."
+    answers: ["Il campo è mio."]
+    distractors: ["il mio campo", "Il campo è tuo.", "il nostro campo"]
+  offer-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["I marinai corrono attraverso il villaggio verso il mare."]
+    distractors: ["I marinai corrono dal mare al villaggio.", "A causa del villaggio i marinai corrono via dal mare.", "I marinai camminano lungo il mare verso il villaggio."]
+  offer-motto:
+    prompt: "Archimede sulla leva. δός è «da’!»; ποῦ στῶ, «dove io possa stare»; κινῶ, «muovo» (cinetico). Che cosa dice?"
+    answers: ["Dammi un punto d’appoggio, e muovo la terra."]
+    distractors: ["Dammi la terra, e sto fermo.", "Ti dà un punto d’appoggio, e tu muovi la terra.", "Dacci un punto d’appoggio, e la terra ci muove."]
