@@ -163,3 +163,12 @@ adjective-position:
     σοφός oppure σοφὸς ὁ διδάσκαλος, «il maestro è saggio».
   columns: [esempio]
   rows: [il maestro saggio, il maestro è saggio, il libro nuovo, il libro è nuovo]
+two-ending-adjectives:
+  title: 'Aggettivi a due uscite'
+  explanation: >-
+    Alcuni aggettivi hanno una forma per maschile e femminile e un'altra per
+    il neutro: ὁ ἀθάνατος θεός, ἡ ἀθάνατος ψυχή, τὸ ἀθάνατον ζῷον. Quasi tutti
+    sono composti, soprattutto con ἀ-, «non» (ἀν- davanti a vocale): ἄδικος,
+    ἀδύνατος. Alcuni semplici fanno lo stesso: ἥσυχος, βάρβαρος.
+  columns: [maschile e femminile, neutro]
+  rows: [nominativo singolare, accusativo singolare, nominativo plurale, accusativo plurale]

@@ -276,3 +276,12 @@ lithos: { gloss: 'pietra', derivatives: [litografia, megalite] }
 plousios: { gloss: 'ricco' }
 koinos: { gloss: 'comune, condiviso', derivatives: [koinè] }
 deinos: { gloss: 'terribile; abile', derivatives: [dinosauro] }
+# 32-the-wise-barbarian
+hesychos: { gloss: 'quieto, tranquillo' }
+empeiros: { gloss: 'esperto', derivatives: [empirico] }
+barbaros: { gloss: 'non greco, straniero; barbaro', derivatives: [barbaro, barbarie] }
+phronimos: { gloss: 'assennato, prudente' }
+adikos: { gloss: 'ingiusto' }
+arete: { gloss: 'virtù, eccellenza' }
+dynatos: { gloss: 'capace; possibile' }
+adynatos: { gloss: 'incapace; impossibile' }

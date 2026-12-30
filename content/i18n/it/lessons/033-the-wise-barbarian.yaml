@@ -1,0 +1,69 @@
+# Italian: content/lessons/033-the-wise-barbarian.yaml. License: CC BY-SA 4.0.
+id: the-wise-barbarian
+title: Il barbaro saggio
+objectives:
+  - "Leggere gli aggettivi con una sola forma per maschile e femminile: ὁ ἄδικος, ἡ ἄδικος"
+  - "Vedere ἀ- rovesciare una parola: δίκαιος, ἄδικος; δυνατός, ἀδύνατος"
+  - "Seguire la storia: si può insegnare la virtù?"
+exercises:
+  barbarian-match-1: { prompt: Abbina ogni parola al suo significato }
+  barbarian-match-2: { prompt: Abbina ogni parola al suo significato }
+  barbarian-story-1:
+    prompt: "Capitolo venticinquesimo. ἥσυχος è «tranquillo»: non ha una forma propria per il femminile. Che cosa significa?"
+    answers: ["La strada è tranquilla, e gli amici scrivono nella bottega."]
+    distractors: ["La strada è tranquilla, e gli amici dormono nella bottega.", "La casa è tranquilla, e gli amici scrivono per strada.", "La bottega è tranquilla, e l’amico scrive."]
+  barbarian-story-2:
+    prompt: "ἔμπειρος è «esperto» (empirico). Che cosa significa?"
+    answers: ["Mnesiteo è esperto, ma l’allievo sta ancora imparando."]
+    distractors: ["Mnesiteo sta ancora imparando, ma l’allievo è esperto.", "Mnesiteo è esperto, e l’allievo non impara più.", "Mnesiteo è tranquillo, ma l’allievo parla ancora."]
+  barbarian-story-3:
+    prompt: "βάρβαρος è chi non parla greco; φρόνιμος è «assennato». Che cosa significa?"
+    answers: ["Il ricco straniero torna; è un barbaro, ma assennato."]
+    distractors: ["Il ricco straniero torna; è ateniese, ma non assennato.", "Il ricco straniero non torna; è un barbaro.", "L’allievo assennato torna; è ricco."]
+  barbarian-story-4:
+    prompt: "Il giovane ricorda la guerra. Che cosa dice?"
+    answers: ["«I barbari sono cattivi: in guerra infatti non sono amici.»"]
+    distractors: ["«I barbari cattivi sono qui: la guerra infatti non è finita.»", "«I barbari sono buoni: in guerra infatti sono amici.»", "«I barbari sono cattivi: in guerra dunque non siamo amici.»"]
+  barbarian-story-5:
+    prompt: "ἀ- rovescia δίκαιος: ἄδικος è «ingiusto». ἀρετή è l’eccellenza, la virtù. Che cosa dice Teodoro?"
+    answers: ["«Il parere è ingiusto, figlio: anche i barbari infatti hanno virtù.»"]
+    distractors: ["«Il parere è giusto, figlio: i barbari infatti non hanno virtù.»", "«L’ingiusto ha un parere, figlio: i barbari hanno virtù.»", "«Il parere è ingiusto, figlio: anche i barbari infatti hanno libri.»"]
+  barbarian-story-6:
+    prompt: "δυνατός è «capace», e δυνατόν ἐστι «è possibile». Che cosa chiede lo straniero?"
+    answers: ["«È possibile insegnare la virtù?»"]
+    distractors: ["«È giusto insegnare la virtù?»", "«È possibile imparare un’arte?»", "«Bisogna insegnare la virtù?»"]
+  barbarian-story-7:
+    prompt: "ἀδύνατος è il contrario di δυνατός. Che cosa risponde Teodoro?"
+    answers: ["«È difficile, ma non impossibile.»"]
+    distractors: ["«È impossibile, non difficile.»", "«Non è difficile, ma è impossibile.»", "«È facile, e anche possibile.»"]
+  barbarian-story-8:
+    prompt: "Teodoro continua, pensando a sé. Che cosa dice?"
+    answers: ["«Le anime sono immortali, ma la memoria è effimera.»"]
+    distractors: ["«Le anime sono effimere, ma la memoria è immortale.»", "«Le anime e la memoria sono immortali.»", "«L’anima è immortale, ma i ricordi sono belli.»"]
+  barbarian-parse-1: { prompt: "L’aggettivo non può dirti il genere; l’articolo sì. Indica la forma delle parole evidenziate." }
+  barbarian-parse-2: { prompt: "Indica la forma delle parole evidenziate." }
+  barbarian-fill-1:
+    prompt: "Completa l’aggettivo: ἔμπειρος ha due uscite, e ἱέρεια è femminile."
+    translation: "La sacerdotessa è esperta."
+  barbarian-fill-2:
+    prompt: "Completa l’aggettivo: il neutro ha una forma sua."
+    translation: "L’impresa è impossibile."
+  barbarian-fill-3:
+    prompt: "Questo ha tre uscite, come καλός. Completa l’aggettivo."
+    translation: "La dea è potente."
+  barbarian-form-1:
+    prompt: "Completa la frase: «La legge ingiusta è cattiva.»"
+    answers: ["ἄδικος"]
+    distractors: ["ἄδικον", "ἀδίκου", "δίκαιος"]
+  barbarian-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Il ricco nasconde il denaro, ma l’assennato custodisce gli amici."]
+    distractors: ["Il ricco custodisce gli amici, ma l’assennato nasconde il denaro.", "Il denaro rende ricco un uomo, ma gli amici lo rendono assennato.", "I ricchi nascondono il denaro, ma l’assennato non ha amici."]
+  barbarian-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["Porta il legno domani, schiavo, ma ora siediti all’ombra."]
+    distractors: ["Porta il legno ora, schiavo, e domani siediti all’ombra.", "Lo schiavo porta il legno domani, ma ora siede all’ombra.", "Porta le pietre domani, schiavo, ma ora dormi all’ombra."]
+  barbarian-motto:
+    prompt: "Socrate comincia una dimostrazione nel Fedro di Platone. πᾶσα è «ogni, tutta»; ψυχή è femminile. Che cosa significa?"
+    answers: ["Ogni anima è immortale."]
+    distractors: ["Nessuna anima è immortale.", "Ogni anima è mortale.", "L’anima immortale è saggia."]
