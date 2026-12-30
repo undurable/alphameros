@@ -1,0 +1,261 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 26: Mnesitheos and his pupil go down to the harbour with Kallias
+# to meet a ship. A sailor tells them of an island where there are old books
+# (this prepares the journey of stage 3).
+# Closing line: γλαῦκα εἰς Ἀθήνας, a proverb (Lucian, Nigrinus, prefatory
+# letter; the idea is already in Aristophanes, Birds 301); public domain,
+# edition to record in review.
+id: to-the-ship
+order: 34
+title: To the ship
+objectives:
+  - "Say where to, where from and with whom: εἰς, ἐκ, ἀπό, σύν, πρό"
+  - "Learn each preposition with its case"
+  - "Follow the story: news from an island"
+lemmaIds: [eis, ek, apo, syn, pro, baino, pyle, nautes, nesos]
+patternIds: [prepositions-one-case]
+exercises:
+  - id: harbour-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: ek }
+      - { itemType: lemma, itemId: apo }
+      - { itemType: lemma, itemId: syn }
+      - { itemType: lemma, itemId: pro }
+  - id: harbour-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: baino }
+      - { itemType: lemma, itemId: pyle }
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: ploion }
+  - id: harbour-story-1
+    type: read-greek
+    prompt: "Chapter twenty-six. ἐκ, “out of”, takes the genitive; βαίνω is “I go”. What does this mean?"
+    greek: ὄρθρος ἐστίν· ὁ Μνησίθεος σὺν τῷ μαθητῇ ἐκ τῆς οἰκίας βαίνει.
+    answers: ["It is dawn; Mnesitheos goes out of the house with his pupil."]
+    distractors: ["It is dawn; Mnesitheos goes into the house with his pupil.", "It is dawn; Mnesitheos stays in the house with his pupil.", "It is dawn; the pupil goes out of the house without Mnesitheos."]
+    itemRefs:
+      - { itemType: lemma, itemId: orthros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: syn }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: ek }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: harbour-story-2
+    type: read-greek
+    prompt: "πρό is “in front of”; πύλη is a gate. What does this mean?"
+    greek: ὁ δὲ Καλλίας πρὸ τῆς πύλης μένει.
+    answers: ["And Kallias is waiting in front of the gate."]
+    distractors: ["And Kallias is going away from the gate.", "And Kallias is waiting in the agora.", "And Kallias is running into the gate."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: pro }
+      - { itemType: lemma, itemId: pyle }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: harbour-story-3
+    type: read-greek
+    prompt: "εἰς, “into, to”, takes the accusative. What does Kallias say?"
+    greek: «σὺν τοῖς δούλοις τὸν οἶνον εἰς τὸ πλοῖον φέρω.»
+    answers: ["“With my slaves I am carrying the wine to the ship.”"]
+    distractors: ["“With my slaves I am carrying the wine from the ship.”", "“The slaves are drinking the wine on the ship.”", "“I am carrying the wine to the slaves on the ship.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: syn }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: harbour-story-4
+    type: read-greek
+    prompt: "Before a vowel ἐκ is ἐξ: ἐξ ἀγορᾶς. ναύτης is a sailor (nautical). What does this mean?"
+    greek: οἱ ναῦται ἐκ τοῦ πλοίου εἰς τὴν γῆν βαίνουσιν.
+    answers: ["The sailors go from the ship onto the land."]
+    distractors: ["The sailors go from the land onto the ship.", "The sailors stay in the ship, far from the land.", "The sailor goes from the ship onto the land."]
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: ek }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: ge }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: harbour-story-5
+    type: read-greek
+    prompt: "ἀπό is “away from”; νῆσος, “island”, is feminine, like ὁδός. What does a sailor say?"
+    greek: «ἀπὸ μικρᾶς νήσου ἥκομεν.»
+    answers: ["“We have come from a small island.”"]
+    distractors: ["“We are going to a small island.”", "“We live on a small island.”", "“They have come from a big island.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: apo }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: present-active }
+  - id: harbour-story-6
+    type: read-greek
+    prompt: "What does the sailor add?"
+    greek: «ἐν τῇ νήσῳ ἱερόν ἐστιν, καὶ ἐν τῷ ἱερῷ παλαιὰ βιβλία.»
+    answers: ["“On the island there is a temple, and in the temple there are old books.”"]
+    distractors: ["“On the island there is a temple, and in front of the temple there are old trees.”", "“In the temple there is an island, and on the island there are old books.”", "“On the island there is a workshop, and in the workshop there are new books.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: harbour-story-7
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ Μνησίθεος εἰς τὴν νῆσον βαίνειν ἐθέλει, ἀλλὰ τὸν διδάσκαλον οὐ λείπει.
+    answers: ["Mnesitheos wants to go to the island, but he does not leave his teacher."]
+    distractors: ["Mnesitheos must go to the island, so he leaves his teacher.", "Mnesitheos does not want to go to the island; he stays with the sailors.", "The teacher wants to go to the island, but Mnesitheos does not."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: negation }
+  - id: harbour-story-8
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἑσπέρα ἐστίν· οἱ φίλοι ἀπὸ τῆς θαλάττης οἴκαδε βαδίζουσιν.
+    answers: ["It is evening; the friends walk home from the sea."]
+    distractors: ["It is evening; the friends walk from home to the sea.", "It is evening; the friends stay by the sea.", "It is noon; the friends walk home from the fields."]
+    itemRefs:
+      - { itemType: lemma, itemId: hespera }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: apo }
+      - { itemType: lemma, itemId: thalassa }
+      - { itemType: lemma, itemId: oikade }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: harbour-parse-1
+    type: parse
+    prompt: "εἰς always takes the same case. Which? Name the form of the marked words."
+    greek: οἱ στρατιῶται εἰς τὴν ἀγορὰν τρέχουσιν.
+    form: τὴν ἀγορὰν
+    answer: { case: acc, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: harbour-parse-2
+    type: parse
+    prompt: "And after σύν? Name the form of the marked words."
+    greek: ἡ Μυρρίνη σὺν ταῖς κόραις θύει.
+    form: ταῖς κόραις
+    answer: { case: dat, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: syn }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: harbour-fill-1
+    type: fill-ending
+    prompt: "Complete the word: out of what?"
+    text: ὁ ἔμπορος ἐκ τοῦ πλοί[[ου]] βαίνει.
+    distractors: [ον, ῳ, α]
+    translation: "The merchant comes out of the ship."
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: ek }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: harbour-fill-2
+    type: fill-ending
+    prompt: "Complete the word: to what? νῆσος has the endings of λόγος."
+    text: οἱ ναῦται εἰς τὴν νῆσ[[ον]] βαίνουσιν.
+    distractors: [ος, αν, ῳ]
+    translation: "The sailors go to the island."
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: harbour-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The slave runs away from the river.”"
+    greek: ὁ δοῦλος … τρέχει.
+    answers: ["ἀπὸ τοῦ ποταμοῦ"]
+    distractors: ["εἰς τὸν ποταμόν", "ἐν τῷ ποταμῷ", "σὺν τῷ ποταμῷ"]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: apo }
+      - { itemType: lemma, itemId: potamos }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: harbour-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The altar is in front of the temple.”"
+    greek: ὁ βωμὸς … ἐστιν.
+    answers: ["πρὸ τοῦ ἱεροῦ"]
+    distractors: ["ἐκ τοῦ ἱεροῦ", "ἐν τῷ ἱερῷ", "εἰς τὸ ἱερόν"]
+    itemRefs:
+      - { itemType: lemma, itemId: bomos }
+      - { itemType: lemma, itemId: pro }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: harbour-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ φρόνιμος ναύτης τὴν χαλεπὴν ὁδὸν γιγνώσκει.
+    answers: ["The sensible sailor knows the difficult way."]
+    distractors: ["The sailor is sensible; the way is difficult.", "The sensible sailor does not know the difficult way.", "The sailors know the easy way."]
+    itemRefs:
+      - { itemType: lemma, itemId: phronimos }
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+  - id: harbour-motto
+    type: read-greek
+    prompt: "A proverb about useless trouble: the owl was on every Athenian coin. γλαῦκα is “an owl”. What does it mean?"
+    greek: γλαῦκα εἰς Ἀθήνας.
+    answers: ["An owl to Athens."]
+    distractors: ["An owl from Athens.", "An owl in Athens.", "Athens has an owl."]
+    itemRefs:
+      - { itemType: lemma, itemId: eis }
+      - { itemType: pattern, itemId: prepositions-one-case }

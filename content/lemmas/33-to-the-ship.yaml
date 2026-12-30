@@ -1,0 +1,87 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: eis
+    greek: εἰς
+    translit: eis
+    gloss: into, to (with the accusative)
+    pos: prep
+    stage: 2
+    tags:
+      - lesson-34
+  - id: ek
+    greek: ἐκ
+    translit: ek
+    gloss: out of, from (with the genitive)
+    pos: prep
+    derivatives: [ecstasy, exodus]
+    stage: 2
+    tags:
+      - lesson-34
+  - id: apo
+    greek: ἀπό
+    translit: apo
+    gloss: away from, from (with the genitive)
+    pos: prep
+    derivatives: [apology, apostle]
+    stage: 2
+    tags:
+      - lesson-34
+  - id: syn
+    greek: σύν
+    translit: syn
+    gloss: with, together with (with the dative)
+    pos: prep
+    derivatives: [synthesis, symphony]
+    stage: 2
+    tags:
+      - lesson-34
+  - id: pro
+    greek: πρό
+    translit: pro
+    gloss: in front of, before (with the genitive)
+    pos: prep
+    derivatives: [prologue]
+    stage: 2
+    tags:
+      - lesson-34
+  - id: baino
+    greek: βαίνω
+    translit: bainō
+    gloss: I go, walk
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-34
+  - id: pyle
+    greek: πύλη
+    translit: pylē
+    gloss: gate
+    pos: noun
+    genitive: πύλης
+    gender: f
+    stage: 2
+    tags:
+      - lesson-34
+  - id: nautes
+    greek: ναύτης
+    translit: nautēs
+    gloss: sailor
+    pos: noun
+    genitive: ναύτου
+    gender: m
+    derivatives: [nautical, astronaut]
+    stage: 2
+    tags:
+      - lesson-34
+  - id: nesos
+    greek: νῆσος
+    translit: nēsos
+    gloss: island
+    pos: noun
+    genitive: νήσου
+    gender: f
+    derivatives: [Polynesia]
+    stage: 2
+    tags:
+      - lesson-34

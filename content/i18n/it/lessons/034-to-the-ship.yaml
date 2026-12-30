@@ -1,0 +1,66 @@
+# Italian: content/lessons/034-to-the-ship.yaml. License: CC BY-SA 4.0.
+id: to-the-ship
+title: Alla nave
+objectives:
+  - "Dire verso dove, da dove e con chi: εἰς, ἐκ, ἀπό, σύν, πρό"
+  - "Imparare ogni preposizione con il suo caso"
+  - "Seguire la storia: notizie da un’isola"
+exercises:
+  harbour-match-1: { prompt: Abbina ogni parola al suo significato }
+  harbour-match-2: { prompt: Abbina ogni parola al suo significato }
+  harbour-story-1:
+    prompt: "Capitolo ventiseiesimo. ἐκ, «fuori da», vuole il genitivo; βαίνω è «vado». Che cosa significa?"
+    answers: ["È l’alba; Mnesiteo esce di casa con l’allievo."]
+    distractors: ["È l’alba; Mnesiteo entra in casa con l’allievo.", "È l’alba; Mnesiteo rimane in casa con l’allievo.", "È l’alba; l’allievo esce di casa senza Mnesiteo."]
+  harbour-story-2:
+    prompt: "πρό è «davanti a»; πύλη è una porta della città. Che cosa significa?"
+    answers: ["E Callia aspetta davanti alla porta."]
+    distractors: ["E Callia si allontana dalla porta.", "E Callia aspetta nell’agorà.", "E Callia corre dentro la porta."]
+  harbour-story-3:
+    prompt: "εἰς, «in, verso», vuole l’accusativo. Che cosa dice Callia?"
+    answers: ["«Con gli schiavi porto il vino alla nave.»"]
+    distractors: ["«Con gli schiavi porto il vino via dalla nave.»", "«Gli schiavi bevono il vino sulla nave.»", "«Porto il vino agli schiavi sulla nave.»"]
+  harbour-story-4:
+    prompt: "Davanti a vocale ἐκ diventa ἐξ: ἐξ ἀγορᾶς. ναύτης è un marinaio (nautico). Che cosa significa?"
+    answers: ["I marinai scendono dalla nave a terra."]
+    distractors: ["I marinai salgono da terra sulla nave.", "I marinai rimangono sulla nave, lontano da terra.", "Il marinaio scende dalla nave a terra."]
+  harbour-story-5:
+    prompt: "ἀπό è «via da»; νῆσος, «isola», è femminile, come ὁδός. Che cosa dice un marinaio?"
+    answers: ["«Veniamo da una piccola isola.»"]
+    distractors: ["«Andiamo verso una piccola isola.»", "«Viviamo su una piccola isola.»", "«Vengono da una grande isola.»"]
+  harbour-story-6:
+    prompt: "Che cosa aggiunge il marinaio?"
+    answers: ["«Nell’isola c’è un tempio, e nel tempio ci sono libri antichi.»"]
+    distractors: ["«Nell’isola c’è un tempio, e davanti al tempio ci sono alberi antichi.»", "«Nel tempio c’è un’isola, e nell’isola ci sono libri antichi.»", "«Nell’isola c’è una bottega, e nella bottega ci sono libri nuovi.»"]
+  harbour-story-7:
+    prompt: "Che cosa significa?"
+    answers: ["Mnesiteo vuole andare nell’isola, ma non abbandona il maestro."]
+    distractors: ["Mnesiteo deve andare nell’isola, dunque abbandona il maestro.", "Mnesiteo non vuole andare nell’isola: rimane con i marinai.", "Il maestro vuole andare nell’isola, ma Mnesiteo no."]
+  harbour-story-8:
+    prompt: "Che cosa significa?"
+    answers: ["È sera; gli amici tornano a casa dal mare."]
+    distractors: ["È sera; gli amici vanno da casa al mare.", "È sera; gli amici rimangono al mare.", "È mezzogiorno; gli amici tornano a casa dai campi."]
+  harbour-parse-1: { prompt: "εἰς vuole sempre lo stesso caso. Quale? Indica la forma delle parole evidenziate." }
+  harbour-parse-2: { prompt: "E dopo σύν? Indica la forma delle parole evidenziate." }
+  harbour-fill-1:
+    prompt: "Completa la parola: fuori da che cosa?"
+    translation: "Il mercante esce dalla nave."
+  harbour-fill-2:
+    prompt: "Completa la parola: verso dove? νῆσος ha le desinenze di λόγος."
+    translation: "I marinai vanno nell’isola."
+  harbour-form-1:
+    prompt: "Completa la frase: «Lo schiavo corre via dal fiume.»"
+    answers: ["ἀπὸ τοῦ ποταμοῦ"]
+    distractors: ["εἰς τὸν ποταμόν", "ἐν τῷ ποταμῷ", "σὺν τῷ ποταμῷ"]
+  harbour-form-2:
+    prompt: "Completa la frase: «L’altare è davanti al tempio.»"
+    answers: ["πρὸ τοῦ ἱεροῦ"]
+    distractors: ["ἐκ τοῦ ἱεροῦ", "ἐν τῷ ἱερῷ", "εἰς τὸ ἱερόν"]
+  harbour-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Il marinaio assennato conosce la via difficile."]
+    distractors: ["Il marinaio è assennato; la via è difficile.", "Il marinaio assennato non conosce la via difficile.", "I marinai conoscono la via facile."]
+  harbour-motto:
+    prompt: "Un proverbio sulle fatiche inutili: la civetta era su ogni moneta ateniese. γλαῦκα è «una civetta». Che cosa significa?"
+    answers: ["Una civetta ad Atene."]
+    distractors: ["Una civetta da Atene.", "Una civetta dentro Atene.", "Atene ha una civetta."]

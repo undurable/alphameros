@@ -285,3 +285,13 @@ adikos: { gloss: 'ingiusto' }
 arete: { gloss: 'virtù, eccellenza' }
 dynatos: { gloss: 'capace; possibile' }
 adynatos: { gloss: 'incapace; impossibile' }
+# 33-to-the-ship
+eis: { gloss: 'in, verso (con l’accusativo)' }
+ek: { gloss: 'fuori da, da (con il genitivo)', derivatives: [estasi, esodo] }
+apo: { gloss: 'via da, da (con il genitivo)', derivatives: [apologia, apostolo] }
+syn: { gloss: 'con, insieme a (con il dativo)', derivatives: [sintesi, sinfonia] }
+pro: { gloss: 'davanti a, prima di (con il genitivo)', derivatives: [prologo] }
+baino: { gloss: 'vado, cammino' }
+pyle: { gloss: 'porta (di una città)' }
+nautes: { gloss: 'marinaio', derivatives: [nautico, astronauta] }
+nesos: { gloss: 'isola', derivatives: [Polinesia] }

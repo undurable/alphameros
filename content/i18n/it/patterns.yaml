@@ -172,3 +172,12 @@ two-ending-adjectives:
     ἀδύνατος. Alcuni semplici fanno lo stesso: ἥσυχος, βάρβαρος.
   columns: [maschile e femminile, neutro]
   rows: [nominativo singolare, accusativo singolare, nominativo plurale, accusativo plurale]
+prepositions-one-case:
+  title: 'In, verso, da: preposizioni con un solo caso'
+  explanation: >-
+    Ognuna di queste vuole un caso solo. Dove si è: ἐν con il dativo. Verso
+    dove: εἰς con l'accusativo. Da dove: ἐκ (ἐξ davanti a vocale), «fuori da»,
+    e ἀπό, «via da», con il genitivo, come πρό, «davanti a». Con chi: σύν con
+    il dativo.
+  columns: [esempio]
+  rows: [in casa, verso casa, fuori dalla casa, via dalla casa, davanti alla casa, con la sorella]
