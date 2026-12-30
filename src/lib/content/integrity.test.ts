@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { checkIntegrity } from './integrity.ts';
 import { readContent, type Content } from './load.ts';
-import { Lemma, Lesson, Pattern } from './schemas.ts';
+import { Lemma, Lesson, Pattern, Practice } from './schemas.ts';
 
 const alpha = {
   id: 'alpha',
@@ -15,7 +15,7 @@ const alpha = {
 };
 
 function content(partial: Partial<Content>): Content {
-  return { letters: [alpha], lemmas: [], lessons: [], patterns: [], fragments: [], stages: [], ...partial };
+  return { letters: [alpha], lemmas: [], lessons: [], practices: [], patterns: [], fragments: [], stages: [], ...partial };
 }
 
 const logos = Lemma.parse({
@@ -246,5 +246,59 @@ describe('repository content', () => {
     const { content: c, problems } = readContent(resolve(import.meta.dirname, '../../../content'));
     expect([...problems, ...checkIntegrity(c)]).toEqual([]);
     expect(c.letters).toHaveLength(24);
+  });
+
+  it('keeps a practice to what the lessons up to its own have taught', () => {
+    const theos = Lemma.parse({ ...logos, id: 'theos', greek: 'θεός', translit: 'theos', genitive: 'θεοῦ' });
+    const endings = Pattern.parse({
+      id: 'endings',
+      stage: 0,
+      title: 't',
+      explanation: 'e',
+      table: { columns: ['c'], rows: [{ label: 'r', forms: ['λόγος'] }] },
+    });
+    const exercise = (id: string, itemId: string) => ({
+      id,
+      type: 'read-greek',
+      prompt: 'p',
+      greek: 'λόγος',
+      answers: ['word'],
+      itemRefs: [{ itemType: 'lemma', itemId }],
+    });
+    const lesson = (id: string, order: number, lemma: string, patternIds: string[]) =>
+      Lesson.parse({
+        id,
+        order,
+        title: id,
+        objectives: ['x'],
+        lemmaIds: [lemma],
+        patternIds,
+        exercises: [exercise(`${id}-e`, lemma)],
+      });
+    const practice = (after: string, itemId: string, id = 'extra') =>
+      Practice.parse({
+        id,
+        after,
+        title: 'Extra',
+        objectives: ['x'],
+        patternIds: ['endings'],
+        exercises: [exercise(`${id}-e`, itemId)],
+      });
+    const check = (p: Practice) =>
+      checkIntegrity(
+        content({
+          lemmas: [logos, theos],
+          patterns: [endings],
+          lessons: [lesson('one', 1, 'logos', ['endings']), lesson('two', 2, 'theos', [])],
+          practices: [p],
+        }),
+      );
+    expect(check(practice('one', 'logos'))).toEqual([]);
+    expect(check(practice('two', 'theos'))).toEqual([]);
+    expect(check(practice('one', 'theos'))).toEqual([
+      'practice extra / exercise extra-e: lemma "theos" is not taught by lesson 1',
+    ]);
+    expect(check(practice('three', 'logos'))).toEqual(['practice extra: unknown lesson "three"']);
+    expect(check(practice('one', 'logos', 'two'))).toContain('duplicate lesson id: two');
   });
 });

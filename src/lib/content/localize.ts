@@ -9,6 +9,7 @@
  *                           (rows: the row labels, in order)
  *   lessons/NNN-slug.yaml { id, title, objectives, exercises: { <exercise id>: {
  *                             prompt, answers?, distractors? } } }
+ *   practice/NNN-slug.yaml the same as a lesson
  *
  * Greek, transliterations and references are never translated. Derivatives
  * are words of the learner's language, so they are not translated but
@@ -63,6 +64,7 @@ export interface Translation {
   letters: z.infer<typeof LettersTranslation>;
   lemmas: z.infer<typeof LemmasTranslation>;
   lessons: z.infer<typeof LessonTranslation>[];
+  practices: z.infer<typeof LessonTranslation>[];
   stages: z.infer<typeof StagesTranslation>;
   patterns: z.infer<typeof PatternsTranslation>;
 }
@@ -97,6 +99,7 @@ export function readTranslation(root: string, locale: Locale): { translation: Tr
     letters: parseFile(join(dir, 'letters.yaml'), LettersTranslation, problems) ?? {},
     lemmas: parseFile(join(dir, 'lemmas.yaml'), LemmasTranslation, problems) ?? {},
     lessons: [],
+    practices: [],
     stages: {},
     patterns: {},
   };
@@ -110,11 +113,15 @@ export function readTranslation(root: string, locale: Locale): { translation: Tr
   if (existsSync(patternsFile)) {
     translation.patterns = parseFile(patternsFile, PatternsTranslation, problems) ?? {};
   }
-  const lessonsDir = join(dir, 'lessons');
-  if (existsSync(lessonsDir)) {
-    for (const f of readdirSync(lessonsDir).filter((f) => /\.ya?ml$/.test(f)).sort()) {
-      const lesson = parseFile(join(lessonsDir, f), LessonTranslation, problems);
-      if (lesson) translation.lessons.push(lesson);
+  for (const [name, list] of [
+    ['lessons', translation.lessons],
+    ['practice', translation.practices],
+  ] as const) {
+    const folder = join(dir, name);
+    if (!existsSync(folder)) continue;
+    for (const f of readdirSync(folder).filter((f) => /\.ya?ml$/.test(f)).sort()) {
+      const lesson = parseFile(join(folder, f), LessonTranslation, problems);
+      if (lesson) list.push(lesson);
     }
   }
   return { translation, problems };
@@ -171,6 +178,41 @@ function extra(kind: string, known: Set<string>, ids: string[], problems: string
   for (const id of ids) if (!known.has(id)) problems.push(`${kind}: unknown id "${id}"`);
 }
 
+/** Lessons and practices are translated in the same way. */
+function localizeLessons<
+  L extends { id: string; title: string; objectives: string[]; exercises: Exercise[] },
+>(
+  kind: 'lesson' | 'practice',
+  lessons: L[],
+  translations: z.infer<typeof LessonTranslation>[],
+  p: string,
+  problems: string[],
+): L[] {
+  const byId = new Map(translations.map((l) => [l.id, l]));
+  const out = lessons.map((lesson) => {
+    const t = byId.get(lesson.id);
+    const where = `${p} ${kind} ${lesson.id}`;
+    if (!t) {
+      problems.push(`${where}: missing`);
+      return lesson;
+    }
+    if (t.objectives.length !== lesson.objectives.length) {
+      problems.push(`${where}: expected ${lesson.objectives.length} objective(s), got ${t.objectives.length}`);
+    }
+    extra(where, new Set(lesson.exercises.map((e) => e.id)), Object.keys(t.exercises), problems);
+    return {
+      ...lesson,
+      title: t.title,
+      objectives: t.objectives,
+      exercises: lesson.exercises.map((ex) =>
+        localizeExercise(ex, t.exercises[ex.id], `${where} / exercise ${ex.id}`, problems),
+      ),
+    };
+  });
+  extra(`${p} ${kind}s`, new Set(lessons.map((l) => l.id)), [...byId.keys()], problems);
+  return out;
+}
+
 /**
  * Apply a translation to the (English) content. Every translatable text must
  * be present, and nothing may refer to an unknown id.
@@ -193,28 +235,8 @@ export function localize(content: Content, tr: Translation, locale: Locale): { c
   });
   extra(`${p} lemmas`, new Set(content.lemmas.map((l) => l.id)), Object.keys(tr.lemmas), problems);
 
-  const byId = new Map(tr.lessons.map((l) => [l.id, l]));
-  const lessons = content.lessons.map((lesson) => {
-    const t = byId.get(lesson.id);
-    const where = `${p} lesson ${lesson.id}`;
-    if (!t) {
-      problems.push(`${where}: missing`);
-      return lesson;
-    }
-    if (t.objectives.length !== lesson.objectives.length) {
-      problems.push(`${where}: expected ${lesson.objectives.length} objective(s), got ${t.objectives.length}`);
-    }
-    extra(where, new Set(lesson.exercises.map((e) => e.id)), Object.keys(t.exercises), problems);
-    return {
-      ...lesson,
-      title: t.title,
-      objectives: t.objectives,
-      exercises: lesson.exercises.map((ex) =>
-        localizeExercise(ex, t.exercises[ex.id], `${where} / exercise ${ex.id}`, problems),
-      ),
-    };
-  });
-  extra(`${p} lessons`, new Set(content.lessons.map((l) => l.id)), [...byId.keys()], problems);
+  const lessons = localizeLessons('lesson', content.lessons, tr.lessons, p, problems);
+  const practices = localizeLessons('practice', content.practices, tr.practices, p, problems);
 
   const stages = content.stages.map((stage) => {
     const t = tr.stages[stage.id];
@@ -257,5 +279,5 @@ export function localize(content: Content, tr: Translation, locale: Locale): { c
   });
   extra(`${p} patterns`, new Set(content.patterns.map((x) => x.id)), Object.keys(tr.patterns), problems);
 
-  return { content: { ...content, letters, lemmas, lessons, stages, patterns }, problems };
+  return { content: { ...content, letters, lemmas, lessons, practices, stages, patterns }, problems };
 }

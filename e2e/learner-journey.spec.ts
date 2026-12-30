@@ -823,3 +823,22 @@ test('inflect: write a form on the Greek keys or a keyboard, accents not needed'
   expect(written).toBe(2);
   await expect(page.getByRole('heading', { name: /complete$/ })).toBeVisible();
 });
+
+test('practice: optional, unnumbered, offered in the list and after its lesson', async ({
+  page,
+}) => {
+  const practice = content.practices.find((p) => p.id === 'practice-genitive');
+  const after = content.lessons.find((l) => l.id === practice?.after);
+  if (!practice || !after) throw new Error('practice-genitive missing');
+  await page.goto('/learn/');
+  // It follows its lesson, and the next lesson to do is still a numbered one.
+  await expect(page.locator('.lessons li.practice')).toHaveCount(content.practices.length);
+  await expect(
+    page.locator('.lessons li', { hasText: `${after.order}. ${after.title}` }).locator('+ li'),
+  ).toHaveText(`${practice.title}Optional practice`);
+  await page.getByRole('link', { name: practice.title }).click();
+  await expect(page).toHaveURL(new RegExp(`/learn/${practice.id}/$`));
+  await expect(page.getByText(`Optional practice after lesson ${after.order}`)).toBeVisible();
+  await page.getByRole('button', { name: 'Start the practice' }).click();
+  await expect(page.locator('.progress-count')).toHaveText(`1/${practice.exercises.length}`);
+});

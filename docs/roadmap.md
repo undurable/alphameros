@@ -22,7 +22,8 @@ approval (SPEC §3).
 - **Oracle game (7b):** acts 1–2, for lessons 1–12.
 - **Now:** stage 1 is written (lessons 009–030), and stage 2 has begun:
   lessons 031–040 (035 and 040 are reading/check lessons). Lessons 011–040 are
-  drafts waiting for philological review. Next: lessons 041–045.
+  drafts waiting for philological review, like the six optional practices
+  (after lessons 011, 014, 017, 037 and 039). Next: lessons 041–045.
 - **Paused:** audio (step 7), by the owner's decision (2026-12-17).
   `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
   branch `feat/audio-prototype`. One English-Erasmian convention for both

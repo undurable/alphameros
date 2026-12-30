@@ -11,8 +11,12 @@ interface Props {
   locale: Locale;
   lesson: Lesson;
   next?: { id: string; title: string } | undefined;
+  /** The practices that come after this lesson. */
+  practices?: { id: string; title: string }[];
+  /** The page is itself a practice. */
+  practice?: boolean;
 }
-const { locale, lesson, next } = Astro.props;
+const { locale, lesson, next, practices = [], practice = false } = Astro.props;
 const t = messages(locale).learn;
 const refs = [
   ...lesson.exercises.flatMap(exerciseRefs),
@@ -34,7 +38,7 @@ const lessons = siteContent(locale).lessons.map(
     patternIds,
   }),
 );
-const description = t.lessonDescription(
+const description = (practice ? t.practiceDescription : t.lessonDescription)(
   lesson.order,
   lesson.title,
   lesson.objectives.map((o) => o.replace(/[.;]$/, '')).join('; '),
@@ -48,6 +52,8 @@ const description = t.lessonDescription(
     lesson={lesson}
     data={data}
     next={next}
+    practices={practices}
+    practice={practice}
     lessons={lessons}
   />
   <noscript>

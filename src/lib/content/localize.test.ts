@@ -31,6 +31,7 @@ const content: Content = {
   letters: [],
   lemmas: [hippos],
   lessons: [lesson],
+  practices: [],
   patterns: [pattern],
   fragments: [],
   stages: [],
@@ -50,6 +51,7 @@ const good: Translation = {
       },
     },
   ],
+  practices: [],
   stages: {},
   patterns: {
     declension: {
@@ -155,6 +157,7 @@ describe('localize', () => {
           },
         },
       ],
+      practices: [],
       stages: {},
       patterns: {
         declension: { title: 'D', explanation: 'E', columns: ['singolare'], rows: ['nominativo', 'x'] },
