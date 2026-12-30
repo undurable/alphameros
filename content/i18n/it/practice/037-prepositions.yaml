@@ -1,0 +1,54 @@
+# Italian: content/practice/037-prepositions.yaml. License: CC BY-SA 4.0.
+id: practice-prepositions
+title: "Fuori, attraverso, dopo, su"
+objectives:
+  - "Scegliere insieme la preposizione e il suo caso"
+  - "Scrivere il nome nel caso che la preposizione richiede"
+exercises:
+  practice-prepositions-read-1:
+    prompt: "La stessa parola due volte, con due casi. Che cosa significa?"
+    answers: ["Dopo la battaglia i soldati rimangono con il generale."]
+    distractors: ["Con la battaglia i soldati rimangono dietro il generale.", "Dopo il generale i soldati rimangono in battaglia.", "A causa della battaglia i soldati lasciano il generale."]
+  practice-prepositions-read-2:
+    prompt: "Che cosa significa?"
+    answers: ["Lo schiavo corre fuori dalla casa, attraverso il giardino, nel villaggio."]
+    distractors: ["Lo schiavo corre fuori dal villaggio, attraverso il giardino, nella casa.", "Lo schiavo corre nel giardino a causa della casa nel villaggio.", "Lo schiavo corre fuori dal giardino, attraverso il villaggio, nella casa."]
+  practice-prepositions-read-3:
+    prompt: "Che cosa significa?"
+    answers: ["Il marinaio viene dal mercante e va verso il medico."]
+    distractors: ["Il marinaio viene dal medico e va verso il mercante.", "Il marinaio rimane con il mercante e parla del medico.", "Il mercante viene dal marinaio e va verso il medico."]
+  practice-prepositions-read-4:
+    prompt: "Che cosa significa?"
+    answers: ["Non parlo contro lo straniero, ma dello straniero."]
+    distractors: ["Non parlo dello straniero, ma contro lo straniero.", "Non parlo allo straniero, ma con lo straniero.", "Lo straniero non parla contro di me, ma di me."]
+  practice-prepositions-parse-1:
+    prompt: "Indica la forma delle parole evidenziate."
+  practice-prepositions-parse-2:
+    prompt: "Indica la forma delle parole evidenziate."
+  practice-prepositions-fill-1:
+    prompt: "νῆσος è femminile, ma bada alle sue desinenze. Completa la parola."
+    translation: "Dall’isola arriva una nave."
+  practice-prepositions-fill-2:
+    prompt: "Completa la parola."
+    translation: "Nei villaggi ci sono contadini."
+  practice-prepositions-fill-3:
+    prompt: "Completa la parola."
+    translation: "Dormo a causa della malattia."
+  practice-prepositions-inflect-1:
+    prompt: "ἐκ τοῦ …, «fuori dal fiume»: scrivi la forma del nome."
+  practice-prepositions-inflect-2:
+    prompt: "εἰς τὴν …, «verso l’isola»: scrivi la forma del nome."
+  practice-prepositions-inflect-3:
+    prompt: "ὑπὸ τῷ …, «sotto la pietra»: scrivi la forma del nome."
+  practice-prepositions-inflect-4:
+    prompt: "μετὰ τῶν …, «con i soldati»: scrivi la forma del nome."
+  practice-prepositions-inflect-5:
+    prompt: "πρὸς τὴν …, «verso il mare»: scrivi la forma del nome."
+  practice-prepositions-read-5:
+    prompt: "Completa la frase: «Il poeta parla della guerra.»"
+    answers: ["περὶ τοῦ πολέμου"]
+    distractors: ["μετὰ τὸν πόλεμον", "διὰ τὸν πόλεμον", "κατὰ τοῦ πολέμου"]
+  practice-prepositions-read-6:
+    prompt: "Completa la frase: «La lira è sulla tavola.»"
+    answers: ["ἐπὶ τῆς τραπέζης"]
+    distractors: ["ὑπὸ τῇ τραπέζῃ", "ἀπὸ τῆς τραπέζης", "παρὰ τὴν τράπεζαν"]

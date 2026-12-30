@@ -1,0 +1,178 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Practice (decisions.md, 2026-12-30): nominative and accusative.
+id: practice-subject-and-object
+after: the-priestess
+title: "Who does it, and to whom"
+objectives:
+  - "Find the subject and the object by their endings, whatever the word order"
+  - "Write the nominative and the accusative yourself"
+patternIds: [nominative-and-accusative, second-declension-masculine, first-declension-feminine]
+exercises:
+  - id: practice-subject-read-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "ὁ διδάσκαλος τὸν δοῦλον βλέπει."
+    answers: ["The teacher sees the slave."]
+    distractors: ["The slave sees the teacher.", "The teacher sees the slaves.", "The teachers see the slave."]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: practice-subject-read-2
+    type: read-greek
+    prompt: "The order has changed. Trust the endings: what does this mean?"
+    greek: "τὸν διδάσκαλον ὁ δοῦλος βλέπει."
+    answers: ["The slave sees the teacher."]
+    distractors: ["The teacher sees the slave.", "The slaves see the teacher.", "The slave sees the teachers."]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: practice-subject-read-3
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "τὴν κόρην ἡ ἱέρεια διδάσκει."
+    answers: ["The priestess teaches the girl."]
+    distractors: ["The girl teaches the priestess.", "The priestess teaches the girls.", "The priestesses teach the girl."]
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: hiereia }
+      - { itemType: lemma, itemId: didasko }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: practice-subject-parse-1
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: ὁ ἔμπορος τὸν ἵππον ἄγει.
+    form: τὸν ἵππον
+    answer: { case: acc, number: sg }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: practice-subject-parse-2
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: οἱ δοῦλοι τὸν οἶνον φέρουσιν.
+    form: οἱ δοῦλοι
+    answer: { case: nom, number: pl }
+    choices: { case: [nom, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: practice-subject-fill-1
+    type: fill-ending
+    prompt: "Complete the word."
+    text: ὁ ἔμπορος τὸν ἵππ[[ον]] ἔχει.
+    distractors: [ος, οι, ους]
+    translation: "The merchant has the horse."
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: practice-subject-fill-2
+    type: fill-ending
+    prompt: "Complete the word."
+    text: ἡ κόρ[[η]] τὴν θεὰν βλέπει.
+    distractors: [ην, αι, ας]
+    translation: "The girl sees the goddess."
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: practice-subject-fill-3
+    type: fill-ending
+    prompt: "Complete the word."
+    text: ὁ φίλος τοὺς λόγ[[ους]] ἀκούει.
+    distractors: [ος, οι, ον]
+    translation: "The friend hears the words."
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: practice-subject-inflect-1
+    type: inflect
+    prompt: "Write this form of the noun."
+    greek: ἵππος
+    parse: { case: acc, number: sg }
+    forms: [ἵππον]
+    itemRefs:
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: practice-subject-inflect-2
+    type: inflect
+    prompt: "Write this form of the noun."
+    greek: τιμή
+    parse: { case: acc, number: sg }
+    forms: [τιμήν]
+    itemRefs:
+      - { itemType: lemma, itemId: time }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: practice-subject-inflect-3
+    type: inflect
+    prompt: "Write this form of the noun."
+    greek: θεός
+    parse: { case: nom, number: pl }
+    forms: [θεοί]
+    itemRefs:
+      - { itemType: lemma, itemId: theos }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: practice-subject-inflect-4
+    type: inflect
+    prompt: "Write this form of the noun."
+    greek: δοῦλος
+    parse: { case: acc, number: pl }
+    forms: [δούλους]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: pattern, itemId: second-declension-masculine }
+  - id: practice-subject-inflect-5
+    type: inflect
+    prompt: "Write this form of the noun."
+    greek: ἀδελφή
+    parse: { case: nom, number: pl }
+    forms: [ἀδελφαί]
+    itemRefs:
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: practice-subject-read-4
+    type: read-greek
+    prompt: "Complete the sentence: “The girl sees her sister.”"
+    greek: "ἡ κόρη … βλέπει."
+    answers: ["τὴν ἀδελφὴν"]
+    distractors: ["ἡ ἀδελφὴ", "αἱ ἀδελφαὶ", "τὰς ἀδελφὰς"]
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: practice-subject-read-5
+    type: read-greek
+    prompt: "Complete the sentence: “A human being does not know the gods.”"
+    greek: "ὁ ἄνθρωπος … οὐ γιγνώσκει."
+    answers: ["τοὺς θεοὺς"]
+    distractors: ["τὸν θεὸν", "οἱ θεοὶ", "ὁ θεὸς"]
+    itemRefs:
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+      - { itemType: pattern, itemId: second-declension-masculine }
