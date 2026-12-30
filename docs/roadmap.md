@@ -14,7 +14,7 @@ approval (SPEC §3).
   arrive on the Italian site), deploy scripts with backups and hardening,
   SEO basics, lessons rendered on the server, answer sounds, installable
   offline PWA, privacy-friendly analytics. Content model v2: lemma fields,
-  `pattern` items, `parse` and `fill-ending` exercises.
+  `pattern` items, `parse`, `fill-ending` and `inflect` exercises.
 - **Pacing:** lessons fade with their words and suggest a review of the
   faintest one before going on (never a lock); reading Greek reinforces the
   letters it is written with; lessons whose items all last 30 days are
@@ -27,8 +27,8 @@ approval (SPEC §3).
   `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
   branch `feat/audio-prototype`. One English-Erasmian convention for both
   languages when it resumes.
-- **Not yet:** stage 2 beyond lesson 035, the `inflect` exercise, oracle act 3,
-  fragments, shared lexicon.
+- **Not yet:** stage 2 beyond lesson 035, oracle act 3, fragments, shared
+  lexicon.
 
 ## Overview
 
@@ -271,6 +271,6 @@ PWA.
 
 About two months of editorial work per stage (curriculum.md §8), released a
 stage at a time, each with its story chapters and final reading. The
-`inflect` and `principal-parts` exercises arrive before stages 2 and 4. Human
+`principal-parts` exercise arrives before stage 4 (`inflect` is built). Human
 recordings replace the synthetic voice for the core vocabulary and the
 readings.

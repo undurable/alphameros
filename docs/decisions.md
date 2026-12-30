@@ -406,3 +406,17 @@ the stage runs to lesson 030.
   and renumbering.
 - **The stage final (030)** is planned with `read-greek` and `fill-ending`,
   since `fill-lacuna` is Phase 3; it is upgraded when that exercise exists.
+
+## 2026-12-30 — The `inflect` exercise
+
+Planned for stage 2 (curriculum.md §7): given a word and a form in words, the
+learner types it. The first exercise in which Greek is written, not chosen.
+
+- **Accents and breathings are not asked for**, and the feedback shows them.
+  They are hard to type, and the course teaches them for reading. The **iota
+  subscript is asked for**: without it χώρα would pass for χώρᾳ.
+- **Greek keys on the screen**, so nobody needs a Greek keyboard. The field has
+  `inputmode="none"`: on a phone the system keyboard would cover the keys, and
+  most learners have no Greek one installed. A physical Greek keyboard works.
+- **Latin letters are not converted**: the transliteration does not map back to
+  one Greek spelling. The answer can be checked only once it is one Greek word.

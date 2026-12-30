@@ -20,6 +20,7 @@ import { lettersToReinforce } from '../lib/srs/review.ts';
 import { Icon } from './Icon.tsx';
 import { getLearner, useSnapshot } from './learner.ts';
 import { FillEndingExercise } from './FillEndingExercise.tsx';
+import { InflectExercise } from './InflectExercise.tsx';
 import { MatchExercise } from './MatchExercise.tsx';
 import { ParseExercise } from './ParseExercise.tsx';
 import { PatternTable } from './PatternTable.tsx';
@@ -275,6 +276,14 @@ export default function LessonPlayer({
         />
       ) : exercise.type === 'fill-ending' ? (
         <FillEndingExercise
+          key={exercise.id}
+          exercise={exercise}
+          t={m.exercise}
+          fragment={fragment}
+          onDone={(ok) => void finish(exercise.id, refsResult(ok))}
+        />
+      ) : exercise.type === 'inflect' ? (
+        <InflectExercise
           key={exercise.id}
           exercise={exercise}
           t={m.exercise}

@@ -244,6 +244,12 @@ const en = {
     check: 'Check',
     endings: 'Endings',
     gap: 'missing ending',
+    inflect: {
+      answer: 'The form',
+      hint: 'Accents and breathings are not needed. The iota subscript is: ᾳ, ῃ, ῳ.',
+      keys: 'Greek letters',
+      delete: 'Delete',
+    },
     parse: {
       dimensions: {
         case: 'Case',
@@ -596,6 +602,12 @@ const it: Messages = {
     check: 'Verifica',
     endings: 'Desinenze',
     gap: 'desinenza mancante',
+    inflect: {
+      answer: 'La forma',
+      hint: 'Accenti e spiriti non servono. Lo iota sottoscritto sì: ᾳ, ῃ, ῳ.',
+      keys: 'Lettere greche',
+      delete: 'Cancella',
+    },
     parse: {
       dimensions: {
         case: 'Caso',
