@@ -1,0 +1,18 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows an example and asks what it means.
+id: adjective-position
+stage: 2
+title: 'The wise teacher, the teacher is wise'
+explanation: >-
+  Right after the article, the adjective describes: ὁ σοφὸς διδάσκαλος or ὁ
+  διδάσκαλος ὁ σοφός, “the wise teacher”. Outside the article and its noun,
+  it makes a statement, and Greek can leave out “is”: ὁ διδάσκαλος σοφός or
+  σοφὸς ὁ διδάσκαλος, “the teacher is wise”.
+table:
+  columns: [example]
+  rows:
+    - { label: the wise teacher, forms: [ὁ σοφὸς διδάσκαλος] }
+    - { label: the teacher is wise, forms: [ὁ διδάσκαλος σοφός] }
+    - { label: the new book, forms: [τὸ βιβλίον τὸ νέον] }
+    - { label: the book is new, forms: [νέον τὸ βιβλίον] }
+related: [adjective-agreement, article]

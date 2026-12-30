@@ -154,3 +154,12 @@ adjective-agreement:
     desinenza del nome: ὁ καλὸς ποιητής, ἡ καλὴ ὁδός.
   columns: [maschile, femminile, neutro]
   rows: [nominativo singolare, accusativo singolare, nominativo plurale, accusativo plurale]
+adjective-position:
+  title: 'Il maestro saggio, il maestro è saggio'
+  explanation: >-
+    Subito dopo l'articolo, l'aggettivo descrive: ὁ σοφὸς διδάσκαλος oppure ὁ
+    διδάσκαλος ὁ σοφός, «il maestro saggio». Fuori dal gruppo di articolo e
+    nome fa un'affermazione, e il greco può tralasciare «è»: ὁ διδάσκαλος
+    σοφός oppure σοφὸς ὁ διδάσκαλος, «il maestro è saggio».
+  columns: [esempio]
+  rows: [il maestro saggio, il maestro è saggio, il libro nuovo, il libro è nuovo]

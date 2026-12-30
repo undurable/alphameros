@@ -1,0 +1,79 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: poieo
+    greek: ποιέω
+    translit: poieō
+    gloss: I make, do
+    pos: verb
+    derivatives: [poet, poem]
+    stage: 2
+    tags:
+      - lesson-32
+  - id: katharos
+    greek: καθαρός
+    translit: katharos
+    gloss: clean, pure
+    pos: adj
+    derivatives: [catharsis]
+    stage: 2
+    tags:
+      - lesson-32
+  - id: diphros
+    greek: δίφρος
+    translit: diphros
+    gloss: stool, seat
+    pos: noun
+    genitive: δίφρου
+    gender: m
+    stage: 2
+    tags:
+      - lesson-32
+  - id: xylon
+    greek: ξύλον
+    translit: xylon
+    gloss: wood, piece of wood
+    pos: noun
+    genitive: ξύλου
+    gender: n
+    derivatives: [xylophone]
+    stage: 2
+    tags:
+      - lesson-32
+  - id: lithos
+    greek: λίθος
+    translit: lithos
+    gloss: stone
+    pos: noun
+    genitive: λίθου
+    gender: m
+    derivatives: [lithography, megalith]
+    stage: 2
+    tags:
+      - lesson-32
+  - id: plousios
+    greek: πλούσιος
+    translit: plousios
+    gloss: rich
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-32
+  - id: koinos
+    greek: κοινός
+    translit: koinos
+    gloss: common, shared
+    pos: adj
+    derivatives: [Koine]
+    stage: 2
+    tags:
+      - lesson-32
+  - id: deinos
+    greek: δεινός
+    translit: deinos
+    gloss: terrible; clever, skilled
+    pos: adj
+    derivatives: [dinosaur]
+    stage: 2
+    tags:
+      - lesson-32

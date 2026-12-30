@@ -267,3 +267,12 @@ rhadios: { gloss: 'facile' }
 chalepos: { gloss: 'difficile, duro' }
 axios: { gloss: 'degno (con il genitivo)', derivatives: [assioma] }
 dikaios: { gloss: 'giusto' }
+# 31-the-rich-stranger
+poieo: { gloss: 'faccio', derivatives: [poeta, poesia] }
+katharos: { gloss: 'pulito, puro', derivatives: [catarsi] }
+diphros: { gloss: 'sgabello, sedile' }
+xylon: { gloss: 'legno, pezzo di legno', derivatives: [xilofono] }
+lithos: { gloss: 'pietra', derivatives: [litografia, megalite] }
+plousios: { gloss: 'ricco' }
+koinos: { gloss: 'comune, condiviso', derivatives: [koinè] }
+deinos: { gloss: 'terribile; abile', derivatives: [dinosauro] }

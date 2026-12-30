@@ -1,0 +1,246 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 24: the pupil cleans the workshop, Kallias brings wood and a
+# stool, and a rich stranger comes to buy Aesop's fable. It is not for sale, but
+# he may have a copy.
+# Closing line: χαλεπὰ τὰ καλά, a proverb quoted by Plato (Hippias Major 304e,
+# Republic 4, 435c); public domain (Burnet's Oxford text), edition to record in
+# review.
+id: the-rich-stranger
+order: 32
+title: The rich stranger
+objectives:
+  - "Tell “the wise teacher” (ὁ σοφὸς διδάσκαλος) from “the teacher is wise” (ὁ διδάσκαλος σοφός)"
+  - "Read a sentence with no “is” in it"
+  - "Follow the story: a customer comes to the workshop"
+lemmaIds: [poieo, katharos, diphros, xylon, lithos, plousios, koinos, deinos]
+patternIds: [adjective-position]
+exercises:
+  - id: richman-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: poieo }
+      - { itemType: lemma, itemId: katharos }
+      - { itemType: lemma, itemId: diphros }
+      - { itemType: lemma, itemId: xylon }
+      - { itemType: lemma, itemId: lithos }
+  - id: richman-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: plousios }
+      - { itemType: lemma, itemId: koinos }
+      - { itemType: lemma, itemId: deinos }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: axios }
+  - id: richman-story-1
+    type: read-greek
+    prompt: "Chapter twenty-four. ποιέω is “I make”; it contracts, like φιλέω. καθαρός is “clean”. What does this mean?"
+    greek: ὁ νέος μαθητὴς τὸ ἐργαστήριον καθαρὸν ποιεῖ.
+    answers: ["The new pupil makes the workshop clean."]
+    distractors: ["The pupil makes the clean workshop new.", "The new pupil looks for the clean workshop.", "The pupil is new, and the workshop is clean."]
+    itemRefs:
+      - { itemType: lemma, itemId: neos }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: ergasterion }
+      - { itemType: lemma, itemId: katharos }
+      - { itemType: lemma, itemId: poieo }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: richman-story-2
+    type: read-greek
+    prompt: "ξύλα are pieces of wood (xylophone); δίφρος is a stool. What does this mean?"
+    greek: ὁ δὲ Καλλίας ξύλα καὶ τὸν μικρὸν δίφρον φέρει.
+    answers: ["And Kallias brings wood and the small stool."]
+    distractors: ["And Kallias brings stones and the small stool.", "And Kallias brings wood; the stool is small.", "And the small Kallias brings wood and a stool."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: xylon }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: diphros }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: richman-story-3
+    type: read-greek
+    prompt: "πλούσιος is “rich”. What does this mean?"
+    greek: πλούσιος ξένος ἥκει καὶ ἐν τῷ μικρῷ δίφρῳ καθίζει.
+    answers: ["A rich stranger arrives and sits on the small stool."]
+    distractors: ["A rich stranger arrives and buys the small stool.", "The stranger is rich and has a small stool.", "A stranger arrives and sits on the rich man's stool."]
+    itemRefs:
+      - { itemType: lemma, itemId: plousios }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: diphros }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: richman-story-4
+    type: read-greek
+    prompt: "What does the stranger want?"
+    greek: ὁ ξένος λέγει· «τὸν παλαιὸν μῦθον ἀγοράζειν ἐθέλω.»
+    answers: ["The stranger says: “I want to buy the old story.”"]
+    distractors: ["The stranger says: “I want to sell the old story.”", "The stranger says: “The story I want to buy is not old.”", "The old stranger says: “I want to buy the story.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: agorazo }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: richman-story-5
+    type: read-greek
+    prompt: "κοινός is “common, shared”. Outside the article and noun, the adjective says “is”. What does Mnesitheos answer?"
+    greek: «οὐκ ἔξεστι τὸν μῦθον πωλεῖν· κοινὸς γὰρ ὁ μῦθος.»
+    answers: ["“The story may not be sold; for the story belongs to everyone.”"]
+    distractors: ["“The story must be sold; for the story belongs to everyone.”", "“One may not sell the common story of the stranger.”", "“The story may not be sold; for the story is old.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: exesti }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: poleo }
+      - { itemType: lemma, itemId: koinos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: richman-story-6
+    type: read-greek
+    prompt: "δεινός is “terrible” (dinosaur, “terrible lizard”); with an infinitive, “terribly good at”. What does the stranger say?"
+    greek: «δεινὸς εἶ λέγειν, ὦ Μνησίθεε.»
+    answers: ["“You are clever at speaking, Mnesitheos.”"]
+    distractors: ["“You are afraid to speak, Mnesitheos.”", "“You must speak, Mnesitheos.”", "“Mnesitheos speaks of terrible things.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: deinos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: vocative }
+  - id: richman-story-7
+    type: read-greek
+    prompt: "What does the stranger ask for, and why should Mnesitheos agree?"
+    greek: «γράφε οὖν τὸν μῦθον ἐν λευκῷ χάρτῃ· καλὸς γὰρ ὁ μισθός.»
+    answers: ["“So write the story on white papyrus; for the pay is good.”"]
+    distractors: ["“So read the story on the white papyrus; for the pay is good.”", "“So write the story on white papyrus; for the beautiful wage is small.”", "“So write the story on white papyrus; for the craft is good.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: leukos }
+      - { itemType: lemma, itemId: chartes }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: misthos }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: richman-position-1
+    type: read-greek
+    prompt: "Look at where the adjective stands. What does it mean?"
+    greek: ὁ ξένος πλούσιος.
+    answers: ["The stranger is rich."]
+    distractors: ["the rich stranger", "a stranger and a rich man", "The strangers are rich."]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: plousios }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: richman-position-2
+    type: read-greek
+    prompt: "And here? The article comes twice. λίθος is a stone."
+    greek: ὁ λίθος ὁ λευκός
+    answers: ["the white stone"]
+    distractors: ["The stone is white.", "the stone and the white one", "The stones are white."]
+    itemRefs:
+      - { itemType: lemma, itemId: lithos }
+      - { itemType: lemma, itemId: leukos }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: richman-parse-1
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: ὁ δίφρος τοῦ πλουσίου ξένου ἐνθάδε ἐστίν.
+    form: τοῦ πλουσίου ξένου
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: diphros }
+      - { itemType: lemma, itemId: plousios }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: richman-fill-1
+    type: fill-ending
+    prompt: "Complete the adjective: more than one stone, and they are carried."
+    text: οἱ δοῦλοι τοὺς μεγάλους καὶ λευκ[[οὺς]] λίθους φέρουσιν.
+    distractors: [οὶ, ὸν, ὰς]
+    translation: "The slaves carry the big white stones."
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: leukos }
+      - { itemType: lemma, itemId: lithos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: richman-fill-2
+    type: fill-ending
+    prompt: "Complete the adjective: φωνή is feminine, and after ρ it has -α."
+    text: ἡ φωνὴ τοῦ ξένου καθαρ[[ά]] ἐστιν.
+    distractors: [ός, όν, ή]
+    translation: "The stranger's voice is clear."
+    itemRefs:
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: katharos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: richman-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The common road is difficult.”"
+    greek: … ὁδὸς χαλεπή.
+    answers: ["ἡ κοινὴ"]
+    distractors: ["ἡ κοινὸς", "ὁ κοινὸς", "κοινὴ ἡ"]
+    itemRefs:
+      - { itemType: lemma, itemId: koinos }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: richman-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: μὴ λεῖπε τὸν ἀγαθὸν φίλον· ἄξιος γάρ ἐστι τιμῆς.
+    answers: ["Do not leave a good friend; for he is worthy of honour."]
+    distractors: ["Do not leave a good friend; for you are worthy of honour.", "A good friend does not leave; for he is worthy of honour.", "Leave a bad friend; for he is not worthy of honour."]
+    itemRefs:
+      - { itemType: lemma, itemId: me }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: lemma, itemId: agathos }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: axios }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: time }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: richman-motto
+    type: read-greek
+    prompt: "A proverb Socrates quotes in Plato. There is no article before χαλεπά, and no verb. What does it mean?"
+    greek: χαλεπὰ τὰ καλά.
+    answers: ["Beautiful things are difficult."]
+    distractors: ["the difficult, beautiful things", "Difficult things are ugly.", "Beautiful things are easy."]
+    itemRefs:
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: pattern, itemId: adjective-position }
