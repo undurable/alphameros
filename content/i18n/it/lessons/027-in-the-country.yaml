@@ -1,0 +1,67 @@
+# Italian: content/lessons/027-in-the-country.yaml. License: CC BY-SA 4.0.
+id: in-the-country
+title: In campagna
+objectives:
+  - "Nominare ciò che si trova in campagna: ποταμός, πρόβατον, ἄμπελος, καρπός"
+  - "Usare insieme, in una storia, ciò che lo stadio 1 ha insegnato"
+  - "Seguire la storia: il giovane soldato guarisce"
+exercises:
+  country-match-1: { prompt: Abbina ogni parola al suo significato }
+  country-match-2: { prompt: Abbina ogni parola al suo significato }
+  country-story-1:
+    prompt: "Capitolo diciannovesimo. Che cosa significa?"
+    answers: ["Il medico guarda la ferita e dice: «Non è più brutta.»"]
+    distractors: ["Il medico guarda la ferita e dice: «È ancora brutta.»", "Il giovane guarda la ferita e dice: «Non è più brutta.»", "Il medico cura la ferita e dice: «Non è piccola.»"]
+  country-story-2:
+    prompt: "ὑγίεια è la salute (igiene). Che cosa dice il medico al giovane?"
+    answers: ["«Bisogna stare in campagna: i campi infatti conservano la salute.»"]
+    distractors: ["«Si può stare in campagna: i campi infatti conservano la salute.»", "«Bisogna stare in campagna: i campi dunque conservano la salute.»", "«Non bisogna stare in campagna: i campi infatti portano la malattia.»"]
+  country-story-3:
+    prompt: "Il contadino è il fratello del medico. Che cosa significa?"
+    answers: ["Mnesiteo dunque conduce il giovane; il contadino apre la porta e si rallegra."]
+    distractors: ["Il giovane dunque conduce Mnesiteo; il contadino apre la porta e si rallegra.", "Mnesiteo infatti conduce il giovane; il contadino sorveglia la porta e si rallegra.", "Mnesiteo dunque conduce il contadino; il giovane apre la porta e si rallegra."]
+  country-story-4:
+    prompt: "ποταμός è il fiume (ippopotamo, «cavallo di fiume»); πρόβατα sono le pecore. Che cosa significa?"
+    answers: ["Nei campi ci sono un fiume e molte pecore."]
+    distractors: ["Nei campi ci sono un fiume e molti cavalli.", "Nel fiume ci sono molte pecore.", "Nei campi ci sono una casa e molte pecore."]
+  country-story-5:
+    prompt: "μεσημβρία è mezzogiorno, la metà del giorno (ἡμέρα); σκιά è l’ombra. Che cosa significa?"
+    answers: ["È mezzogiorno; gli amici siedono all’ombra e bevono l’acqua del fiume."]
+    distractors: ["È sera; gli amici siedono all’ombra e bevono l’acqua del fiume.", "È mezzogiorno; gli amici dormono all’ombra e bevono vino.", "È mezzogiorno; l’amico siede nel fiume e beve l’acqua."]
+  country-story-6:
+    prompt: "ἄμπελος è la vite: finisce in -ος ma è femminile, come ὁδός. καρπός è il frutto, il raccolto. Che cosa dice il contadino?"
+    answers: ["«Le viti sono belle, ma il frutto è ancora piccolo.»"]
+    distractors: ["«Le viti sono belle, ma il frutto non è più piccolo.»", "«Le viti sono piccole, ma il frutto è bello.»", "«La vite è bella, e il frutto è già grande.»"]
+  country-story-7:
+    prompt: "σπείρω è «semino» (diaspora). Che cosa dice il contadino?"
+    answers: ["«Io semino, ma è la terra che porta il raccolto.»"]
+    distractors: ["«Io semino, ma la terra non porta raccolto.»", "«Tu semini, ma è la terra che porta il raccolto.»", "«Io porto il raccolto, e la terra è buona.»"]
+  country-story-8:
+    prompt: "Che cosa dice il giovane soldato?"
+    answers: ["«Qui c’è pace, amico: non ho più paura.»"]
+    distractors: ["«Qui c’è guerra, amico: ho ancora paura.»", "«Qui c’è pace, amico: non hai più paura.»", "«Qui c’è pace, amici: ho ancora il libro.»"]
+  country-parse-1: { prompt: "Dove dormono le pecore? Indica la forma delle parole evidenziate." }
+  country-parse-2: { prompt: "Il neutro è uguale come soggetto e come oggetto: decide la frase. Indica la forma delle parole evidenziate." }
+  country-parse-3: { prompt: "Chi semina? Indica persona e numero del verbo evidenziato." }
+  country-fill-1:
+    prompt: "Completa la parola: più di una vite, e vengono guardate. Le desinenze sono quelle di λόγος."
+    translation: "Il contadino guarda le viti."
+  country-fill-2:
+    prompt: "Completa la parola: l’acqua di che cosa?"
+    translation: "L’acqua del fiume è buona."
+  country-form-1:
+    prompt: "Completa la frase: «Il contadino ora non semina.»"
+    answers: ["οὐ"]
+    distractors: ["οὐκ", "οὐχ", "μή"]
+  country-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Mirrine sacrifica ad Asclepio: il giovane infatti non è più malato."]
+    distractors: ["Mirrine sacrifica ad Asclepio: il giovane infatti è ancora malato.", "Mirrine sacrifica ad Asclepio: il giovane dunque non è più malato.", "Il giovane sacrifica ad Asclepio: Mirrine infatti non è più malata."]
+  country-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["Sveglia i servi, Mirrine: è l’alba, infatti."]
+    distractors: ["Non svegliare i servi, Mirrine: è notte, infatti.", "Mirrine sveglia i servi: è l’alba, infatti.", "Sveglia il servo, Mirrine: è l’alba, infatti."]
+  country-motto:
+    prompt: "L’inizio di un antico canto conviviale ateniese. ὑγιαίνειν, «essere sano», va con ὑγίεια; ἄριστον è «la cosa migliore»; ἀνδρί è «per un uomo». Che cosa significa?"
+    answers: ["Essere sano è la cosa migliore per un uomo mortale."]
+    distractors: ["Essere saggio è la cosa migliore per un uomo mortale.", "Essere sano è la cosa migliore per un dio immortale.", "Un uomo mortale non è mai sano."]

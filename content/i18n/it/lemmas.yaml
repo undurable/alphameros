@@ -231,3 +231,12 @@ bomos: { gloss: 'altare' }
 thysia: { gloss: 'sacrificio, offerta' }
 therapeuo: { gloss: 'servo; curo', derivatives: [terapia] }
 egeiro: { gloss: 'sveglio, risveglio' }
+# 26-in-the-country
+hygieia: { gloss: 'salute', derivatives: [igiene] }
+potamos: { gloss: 'fiume', derivatives: [ippopotamo, Mesopotamia] }
+probaton: { gloss: 'pecora' }
+mesembria: { gloss: 'mezzogiorno; sud' }
+skia: { gloss: 'ombra' }
+ampelos: { gloss: 'vite', derivatives: [ampelografia] }
+karpos: { gloss: 'frutto; raccolto', derivatives: [pericarpo] }
+speiro: { gloss: 'semino', derivatives: [diaspora] }
