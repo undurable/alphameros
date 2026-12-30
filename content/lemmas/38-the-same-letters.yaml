@@ -1,0 +1,75 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: autos
+    greek: αὐτός
+    translit: autos
+    gloss: himself, herself, itself; the same (after the article); him, her, it
+    pos: pron
+    derivatives: [autograph, automatic]
+    stage: 2
+    tags:
+      - lesson-39
+  - id: allos
+    greek: ἄλλος
+    translit: allos
+    gloss: other, another
+    pos: adj
+    derivatives: [allergy, allophone]
+    stage: 2
+    tags:
+      - lesson-39
+  - id: homoios
+    greek: ὅμοιος
+    translit: homoios
+    gloss: like, similar (with the dative)
+    pos: adj
+    derivatives: [homeopathy]
+    stage: 2
+    tags:
+      - lesson-39
+  - id: delos
+    greek: δῆλος
+    translit: dēlos
+    gloss: clear, plain
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-39
+  - id: idios
+    greek: ἴδιος
+    translit: idios
+    gloss: one's own, private
+    pos: adj
+    derivatives: [idiom, idiosyncrasy]
+    stage: 2
+    tags:
+      - lesson-39
+  - id: oligos
+    greek: ὀλίγος
+    translit: oligos
+    gloss: little; (plural) few
+    pos: adj
+    derivatives: [oligarchy]
+    stage: 2
+    tags:
+      - lesson-39
+  - id: topos
+    greek: τόπος
+    translit: topos
+    gloss: place
+    pos: noun
+    genitive: τόπου
+    gender: m
+    derivatives: [topography, utopia]
+    stage: 2
+    tags:
+      - lesson-39
+  - id: euthys
+    greek: εὐθύς
+    translit: euthys
+    gloss: at once, immediately
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-39

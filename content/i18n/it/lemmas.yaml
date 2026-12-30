@@ -330,3 +330,12 @@ symbouleuo: { gloss: 'consiglio (+ dativo)' }
 aresko: { gloss: 'piaccio (+ dativo)' }
 chrysos: { gloss: 'oro', derivatives: [crisantemo, crisalide] }
 chora: { gloss: 'paese, regione; luogo' }
+# 38-the-same-letters
+autos: { gloss: 'stesso, in persona; lo stesso (dopo l’articolo); lui, lei', derivatives: [autografo, automatico] }
+allos: { gloss: 'altro', derivatives: [allergia, allofono] }
+homoios: { gloss: 'simile (con il dativo)', derivatives: [omeopatia] }
+delos: { gloss: 'chiaro, evidente' }
+idios: { gloss: 'proprio, privato', derivatives: [idioma, idiosincrasia] }
+oligos: { gloss: 'poco; (plurale) pochi', derivatives: [oligarchia] }
+topos: { gloss: 'luogo', derivatives: [topografia, utopia] }
+euthys: { gloss: 'subito' }

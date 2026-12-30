@@ -1,0 +1,22 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows a phrase and asks what it means.
+id: autos
+stage: 2
+title: 'αὐτός: himself, the same, him'
+explanation: >-
+  Three meanings, and the place decides. Outside the article and its noun:
+  “himself”, αὐτὸς ὁ διδάσκαλος. Right after the article: “the same”, ὁ αὐτὸς
+  διδάσκαλος. On its own, in any case but the nominative: “him, her, it,
+  them”, and αὐτοῦ, αὐτῆς are “his, her”. It has the endings of καλός, but
+  the neuter is αὐτό, like τό.
+table:
+  columns: [example]
+  rows:
+    - { label: the teacher himself, forms: [αὐτὸς ὁ διδάσκαλος] }
+    - { label: the same teacher, forms: [ὁ αὐτὸς διδάσκαλος] }
+    - { label: I see him, forms: [βλέπω αὐτόν] }
+    - { label: I see her, forms: [βλέπω αὐτήν] }
+    - { label: I see it, forms: [βλέπω αὐτό] }
+    - { label: his book, forms: [τὸ βιβλίον αὐτοῦ] }
+    - { label: her book, forms: [τὸ βιβλίον αὐτῆς] }
+related: [adjective-position, personal-pronouns]

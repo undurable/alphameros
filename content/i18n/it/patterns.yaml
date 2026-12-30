@@ -231,3 +231,22 @@ personal-pronouns:
     πλοῖον, ὁ ὑμέτερος νόμος.
   columns: [io, noi, tu, voi]
   rows: [nominativo, genitivo, dativo, accusativo]
+autos:
+  title: 'αὐτός: in persona, lo stesso, lui'
+  explanation: >-
+    Tre significati, e decide il posto. Fuori dal gruppo di articolo e nome:
+    «stesso, in persona», αὐτὸς ὁ διδάσκαλος. Subito dopo l'articolo: «lo
+    stesso», ὁ αὐτὸς διδάσκαλος. Da solo, in ogni caso tranne il nominativo:
+    «lui, lei, lo, la, loro», e αὐτοῦ, αὐτῆς sono «di lui, di lei». Ha le
+    desinenze di καλός, ma il neutro è αὐτό, come τό.
+  columns: [esempio]
+  rows:
+    [
+      il maestro in persona,
+      lo stesso maestro,
+      vedo lui,
+      vedo lei,
+      vedo la cosa (neutro),
+      il libro di lui,
+      il libro di lei,
+    ]

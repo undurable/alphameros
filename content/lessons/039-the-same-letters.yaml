@@ -1,0 +1,279 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 31: the stranger himself brings the old book to Theodoros, who
+# knows the hand: the copyist was his own teacher.
+# Closing line: αὐτὸς ἔφα, the saying of the Pythagoreans (Diogenes Laertius
+# 8.46; ἔφα is Doric for ἔφη); public domain, edition to record in review.
+id: the-same-letters
+order: 39
+title: The same letters
+objectives:
+  - "Tell apart αὐτὸς ὁ διδάσκαλος, the teacher himself, and ὁ αὐτὸς διδάσκαλος, the same teacher"
+  - "Say him, her, it, his and her with αὐτός"
+  - "Follow the story: Theodoros knows the letters of the old book"
+lemmaIds: [autos, allos, homoios, delos, idios, oligos, topos, euthys]
+patternIds: [autos]
+exercises:
+  - id: same-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: allos }
+      - { itemType: lemma, itemId: homoios }
+      - { itemType: lemma, itemId: delos }
+      - { itemType: lemma, itemId: oligos }
+  - id: same-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: idios }
+      - { itemType: lemma, itemId: topos }
+      - { itemType: lemma, itemId: euthys }
+      - { itemType: lemma, itemId: chora }
+      - { itemType: lemma, itemId: ischyros }
+  - id: same-story-1
+    type: read-greek
+    prompt: "Chapter thirty-one. Outside the article and its noun, αὐτός is “himself”. What does this mean?"
+    greek: ὁ ξένος αὐτὸς ἥκει καὶ τὸ παλαιὸν βιβλίον φέρει.
+    answers: ["The stranger himself comes and brings the old book."]
+    distractors: ["The same stranger comes and brings the old book.", "The stranger comes and brings him the old book.", "Another stranger comes and brings a new book."]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: same-story-2
+    type: read-greek
+    prompt: "On its own, not in the nominative, αὐτός is “him, her, it”; the neuter is αὐτό, like τό. εὐθύς is “at once”. What does this mean?"
+    greek: ὁ Θεόδωρος αὐτὸ λαμβάνει καὶ εὐθὺς ἀναγιγνώσκει.
+    answers: ["Theodoros takes it and reads at once."]
+    distractors: ["Theodoros himself takes the book, but does not read.", "Theodoros takes him by the hand and reads at once.", "Theodoros takes it and hides it at once."]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: euthys }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: autos }
+  - id: same-story-3
+    type: read-greek
+    prompt: "ὅμοιος is “like”, with the dative. What does Theodoros say?"
+    greek: «τὰ γράμματα ὅμοιά ἐστι τοῖς ἐμοῖς.»
+    answers: ["“The letters are like mine.”"]
+    distractors: ["“The letters are like yours.”", "“The letters are not mine.”", "“My letters are beautiful.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: homoios }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: emos }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: same-story-4
+    type: read-greek
+    prompt: "Right after the article, αὐτός is “the same”. δῆλος is “clear”, ἄλλος “other”. What does he see?"
+    greek: «δῆλόν ἐστιν· ἡ μὲν τέχνη ἡ αὐτή, ὁ δὲ γραμματεὺς ἄλλος.»
+    answers: ["“It is clear: the craft is the same, but the copyist is another.”"]
+    distractors: ["“It is clear: the copyist is the same, but the craft is another.”", "“It is clear: the craft itself is difficult, and so is the copyist's.”", "“It is not clear: her craft is another, and so is the copyist.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: delos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: techne }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: grammateus }
+      - { itemType: lemma, itemId: allos }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: same-story-5
+    type: read-greek
+    prompt: "αὐτοῦ, the genitive, is “his”. What does Theodoros remember?"
+    greek: «ὁ ἐμὸς διδάσκαλός ἐστιν· τὴν φωνὴν αὐτοῦ ἔτι ἀκούω.»
+    answers: ["“It is my teacher; I still hear his voice.”"]
+    distractors: ["“It is my teacher; he still hears my voice.”", "“It is your teacher; I no longer hear his voice.”", "“It is the same teacher; I still hear her voice.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: eti }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: same-story-6
+    type: read-greek
+    prompt: "What does the stranger reveal?"
+    greek: «ἐν τῇ νήσῳ ἄλλα βιβλία τοῦ αὐτοῦ διδασκάλου ἔχομεν.»
+    answers: ["“On the island we have other books by the same teacher.”"]
+    distractors: ["“On the island we have the same books by another teacher.”", "“On the island the teacher himself has other books.”", "“On another island we have his teacher's book.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: allos }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: same-story-7
+    type: read-greek
+    prompt: "ὀλίγοι are “few”; τόπος is a place. What does he add?"
+    greek: «ὀλίγοι τὸν τόπον γιγνώσκουσιν· ἐγὼ δὲ ὑμᾶς εἰς αὐτὸν ἄγω.»
+    answers: ["“Few people know the place; but I am taking you to it.”"]
+    distractors: ["“Few people know the place; but you are taking me to it.”", "“Many people know the place; but I am taking you to another.”", "“Few people know him; but I am taking him to you.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: oligos }
+      - { itemType: lemma, itemId: topos }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: same-story-8
+    type: read-greek
+    prompt: "αὐτῷ is “to him”. What does this mean?"
+    greek: ὁ Μνησίθεος τὸν διδάσκαλον βλέπει καὶ αὐτῷ λέγει· «ἐγώ σε οὐ λείπω.»
+    answers: ["Mnesitheos looks at his teacher and says to him: “I am not leaving you.”"]
+    distractors: ["Mnesitheos looks at his teacher and says to him: “You are not leaving me.”", "The teacher looks at Mnesitheos and says to him: “I am not leaving you.”", "Mnesitheos himself looks at the teacher and says: “I am leaving you.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: same-parse-1
+    type: parse
+    prompt: "Whom do they admire? Name the form of the marked word."
+    greek: οἱ μαθηταὶ αὐτὴν θαυμάζουσιν.
+    form: αὐτὴν
+    answer: { case: acc, number: sg, gender: f }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: pattern, itemId: autos }
+  - id: same-fill-1
+    type: fill-ending
+    prompt: "Complete “the same”."
+    text: αἱ κόραι τὴν αὐτ[[ὴν]] ᾠδὴν μανθάνουσιν.
+    distractors: [ὸν, ὴ, ῆς]
+    translation: "The girls are learning the same song."
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: ode }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: same-fill-2
+    type: fill-ending
+    prompt: "ἄλλος has a neuter like αὐτό. Complete it."
+    text: ὁ ἔμπορος ἄλλ[[ο]] πλοῖον ἀγοράζει.
+    distractors: [ον, ος, ην]
+    translation: "The merchant buys another ship."
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: allos }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: agorazo }
+      - { itemType: pattern, itemId: autos }
+  - id: same-inflect-1
+    type: inflect
+    prompt: "Write “to her”."
+    greek: αὐτός
+    parse: { case: dat, number: sg, gender: f }
+    forms: [αὐτῇ]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: same-inflect-2
+    type: inflect
+    prompt: "Write “them”, of men, as an object."
+    greek: αὐτός
+    parse: { case: acc, number: pl, gender: m }
+    forms: [αὐτούς]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: pattern, itemId: autos }
+  - id: same-position-1
+    type: read-greek
+    prompt: "Look at the place of αὐτός. Choose the right meaning."
+    greek: αὐτὸς ὁ στρατηγός
+    answers: ["the general himself"]
+    distractors: ["the same general", "his general", "another general"]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: pattern, itemId: autos }
+  - id: same-position-2
+    type: read-greek
+    prompt: "And now?"
+    greek: ὁ αὐτὸς στρατηγός
+    answers: ["the same general"]
+    distractors: ["the general himself", "his general", "another general"]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: pattern, itemId: autos }
+  - id: same-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The slaves carry his wine.”"
+    greek: οἱ δοῦλοι τὸν οἶνον … φέρουσιν.
+    answers: ["αὐτοῦ"]
+    distractors: ["αὐτῷ", "αὐτὸν", "αὐτῆς"]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: same-review-1
+    type: read-greek
+    prompt: "ἴδιος is “one's own”, the opposite of κοινός. What does this mean?"
+    greek: οἱ ἀγαθοὶ πολῖται οὐ τὰ ἴδια ἀλλὰ τὰ κοινὰ φυλάττουσιν.
+    answers: ["Good citizens guard not their own things but the common ones."]
+    distractors: ["Good citizens guard not the common things but their own.", "Citizens guard the good things, both their own and the common ones.", "Good citizens have nothing of their own in common."]
+    itemRefs:
+      - { itemType: lemma, itemId: agathos }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: idios }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: koinos }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: same-motto
+    type: read-greek
+    prompt: "Pythagoras's pupils used to end every discussion like this. ἔφα is “said”. What does it mean?"
+    greek: αὐτὸς ἔφα.
+    answers: ["He himself said it."]
+    distractors: ["He said the same.", "I said it to him.", "Another man said it."]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: pattern, itemId: autos }
