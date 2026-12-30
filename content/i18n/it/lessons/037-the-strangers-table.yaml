@@ -1,0 +1,69 @@
+# Italian: content/lessons/037-the-strangers-table.yaml. License: CC BY-SA 4.0.
+id: the-strangers-table
+title: Alla tavola dello straniero
+objectives:
+  - "Usare παρά, πρός, ἐπί, ὑπό e περί, che possono avere tre casi"
+  - "Distinguere da qualcuno, a casa di qualcuno e verso qualcuno"
+  - "Seguire la storia: a cena dallo straniero, e un libro antico"
+exercises:
+  supper-match-1: { prompt: Abbina ogni parola al suo significato }
+  supper-match-2: { prompt: Abbina ogni parola al suo significato }
+  supper-story-1:
+    prompt: "Capitolo ventinovesimo. παρά con l’accusativo è «da, verso» una persona. Che cosa significa?"
+    answers: ["I compagni sono arrivati dallo straniero."]
+    distractors: ["I compagni tornano dalla casa dello straniero.", "I compagni parlano contro lo straniero.", "Gli stranieri sono arrivati dal compagno."]
+  supper-story-2:
+    prompt: "ξενία è l’ospitalità; si parla πρός qualcuno, con l’accusativo. Che cosa significa?"
+    answers: ["Lo straniero dice a Mnesiteo: «Salve, amico: l’ospitalità infatti è un dono degli dèi.»"]
+    distractors: ["Mnesiteo dice allo straniero: «Salve, amico: l’ospitalità infatti è un dono degli dèi.»", "Lo straniero dice a Mnesiteo: «Salve, amico: il dono infatti è per gli dèi.»", "Lo straniero dice di Mnesiteo: «Il mio amico ha l’ospitalità degli dèi.»"]
+  supper-story-3:
+    prompt: "ἐπί con il genitivo è «su»; τράπεζα è la tavola. Che cosa significa?"
+    answers: ["Sulla tavola ci sono pane e olive."]
+    distractors: ["Sotto la tavola ci sono pane e olive.", "Sulla tavola ci sono vino e olive.", "Intorno alla tavola ci sono ulivi."]
+  supper-story-4:
+    prompt: "ὑπό con il dativo è «sotto»; στέγη è il tetto, λύρα una lira. Che cosa significa?"
+    answers: ["Gli amici siedono sotto il tetto, e un servo porta una lira."]
+    distractors: ["Gli amici siedono sul tetto, e un servo porta una lira.", "Gli amici siedono sotto il tetto, e un servo porta una tavola.", "I servi siedono sotto il tetto, e un amico porta una lira."]
+  supper-story-5:
+    prompt: "περί con il genitivo è «su, a proposito di». Bada anche a μετά. Che cosa significa?"
+    answers: ["Dopo cena lo straniero parla dell’isola."]
+    distractors: ["Durante la cena lo straniero parla del mare.", "Dopo cena lo straniero va nell’isola.", "Dopo cena lo straniero parla contro l’isola."]
+  supper-story-6:
+    prompt: "παρά con il genitivo è «da» una persona, l’origine. Che cosa dice lo straniero?"
+    answers: ["«Ho un libro antico, ricevuto da mio fratello.»"]
+    distractors: ["«Mio fratello ha un libro antico.»", "«Ho un libro antico che parla di mio fratello.»", "«Porto un libro antico a mio fratello.»"]
+  supper-story-7:
+    prompt: "Che cosa significa?"
+    answers: ["L’allievo avvicina la lampada al libro e ammira le lettere."]
+    distractors: ["L’allievo avvicina il libro alla lampada e legge le lettere.", "L’allievo allontana la lampada dal libro e nasconde le lettere.", "L’allievo mette la lampada sulla tavola e scrive lettere."]
+  supper-story-8:
+    prompt: "Che cosa dice Mnesiteo del libro?"
+    answers: ["«Il discorso è sulla virtù, ma non ha una fine.»"]
+    distractors: ["«Il discorso è sulla morte, ma non ha un inizio.»", "«La virtù non ha parole, ma ha una fine.»", "«Il discorso è sulla virtù, e la sua fine è bella.»"]
+  supper-story-9:
+    prompt: "παρά con il dativo è «a casa di». Che cosa significa?"
+    answers: ["È notte; i compagni rimangono a casa dello straniero."]
+    distractors: ["È notte; i compagni lasciano la casa dello straniero.", "È notte; i compagni vanno verso la casa dello straniero.", "È notte; lo straniero rimane a casa dei compagni."]
+  supper-parse-1: { prompt: "Con ἐπί l’esercito va «contro». Indica la forma delle parole evidenziate." }
+  supper-parse-2: { prompt: "Sotto che cosa? Indica la forma delle parole evidenziate." }
+  supper-fill-1:
+    prompt: "Completa la parola: da chi?"
+    translation: "Il bambino riceve la lettera dal maestro."
+  supper-inflect-1: { prompt: "περὶ τῆς …, «sulla battaglia»: scrivi la forma del nome." }
+  supper-inflect-2: { prompt: "παρὰ τῷ …, «a casa del medico»: scrivi la forma del nome." }
+  supper-form-1:
+    prompt: "Completa la frase: «I marinai sono arrivati dal medico.»"
+    answers: ["παρὰ τὸν ἰατρὸν"]
+    distractors: ["παρὰ τοῦ ἰατροῦ", "παρὰ τῷ ἰατρῷ", "περὶ τοῦ ἰατροῦ"]
+  supper-form-2:
+    prompt: "Completa la frase: «Il maestro parla della legge.»"
+    answers: ["περὶ τοῦ νόμου"]
+    distractors: ["πρὸς τὸν νόμον", "ὑπὸ τῷ νόμῳ", "κατὰ τοῦ νόμου"]
+  supper-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["A causa della malattia il contadino rimane a letto."]
+    distractors: ["Dopo la malattia il contadino lascia il letto.", "A causa della guerra il contadino rimane nel campo.", "La malattia del contadino non è terribile, ma lui rimane a letto."]
+  supper-motto:
+    prompt: "Protagora, le prime parole del suo libro sugli dèi. οὐκ ἔχω con l’infinito è «non sono in grado di»; εἰδέναι, «sapere». Che cosa dice?"
+    answers: ["Sugli dèi non sono in grado di sapere."]
+    distractors: ["Gli dèi non sono in grado di sapere di me.", "Non voglio parlare contro gli dèi.", "Dagli dèi ho imparato tutto."]

@@ -201,3 +201,23 @@ prepositions-two-cases:
       sopra il villaggio,
       al di là del fiume,
     ]
+prepositions-three-cases:
+  title: 'Da, presso, verso: preposizioni con tre casi'
+  explanation: >-
+    παρά mostra bene l'idea: con il genitivo «da parte di» qualcuno, con il
+    dativo «presso, a casa di» qualcuno, con l'accusativo «verso» qualcuno. Le
+    altre si imparano negli usi più comuni: ἐπί «su» (genitivo) o «contro»
+    (accusativo), ὑπό «sotto» (dativo), περί «a proposito di» (genitivo) o
+    «intorno a» (accusativo), πρός «a, verso» (accusativo).
+  columns: [esempio]
+  rows:
+    [
+      da parte del maestro,
+      a casa del maestro,
+      verso il maestro,
+      sulla tavola,
+      contro il villaggio,
+      sotto il tetto,
+      sulla guerra (argomento),
+      verso il mare,
+    ]

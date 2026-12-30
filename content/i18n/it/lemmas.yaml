@@ -310,3 +310,13 @@ kepos: { gloss: 'giardino, orto' }
 nephele: { gloss: 'nuvola' }
 anemos: { gloss: 'vento', derivatives: [anemometro, anemone] }
 ischyros: { gloss: 'forte' }
+# 36-the-strangers-table
+para: { gloss: 'da qualcuno (con il genitivo); presso (con il dativo); verso qualcuno (con l’accusativo)', derivatives: [parallelo, paragrafo] }
+pros: { gloss: 'a, verso (con l’accusativo)', derivatives: [prosodia, protesi] }
+epi: { gloss: 'su (con il genitivo); contro, sopra (con l’accusativo)', derivatives: [epigrafe, epidemia] }
+hypo: { gloss: 'sotto (con il dativo)', derivatives: [ipotesi, ipodermico] }
+peri: { gloss: 'su, a proposito di (con il genitivo); intorno a (con l’accusativo)', derivatives: [perimetro, periscopio] }
+trapeza: { gloss: 'tavola', derivatives: [trapezio] }
+stege: { gloss: 'tetto', derivatives: [stegosauro] }
+xenia: { gloss: 'ospitalità' }
+lyra: { gloss: 'lira (lo strumento)', derivatives: [lira, lirico] }
