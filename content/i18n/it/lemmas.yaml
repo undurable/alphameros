@@ -339,3 +339,8 @@ idios: { gloss: 'proprio, privato', derivatives: [idioma, idiosincrasia] }
 oligos: { gloss: 'poco; (plurale) pochi', derivatives: [oligarchia] }
 topos: { gloss: 'luogo', derivatives: [topografia, utopia] }
 euthys: { gloss: 'subito' }
+# 39-the-decision
+boule: { gloss: 'consiglio, piano; assemblea' }
+horkos: { gloss: 'giuramento' }
+eleutheros: { gloss: 'libero' }
+aristos: { gloss: 'il migliore, ottimo', derivatives: [aristocrazia] }

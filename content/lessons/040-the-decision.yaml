@@ -1,0 +1,312 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Reading/check lesson (curriculum.md §3): no new grammar, four new lemmas,
+# cumulative review of lessons 036-039 (prepositions with two and three cases,
+# personal pronouns, αὐτός).
+# Story, chapter 32: Mnesitheos asks his friends for advice. Theodoros sets him
+# free to go, and the pupil promises to look after the old man. The voyage
+# itself is kept for stage 3.
+# Closing line: φίλοις βοήθει, one of the Delphic precepts (Stobaeus 3.1.173);
+# public domain, edition to record in review.
+id: the-decision
+order: 40
+title: The decision
+objectives:
+  - "Read a longer chapter: to stay or to go"
+  - "Review the prepositions, the pronouns and αὐτός"
+  - "A precept from Delphi about friends"
+lemmaIds: [boule, horkos, eleutheros, aristos]
+exercises:
+  - id: decision-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: boule }
+      - { itemType: lemma, itemId: horkos }
+      - { itemType: lemma, itemId: eleutheros }
+      - { itemType: lemma, itemId: aristos }
+      - { itemType: lemma, itemId: topos }
+  - id: decision-story-1
+    type: read-greek
+    prompt: "Chapter thirty-two. βουλή is advice. What does this mean?"
+    greek: νύξ ἐστιν· ὁ Μνησίθεος περὶ τῆς νήσου βουλὴν ζητεῖ.
+    answers: ["It is night; Mnesitheos is looking for advice about the island."]
+    distractors: ["It is night; Mnesitheos is looking for the island in a book.", "It is night; Mnesitheos gives advice to the stranger from the island.", "It is night; Mnesitheos is walking around the island."]
+    itemRefs:
+      - { itemType: lemma, itemId: nyx }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: boule }
+      - { itemType: lemma, itemId: zeteo }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: decision-story-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ Καλλίας αὐτῷ λέγει· «βαῖνε εἰς τὴν νῆσον μετὰ τοῦ ξένου.»
+    answers: ["Kallias says to him: “Go to the island with the stranger.”"]
+    distractors: ["Kallias says to him: “Go to the island after the stranger.”", "He says to Kallias: “Go to the island with the stranger.”", "Kallias himself says: “I am going to the island with the stranger.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: decision-story-3
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἡ δὲ Μυρρίνη λέγει· «ἆρα διὰ τὸν χρυσὸν τὸν σὸν διδάσκαλον λείπεις;»
+    answers: ["But Myrrhine says: “Are you leaving your teacher because of the gold?”"]
+    distractors: ["But Myrrhine says: “Are you leaving the gold because of your teacher?”", "But Myrrhine says: “Is your teacher leaving you because of the gold?”", "But Myrrhine says: “Are you taking the gold to your teacher?”"]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: chrysos }
+      - { itemType: lemma, itemId: sos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: decision-story-4
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ Μνησίθεος παρὰ τῷ διδασκάλῳ καθίζει καὶ περὶ τοῦ πλοίου λέγει.
+    answers: ["Mnesitheos sits down beside his teacher and talks about the ship."]
+    distractors: ["Mnesitheos sits down in the ship and talks about his teacher.", "Mnesitheos comes from his teacher and talks about the ship.", "The teacher sits down beside Mnesitheos and talks about the ship."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: decision-story-5
+    type: read-greek
+    prompt: "ἐλεύθερος is “free”. What does Theodoros say?"
+    greek: «ἐλεύθερος εἶ, ὦ τέκνον· τὰ γὰρ βιβλία σε μένει.»
+    answers: ["“You are free, my child; for the books are waiting for you.”"]
+    distractors: ["“I am free, my child; for the books are waiting for me.”", "“You are free, my child; for you are waiting for the books.”", "“You are not free, my child; for the books are waiting for us.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: eleutheros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: second-declension-neuter }
+      - { itemType: pattern, itemId: vocative }
+  - id: decision-story-6
+    type: read-greek
+    prompt: "ἄριστος is “best” (aristocracy). What does he add?"
+    greek: «σὺ γὰρ ἄριστος εἶ τῶν ἐμῶν μαθητῶν.»
+    answers: ["“For you are the best of my pupils.”"]
+    distractors: ["“For I am the best of your teachers.”", "“For my pupils are the best.”", "“For you are the first of our pupils.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: aristos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: decision-story-7
+    type: read-greek
+    prompt: "What does the pupil say?"
+    greek: «ἐγὼ παρὰ τῷ Θεοδώρῳ μένω καὶ αὐτὸν θεραπεύω.»
+    answers: ["“I am staying with Theodoros and taking care of him.”"]
+    distractors: ["“I am staying with Theodoros, and he is taking care of me.”", "“Theodoros himself is staying with me and taking care of you.”", "“I am going to Theodoros and speaking about him.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: therapeuo }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: decision-story-8
+    type: read-greek
+    prompt: "ὅρκος is an oath. What does this mean?"
+    greek: ὁ νεανίας πρὸς αὐτοὺς λέγει· «ὁ ἐμὸς λόγος ὅρκος ἐστίν.»
+    answers: ["The young man says to them: “My word is an oath.”"]
+    distractors: ["The young man says to him: “Your word is an oath.”", "They say to the young man: “Our word is an oath.”", "The young man says to them: “An oath is only a word.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: horkos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: decision-story-9
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὄρθρος ἐστίν· ὁ Μνησίθεος αὐτὸς παρὰ τὸν ξένον ἥκει καὶ λέγει· «μετὰ σοῦ βαίνω.»
+    answers: ["It is dawn; Mnesitheos himself comes to the stranger and says: “I am going with you.”"]
+    distractors: ["It is dawn; the same Mnesitheos comes from the stranger and says: “He is going with you.”", "It is dawn; the stranger himself comes to Mnesitheos and says: “I am going with you.”", "It is dawn; Mnesitheos comes to the stranger and says: “You are going without me.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: orthros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: decision-parse-1
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: οἱ ναῦται περὶ τῶν ἰδίων ἔργων λέγουσιν.
+    form: τῶν ἰδίων ἔργων
+    answer: { case: gen, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: idios }
+      - { itemType: lemma, itemId: ergon }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: decision-parse-2
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: ὁ στρατηγὸς ἡμᾶς κελεύει μένειν.
+    form: ἡμᾶς
+    answer: { person: '1', case: acc, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: keleuo }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: decision-fill-1
+    type: fill-ending
+    prompt: "Complete the adjective."
+    text: οἱ φίλοι τὴν ἀρίστ[[ην]] βουλὴν ἔχουσιν.
+    distractors: [αν, η, ον]
+    translation: "Friends have the best advice."
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: aristos }
+      - { itemType: lemma, itemId: boule }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: decision-fill-2
+    type: fill-ending
+    prompt: "Complete the word: from whom? It is a masculine in -ης."
+    text: ὁ δοῦλος παρὰ τοῦ δεσπότ[[ου]] ἥκει.
+    distractors: [ης, ην, ῃ]
+    translation: "The slave comes from his master."
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: despotes }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: decision-inflect-1
+    type: inflect
+    prompt: "διὰ τὸν …, “because of the oath”: write the form of the noun."
+    greek: ὅρκος
+    parse: { case: acc, number: sg }
+    forms: [ὅρκον]
+    itemRefs:
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: horkos }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: decision-inflect-2
+    type: inflect
+    prompt: "μετὰ …, “with you”: write the form that “with” wants."
+    greek: σύ
+    parse: { case: gen, number: sg }
+    forms: [σοῦ]
+    itemRefs:
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: decision-position-1
+    type: read-greek
+    prompt: "Look at the place of αὐτός. Choose the right meaning."
+    greek: ἡ αὐτὴ βουλή
+    answers: ["the same advice"]
+    distractors: ["the advice itself", "her advice", "the best advice"]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: boule }
+      - { itemType: pattern, itemId: autos }
+  - id: decision-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “After the war the soldiers are free.”"
+    greek: … οἱ στρατιῶται ἐλεύθεροί εἰσιν.
+    answers: ["μετὰ τὸν πόλεμον"]
+    distractors: ["μετὰ τοῦ πολέμου", "διὰ τοῦ πολέμου", "περὶ τοῦ πολέμου"]
+    itemRefs:
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: eleutheros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: decision-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: κατὰ τὸν νόμον οἱ ἐλεύθεροι πολῖται ἐν τῇ ἀγορᾷ λέγουσιν.
+    answers: ["According to the law the free citizens speak in the agora."]
+    distractors: ["The free citizens speak against the law in the agora.", "Because of the law the citizens in the agora are free.", "According to the law the citizens are free to leave the agora."]
+    itemRefs:
+      - { itemType: lemma, itemId: kata }
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: eleutheros }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: decision-motto
+    type: read-greek
+    prompt: "One of the precepts of Delphi: an order, with the dative. What does it mean?"
+    greek: φίλοις βοήθει.
+    answers: ["Help your friends."]
+    distractors: ["Friends help.", "Your friend helps you.", "Do not ask your friends for help."]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: boetheo }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: genitive-and-dative }
