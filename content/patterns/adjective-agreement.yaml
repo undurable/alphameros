@@ -1,0 +1,21 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Nominative and accusative only: the genitive and dative add nothing new, and
+# are in the explanation. Forms shared by two cells (καλόν, καλά) are never
+# asked alone.
+id: adjective-agreement
+stage: 2
+title: 'Adjectives: three endings, one noun'
+explanation: >-
+  An adjective takes the gender, number and case of its noun: -ος like λόγος,
+  -η like τιμή, -ον like δῶρον, in every case. After ε, ι or ρ the feminine
+  has -α: νέα, δικαία, μικρά. It agrees with the gender, not with the ending
+  of the noun: ὁ καλὸς ποιητής, ἡ καλὴ ὁδός.
+table:
+  columns: [masculine, feminine, neuter]
+  columnParse: [{ gender: m }, { gender: f }, { gender: n }]
+  rows:
+    - { label: nominative singular, parse: { case: nom, number: sg }, forms: [καλός, καλή, καλόν] }
+    - { label: accusative singular, parse: { case: acc, number: sg }, forms: [καλόν, καλήν, καλόν] }
+    - { label: nominative plural, parse: { case: nom, number: pl }, forms: [καλοί, καλαί, καλά] }
+    - { label: accusative plural, parse: { case: acc, number: pl }, forms: [καλούς, καλάς, καλά] }
+related: [article, second-declension-neuter]

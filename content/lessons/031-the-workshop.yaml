@@ -1,0 +1,276 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 23: stage 2 opens. Mnesitheos has a small workshop, and the
+# young soldier wants to learn the copyist's craft. His first letters are not
+# beautiful.
+# Closing line: Democritus, DK 68 B 247, second half (ἀνδρὶ σοφῷ πᾶσα γῆ βατή·
+# ψυχῆς γὰρ ἀγαθῆς πατρὶς ὁ ξύμπας κόσμος); public domain (Diels), edition to
+# record in review.
+id: the-workshop
+order: 31
+title: The workshop
+objectives:
+  - "Match an adjective to its noun: νέος κάλαμος, νέα τέχνη, νέον βιβλίον"
+  - "Know when the feminine has -η and when -α"
+  - "Follow the story: a soldier learns to write books"
+lemmaIds: [ergasterion, mathetes, chartes, leukos, rhadios, chalepos, axios, dikaios]
+patternIds: [adjective-agreement]
+exercises:
+  - id: workshop-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: ergasterion }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: chartes }
+      - { itemType: lemma, itemId: leukos }
+  - id: workshop-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: rhadios }
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: lemma, itemId: axios }
+      - { itemType: lemma, itemId: dikaios }
+      - { itemType: lemma, itemId: palaios }
+  - id: workshop-story-1
+    type: read-greek
+    prompt: "Chapter twenty-three. ἐργαστήριον is a workshop, where work (ἔργον) is done. What does this mean?"
+    greek: ὁ Μνησίθεος μικρὸν ἐργαστήριον ἔχει.
+    answers: ["Mnesitheos has a small workshop."]
+    distractors: ["Mnesitheos has a big workshop.", "Mnesitheos has a small house.", "The small workshop has Mnesitheos's book."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: ergasterion }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: workshop-story-2
+    type: read-greek
+    prompt: "μαθητής is one who learns (μανθάνω). What does the young man say?"
+    greek: ὁ νεανίας λέγει· «μαθητὴς εἶναι ἐθέλω· καλὴ γάρ ἐστιν ἡ τέχνη.»
+    answers: ["The young man says: “I want to be a pupil; for the craft is beautiful.”"]
+    distractors: ["The young man says: “I want to be a teacher; for the craft is beautiful.”", "The young man says: “I must be a pupil; for the craft is small.”", "The pupil says: “I want to be a soldier; for the craft is bad.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: techne }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: workshop-story-3
+    type: read-greek
+    prompt: "ῥᾴδιος is “easy”, χαλεπός “difficult”. After ι the feminine has -α: ῥᾳδία. What does Mnesitheos answer?"
+    greek: «ἡ τέχνη οὐ ῥᾳδία ἐστίν, ὦ φίλε, ἀλλὰ χαλεπή.»
+    answers: ["“The craft is not easy, my friend, but difficult.”"]
+    distractors: ["“The craft is not difficult, my friend, but easy.”", "“The craft is easy, my friend, but not beautiful.”", "“The crafts are not easy, my friends, but difficult.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: techne }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: rhadios }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: vocative }
+  - id: workshop-story-4
+    type: read-greek
+    prompt: "χάρτης is a sheet of papyrus: a masculine in -ης, so its adjective has the endings of λόγος. λευκός is “white”. What does this mean?"
+    greek: ἔπειτα τῷ μαθητῇ λευκὸν χάρτην καὶ νέον κάλαμον φέρει.
+    answers: ["Then he brings the pupil a white sheet of papyrus and a new pen."]
+    distractors: ["Then the pupil brings a white sheet of papyrus and a new pen.", "Then he brings the pupil an old sheet of papyrus and a white pen.", "Then he brings the pupil white sheets of papyrus and new pens."]
+    itemRefs:
+      - { itemType: lemma, itemId: epeita }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: leukos }
+      - { itemType: lemma, itemId: chartes }
+      - { itemType: lemma, itemId: neos }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: workshop-story-5
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ μαθητὴς τὰ γράμματα γράφει· μεγάλῃ δὲ φωνῇ λέγει· «χαλεπόν ἐστιν.»
+    answers: ["The pupil writes the letters, and says in a loud voice: “It is difficult.”"]
+    distractors: ["The pupil writes the letters, and says in a small voice: “It is easy.”", "The pupil reads the letters, and says in a loud voice: “It is difficult.”", "The teacher writes the letters, and says in a loud voice: “It is difficult.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: workshop-story-6
+    type: read-greek
+    prompt: "Kallias looks at the work. What does he say?"
+    greek: «οἱ μὲν χάρται λευκοὶ καὶ καλοί εἰσιν, τὰ δὲ γράμματα κακά.»
+    answers: ["“The sheets are white and beautiful, but the letters are bad.”"]
+    distractors: ["“The letters are white and beautiful, but the sheets are bad.”", "“The sheets are white and beautiful, and so are the letters.”", "“The sheet is white and beautiful, but the letter is long.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: chartes }
+      - { itemType: lemma, itemId: leukos }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: kakos }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: workshop-story-7
+    type: read-greek
+    prompt: "δίκαιος is “just”. What does Theodoros say?"
+    greek: «οὐ δικαία ἡ γνώμη, ὦ Καλλία· νέος γάρ ἐστιν ὁ μαθητής.»
+    answers: ["“Your opinion is not just, Kallias; for the pupil is new.”"]
+    distractors: ["“Your opinion is just, Kallias; for the pupil is bad.”", "“Your opinion is not just, Kallias; so the teacher is old.”", "“Kallias's opinion is not new; for he is a just man.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: dikaios }
+      - { itemType: lemma, itemId: gnome }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: kallias }
+      - { itemType: lemma, itemId: neos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: vocative }
+      - { itemType: pattern, itemId: negation }
+  - id: workshop-story-8
+    type: read-greek
+    prompt: "ἄξιος, “worthy”, says of what in the genitive. What does Mnesitheos say?"
+    greek: «ὁ πόνος μέγας ἐστίν, ἀλλὰ τιμῆς ἄξιος.»
+    answers: ["“The work is great, but worthy of honour.”"]
+    distractors: ["“The honour is great, but not worthy of the work.”", "“The work is small, but worthy of honour.”", "“The work is great, but it has no honour.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ponos }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: time }
+      - { itemType: lemma, itemId: axios }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: workshop-parse-1
+    type: parse
+    prompt: "The adjective has the gender of its noun. Name the form of the marked word."
+    greek: ὁ μαθητὴς λευκοὺς χάρτας ἔχει.
+    form: λευκοὺς
+    answer: { case: acc, number: pl, gender: m }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: leukos }
+      - { itemType: lemma, itemId: chartes }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: workshop-parse-2
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: ἡ Μυρρίνη δικαίᾳ κόρῃ ἄρτον φέρει.
+    form: δικαίᾳ
+    answer: { case: dat, number: sg, gender: f }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: dikaios }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: workshop-fill-1
+    type: fill-ending
+    prompt: "Complete the adjective: ὁδός ends in -ος, but it is feminine."
+    text: ἡ ὁδὸς χαλεπ[[ή]] ἐστιν.
+    distractors: [ός, όν, ά]
+    translation: "The road is difficult."
+    itemRefs:
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: workshop-fill-2
+    type: fill-ending
+    prompt: "Complete the adjective: after ι the feminine has -α."
+    text: τὴν δικαί[[αν]] γνώμην ἀκούομεν.
+    distractors: [ην, ον, ας]
+    translation: "We hear the just opinion."
+    itemRefs:
+      - { itemType: lemma, itemId: dikaios }
+      - { itemType: lemma, itemId: gnome }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: present-active }
+  - id: workshop-fill-3
+    type: fill-ending
+    prompt: "Complete the adjective: πολίτης is masculine, whatever its ending looks like."
+    text: οἱ ἀγαθ[[οὶ]] πολῖται τοὺς νόμους φυλάττουσιν.
+    distractors: [αὶ, ὰ, οὺς]
+    translation: "The good citizens keep the laws."
+    itemRefs:
+      - { itemType: lemma, itemId: agathos }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: workshop-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The beginning is beautiful.”"
+    greek: ἡ ἀρχὴ … ἐστιν.
+    answers: ["καλή"]
+    distractors: ["καλός", "καλόν", "καλαί"]
+    itemRefs:
+      - { itemType: lemma, itemId: arche }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: workshop-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: τὰ παλαιὰ βιβλία πολλάκις γράμματα οὐκ ἔχει· ὁ γὰρ χρόνος κρύπτει τοὺς λόγους.
+    answers: ["Old books often have no letters; for time hides the words."]
+    distractors: ["New books often have no letters; for time hides the words.", "Old books always have letters; for time saves the words.", "An old book often has letters; so time hides the words."]
+    itemRefs:
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: pollakis }
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: chronos }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: second-declension-neuter }
+      - { itemType: pattern, itemId: negation }
+  - id: workshop-motto
+    type: read-greek
+    prompt: "A saying handed down under the name of Democritus. πατρίς is “homeland”; ὁ ξύμπας κόσμος “the whole world”. What does it mean?"
+    greek: ψυχῆς γὰρ ἀγαθῆς πατρὶς ὁ ξύμπας κόσμος.
+    answers: ["For the whole world is the homeland of a good soul."]
+    distractors: ["For the whole world is the enemy of a good soul.", "For a good soul has no homeland.", "For a good homeland is worth the whole world."]
+    itemRefs:
+      - { itemType: lemma, itemId: psyche }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: agathos }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: genitive-and-dative }

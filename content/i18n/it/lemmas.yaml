@@ -258,3 +258,12 @@ aurion: { gloss: 'domani' }
 skapto: { gloss: 'scavo, zappo' }
 pantachou: { gloss: 'dappertutto' }
 kamatos: { gloss: 'fatica; stanchezza' }
+# 30-the-workshop
+ergasterion: { gloss: 'bottega, laboratorio' }
+mathetes: { gloss: 'allievo, discepolo', derivatives: [matematica] }
+chartes: { gloss: 'foglio di papiro', derivatives: [carta, cartolina] }
+leukos: { gloss: 'bianco, chiaro', derivatives: [leucocita, leucemia] }
+rhadios: { gloss: 'facile' }
+chalepos: { gloss: 'difficile, duro' }
+axios: { gloss: 'degno (con il genitivo)', derivatives: [assioma] }
+dikaios: { gloss: 'giusto' }

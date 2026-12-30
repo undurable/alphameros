@@ -145,3 +145,12 @@ present-infinitive:
     rimanere».
   columns: [esempio]
   rows: ['infinito di γράφω', 'infinito di εἰμί', 'voglio scrivere', 'bisogna scrivere', 'si può scrivere']
+adjective-agreement:
+  title: 'Aggettivi: tre uscite, un nome'
+  explanation: >-
+    L'aggettivo prende il genere, il numero e il caso del suo nome: -ος come
+    λόγος, -η come τιμή, -ον come δῶρον, in ogni caso. Dopo ε, ι o ρ il
+    femminile ha -α: νέα, δικαία, μικρά. Si accorda con il genere, non con la
+    desinenza del nome: ὁ καλὸς ποιητής, ἡ καλὴ ὁδός.
+  columns: [maschile, femminile, neutro]
+  rows: [nominativo singolare, accusativo singolare, nominativo plurale, accusativo plurale]
