@@ -5,6 +5,7 @@
 import { z } from 'zod';
 import { isNormalizedGreek } from '../greek/normalize.ts';
 import { fillGap, gapProblems, splitGap } from './gap.ts';
+import { bareForm, isGreekWord } from './inflect.ts';
 
 export const Id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'kebab-case id');
 
@@ -279,6 +280,29 @@ export const Exercise = z.discriminatedUnion('type', [
       if (!isNormalizedGreek(fillGap(gap))) issue('text', 'Greek text must be normalized (run normalizeGreek)');
       if (ex.distractors.includes(gap.ending)) issue('distractors', 'must not include the answer');
       if (new Set(ex.distractors).size !== ex.distractors.length) issue('distractors', 'must differ');
+    }),
+  z
+    .object({
+      ...exerciseBase,
+      type: z.literal('inflect'),
+      /** The word to inflect, in its dictionary form. */
+      greek: Greek,
+      /** The form asked for, e.g. { case: acc, number: pl, gender: f }. The UI puts it in words. */
+      parse: ParseAnswer,
+      /** The form to type, one word; then any other right one (λύουσιν, λύουσι). */
+      forms: z.array(Greek).min(1),
+      itemRefs,
+    })
+    .superRefine((ex, ctx) => {
+      const issue = (path: (string | number)[], message: string) =>
+        ctx.addIssue({ code: 'custom', path, message });
+      if (!PARSE_ORDER.some((d) => ex.parse[d] !== undefined)) issue(['parse'], 'ask for at least one dimension');
+      ex.forms.forEach((f, i) => {
+        if (!isGreekWord(f)) issue(['forms', i], 'must be one Greek word');
+      });
+      if (new Set(ex.forms.map(bareForm)).size !== ex.forms.length) {
+        issue(['forms'], 'must differ in more than accents');
+      }
     }),
   // 'fill-lacuna' arrives in phase 3.
 ]);

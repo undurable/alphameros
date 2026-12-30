@@ -138,6 +138,28 @@ Greek, that there is exactly one gap and it ends a word, that the filled text
 is normalized Greek, and that the distractors differ from the answer and from
 each other. List the pattern the exercise practises in `itemRefs`.
 
+**`inflect`**: the learner types a form of a word, on the Greek keys shown on
+the screen or on a Greek keyboard. The UI puts the parse codes in words
+("accusative plural feminine"), so only the prompt is translated.
+
+```yaml
+- id: workshop-inflect-1
+  type: inflect
+  prompt: 'Write this form of the adjective.'
+  greek: δίκαιος # the word, in its dictionary form
+  parse: { case: acc, number: sg, gender: f } # the form asked for
+  forms: [δικαίαν] # the form; then any other right one: [λύουσιν, λύουσι]
+  itemRefs: [...]
+```
+
+Accents and breathings are not asked for: the feedback shows the form with
+them. The iota subscript is, because it can be all that tells a dative from a
+nominative. Ask only for forms the lessons so far have taught, and give enough
+of the parse to allow one answer.
+
+Validation checks that the parse is not empty, that each form is one Greek
+word, and that the forms differ in more than their accents.
+
 ## Translations
 
 The English files above are the source. Each other language has a folder

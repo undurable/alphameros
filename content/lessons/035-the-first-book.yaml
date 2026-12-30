@@ -225,6 +225,26 @@ exercises:
       - { itemType: lemma, itemId: hetairos }
       - { itemType: lemma, itemId: badizo }
       - { itemType: pattern, itemId: prepositions-one-case }
+  - id: firstbook-inflect-1
+    type: inflect
+    prompt: "σὺν τῷ …: write the form of the noun that σύν wants."
+    greek: ἑταῖρος
+    parse: { case: dat, number: sg }
+    forms: [ἑταίρῳ]
+    itemRefs:
+      - { itemType: lemma, itemId: syn }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: firstbook-inflect-2
+    type: inflect
+    prompt: "Write this form of the adjective."
+    greek: λευκός
+    parse: { case: acc, number: pl, gender: m }
+    forms: [λευκούς]
+    itemRefs:
+      - { itemType: lemma, itemId: leukos }
+      - { itemType: pattern, itemId: adjective-agreement }
   - id: firstbook-position-1
     type: read-greek
     prompt: "Phrase or sentence? Choose the right meaning."

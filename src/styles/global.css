@@ -612,6 +612,30 @@ button.icon-link {
   color: var(--muted);
   letter-spacing: 0.05em;
 }
+/* Inflect: the form asked for, the answer and the Greek keys (.greek-keys, with the oracle) */
+.inflect-ask {
+  margin: 0.35rem 0 0;
+  font-weight: 600;
+}
+.inflect-answer {
+  font-family: var(--font-greek);
+  font-size: 1.5rem;
+  text-align: center;
+}
+.inflect-answer.right {
+  border: 2px solid var(--right);
+  color: var(--right);
+}
+.inflect-answer.wrong {
+  border: 2px solid var(--wrong);
+  color: var(--wrong);
+}
+.inflect-keys {
+  margin: 0.75rem 0 1rem;
+}
+.inflect-keys button {
+  justify-content: center;
+}
 .option svg {
   width: 18px;
   height: 18px;

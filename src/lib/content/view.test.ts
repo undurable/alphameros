@@ -142,6 +142,12 @@ describe('letters read in an exercise', () => {
       exerciseGreek(ex({ type: 'fill-ending', text: 'τὸν λόγ[[ον]] βλέπει.', distractors: ['ος'] }), data),
     ).toEqual(['τὸν λόγον βλέπει.']);
     expect(
+      exerciseGreek(
+        ex({ type: 'inflect', greek: 'λύω', parse: { person: '3' }, forms: ['λύουσιν', 'λύουσι'] }),
+        data,
+      ),
+    ).toEqual(['λύω', 'λύουσιν']);
+    expect(
       exerciseGreek(ex({ type: 'order-words', words: ['ὁ', 'λόγος'], translation: 't' }), data),
     ).toEqual(['ὁ', 'λόγος']);
     expect(

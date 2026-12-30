@@ -764,3 +764,62 @@ test('grammar: parse a form, complete an ending, and the pattern joins your word
   await expect(page.locator('.words')).toContainText('Second declension, masculine');
   await expect(page.locator('.words')).toContainText('The present: he, she, they');
 });
+
+test('inflect: write a form on the Greek keys or a keyboard, accents not needed', async ({
+  page,
+}) => {
+  const lesson = content.lessons.find((l) => l.id === 'the-workshop');
+  if (!lesson) throw new Error('lesson the-workshop missing');
+  await page.goto(`/learn/${lesson.id}/`);
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+  let written = 0;
+  for (const ex of lesson.exercises) {
+    await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
+    if (ex.type === 'match') {
+      for (const pair of ex.pairs) {
+        const key = `${pair.itemType}:${pair.itemId}`;
+        await page.locator(`[data-column="greek"] [data-key="${key}"]`).click();
+        await page.locator(`[data-column="matches"] [data-key="${key}"]`).click();
+      }
+    } else if (ex.type === 'read-greek') {
+      await page.getByRole('button', { name: ex.answers[0], exact: true }).click();
+    } else if (ex.type === 'fill-ending') {
+      const ending = ex.text.match(/\[\[(.+?)\]\]/)?.[1];
+      await page.getByRole('button', { name: `-${ending}`, exact: true }).click();
+    } else if (ex.type === 'parse') {
+      // Any answer will do here: the parse exercise has its own test.
+      for (const row of await page.locator('.parse-choices').all()) {
+        await row.getByRole('button').first().click();
+      }
+      await page.getByRole('button', { name: 'Check' }).click();
+    } else if (ex.type === 'inflect') {
+      const field = page.getByLabel('The form');
+      const check = page.getByRole('button', { name: 'Check' });
+      await expect(field).toBeFocused();
+      await expect(check).toBeDisabled();
+      if (written === 0) {
+        await expect(page.locator('.inflect-ask')).toHaveText('nominative plural feminine');
+        const keys = page.getByRole('group', { name: 'Greek letters' });
+        for (const k of 'καλασ') await keys.getByRole('button', { name: k, exact: true }).click();
+        await expect(field).toHaveValue('καλας');
+        await keys.getByRole('button', { name: 'Delete' }).click();
+        await keys.getByRole('button', { name: 'ι', exact: true }).click();
+        await expect(field).toHaveValue('καλαι');
+        await check.click();
+        await expect(page.locator('.feedback .verdict')).toHaveText('Right.');
+        await expect(page.locator('.feedback .recap')).toContainText('καλαί');
+      } else {
+        // The Latin alphabet cannot be checked; a wrong form shows the right one.
+        await field.fill('dikaian');
+        await expect(check).toBeDisabled();
+        await field.fill('δικαιην');
+        await field.press('Enter');
+        await expect(page.locator('.feedback .verdict')).toHaveText('Not quite: δικαίαν');
+      }
+      written++;
+    }
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  expect(written).toBe(2);
+  await expect(page.getByRole('heading', { name: /complete$/ })).toBeVisible();
+});

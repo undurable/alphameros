@@ -231,6 +231,24 @@ exercises:
       - { itemType: lemma, itemId: phylatto }
       - { itemType: pattern, itemId: adjective-agreement }
       - { itemType: pattern, itemId: first-declension-masculine }
+  - id: workshop-inflect-1
+    type: inflect
+    prompt: "Now write it yourself: this form of the adjective."
+    greek: καλός
+    parse: { case: nom, number: pl, gender: f }
+    forms: [καλαί]
+    itemRefs:
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: workshop-inflect-2
+    type: inflect
+    prompt: "Mind the vowel before the ending."
+    greek: δίκαιος
+    parse: { case: acc, number: sg, gender: f }
+    forms: [δικαίαν]
+    itemRefs:
+      - { itemType: lemma, itemId: dikaios }
+      - { itemType: pattern, itemId: adjective-agreement }
   - id: workshop-form-1
     type: read-greek
     prompt: "Complete the sentence: “The beginning is beautiful.”"

@@ -193,6 +193,8 @@ export function exerciseGreek(ex: Exercise, data: ItemData): string[] {
       const gap = splitGap(ex.text);
       return gap ? [fillGap(gap)] : [];
     }
+    case 'inflect':
+      return [ex.greek, ...ex.forms.slice(0, 1)];
   }
 }
 

@@ -211,6 +211,17 @@ exercises:
       - { itemType: lemma, itemId: nesos }
       - { itemType: lemma, itemId: baino }
       - { itemType: pattern, itemId: prepositions-one-case }
+  - id: harbour-inflect-1
+    type: inflect
+    prompt: "εἰς τὴν …: write the form of the noun that εἰς wants."
+    greek: πύλη
+    parse: { case: acc, number: sg }
+    forms: [πύλην]
+    itemRefs:
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: pyle }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: first-declension-feminine }
   - id: harbour-form-1
     type: read-greek
     prompt: "Complete the sentence: “The slave runs away from the river.”"

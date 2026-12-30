@@ -51,6 +51,8 @@ exercises:
   workshop-fill-3:
     prompt: "Completa l’aggettivo: πολίτης è maschile, qualunque sia la sua desinenza."
     translation: "I buoni cittadini custodiscono le leggi."
+  workshop-inflect-1: { prompt: "Ora scrivila tu: questa forma dell’aggettivo." }
+  workshop-inflect-2: { prompt: "Attenzione alla vocale prima della desinenza." }
   workshop-form-1:
     prompt: "Completa la frase: «L’inizio è bello.»"
     answers: ["καλή"]
