@@ -1,0 +1,71 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: hesychos
+    greek: ἥσυχος
+    translit: hēsychos
+    gloss: quiet, calm
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-33
+  - id: empeiros
+    greek: ἔμπειρος
+    translit: empeiros
+    gloss: experienced, skilled
+    pos: adj
+    derivatives: [empirical]
+    stage: 2
+    tags:
+      - lesson-33
+  - id: barbaros
+    greek: βάρβαρος
+    translit: barbaros
+    gloss: not Greek, foreign; barbarian
+    pos: adj
+    derivatives: [barbarian, barbarous]
+    stage: 2
+    tags:
+      - lesson-33
+  - id: phronimos
+    greek: φρόνιμος
+    translit: phronimos
+    gloss: sensible, prudent
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-33
+  - id: adikos
+    greek: ἄδικος
+    translit: adikos
+    gloss: unjust
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-33
+  - id: arete
+    greek: ἀρετή
+    translit: aretē
+    gloss: excellence, virtue
+    pos: noun
+    genitive: ἀρετῆς
+    gender: f
+    stage: 2
+    tags:
+      - lesson-33
+  - id: dynatos
+    greek: δυνατός
+    translit: dynatos
+    gloss: able; possible
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-33
+  - id: adynatos
+    greek: ἀδύνατος
+    translit: adynatos
+    gloss: unable; impossible
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-33

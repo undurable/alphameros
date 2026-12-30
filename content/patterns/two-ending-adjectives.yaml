@@ -1,0 +1,18 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# No parse codes: masculine and feminine share a column, so review asks by label.
+id: two-ending-adjectives
+stage: 2
+title: 'Adjectives with two endings'
+explanation: >-
+  Some adjectives have one form for masculine and feminine and another for the
+  neuter: ὁ ἀθάνατος θεός, ἡ ἀθάνατος ψυχή, τὸ ἀθάνατον ζῷον. Most are
+  compounds, above all those with ἀ-, “not” (ἀν- before a vowel): ἄδικος,
+  ἀδύνατος. A few simple ones do the same: ἥσυχος, βάρβαρος.
+table:
+  columns: [masculine and feminine, neuter]
+  rows:
+    - { label: nominative singular, forms: [ἀθάνατος, ἀθάνατον] }
+    - { label: accusative singular, forms: [ἀθάνατον, ἀθάνατον] }
+    - { label: nominative plural, forms: [ἀθάνατοι, ἀθάνατα] }
+    - { label: accusative plural, forms: [ἀθανάτους, ἀθάνατα] }
+related: [adjective-agreement]

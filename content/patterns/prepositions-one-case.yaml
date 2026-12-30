@@ -1,0 +1,20 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows a phrase and asks what it means.
+id: prepositions-one-case
+stage: 2
+title: 'In, into, out of: prepositions with one case'
+explanation: >-
+  Each of these takes one case only. Where someone is: ἐν with the dative.
+  Where to: εἰς with the accusative. Where from: ἐκ (ἐξ before a vowel), “out
+  of”, and ἀπό, “away from”, with the genitive, like πρό, “in front of”. With
+  whom: σύν with the dative.
+table:
+  columns: [example]
+  rows:
+    - { label: in the house, forms: [ἐν τῇ οἰκίᾳ] }
+    - { label: into the house, forms: [εἰς τὴν οἰκίαν] }
+    - { label: out of the house, forms: [ἐκ τῆς οἰκίας] }
+    - { label: away from the house, forms: [ἀπὸ τῆς οἰκίας] }
+    - { label: in front of the house, forms: [πρὸ τῆς οἰκίας] }
+    - { label: with the sister, forms: [σὺν τῇ ἀδελφῇ] }
+related: [genitive-and-dative, first-declension-feminine]

@@ -1,0 +1,65 @@
+# Italian: content/lessons/032-the-rich-stranger.yaml. License: CC BY-SA 4.0.
+id: the-rich-stranger
+title: Il ricco straniero
+objectives:
+  - "Distinguere «il maestro saggio» (ὁ σοφὸς διδάσκαλος) da «il maestro è saggio» (ὁ διδάσκαλος σοφός)"
+  - "Leggere una frase senza il verbo «essere»"
+  - "Seguire la storia: un cliente arriva alla bottega"
+exercises:
+  richman-match-1: { prompt: Abbina ogni parola al suo significato }
+  richman-match-2: { prompt: Abbina ogni parola al suo significato }
+  richman-story-1:
+    prompt: "Capitolo ventiquattresimo. ποιέω è «faccio, rendo»; si contrae, come φιλέω. καθαρός è «pulito». Che cosa significa?"
+    answers: ["Il nuovo allievo rende pulita la bottega."]
+    distractors: ["L’allievo rende nuova la bottega pulita.", "Il nuovo allievo cerca la bottega pulita.", "L’allievo è nuovo, e la bottega è pulita."]
+  richman-story-2:
+    prompt: "ξύλα sono pezzi di legno (xilofono); δίφρος è uno sgabello. Che cosa significa?"
+    answers: ["E Callia porta del legno e lo sgabello piccolo."]
+    distractors: ["E Callia porta delle pietre e lo sgabello piccolo.", "E Callia porta del legno; lo sgabello è piccolo.", "E il piccolo Callia porta del legno e uno sgabello."]
+  richman-story-3:
+    prompt: "πλούσιος è «ricco». Che cosa significa?"
+    answers: ["Arriva un ricco straniero e si siede sullo sgabello piccolo."]
+    distractors: ["Arriva un ricco straniero e compra lo sgabello piccolo.", "Lo straniero è ricco e ha uno sgabello piccolo.", "Arriva uno straniero e si siede sullo sgabello del ricco."]
+  richman-story-4:
+    prompt: "Che cosa vuole lo straniero?"
+    answers: ["Lo straniero dice: «Voglio comprare la storia antica.»"]
+    distractors: ["Lo straniero dice: «Voglio vendere la storia antica.»", "Lo straniero dice: «La storia che voglio comprare non è antica.»", "Il vecchio straniero dice: «Voglio comprare la storia.»"]
+  richman-story-5:
+    prompt: "κοινός è «comune, di tutti». Fuori da articolo e nome, l’aggettivo dice «è». Che cosa risponde Mnesiteo?"
+    answers: ["«Non si può vendere la storia: la storia infatti è di tutti.»"]
+    distractors: ["«Bisogna vendere la storia: la storia infatti è di tutti.»", "«Non si può vendere la storia comune dello straniero.»", "«Non si può vendere la storia: la storia infatti è antica.»"]
+  richman-story-6:
+    prompt: "δεινός è «terribile» (dinosauro, «lucertola terribile»); con un infinito, «bravissimo a». Che cosa dice lo straniero?"
+    answers: ["«Sei bravo a parlare, Mnesiteo.»"]
+    distractors: ["«Hai paura di parlare, Mnesiteo.»", "«Devi parlare, Mnesiteo.»", "«Mnesiteo parla di cose terribili.»"]
+  richman-story-7:
+    prompt: "Che cosa chiede lo straniero, e perché Mnesiteo dovrebbe accettare?"
+    answers: ["«Scrivi dunque la storia su un foglio bianco: la paga infatti è buona.»"]
+    distractors: ["«Leggi dunque la storia sul foglio bianco: la paga infatti è buona.»", "«Scrivi dunque la storia su un foglio bianco: la bella paga infatti è piccola.»", "«Scrivi dunque la storia su un foglio bianco: l’arte infatti è buona.»"]
+  richman-position-1:
+    prompt: "Guarda dove sta l’aggettivo. Che cosa significa?"
+    answers: ["Lo straniero è ricco."]
+    distractors: ["lo straniero ricco", "uno straniero e un ricco", "Gli stranieri sono ricchi."]
+  richman-position-2:
+    prompt: "E qui? L’articolo compare due volte. λίθος è una pietra."
+    answers: ["la pietra bianca"]
+    distractors: ["La pietra è bianca.", "la pietra e quella bianca", "Le pietre sono bianche."]
+  richman-parse-1: { prompt: "Indica la forma delle parole evidenziate." }
+  richman-fill-1:
+    prompt: "Completa l’aggettivo: più di una pietra, e vengono portate."
+    translation: "Gli schiavi portano le grandi pietre bianche."
+  richman-fill-2:
+    prompt: "Completa l’aggettivo: φωνή è femminile, e dopo ρ si ha -α."
+    translation: "La voce dello straniero è chiara."
+  richman-form-1:
+    prompt: "Completa la frase: «La strada comune è difficile.»"
+    answers: ["ἡ κοινὴ"]
+    distractors: ["ἡ κοινὸς", "ὁ κοινὸς", "κοινὴ ἡ"]
+  richman-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Non abbandonare il buon amico: è degno di onore, infatti."]
+    distractors: ["Non abbandonare il buon amico: sei degno di onore, infatti.", "Il buon amico non abbandona: è degno di onore, infatti.", "Abbandona il cattivo amico: non è degno di onore, infatti."]
+  richman-motto:
+    prompt: "Un proverbio citato da Socrate in Platone. Prima di χαλεπά non c’è articolo, e manca il verbo. Che cosa significa?"
+    answers: ["Le cose belle sono difficili."]
+    distractors: ["le cose belle e difficili", "Le cose difficili sono brutte.", "Le cose belle sono facili."]

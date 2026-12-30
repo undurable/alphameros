@@ -1,0 +1,77 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: ergasterion
+    greek: ἐργαστήριον
+    translit: ergastērion
+    gloss: workshop
+    pos: noun
+    genitive: ἐργαστηρίου
+    gender: n
+    stage: 2
+    tags:
+      - lesson-31
+  - id: mathetes
+    greek: μαθητής
+    translit: mathētēs
+    gloss: pupil, learner
+    pos: noun
+    genitive: μαθητοῦ
+    gender: m
+    derivatives: [mathematics]
+    stage: 2
+    tags:
+      - lesson-31
+  - id: chartes
+    greek: χάρτης
+    translit: chartēs
+    gloss: sheet of papyrus
+    pos: noun
+    genitive: χάρτου
+    gender: m
+    derivatives: [chart, card, charter]
+    stage: 2
+    tags:
+      - lesson-31
+  - id: leukos
+    greek: λευκός
+    translit: leukos
+    gloss: white, bright
+    pos: adj
+    derivatives: [leukocyte, leukemia]
+    stage: 2
+    tags:
+      - lesson-31
+  - id: rhadios
+    greek: ῥᾴδιος
+    translit: rhāidios
+    gloss: easy
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-31
+  - id: chalepos
+    greek: χαλεπός
+    translit: chalepos
+    gloss: difficult, hard
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-31
+  - id: axios
+    greek: ἄξιος
+    translit: axios
+    gloss: worthy (with the genitive)
+    pos: adj
+    derivatives: [axiom]
+    stage: 2
+    tags:
+      - lesson-31
+  - id: dikaios
+    greek: δίκαιος
+    translit: dikaios
+    gloss: just, right
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-31

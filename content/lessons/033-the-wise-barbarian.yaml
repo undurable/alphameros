@@ -1,0 +1,287 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 25: the rich stranger comes back; he is not a Greek, and the
+# young soldier distrusts him. Theodoros calls that unjust, and the stranger
+# asks whether virtue can be taught (as Meno asks in Plato, Meno 70a).
+# Closing line: ψυχὴ πᾶσα ἀθάνατος, Plato, Phaedrus 245c; public domain
+# (Burnet's Oxford text), edition to record in review.
+id: the-wise-barbarian
+order: 33
+title: The wise barbarian
+objectives:
+  - "Read adjectives with one form for masculine and feminine: ὁ ἄδικος, ἡ ἄδικος"
+  - "See ἀ- turn a word round: δίκαιος, ἄδικος; δυνατός, ἀδύνατος"
+  - "Follow the story: can one teach virtue?"
+lemmaIds: [hesychos, empeiros, barbaros, phronimos, adikos, arete, dynatos, adynatos]
+patternIds: [two-ending-adjectives]
+exercises:
+  - id: barbarian-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: hesychos }
+      - { itemType: lemma, itemId: empeiros }
+      - { itemType: lemma, itemId: barbaros }
+      - { itemType: lemma, itemId: phronimos }
+  - id: barbarian-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: adikos }
+      - { itemType: lemma, itemId: arete }
+      - { itemType: lemma, itemId: dynatos }
+      - { itemType: lemma, itemId: adynatos }
+      - { itemType: lemma, itemId: dikaios }
+  - id: barbarian-story-1
+    type: read-greek
+    prompt: "Chapter twenty-five. ἥσυχος is “quiet”: it has no form of its own for the feminine. What does this mean?"
+    greek: ἡ ὁδὸς ἥσυχός ἐστιν, καὶ οἱ φίλοι ἐν τῷ ἐργαστηρίῳ γράφουσιν.
+    answers: ["The street is quiet, and the friends are writing in the workshop."]
+    distractors: ["The street is quiet, and the friends are sleeping in the workshop.", "The house is quiet, and the friends are writing in the street.", "The workshop is quiet, and the friend is writing."]
+    itemRefs:
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: hesychos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: ergasterion }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: barbarian-story-2
+    type: read-greek
+    prompt: "ἔμπειρος is “experienced” (empirical). What does this mean?"
+    greek: ὁ μὲν Μνησίθεος ἔμπειρός ἐστιν, ὁ δὲ μαθητὴς ἔτι μανθάνει.
+    answers: ["Mnesitheos is experienced, but the pupil is still learning."]
+    distractors: ["Mnesitheos is still learning, but the pupil is experienced.", "Mnesitheos is experienced, and the pupil no longer learns.", "Mnesitheos is quiet, but the pupil is still talking."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: empeiros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: eti }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: barbarian-story-3
+    type: read-greek
+    prompt: "βάρβαρος is one who does not speak Greek; φρόνιμος is “sensible”. What does this mean?"
+    greek: ὁ πλούσιος ξένος πάλιν ἥκει· βάρβαρός ἐστιν, ἀλλὰ φρόνιμος.
+    answers: ["The rich stranger comes back; he is a foreigner, but sensible."]
+    distractors: ["The rich stranger comes back; he is an Athenian, but not sensible.", "The rich stranger does not come back; he is a foreigner.", "The sensible pupil comes back; he is rich."]
+    itemRefs:
+      - { itemType: lemma, itemId: plousios }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: palin }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: barbaros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: phronimos }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+  - id: barbarian-story-4
+    type: read-greek
+    prompt: "The young man remembers the war. What does he say?"
+    greek: «κακοὶ οἱ βάρβαροι· ἐν γὰρ τῷ πολέμῳ οὐ φίλοι εἰσίν.»
+    answers: ["“Barbarians are bad; for in war they are not friends.”"]
+    distractors: ["“The bad barbarians are here; for the war is not over.”", "“Barbarians are good; for in war they are friends.”", "“Barbarians are bad; so we are not friends in war.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: kakos }
+      - { itemType: lemma, itemId: barbaros }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: barbarian-story-5
+    type: read-greek
+    prompt: "ἀ- turns δίκαιος round: ἄδικος is “unjust”. ἀρετή is excellence, virtue. What does Theodoros say?"
+    greek: «ἄδικος ἡ γνώμη, ὦ τέκνον· καὶ γὰρ οἱ βάρβαροι ἀρετὴν ἔχουσιν.»
+    answers: ["“That opinion is unjust, child; for barbarians too have virtue.”"]
+    distractors: ["“That opinion is just, child; for barbarians have no virtue.”", "“The unjust man has an opinion, child; barbarians have virtue.”", "“That opinion is unjust, child; for barbarians too have books.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: adikos }
+      - { itemType: lemma, itemId: gnome }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: barbaros }
+      - { itemType: lemma, itemId: arete }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: vocative }
+  - id: barbarian-story-6
+    type: read-greek
+    prompt: "δυνατός is “able”, and δυνατόν ἐστι “it is possible”. What does the stranger ask?"
+    greek: «ἆρα δυνατόν ἐστι τὴν ἀρετὴν διδάσκειν;»
+    answers: ["“Is it possible to teach virtue?”"]
+    distractors: ["“Is it just to teach virtue?”", "“Is it possible to learn a craft?”", "“Must one teach virtue?”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: dynatos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: arete }
+      - { itemType: lemma, itemId: didasko }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: barbarian-story-7
+    type: read-greek
+    prompt: "ἀδύνατος is the opposite of δυνατός. What does Theodoros answer?"
+    greek: «χαλεπὸν μέν ἐστιν, οὐκ ἀδύνατον δέ.»
+    answers: ["“It is difficult, but not impossible.”"]
+    distractors: ["“It is impossible, not difficult.”", "“It is not difficult, but it is impossible.”", "“It is easy, and also possible.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: adynatos }
+      - { itemType: lemma, itemId: de }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: negation }
+  - id: barbarian-story-8
+    type: read-greek
+    prompt: "Theodoros goes on, thinking of himself. What does he say?"
+    greek: «αἱ μὲν ψυχαὶ ἀθάνατοί εἰσιν, ἡ δὲ μνήμη ἐφήμερος.»
+    answers: ["“Souls are immortal, but memory lasts only a day.”"]
+    distractors: ["“Souls last only a day, but memory is immortal.”", "“Souls and memory are immortal.”", "“The soul is immortal, but memories are beautiful.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: psyche }
+      - { itemType: lemma, itemId: athanatos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mneme }
+      - { itemType: lemma, itemId: ephemeros }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: barbarian-parse-1
+    type: parse
+    prompt: "The adjective cannot tell you the gender; the article can. Name the form of the marked words."
+    greek: ἡ Μυρρίνη τὰς φρονίμους κόρας διδάσκει.
+    form: τὰς φρονίμους κόρας
+    answer: { case: acc, number: pl, gender: f }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: phronimos }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: didasko }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: article }
+  - id: barbarian-parse-2
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: ὁ στρατιώτης τῇ ἡσύχῳ ὁδῷ βαδίζει.
+    form: τῇ ἡσύχῳ ὁδῷ
+    answer: { case: dat, number: sg, gender: f }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: hesychos }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: barbarian-fill-1
+    type: fill-ending
+    prompt: "Complete the adjective: ἔμπειρος has two endings, and ἱέρεια is feminine."
+    text: ἡ ἱέρεια ἔμπειρ[[ός]] ἐστιν.
+    distractors: [ή, ά, όν]
+    translation: "The priestess is experienced."
+    itemRefs:
+      - { itemType: lemma, itemId: hiereia }
+      - { itemType: lemma, itemId: empeiros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+  - id: barbarian-fill-2
+    type: fill-ending
+    prompt: "Complete the adjective: the neuter has a form of its own."
+    text: τὸ ἔργον ἀδύνατ[[όν]] ἐστιν.
+    distractors: [ός, ή, οί]
+    translation: "The task is impossible."
+    itemRefs:
+      - { itemType: lemma, itemId: ergon }
+      - { itemType: lemma, itemId: adynatos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: barbarian-fill-3
+    type: fill-ending
+    prompt: "This one has three endings, like καλός. Complete the adjective."
+    text: ἡ θεὰ δυνατ[[ή]] ἐστιν.
+    distractors: [ός, όν, ά]
+    translation: "The goddess is powerful."
+    itemRefs:
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: dynatos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: barbarian-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The unjust law is bad.”"
+    greek: ὁ … νόμος κακός ἐστιν.
+    answers: ["ἄδικος"]
+    distractors: ["ἄδικον", "ἀδίκου", "δίκαιος"]
+    itemRefs:
+      - { itemType: lemma, itemId: adikos }
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: kakos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: barbarian-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ πλούσιος τὸ ἀργύριον κρύπτει, ὁ δὲ φρόνιμος τοὺς φίλους φυλάττει.
+    answers: ["The rich man hides his money, but the sensible man keeps his friends."]
+    distractors: ["The rich man keeps his friends, but the sensible man hides his money.", "The money makes a man rich, but friends make him sensible.", "The rich men hide their money, but the sensible man has no friends."]
+    itemRefs:
+      - { itemType: lemma, itemId: plousios }
+      - { itemType: lemma, itemId: argyrion }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: phronimos }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: postpositive-particles }
+      - { itemType: pattern, itemId: article }
+  - id: barbarian-review-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: αὔριον φέρε τὰ ξύλα, ὦ δοῦλε, νῦν δὲ κάθιζε ἐν τῇ σκιᾷ.
+    answers: ["Bring the wood tomorrow, slave, but now sit in the shade."]
+    distractors: ["Bring the wood now, slave, and tomorrow sit in the shade.", "The slave brings the wood tomorrow, but now he sits in the shade.", "Bring the stones tomorrow, slave, but now sleep in the shade."]
+    itemRefs:
+      - { itemType: lemma, itemId: aurion }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: xylon }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: skia }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: barbarian-motto
+    type: read-greek
+    prompt: "Socrates begins a proof in Plato's Phaedrus. πᾶσα is “every, all”; ψυχή is feminine. What does it mean?"
+    greek: ψυχὴ πᾶσα ἀθάνατος.
+    answers: ["Every soul is immortal."]
+    distractors: ["No soul is immortal.", "Every soul is mortal.", "The immortal soul is wise."]
+    itemRefs:
+      - { itemType: lemma, itemId: psyche }
+      - { itemType: lemma, itemId: athanatos }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: adjective-position }

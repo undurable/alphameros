@@ -1,0 +1,275 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Reading/check lesson (curriculum.md §3): no new grammar, four new lemmas,
+# cumulative review of lessons 031–034 (agreement, position, two-ending
+# adjectives, prepositions with one case).
+# Story, chapter 27: the pupil finishes his first book by night and falls asleep
+# beside the lamp; Mnesitheos saves the workshop, and Theodoros reads the book.
+# Closing line: καλὸς γὰρ ὁ κίνδυνος, Plato, Phaedo 114d; public domain,
+# wording and edition to verify in review.
+id: the-first-book
+order: 35
+title: The first book
+objectives:
+  - "Read a longer chapter: a night of danger in the workshop"
+  - "Review the adjectives and the prepositions"
+  - "A saying of Socrates about risk"
+lemmaIds: [protos, ede, kindynos, hetairos]
+exercises:
+  - id: firstbook-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: protos }
+      - { itemType: lemma, itemId: ede }
+      - { itemType: lemma, itemId: kindynos }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: lemma, itemId: mathetes }
+  - id: firstbook-story-1
+    type: read-greek
+    prompt: "Chapter twenty-seven. What does this mean?"
+    greek: νύξ ἐστιν· ὁ μαθητὴς μόνος ἐν τῷ ἡσύχῳ ἐργαστηρίῳ γράφει.
+    answers: ["It is night; the pupil is writing alone in the quiet workshop."]
+    distractors: ["It is night; the pupil is sleeping alone in the quiet workshop.", "It is night; only the workshop is quiet, and the pupil is writing at home.", "It is day; the pupil is writing with his friends in the workshop."]
+    itemRefs:
+      - { itemType: lemma, itemId: nyx }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: monos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: hesychos }
+      - { itemType: lemma, itemId: ergasterion }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: firstbook-story-2
+    type: read-greek
+    prompt: "πρῶτος is “first” (prototype); ἤδη is “already”. What does this mean?"
+    greek: τὸ πρῶτον βιβλίον ἤδη τὴν τελευτὴν ἔχει.
+    answers: ["His first book already has its ending."]
+    distractors: ["His first book does not have an ending yet.", "The end of the book is the first thing he writes.", "His last book already has its beginning."]
+    itemRefs:
+      - { itemType: lemma, itemId: protos }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: ede }
+      - { itemType: lemma, itemId: teleute }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: firstbook-story-3
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ δὲ ὕπνος ἥκει, καὶ ὁ νεανίας πρὸ τοῦ λύχνου καθεύδει.
+    answers: ["But sleep comes, and the young man falls asleep in front of the lamp."]
+    distractors: ["But sleep does not come, and the young man sits in front of the lamp.", "But the young man carries the lamp out of the workshop.", "But sleep comes, and the young man falls asleep in his bed."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: hypnos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: pro }
+      - { itemType: lemma, itemId: lychnos }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: firstbook-story-4
+    type: read-greek
+    prompt: "ἑταῖρος is a companion. What does this mean?"
+    greek: ὁ Μνησίθεος εἰς τὸ ἐργαστήριον τρέχει καὶ τὸν ἑταῖρον ἐγείρει.
+    answers: ["Mnesitheos runs into the workshop and wakes his companion."]
+    distractors: ["Mnesitheos runs out of the workshop and leaves his companion.", "His companion runs into the workshop and wakes Mnesitheos.", "Mnesitheos runs into the workshop and wakes his companions."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: ergasterion }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: lemma, itemId: egeiro }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: firstbook-story-5
+    type: read-greek
+    prompt: "κίνδυνος is danger. The lamp has caught the papyrus. What does Mnesitheos shout?"
+    greek: «μέγας ὁ κίνδυνος, ὦ ἑταῖρε· λάμβανε τὰ βιβλία.»
+    answers: ["“The danger is great, comrade; take the books!”"]
+    distractors: ["“The great danger is over, comrade; leave the books!”", "“The danger is small, comrade; read the books!”", "“The danger is great, comrade; he is taking the books!”"]
+    itemRefs:
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: kindynos }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: present-imperative }
+      - { itemType: pattern, itemId: vocative }
+  - id: firstbook-story-6
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ μὲν μαθητὴς τὰ βιβλία ἐκ τοῦ ἐργαστηρίου φέρει, ὁ δὲ Μνησίθεος ὕδωρ ἀπὸ τῆς οἰκίας.
+    answers: ["The pupil carries the books out of the workshop, and Mnesitheos brings water from the house."]
+    distractors: ["The pupil carries the books into the workshop, and Mnesitheos brings water to the house.", "The pupil brings water from the house, and Mnesitheos carries the books out of the workshop.", "The pupil carries the books out of the house, and Mnesitheos drinks water."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: ek }
+      - { itemType: lemma, itemId: ergasterion }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: hydor }
+      - { itemType: lemma, itemId: apo }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: firstbook-story-7
+    type: read-greek
+    prompt: "Now the danger is past. What does this mean?"
+    greek: οἱ μὲν χάρται οὐκέτι λευκοί εἰσιν, τὰ δὲ βιβλία καθαρά.
+    answers: ["The sheets are no longer white, but the books are clean."]
+    distractors: ["The sheets are still white, but the books are not clean.", "The white sheets are clean, and so are the books.", "The books are no longer clean, but the sheets are white."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: chartes }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: leukos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: katharos }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: negation }
+  - id: firstbook-story-8
+    type: read-greek
+    prompt: "The young man is ashamed. What does Mnesitheos tell him?"
+    greek: «χαλεπὴ μὲν ἡ τέχνη, σὺ δὲ τῆς τέχνης ἄξιος εἶ.»
+    answers: ["“The craft is difficult, but you are worthy of the craft.”"]
+    distractors: ["“The craft is easy, but you are not worthy of the craft.”", "“The difficult craft is not worthy of you.”", "“The craft is difficult, and you are a bad pupil.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: techne }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: axios }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: firstbook-story-9
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὄρθρος ἐστίν· ὁ Θεόδωρος τὸ πρῶτον βιβλίον τοῦ μαθητοῦ ἀναγιγνώσκει καὶ χαίρει.
+    answers: ["It is dawn; Theodoros reads the pupil's first book and is glad."]
+    distractors: ["It is dawn; the pupil reads Theodoros's first book and is glad.", "It is dawn; Theodoros is the first to read the book, and is afraid.", "It is evening; Theodoros hides the pupil's first book."]
+    itemRefs:
+      - { itemType: lemma, itemId: orthros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: protos }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: firstbook-parse-1
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: ἀπὸ τῶν μικρῶν νήσων πλοῖα ἥκει.
+    form: τῶν μικρῶν νήσων
+    answer: { case: gen, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: apo }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: firstbook-parse-2
+    type: parse
+    prompt: "Let the noun give you the gender. Name the form of the marked word."
+    greek: αἱ γνῶμαι ἄδικοί εἰσιν.
+    form: ἄδικοί
+    answer: { case: nom, number: pl, gender: f }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: gnome }
+      - { itemType: lemma, itemId: adikos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+  - id: firstbook-fill-1
+    type: fill-ending
+    prompt: "Complete the adjective."
+    text: ἡ πρώτ[[η]] ἡμέρα χαλεπή ἐστιν.
+    distractors: [ος, α, ον]
+    translation: "The first day is difficult."
+    itemRefs:
+      - { itemType: lemma, itemId: protos }
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: chalepos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: adjective-agreement }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: firstbook-fill-2
+    type: fill-ending
+    prompt: "Complete the word: with whom?"
+    text: ὁ στρατηγὸς σὺν τοῖς ἑταίρ[[οις]] βαδίζει.
+    distractors: [ους, ων, οι]
+    translation: "The general walks with his companions."
+    itemRefs:
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: syn }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: firstbook-position-1
+    type: read-greek
+    prompt: "Phrase or sentence? Choose the right meaning."
+    greek: ἡ δικαία γνώμη
+    answers: ["the just opinion"]
+    distractors: ["The opinion is just.", "the opinion of the just man", "The opinions are just."]
+    itemRefs:
+      - { itemType: lemma, itemId: dikaios }
+      - { itemType: lemma, itemId: gnome }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: firstbook-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The girls go into the temple.”"
+    greek: αἱ κόραι … βαίνουσιν.
+    answers: ["εἰς τὸ ἱερὸν"]
+    distractors: ["ἐκ τοῦ ἱεροῦ", "ἐν τῷ ἱερῷ", "πρὸ τοῦ ἱεροῦ"]
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: firstbook-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: οὐ ῥᾴδιόν ἐστι τὴν ἀλήθειαν κρύπτειν.
+    answers: ["It is not easy to hide the truth."]
+    distractors: ["It is not just to hide the truth.", "It is easy to hide the truth.", "The truth is not easy to say."]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: rhadios }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: aletheia }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: firstbook-motto
+    type: read-greek
+    prompt: "Socrates, on his last day, about believing that the soul lives on. Mind the place of the adjective. What does he say?"
+    greek: καλὸς γὰρ ὁ κίνδυνος.
+    answers: ["For the risk is a fine one."]
+    distractors: ["For the beautiful danger", "For beauty is a danger.", "So the danger is terrible."]
+    itemRefs:
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: kindynos }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: postpositive-particles }

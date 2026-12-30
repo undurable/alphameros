@@ -1,0 +1,40 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: protos
+    greek: πρῶτος
+    translit: prōtos
+    gloss: first
+    pos: adj
+    derivatives: [prototype, proton]
+    stage: 2
+    tags:
+      - lesson-35
+  - id: ede
+    greek: ἤδη
+    translit: ēdē
+    gloss: already, by now
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-35
+  - id: kindynos
+    greek: κίνδυνος
+    translit: kindynos
+    gloss: danger, risk
+    pos: noun
+    genitive: κινδύνου
+    gender: m
+    stage: 2
+    tags:
+      - lesson-35
+  - id: hetairos
+    greek: ἑταῖρος
+    translit: hetairos
+    gloss: companion, comrade
+    pos: noun
+    genitive: ἑταίρου
+    gender: m
+    stage: 2
+    tags:
+      - lesson-35

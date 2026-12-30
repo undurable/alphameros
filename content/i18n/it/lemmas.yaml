@@ -258,3 +258,45 @@ aurion: { gloss: 'domani' }
 skapto: { gloss: 'scavo, zappo' }
 pantachou: { gloss: 'dappertutto' }
 kamatos: { gloss: 'fatica; stanchezza' }
+# 30-the-workshop
+ergasterion: { gloss: 'bottega, laboratorio' }
+mathetes: { gloss: 'allievo, discepolo', derivatives: [matematica] }
+chartes: { gloss: 'foglio di papiro', derivatives: [carta, cartolina] }
+leukos: { gloss: 'bianco, chiaro', derivatives: [leucocita, leucemia] }
+rhadios: { gloss: 'facile' }
+chalepos: { gloss: 'difficile, duro' }
+axios: { gloss: 'degno (con il genitivo)', derivatives: [assioma] }
+dikaios: { gloss: 'giusto' }
+# 31-the-rich-stranger
+poieo: { gloss: 'faccio', derivatives: [poeta, poesia] }
+katharos: { gloss: 'pulito, puro', derivatives: [catarsi] }
+diphros: { gloss: 'sgabello, sedile' }
+xylon: { gloss: 'legno, pezzo di legno', derivatives: [xilofono] }
+lithos: { gloss: 'pietra', derivatives: [litografia, megalite] }
+plousios: { gloss: 'ricco' }
+koinos: { gloss: 'comune, condiviso', derivatives: [koinè] }
+deinos: { gloss: 'terribile; abile', derivatives: [dinosauro] }
+# 32-the-wise-barbarian
+hesychos: { gloss: 'quieto, tranquillo' }
+empeiros: { gloss: 'esperto', derivatives: [empirico] }
+barbaros: { gloss: 'non greco, straniero; barbaro', derivatives: [barbaro, barbarie] }
+phronimos: { gloss: 'assennato, prudente' }
+adikos: { gloss: 'ingiusto' }
+arete: { gloss: 'virtù, eccellenza' }
+dynatos: { gloss: 'capace; possibile' }
+adynatos: { gloss: 'incapace; impossibile' }
+# 33-to-the-ship
+eis: { gloss: 'in, verso (con l’accusativo)' }
+ek: { gloss: 'fuori da, da (con il genitivo)', derivatives: [estasi, esodo] }
+apo: { gloss: 'via da, da (con il genitivo)', derivatives: [apologia, apostolo] }
+syn: { gloss: 'con, insieme a (con il dativo)', derivatives: [sintesi, sinfonia] }
+pro: { gloss: 'davanti a, prima di (con il genitivo)', derivatives: [prologo] }
+baino: { gloss: 'vado, cammino' }
+pyle: { gloss: 'porta (di una città)' }
+nautes: { gloss: 'marinaio', derivatives: [nautico, astronauta] }
+nesos: { gloss: 'isola', derivatives: [Polinesia] }
+# 34-the-first-book
+protos: { gloss: 'primo', derivatives: [prototipo, protone] }
+ede: { gloss: 'già, ormai' }
+kindynos: { gloss: 'pericolo, rischio' }
+hetairos: { gloss: 'compagno' }

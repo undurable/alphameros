@@ -20,15 +20,15 @@ approval (SPEC §3).
   letters it is written with; lessons whose items all last 30 days are
   consolidated and stop asking (decisions.md, 2026-12-17).
 - **Oracle game (7b):** acts 1–2, for lessons 1–12.
-- **Now:** step 6, stage 1 content. Lessons 009–030 are all written (013, 018,
-  023 and 028 are reading/check lessons, 030 is the stage final); 011–030 are
-  drafts waiting for philological review. Next: that review.
+- **Now:** stage 1 is written (lessons 009–030), and stage 2 has begun:
+  lessons 031–035 (035 is a reading/check lesson). Lessons 011–035 are drafts
+  waiting for philological review. Next: lessons 036–040.
 - **Paused:** audio (step 7), by the owner's decision (2026-12-17).
   `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
   branch `feat/audio-prototype`. One English-Erasmian convention for both
   languages when it resumes.
-- **Not yet:** stage 2 content, oracle act 3, fragments, shared
-  lexicon.
+- **Not yet:** stage 2 beyond lesson 035, the `inflect` exercise, oracle act 3,
+  fragments, shared lexicon.
 
 ## Overview
 
@@ -252,6 +252,12 @@ lessons.
 As in SPEC §7: `fill-lacuna`, the fragment viewer with gloss popups, 10–15
 public-domain fragments with verified licenses. Add the `reading` content
 type from curriculum.md §7, which reuses the same viewer. Stage 2 content.
+
+Stage 2 lessons written so far, with the exercise types that exist: 031 the
+workshop (adjectives in -ος, -η/-α, -ον), 032 the rich stranger (attributive
+and predicate position), 033 the wise barbarian (two-ending adjectives), 034 to
+the ship (ἐν, εἰς, ἐκ, ἀπό, σύν, πρό), 035 the first book (reading/check).
+Next: prepositions with two and three cases, personal pronouns, αὐτός.
 
 ## 9. Phase 4: shared lexicon
 

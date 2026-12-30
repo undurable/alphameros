@@ -1,0 +1,65 @@
+# Italian: content/lessons/031-the-workshop.yaml. License: CC BY-SA 4.0.
+id: the-workshop
+title: La bottega
+objectives:
+  - "Accordare l’aggettivo con il nome: νέος κάλαμος, νέα τέχνη, νέον βιβλίον"
+  - "Sapere quando il femminile ha -η e quando -α"
+  - "Seguire la storia: un soldato impara a scrivere libri"
+exercises:
+  workshop-match-1: { prompt: Abbina ogni parola al suo significato }
+  workshop-match-2: { prompt: Abbina ogni parola al suo significato }
+  workshop-story-1:
+    prompt: "Capitolo ventitreesimo. ἐργαστήριον è la bottega, dove si fa il lavoro (ἔργον). Che cosa significa?"
+    answers: ["Mnesiteo ha una piccola bottega."]
+    distractors: ["Mnesiteo ha una grande bottega.", "Mnesiteo ha una piccola casa.", "La piccola bottega ha il libro di Mnesiteo."]
+  workshop-story-2:
+    prompt: "μαθητής è chi impara (μανθάνω). Che cosa dice il giovane?"
+    answers: ["Il giovane dice: «Voglio essere un allievo: l’arte infatti è bella.»"]
+    distractors: ["Il giovane dice: «Voglio essere un maestro: l’arte infatti è bella.»", "Il giovane dice: «Devo essere un allievo: l’arte infatti è piccola.»", "L’allievo dice: «Voglio essere un soldato: l’arte infatti è brutta.»"]
+  workshop-story-3:
+    prompt: "ῥᾴδιος è «facile», χαλεπός «difficile». Dopo ι il femminile ha -α: ῥᾳδία. Che cosa risponde Mnesiteo?"
+    answers: ["«L’arte non è facile, amico, ma difficile.»"]
+    distractors: ["«L’arte non è difficile, amico, ma facile.»", "«L’arte è facile, amico, ma non bella.»", "«Le arti non sono facili, amici, ma difficili.»"]
+  workshop-story-4:
+    prompt: "χάρτης è un foglio di papiro: è un maschile in -ης, perciò il suo aggettivo ha le desinenze di λόγος. λευκός è «bianco». Che cosa significa?"
+    answers: ["Poi porta all’allievo un foglio di papiro bianco e una penna nuova."]
+    distractors: ["Poi l’allievo porta un foglio di papiro bianco e una penna nuova.", "Poi porta all’allievo un vecchio foglio di papiro e una penna bianca.", "Poi porta all’allievo fogli di papiro bianchi e penne nuove."]
+  workshop-story-5:
+    prompt: "Che cosa significa?"
+    answers: ["L’allievo scrive le lettere e dice ad alta voce: «È difficile.»"]
+    distractors: ["L’allievo scrive le lettere e dice a bassa voce: «È facile.»", "L’allievo legge le lettere e dice ad alta voce: «È difficile.»", "Il maestro scrive le lettere e dice ad alta voce: «È difficile.»"]
+  workshop-story-6:
+    prompt: "Callia guarda il lavoro. Che cosa dice?"
+    answers: ["«I fogli sono bianchi e belli, ma le lettere sono brutte.»"]
+    distractors: ["«Le lettere sono bianche e belle, ma i fogli sono brutti.»", "«I fogli sono bianchi e belli, e anche le lettere.»", "«Il foglio è bianco e bello, ma la lettera è lunga.»"]
+  workshop-story-7:
+    prompt: "δίκαιος è «giusto». Che cosa dice Teodoro?"
+    answers: ["«Il tuo parere non è giusto, Callia: l’allievo infatti è nuovo.»"]
+    distractors: ["«Il tuo parere è giusto, Callia: l’allievo infatti è cattivo.»", "«Il tuo parere non è giusto, Callia: il maestro dunque è vecchio.»", "«Il parere di Callia non è nuovo: infatti è un uomo giusto.»"]
+  workshop-story-8:
+    prompt: "ἄξιος, «degno», dice di che cosa con il genitivo. Che cosa dice Mnesiteo?"
+    answers: ["«La fatica è grande, ma degna di onore.»"]
+    distractors: ["«L’onore è grande, ma non è degno della fatica.»", "«La fatica è piccola, ma degna di onore.»", "«La fatica è grande, ma non ha onore.»"]
+  workshop-parse-1: { prompt: "L’aggettivo ha il genere del suo nome. Indica la forma della parola evidenziata." }
+  workshop-parse-2: { prompt: "Indica la forma della parola evidenziata." }
+  workshop-fill-1:
+    prompt: "Completa l’aggettivo: ὁδός finisce in -ος, ma è femminile."
+    translation: "La strada è difficile."
+  workshop-fill-2:
+    prompt: "Completa l’aggettivo: dopo ι il femminile ha -α."
+    translation: "Ascoltiamo il parere giusto."
+  workshop-fill-3:
+    prompt: "Completa l’aggettivo: πολίτης è maschile, qualunque sia la sua desinenza."
+    translation: "I buoni cittadini custodiscono le leggi."
+  workshop-form-1:
+    prompt: "Completa la frase: «L’inizio è bello.»"
+    answers: ["καλή"]
+    distractors: ["καλός", "καλόν", "καλαί"]
+  workshop-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["I libri antichi spesso non hanno lettere: il tempo infatti nasconde le parole."]
+    distractors: ["I libri nuovi spesso non hanno lettere: il tempo infatti nasconde le parole.", "I libri antichi hanno sempre le lettere: il tempo infatti salva le parole.", "Un libro antico ha spesso delle lettere: il tempo dunque nasconde le parole."]
+  workshop-motto:
+    prompt: "Un detto tramandato sotto il nome di Democrito. πατρίς è «patria»; ὁ ξύμπας κόσμος «il mondo intero». Che cosa significa?"
+    answers: ["Il mondo intero infatti è la patria di un’anima buona."]
+    distractors: ["Il mondo intero infatti è nemico di un’anima buona.", "Un’anima buona infatti non ha patria.", "Una buona patria infatti vale il mondo intero."]
