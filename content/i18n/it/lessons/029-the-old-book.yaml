@@ -1,0 +1,67 @@
+# Italian: content/lessons/029-the-old-book.yaml. License: CC BY-SA 4.0.
+id: the-old-book
+title: Il vecchio libro
+objectives:
+  - "Usare nuovi verbi di ogni giorno: κόπτω, κρύπτω, λείπω"
+  - "Usare insieme, in una storia, ciò che lo stadio 1 ha insegnato"
+  - "Seguire la storia: un libro a cui mancano delle lettere"
+exercises:
+  oldbook-match-1: { prompt: Abbina ogni parola al suo significato }
+  oldbook-match-2: { prompt: Abbina ogni parola al suo significato }
+  oldbook-story-1:
+    prompt: "Capitolo ventunesimo. κόπτω è «batto» e, con una porta, «busso». Che cosa significa?"
+    answers: ["È l’alba; Mnesiteo bussa alla porta di Callia."]
+    distractors: ["È l’alba; Callia bussa alla porta di Mnesiteo.", "È l’alba; Mnesiteo apre la porta di Callia.", "È mezzogiorno; Mnesiteo bussa alla porta di Callia."]
+  oldbook-story-2:
+    prompt: "ἴσως è «forse». βιβλιοπώλης è chi vende (πωλέω) libri, un maschile in -ης. Che cosa dice Callia?"
+    answers: ["Callia dice: «Forse il libraio ha la storia.»"]
+    distractors: ["Callia dice: «Il libraio non ha più la storia.»", "Callia dice: «Forse il poeta ha la storia.»", "Il libraio dice: «Forse Callia ha la storia.»"]
+  oldbook-story-3:
+    prompt: "Αἴσωπος è Esopo, l’autore di favole. Che cosa significa?"
+    answers: ["Il libraio è nell’agorà; vende un libro di Esopo."]
+    distractors: ["Il libraio è nell’agorà; compra un libro di Esopo.", "Esopo è nell’agorà; vende un libro.", "Il libraio è nel tempio; vende un libro di Esopo."]
+  oldbook-story-4:
+    prompt: "κρύπτω è «nascondo» (cripta); τὰ γράμματα sono le lettere. Che cosa dice il libraio?"
+    answers: ["«Il libro è antico: il tempo nasconde le lettere.»"]
+    distractors: ["«Il libro è nuovo: il tempo non nasconde le lettere.»", "«Il libro è antico: lo scriba nasconde le lettere.»", "«Il libro è antico: le lettere salvano il tempo.»"]
+  oldbook-story-5:
+    prompt: "δραχμή è una dracma, circa la paga di un giorno di un artigiano. Che cosa significa?"
+    answers: ["Il libraio prende una dracma, e Mnesiteo prende il libro."]
+    distractors: ["Mnesiteo prende una dracma, e il libraio prende il libro.", "Il libraio prende una dracma, ma Mnesiteo non prende il libro.", "Il libraio prende la paga, e Mnesiteo prende la lettera."]
+  oldbook-story-6:
+    prompt: "λείπω è «lascio» (ciò che si tralascia è un’ellissi). Che cosa significa?"
+    answers: ["Poi lascia l’agorà e va velocemente a casa."]
+    distractors: ["Poi cerca l’agorà e va velocemente a casa.", "Poi lascia la casa e va velocemente all’agorà.", "Poi rimane nell’agorà e non va a casa."]
+  oldbook-story-7:
+    prompt: "αὔριον è «domani». Di sera, che cosa dice Mirrine?"
+    answers: ["«Il maestro dorme, Mnesiteo: leggi la storia domani.»"]
+    distractors: ["«Il maestro dorme, Mnesiteo: leggi la storia adesso.»", "«Il maestro legge, Mnesiteo: dormi.»", "«Il maestro dorme: Mnesiteo legge la storia.»"]
+  oldbook-story-8:
+    prompt: "Che cosa significa?"
+    answers: ["Mnesiteo però non dorme, ma scrive la storia: vuole infatti salvare le parole."]
+    distractors: ["Mnesiteo però non scrive, ma dorme: vuole infatti salvare la lucerna.", "Mnesiteo però non dorme, ma scrive la storia: deve dunque salvare le parole.", "Mnesiteo però non dorme, ma nasconde la storia: vuole infatti salvare le parole."]
+  oldbook-parse-1: { prompt: "A chi porta la dracma? Indica la forma delle parole evidenziate." }
+  oldbook-parse-2: { prompt: "Un consiglio agli amici. Indica modo e numero del verbo evidenziato." }
+  oldbook-parse-3: { prompt: "Le storie di chi? Indica la forma delle parole evidenziate." }
+  oldbook-fill-1:
+    prompt: "Completa la parola: più di una dracma, e non le ha."
+    translation: "Lo scriba non ha molte dracme."
+  oldbook-fill-2:
+    prompt: "Completa il verbo: chi bussa? Lo dice ἡμεῖς."
+    translation: "Noi bussiamo, ma voi non sentite."
+  oldbook-form-1:
+    prompt: "Completa la frase: «Non bisogna abbandonare gli amici.»"
+    answers: ["λείπειν"]
+    distractors: ["λείπει", "λεῖπε", "λείπετε"]
+  oldbook-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["La fanciulla nasconde il volto con le dita."]
+    distractors: ["La fanciulla nasconde le dita.", "La fanciulla vede il volto della dea.", "Le fanciulle nascondono i volti con le dita."]
+  oldbook-review-2:
+    prompt: "Che cosa significa?"
+    answers: ["Il giovane lascia le armi, ma non lascia l’amico."]
+    distractors: ["Il giovane lascia l’amico, ma non lascia le armi.", "Il giovane lascia le armi e l’amico.", "L’amico lascia le armi, ma non lascia il giovane."]
+  oldbook-motto:
+    prompt: "Un detto di Eraclito. φύσις è la natura; κρύπτεσθαι, da κρύπτω, è «nascondersi»; φιλεῖ con l’infinito è «ama». Che cosa significa?"
+    answers: ["La natura ama nascondersi."]
+    distractors: ["La natura nasconde gli amici.", "La natura ama la verità.", "L’amico non deve nascondersi."]
