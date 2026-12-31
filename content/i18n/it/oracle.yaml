@@ -1,86 +1,34 @@
 # Italian: content/oracle/oracle.yaml. License: CC BY-SA 4.0.
-# The transcribe messages are written anew in Italian, not translated word for
-# word: the tablet shows them in Greek letters, so they must read well that way.
-acts:
-  vestibule:
-    title: Il vestibolo
-    intro: >-
-      Lebadea, in Beozia. Mnesiteo è venuto a piedi da Atene per consultare
-      Trofonio, l'oracolo sotto la terra, e chiedergli come salvare la memoria
-      del suo maestro. Prima della discesa vengono le tavolette: l'oracolo
-      risponde solo a chi sa leggere.
-    finale:
-      prompt: >-
-        In fondo al vestibolo ci sono due fonti. Prima si beve all'una, per
-        dimenticare la vita di sopra; poi all'altra, per ricordare ciò che si
-        vedrà sotto. Dai loro un nome con le tue nove lettere, nell'ordine in
-        cui bevi.
-      story: >-
-        Prima l'oblio, poi la memoria: così racconta Pausania (9.39.8). Mnesiteo
-        beve a tutte e due le fonti, e i sacerdoti calano la scala nella grotta.
-  descent:
-    title: La discesa
-    intro: >-
-      La scala scende nel buio. Qui l'oracolo non scrive più nella tua lingua:
-      le sue tavolette sono in greco, e perfino le lettere sono travestite.
-    finale:
-      prompt: >-
-        Quattro parole da quattro tavolette: la risposta dell'oracolo. Mettile in
-        ordine: prima il soggetto (articolo, poi nome), poi ciò che viene
-        mandato, poi il verbo.
-      story: >-
-        La dea manda la memoria: Mnemosine, la dea di Mirrine. Ma un dono così
-        va ripreso ancora e ancora. La via scende più a fondo, e la prossima
-        camera si apre con il procedere del corso.
-
+# Scene by scene, in the same order as the English: `gloss` has one entry per
+# Greek word, `options` one per option (for an answer in Greek, its meaning).
 offerings:
+  tunic:
+    name: Una tunica di lino
+    note: >-
+      Prima della discesa il visitatore indossava una tunica di lino legata con
+      nastri (Pausania 9.39.8).
   honey-cake:
     name: Una focaccia al miele
     note: >-
       Chi scendeva nella grotta di Trofonio portava focacce al miele, per
       placare i serpenti. Nelle Nuvole di Aristofane (506–508) Strepsiade ne
       chiede una, come se dovesse scendere laggiù.
-  lamp:
-    name: Una lucerna d'argilla
-    note: >-
-      Piccole lucerne d'argilla piene d'olio d'oliva illuminavano case, templi e
-      tombe. Se ne sono trovate migliaia in tutto il mondo greco.
-  tunic:
-    name: Una tunica di lino
-    note: >-
-      Prima della discesa il visitatore indossava una tunica di lino legata con
-      nastri, e calzari del luogo (Pausania 9.39.8).
   owl:
     name: Una civetta d'argento
     note: >-
       La moneta ateniese da quattro dracme aveva Atena da un lato e la sua
       civetta dall'altro. La gente chiamava le monete semplicemente «civette».
-  votive-tablet:
-    name: Una tavoletta votiva
-    note: >-
-      Chi aveva consultato Trofonio doveva dedicare una tavoletta con tutto ciò
-      che aveva visto e udito laggiù (Pausania 9.39.14).
-  ram:
-    name: Una statuetta di ariete
-    note: >-
-      La notte della discesa si sacrificava un ariete, e le sue viscere dicevano
-      ai sacerdoti se Trofonio avrebbe accolto il visitatore (Pausania 9.39.6).
-  ladder:
-    name: Una scala leggera
-    note: >-
-      I sacerdoti portavano una scala leggera e stretta per scendere nella
-      voragine (Pausania 9.39.10).
   knucklebones:
     name: Astragali
     note: >-
       Gli astragali, ossicini di pecora, erano un gioco da bambini e anche un
       modo di interrogare gli dèi: in alcuni oracoli la risposta veniva da come
       cadevano.
-  snake:
-    name: Un serpente d'argilla
+  lamp:
+    name: Una lucerna d'argilla
     note: >-
-      I serpenti appartenevano agli dèi della terra e della guarigione, come
-      Asclepio. Si diceva che nella grotta di Trofonio vivessero serpenti.
+      Piccole lucerne d'argilla piene d'olio d'oliva illuminavano case, templi e
+      tombe. Se ne sono trovate migliaia in tutto il mondo greco.
   reed-pen:
     name: Un calamo
     note: >-
@@ -91,138 +39,700 @@ offerings:
     note: >-
       I libri greci erano rotoli di papiro egiziano. Si leggevano srotolando con
       una mano e riavvolgendo con l'altra.
-  incense:
-    name: Incenso
+  snake:
+    name: Un serpente d'argilla
     note: >-
-      Una resina d'Arabia, bruciata sugli altari perché il suo fumo salisse agli
-      dèi.
+      I serpenti appartenevano agli dèi della terra e della guarigione, come
+      Asclepio. Si diceva che nella grotta di Trofonio vivessero serpenti.
   wax-tablet:
     name: Una tavoletta cerata
     note: >-
       Assicelle di legno coperte di cera, su cui si scriveva con uno stilo
       appuntito e si lisciava per scrivere di nuovo: il quaderno di scolari e
       scribi.
+  cup:
+    name: Una coppa da vino
+    note: >-
+      Una coppa larga e bassa con due manici, per bere vino stando sdraiati. I
+      pittori nascondevano spesso una figura sul fondo, che appariva bevendo.
+  lyre:
+    name: Una lira
+    note: >-
+      La cassa era un guscio di tartaruga. I bambini ateniesi imparavano a
+      suonarla a scuola, e a cantarci sopra i poeti.
+  ladder:
+    name: Una scala leggera
+    note: >-
+      I sacerdoti portavano una scala leggera e stretta per scendere nella
+      voragine (Pausania 9.39.10).
+  votive-tablet:
+    name: Una tavoletta votiva
+    note: >-
+      Chi aveva consultato Trofonio doveva dedicare una tavoletta con tutto ciò
+      che aveva visto e udito laggiù (Pausania 9.39.14).
+  wreath:
+    name: Una corona di foglie
+    note: >-
+      Foglie intrecciate ad anello: si portava alle feste, ai sacrifici e
+      vincendo le gare. A Olimpia era di olivo selvatico.
+  boots:
+    name: Un paio di calzari
+    note: >-
+      Chi scendeva da Trofonio metteva calzari fatti sul posto (Pausania
+      9.39.8).
+  ram:
+    name: Una statuetta di ariete
+    note: >-
+      La notte della discesa si sacrificava un ariete, e le sue viscere dicevano
+      ai sacerdoti se Trofonio avrebbe accolto il visitatore (Pausania 9.39.6).
+  potsherd:
+    name: Un coccio
+    note: >-
+      I pezzi di vasi rotti non costavano nulla, e ci si scriveva sopra: appunti,
+      liste, esercizi di scuola. Gli Ateniesi li usavano per votare chi mandare
+      in esilio.
+  top:
+    name: Una trottola
+    note: >-
+      Crescendo, i bambini donavano i giocattoli agli dèi. Molte trottole sono
+      state trovate nel santuario dei Cabiri vicino a Tebe, non lontano da
+      Lebadea.
 
-tablets:
-  vestibule-mouth:
-    title: L'imbocco della grotta
-    prompt: >-
-      L'oracolo parla a ogni visitatore nella sua lingua, ma scrive solo con
-      lettere greche. Leggi la tavoletta e scrivi il messaggio con le tue
-      lettere.
-    text: la grotta è aperta
-    story: >-
-      Un sacerdote legge la tavoletta da sopra la tua spalla e annuisce. La via
-      verso il basso è aperta a chiunque sappia leggere.
-  vestibule-wheel:
-    title: La ruota delle lettere
-    prompt: >-
-      Questa tavoletta non ha senso: l'oracolo ha girato la ruota delle lettere.
-      Girala all'indietro finché leggi il nome di una lettera.
-    story: Alfa, la prima lettera. Ogni alfabeto comincia da qui, e anche la discesa.
-  vestibule-visitor:
-    title: Chi scende quaggiù
-    prompt: Gira la ruota all'indietro. La parola indica ogni visitatore della grotta.
-    interpret:
-      prompt: Che cosa significa la parola?
-      answers: [essere umano]
-      distractors: [dio, cavallo, amico]
-    story: >-
-      Un essere umano: mortale, colui che domanda. Gli dèi non hanno bisogno di
-      oracoli.
-  vestibule-dark:
-    title: Nel buio
-    prompt: Una parola breve, per il luogo dove stai andando. Gira la ruota all'indietro.
-    interpret:
-      prompt: Che cosa significa la parola?
-      answers: [luce]
-      distractors: [notte, sole, giorno]
-    story: >-
-      Luce. Laggiù non ce ne sarà: ciò che hai imparato è tutto ciò che porti
-      con te.
-  vestibule-rule:
-    title: La regola della grotta
-    prompt: Un altro messaggio nella tua lingua. È la regola della grotta.
-    text: ricorda tutto ciò che vedrai
-    story: >-
-      Chi risaliva da Trofonio doveva scrivere tutto ciò che aveva visto e udito.
-      Mnesiteo è un copista: custodire le parole è il suo mestiere.
-  vestibule-mortal:
-    title: Ciò che non sei
-    prompt: Una parola più lunga, girata più a fondo. Gira la ruota all'indietro.
-    interpret:
-      prompt: Che cosa significa la parola?
-      answers: [immortale]
-      distractors: [mortale, saggio, vecchio]
-    story: Immortale. L'oracolo ti ricorda ciò che non sei.
-  vestibule-price:
-    title: Il prezzo dell'ingresso
-    prompt: Questa volta due parole, girate insieme. Gira la ruota all'indietro.
-    interpret:
-      prompt: Che cosa dice l'oracolo?
-      answers: [Imparo sempre.]
-      distractors: [Non imparo mai., Ora imparo., Scrivo sempre.]
-    story: >-
-      «Imparo sempre.» Il sacerdote dice che è l'unico prezzo che l'oracolo
-      chiede.
-  vestibule-way:
-    title: La via verso il basso
-    prompt: >-
-      Su un'iscrizione non ci sono spiriti né accenti. Gira la ruota
-      all'indietro e leggi la parola lo stesso.
-    interpret:
-      prompt: Che cosa significa la parola?
-      answers: [strada, via]
-      distractors: [nave, cielo, figlio]
-    story: La via. Da qui in poi scende soltanto.
-  vestibule-guardian:
-    title: L'enigma del guardiano
-    prompt: >-
-      Il guardiano della soglia chiede: «Vivo in ogni libro. Non ho voce, eppure
-      parlo a chi mi guarda. Chi sono?» Scrivi la risposta in greco.
-    story: >-
-      Una lettera, uno scritto: parla senza voce, finché qualcuno lo legge. Il
-      guardiano si fa da parte.
-  descent-name:
-    title: Un nome nel buio
-    prompt: >-
-      Su questa tavoletta ogni lettera ne nasconde un'altra. Due sono date.
-      Cerca i nomi che conosci, poi completa il resto: una lettera trovata si
-      riempie ovunque compaia.
-    interpret:
-      prompt: Che cosa dice l'oracolo?
-      answers: [Teodoro insegna a Mnesiteo.]
-      distractors: [Mnesiteo insegna a Teodoro., Teodoro vede Mnesiteo., Teodoro e Mnesiteo insegnano.]
-    story: >-
-      La grotta conosce il nome del tuo maestro, e il tuo. Teodoro ti ha
-      insegnato; ora tocca a te ricordare per lui.
-  descent-gift:
-    title: L'enigma del mercante
-    prompt: >-
-      Una voce dal buio: «Il mercante mi porta, eppure nessuno mi paga. Chi
-      sono?» Scrivi la risposta in greco.
-    story: >-
-      Un dono, come il libro portato da Callia. Un dono non si compra, e
-      nemmeno la memoria.
-  descent-honour:
-    title: L'onore della dea
-    prompt: >-
-      Un'altra tavoletta travestita, su Mirrine e la sua dea. Una lettera è
-      data; le parole brevi sono la via d'ingresso.
-    interpret:
-      prompt: Che cosa dice l'oracolo?
-      answers: ["La sacerdotessa sacrifica, e la dea riceve onore."]
-      distractors: ["La dea sacrifica, e la sacerdotessa riceve onore.", "La sacerdotessa sacrifica, e la dea si rallegra.", "Le ragazze sacrificano, e la dea riceve onore."]
-    story: >-
-      Ad Atene, Mirrine sacrifica a Mnemosine. Quaggiù capisci perché: la
-      memoria è onorata perché si può perdere.
-  descent-question:
-    title: La domanda del maestro
-    prompt: Di nuovo la ruota, su un'intera domanda. Girala all'indietro.
-    interpret:
-      prompt: Che cosa chiede l'oracolo?
-      answers: [Che cosa scrivi?]
-      distractors: [Che cosa scrive?, Che cosa scrivo?, Chi scrive?]
-    story: >-
-      La domanda che Teodoro faceva ai suoi allievi. Mnesiteo conosce la sua
-      risposta: ciò che non va dimenticato.
+chapters:
+  inn:
+    title: La locanda
+    scenes:
+      rain:
+        title: Pioggia a Lebadea
+        alt: Tre porte sotto la pioggia; accanto a una un dio di pietra, accanto a un'altra un cavallo
+        text:
+          - >-
+            Da Atene fin qui, a piedi. Ti manda Mnesiteo, un copista, a chiedere
+            all'oracolo una cosa sola: come si salva la memoria del suo vecchio
+            maestro?
+          - >-
+            È notte, piove, e nel villaggio ci sono tre porte chiuse. Accanto a una
+            è scolpito un dio. Dietro un'altra qualcosa mastica fieno. Da quella in
+            mezzo arriva odore di zuppa.
+          - "Un bambino passa di corsa, ti mette in mano un coccio e sparisce. C'è scritto:"
+        gloss: ["il, lo, l’", casa]
+        means: La casa.
+        ask: A quale porta bussi?
+        options: [A quella con il dio, A quella che sa di zuppa, A quella con il fieno]
+      shrine:
+        title: Nessuno, a parte un dio
+        alt: La statua di un dio al buio
+        text:
+          - >-
+            Dentro c'è solo una statua. Dici buonasera. Aspetti una risposta. Ti viene
+            il sospetto che stia giudicando le tue scarpe.
+          - Qui non c'è un letto, e neanche la zuppa. Torni fuori, sotto la pioggia.
+      stable:
+        title: Il letto di qualcun altro
+        alt: Un cavallo al buio
+        text:
+          - >-
+            Un cavallo guarda te, poi il fieno, poi di nuovo te. Si sdraia di traverso
+            su tutta la paglia, piano piano, perché non ci siano malintesi.
+          - Torni fuori, sotto la pioggia.
+      house:
+        title: La porta si apre
+        alt: Una vecchia sulla porta aperta, con una lucerna
+        text:
+          - >-
+            Una vecchia alza la lucerna e guarda il coccio, non te. «Allora sai leggere.
+            Bene. Chi non sa leggere lo mando dal cavallo.»
+          - La casa è una stanza sola, ben calda. Ci abita anche il cavallo, dietro una tenda.
+      supper:
+        title: Una focaccia sola
+        alt: Una focaccia al miele su un tavolo, fra una vecchia e un cavallo
+        text:
+          - >-
+            Sul tavolo c'è una sola focaccia al miele. «In questa casa la regola vale per
+            tutti» dice la vecchia, e indica il muro. «Lì c'è scritto chi mangia.»
+        gloss: ["il, lo, l’", essere umano, e, "il, lo, l’", cavallo]
+        means: L'essere umano e il cavallo.
+        ask: Che cosa fai con la focaccia?
+        options: [La dividi con il cavallo, La offri tutta al dio, La mangi tutta tu]
+      offered:
+        title: Il dio non ha fame
+        alt: Una focaccia ai piedi di una statua, al buio
+        text:
+          - >-
+            Posi la focaccia ai piedi della statuetta vicino al focolare. La statua non la
+            tocca. Dietro la tenda qualcuno batte uno zoccolo.
+          - «Molto devoto» dice la vecchia. «Ma sul muro non c'è scritto questo.»
+      greedy:
+        title: Uno sguardo dalla tenda
+        alt: Un cavallo che fissa, al buio
+        text:
+          - >-
+            Apri la bocca. La tenda si sposta. Due occhi grandi e umidi seguono la focaccia
+            che viaggia nell'aria, e non hanno mai visto niente di così triste.
+          - Rimetti la focaccia sul tavolo.
+      shared:
+        title: Metà per uno
+        alt: Un cavallo si china su mezza focaccia al miele
+        text:
+          - >-
+            Il cavallo prende la sua metà con molta educazione, poi ti appoggia il mento
+            sulla spalla. Ora hai un amico per la vita, e una spalla bagnata.
+          - La vecchia ride. Poi si fa seria e ti si siede davanti.
+      who:
+        title: La domanda della vecchia
+        alt: La vecchia seduta vicino alla lucerna
+        text:
+          - >-
+            «Domani scendi nella grotta. Laggiù ti chiederanno chi sei, e te lo chiederanno
+            in greco. Facciamo una prova.»
+          - Questa volta nessuna risposta è sbagliata. Ma la vecchia se la ricorderà.
+        ask: Che cosa rispondi?
+        options: [Un essere umano., Un amico., Un dio.]
+      human:
+        title: Una risposta onesta
+        text:
+          - >-
+            «Finalmente qualcuno di onesto.» Apre una cassa e ne tira fuori una tunica
+            bianca. «Gli esseri umani hanno freddo. La grotta è umida, e non ci pensa mai
+            nessuno.»
+      friend:
+        title: Gente di casa
+        text:
+          - >-
+            «Gli amici del cavallo sono amici miei.» Salta fuori che c'era un'altra focaccia.
+            C'è sempre un'altra focaccia. «Non mangiarla. Laggiù incontrerai qualcuno a cui
+            piace il miele.»
+      god:
+        title: Un dio a cena
+        text:
+          - >-
+            La vecchia ride fino a doversi risedere. «Un dio! E bagnato fradicio!» Ti lascia
+            cadere in mano una moneta d'argento. «Allora prendi questa. Un dio senza un soldo
+            fa una brutta figura.»
+  crossroads:
+    title: Il bivio
+    scenes:
+      fork:
+        title: Il bivio
+        alt: Due uomini ai lati di un bivio; uno chiama con il braccio alzato, l'altro tace
+        text:
+          - >-
+            Sotto la grotta di Trofonio la strada si divide. Hai in mano una lucerna, e l'olio
+            è poco.
+          - >-
+            A sinistra un uomo ti chiama: «Vieni, di qua! Conosco io la strada!». A destra un
+            altro ti guarda, e non apre bocca.
+          - "Sulla pietra in mezzo, l'oracolo ha scritto:"
+        gloss: ["il, lo, l’", amico, non, "parla, dice (λέγω, «io parlo»)"]
+        means: L'amico non parla.
+        ask: Chi segui?
+        options: [L'uomo che ti chiama, L'uomo che tace]
+      lamp-out:
+        title: La lucerna si spegne
+        alt: Buio, la lucerna spenta e un uomo che ride
+        text:
+          - >-
+            L'uomo parla, parla, parla. Conosce tutti, sa tutto. Dopo la terza curva si volta e
+            soffia sulla tua lucerna.
+          - >-
+            «La strada? Mai saputa. Ma era così bello chiacchierare!» La sua risata si allontana
+            nel buio.
+          - >-
+            A tastoni ritrovi il bivio. Sulla pietra c'è ancora un po' di luce, e una parola che
+            forse ti era sfuggita.
+      silent-friend:
+        title: Un amico silenzioso
+        alt: L'uomo silenzioso cammina davanti a te con la tua lucerna
+        text:
+          - >-
+            L'uomo sorride, prende la tua lucerna e ti precede. Dietro di voi, l'altro continua a
+            chiamare: ormai non chiama più nessuno.
+          - >-
+            L'amico si ferma davanti a una porta di pietra, ti restituisce la luce e ti fa segno
+            di entrare.
+      whisper:
+        title: Un orecchio solo
+        alt: Un cavallo di pietra, la statua di un dio e uno scriba
+        text:
+          - >-
+            Nella sala ci sono un cavallo di pietra, la statua di un dio e uno scriba in carne e
+            ossa, chino sulla sua tavoletta.
+          - >-
+            Sei qui per chiedere come si salva la memoria di un maestro. Puoi sussurrarlo
+            all'orecchio di uno solo. Sulla parete è scritto:
+        gloss: ["il, lo, l’", dio, "ascolta, sente (ἀκούω, «io ascolto»)"]
+        means: Il dio ascolta.
+        ask: A chi lo sussurri?
+        options: [Al cavallo di pietra, Alla statua del dio, Allo scriba]
+      sneeze:
+        title: Il cavallo starnutisce
+        alt: Il cavallo di pietra in una nuvola di polvere
+        text:
+          - >-
+            Ti alzi in punta di piedi e sussurri. Dall'orecchio esce una nuvola di polvere: secoli
+            di polvere.
+          - >-
+            Il cavallo starnutisce. È di pietra, ma ci teneva. Alla tua domanda, però, non
+            risponde.
+      notes:
+        title: Lo scriba prende appunti
+        alt: Lo scriba scrive senza alzare la testa
+        text:
+          - >-
+            «Nome? Città? Motivo della visita?» Lo scriba riempie la tavoletta, la liscia con il
+            pollice e ricomincia da capo.
+          - Della tua domanda non ha sentito neanche una parola.
+      opening:
+        title: La pietra si apre
+        alt: La statua del dio, con la lucerna accesa ai suoi piedi
+        text:
+          - >-
+            La statua non si muove, ma la tua voce scende dentro la pietra, giù, molto più giù di
+            quanto è alta la sala.
+          - Poi il pavimento trema. Dal fondo sale qualcosa che striscia, e ti parla.
+      serpent:
+        title: La voce del serpente
+        alt: Un grande serpente arrotolato
+        text:
+          - >-
+            «Molti scendono fin qui» dice il serpente. «Pochi sanno dire perché. Tu, laggiù, che
+            cosa fai?»
+          - >-
+            Questa volta nessuna risposta è sbagliata. Ma il serpente capisce solo il greco, e
+            ricorderà quello che dici.
+        ask: Che cosa rispondi?
+        options: [Ascolto., Guardo., Scrivo.]
+      listen:
+        title: Un dono per le orecchie
+        text:
+          - >-
+            «Allora ascolta bene» dice il serpente. Qualcosa rotola sulla pietra: tre ossicini. In
+            certi oracoli gli dèi rispondevano così, e bisognava tendere l'orecchio.
+      look:
+        title: Un dono per gli occhi
+        text:
+          - >-
+            «Allora ti servirà altra luce.» Il serpente spinge verso di te una lucerna piena
+            d'olio, già accesa. Adesso vedi quanto è profonda la scala.
+      write:
+        title: Un dono per la mano
+        text:
+          - >-
+            «Come Mnesiteo» dice il serpente. «Chi scrive, salva.» Ai tuoi piedi c'è una canna
+            tagliata, ancora sporca d'inchiostro.
+  springs:
+    title: Le due fonti
+    scenes:
+      water:
+        title: Due fonti
+        alt: Due fonti nella roccia, una limpida e una scura
+        text:
+          - >-
+            La scala finisce davanti a due fonti. Una è così limpida che brilla. L'altra è nera, e
+            manda un piacevole tepore.
+          - >-
+            Una dà la memoria, l'altra la porta via. «Quella limpida è una trappola» sussurra una
+            voce da chissà dove. «È troppo bella.» Sulla roccia leggi:
+        gloss: ["la, l’", memoria, bella, "è (εἰμί, «io sono»)"]
+        means: La memoria è bella.
+        ask: Dove bevi?
+        options: [Alla fonte limpida, Alla fonte scura]
+      forgotten:
+        title: Piacere di conoscerti
+        alt: Qualcuno al buio, davanti a una lucerna spenta
+        text:
+          - >-
+            Squisita. Che leggerezza. Noti una lucerna nella tua mano, e ti presenti. La lucerna
+            non risponde: che maleducata.
+          - >-
+            Per fortuna era solo un sorso. A poco a poco torna tutto: la pioggia, il cavallo,
+            Mnesiteo, la domanda. E la scritta sulla roccia.
+      remembered:
+        title: Torna tutto
+        alt: La fonte limpida, con una lucerna accanto
+        text:
+          - >-
+            L'acqua è gelida. All'improvviso ricordi ogni cosa: tutte le parole del serpente, il
+            peso del mento del cavallo, perfino che cosa c'era per cena al tuo compleanno di nove
+            anni fa.
+          - Oltre le fonti il passaggio si apre. Tre figure ti aspettano.
+      guides:
+        title: Tre guide
+        alt: Un vecchio che parla, una statua sulla sua base e un bambino
+        text:
+          - >-
+            C'è un vecchio con una barba magnifica, che ti fa un inchino. C'è una statua antica,
+            molto sicura di sé. E c'è un bambino che conta i gradini, e ha perso il conto.
+          - "Uno di loro ti farà da guida. Sul pavimento qualcuno ha graffiato:"
+        gloss: ["il, lo, l’", amico, "giovane; nuovo", "è (εἰμί, «io sono»)"]
+        means: L'amico è giovane.
+        ask: A chi dai la mano?
+        options: [Al vecchio, Alla statua, Al bambino]
+      long-story:
+        title: Dal principio
+        alt: Il vecchio che parla nel buio
+        text:
+          - >-
+            «Ti dirò la strada» dice il vecchio. «Ma per capirla bisogna cominciare da mio nonno.»
+            È un buon nonno. Ha undici fratelli.
+          - Al settimo fratello torni nella sala in punta di piedi.
+      waiting:
+        title: Mano nella mano
+        alt: La statua al buio
+        text:
+          - >-
+            Prendi la statua per mano. Aspetti che si muova. È una stretta decisa, bisogna
+            ammetterlo. Molto decisa. Ti ci vuole un po' per riavere le dita.
+      child:
+        title: Chi conosce la strada
+        alt: Il bambino cammina davanti con una lucerna
+        text:
+          - >-
+            «La strada la so» dice il bambino. «Qui mi perdo sempre, quindi la conosco tutta.»
+            Scendete insieme, contando i gradini ad alta voce.
+          - A trecento il bambino si ferma e ti guarda.
+      rescue:
+        title: La domanda del bambino
+        alt: Il bambino accanto alla lucerna
+        text:
+          - >-
+            «Se dimenticassi tutto, tutto, e potessi tenere una cosa sola: che cosa terresti?»
+          - Questa volta nessuna risposta è sbagliata.
+        ask: Che cosa rispondi?
+        options: [La parola., L'anima., La lingua.]
+      word:
+        title: Un posto per le parole
+        text:
+          - >-
+            «Anche le parole si perdono» dice il bambino, «se non le metti da qualche parte.» Da
+            sotto il mantello esce un rotolo di papiro, un po' schiacciato. È bianco: a quello
+            dovrai pensarci tu.
+      soul:
+        title: Qualcosa che ritorna
+        text:
+          - >-
+            Il bambino ci pensa, poi ti dà un piccolo serpente d'argilla. «Lui perde la pelle e
+            resta sempre lui. Secondo me l'anima fa lo stesso.»
+      language:
+        title: Qualcosa per esercitarsi
+        text:
+          - >-
+            «Allora devi esercitarti» dice il bambino, con la faccia di chi ne sa qualcosa, e ti
+            porge una tavoletta cerata. C'è sopra un esercizio lasciato a metà. Non è tuo. «Però
+            potresti finirlo.»
+  ferry:
+    title: Il fiume nero
+    scenes:
+      voice:
+        title: Una voce sul fiume
+        alt: Una barca sul fiume, con un traghettatore; un bambino sulla riva
+        text:
+          - >-
+            La scala finisce nell'acqua: un fiume, nero e lento. Il bambino si nasconde dietro una
+            roccia e ti fa segno di tacere.
+          - "Dal buio esce una barca. Il traghettatore alza la lanterna e grida:"
+        gloss: [dove, "è (εἰμί, «io sono»)", "il, lo, l’", "bambino, ragazzo (il segno ; è il punto di domanda)"]
+        means: Dov'è il bambino?
+        ask: Che cosa fai?
+        options: [Dici il tuo nome, Indichi la roccia, Indichi la scala]
+      echo:
+        title: Piacere mio
+        alt: Il traghettatore che grida nel buio
+        text:
+          - >-
+            Dici il tuo nome. L'eco lo ripete undici volte, ogni volta un po' meno convinta.
+          - «Bel nome» dice il traghettatore. «Ma io cercavo un altro.»
+      upstairs:
+        title: Trecento gradini
+        alt: Il traghettatore, stanco, nel buio
+        text:
+          - >-
+            Il traghettatore lega la barca e sale tutti i trecento gradini. Poi li scende tutti. Ti
+            guarda senza una parola, con il fiatone.
+          - Torna alla barca e ricomincia da capo.
+      father:
+        title: Trovato
+        alt: Il traghettatore e il bambino sulla riva
+        text:
+          - >-
+            «Eccoti! La cena è fredda!» Il traghettatore abbraccia il bambino, poi lo sgrida, poi lo
+            abbraccia di nuovo. È suo padre.
+          - «Sali» ti dice. «Ma a bordo ci sono delle regole. E c'è già un passeggero.»
+      orator:
+        title: Il celebre oratore
+        alt: Una barca con un uomo solenne in piedi
+        text:
+          - >-
+            Nella barca c'è un uomo che conosci dalle statue: il più grande oratore della Grecia. Si
+            schiarisce la voce. Tutti trattengono il fiato.
+          - >-
+            «La barca si muove solo se qualcuno parla» spiega il traghettatore. «È fatta così.» Sul
+            fianco della barca è scritto:
+        gloss: ["il, lo, l’", oratore, non, "parla (λέγω, «io parlo»)", "ma (ἀλλά)", "ascolta (ἀκούω, «io ascolto»)"]
+        means: L'oratore non parla, ma ascolta.
+        ask: Che cosa fai?
+        options: [Aspetti il suo discorso, Cominci a parlare tu]
+      silence:
+        title: Un lungo silenzio
+        alt: La barca, immobile nel buio
+        text:
+          - >-
+            Aspetti. L'oratore alza un dito. Lo abbassa. Passa un pesce, lentamente, e poi torna
+            indietro.
+          - La barca non si è mossa di un dito. Il traghettatore tossisce e guarda la scritta.
+      crossing:
+        title: Il miglior pubblico della Grecia
+        alt: La barca attraversa il fiume con la lucerna accesa
+        text:
+          - >-
+            Gli racconti tutto: la pioggia, il cavallo, il maestro che dimentica. La barca scivola
+            via. L'oratore ascolta con il mento sulla mano, e nel punto triste tira fuori un
+            fazzoletto.
+          - «Ho parlato tutta la vita» dice alla fine. «Non sapevo che cosa mi perdevo.»
+      toll:
+        title: Il pedaggio
+        alt: Il traghettatore tende la mano sulla riva
+        text:
+          - >-
+            Sull'altra riva il traghettatore tende la mano. «C'è un pedaggio. Niente monete: quaggiù
+            non c'è niente da comprare. Con che cosa paghi?»
+          - Questa volta nessuna risposta è sbagliata.
+        ask: Che cosa rispondi?
+        options: [Vino., Un canto., Una parola.]
+      wine:
+        title: Pagato in vino
+        text:
+          - >-
+            A dire il vero, vino non ne hai. Il traghettatore sì. «Allora me ne devi uno» dice, e
+            riempie due coppe. Ti lascia la tua, così ti ricordi del debito.
+      song:
+        title: Pagato con un canto
+        text:
+          - >-
+            Canti l'unica canzone che sai. Si unisce il bambino, poi l'oratore, stonato. Il
+            traghettatore va alla barca e torna con una vecchia lira. «Aspettava qualcuno.»
+      story:
+        title: Pagato con una parola
+        text:
+          - >-
+            Ti avvicini e gli dici una parola all'orecchio. Il traghettatore ci pensa a lungo. «Vale
+            più della traversata» decide, e ti dà il resto: una scala leggera. «Per risalire.»
+  shadows:
+    title: La sala delle ombre
+    scenes:
+      wall:
+        title: Le ombre di Atene
+        alt: Due ombre su un muro, un giovane a sinistra e un vecchio a destra
+        text:
+          - >-
+            Oltre il fiume c'è un muro liscio, e sul muro si muovono due ombre. Le conosci: una è
+            giovane, il copista Mnesiteo. L'altra è vecchia, il suo maestro.
+          - >-
+            Tocca l'ombra giusta e parlerà. Ma solo uno dei due guarda l'altro. Sotto il muro è
+            scritto:
+        gloss:
+          - "il (oggetto: chi viene guardato)"
+          - "maestro (-ον: chi viene guardato)"
+          - "guarda, vede (βλέπω, «io vedo»)"
+          - "il (soggetto: chi guarda)"
+          - "Mnesiteo (-ος: chi guarda)"
+        means: Mnesiteo guarda il maestro.
+        ask: Tocca chi guarda. Quale ombra è?
+        options: [Il maestro, Mnesiteo]
+      lost-thread:
+        title: Il maestro si volta
+        alt: L'ombra del vecchio maestro nel buio
+        text:
+          - >-
+            L'ombra del vecchio si volta, gentilissima. «Guardavo qualcuno? Può darsi. C'era un
+            ragazzo, mi pare. Scriveva così bene.» Ti sorride. «E tu chi sei?»
+          - >-
+            Te lo chiede altre due volte. Poi torni alla scritta, e guardi come finiscono le parole.
+      copyist:
+        title: Mnesiteo parla
+        alt: L'ombra di Mnesiteo con un calamo
+        text:
+          - >-
+            «Lo guardo tutto il giorno» dice l'ombra di Mnesiteo. «Uno dei due deve ricordare, e
+            adesso tocca a me. Hai trovato la risposta?»
+          - "Non ancora. Ma il muro cambia: compare un porto, e un uomo con moltissimi bagagli."
+      merchant:
+        title: Le merci di Callia
+        alt: Un mercante con le sue merci, un'anfora, un rotolo di papiro e un cavallo di bronzo
+        text:
+          - >-
+            Il mercante Callia ti stende davanti le sue merci: un'anfora di vino, un rotolo di papiro,
+            un cavallino di bronzo. «Prendi! Una cosa è un dono. Le altre» aggiunge in fretta «no.»
+          - "Sul coperchio della sua cassa leggi:"
+        gloss: ["il (neutro)", dono, libro, "è (εἰμί, «io sono»)"]
+        means: Il dono è un libro.
+        ask: Che cosa prendi?
+        options: [L'anfora di vino, Il rotolo, Il cavallino di bronzo]
+      bill:
+        title: Il conto
+        alt: Il mercante nel buio, accanto a un'anfora
+        text:
+          - >-
+            «Ottima scelta!» dice Callia, e srotola un conto. C'è il vino. C'è l'anfora. C'è la tassa
+            del porto, la brezza di mare e la voce «conversazione».
+          - Rimetti giù l'anfora con molta delicatezza.
+      runaway:
+        title: Poco di bronzo
+        alt: Un cavallo che scappa nel buio
+        text:
+          - >-
+            Prendi in mano il cavallino. Ti morde, salta giù e galoppa via lungo il porto, sempre più
+            grande.
+          - «Fanno sempre così» sospira Callia. «Per questo non è un dono.»
+      book:
+        title: Un dono da lontano
+        alt: Un rotolo di papiro aperto accanto a una lucerna
+        text:
+          - >-
+            Lo srotoli. È la scrittura del maestro: lezioni, scherzi, una ricetta, i nomi di tutti i
+            suoi allievi. Qualcuno l'ha scritto, qualcuno l'ha portato per mare, ed eccolo qui.
+          - >-
+            «Strana cosa, i libri» dice Callia. «Vendo anfore e si rompono. Regalo parole e mi tornano
+            indietro.»
+      message:
+        title: Notizie da casa
+        alt: Il mercante, pronto a partire
+        text:
+          - >-
+            «Stanotte salpo per Atene. Vedrò il vecchio maestro: chiede sempre del suo allievo. Che
+            cosa gli dico?»
+          - Questa volta nessuna risposta è sbagliata.
+        ask: Che cosa rispondi?
+        options: [Mnesiteo scrive., Mnesiteo è contento., Mnesiteo è qui.]
+      writes:
+        title: Ne sarà fiero
+        text:
+          - >-
+            «Ne sarà fiero. Mi chiederà che cosa, e inventerò qualcosa.» Callia ti dà una tavoletta
+            dipinta. «Per scriverci quello che vedi quaggiù. Dopo non ci crederai.»
+      glad:
+        title: Le buone notizie non pesano
+        text:
+          - >-
+            «Finalmente una buona notizia. Non pesa niente e la vogliono tutti.» Si toglie la corona
+            di foglie e te la mette in testa. È un po' larga.
+      here:
+        title: Una notizia che cammina
+        text:
+          - >-
+            «Qui? Allora mi sbrigo, o arriverà prima di me!» Nella fretta lascia sul molo un paio di
+            calzari. Sono della tua misura. Con Callia non si sa mai se è un caso.
+  goddess:
+    title: La dea
+    scenes:
+      table:
+        title: A cena con una dea
+        alt: Una dea e un tavolo con pane e vino
+        text:
+          - >-
+            L'ultima sala è piccola e sembra una cucina. A tavola c'è Mnemosine, la dea della memoria.
+            Ti aspettava: ricorda tutto, anche quello che non è ancora successo.
+          - "Sul tavolo c'è del pane, e una sola coppa di vino. La dea dice:"
+        gloss: [tu, pane, "mangi (ἐσθίω, «io mangio»; -εις: tu)", io, "e; invece", vino, bevo]
+        means: Tu mangi pane, e io bevo vino.
+        ask: Che cosa fai?
+        options: [Bevi il vino e le offri il pane, Mangi il pane e le passi il vino, Mangi e bevi tutto]
+      hiccup:
+        title: Vino divino
+        alt: Una coppa nel buio
+        text:
+          - >-
+            È vino da dee. Al primo sorso ricordi tutta la tua vita. Al secondo, quella di un altro. È
+            una vita molto movimentata, con un sacco di capre.
+          - Mnemosine si riprende la coppa, e aspetta che ti passino le capre.
+      crumbs:
+        title: Se lo ricorderà
+        alt: La dea, immobile nel buio
+        text:
+          - >-
+            Mnemosine ti guarda finire l'ultima briciola. Non è arrabbiata. Dice solo che se lo
+            ricorderà. Per sempre.
+          - Compaiono un altro pane e una coppa piena. Decidi di guardare meglio chi fa che cosa.
+      toast:
+        title: Finalmente, la domanda
+        alt: La dea alza la coppa
+        text:
+          - "La dea alza la coppa verso di te. Il pane è ancora caldo. Poi dice: «Adesso chiedi»."
+          - >-
+            E tu, finalmente, chiedi: come si salva la memoria di un vecchio maestro che sta
+            dimenticando tutto?
+      answer:
+        title: La risposta
+        alt: La dea e il grande serpente
+        text:
+          - >-
+            Entra il serpente e le si arrotola ai piedi, per ascoltare. Mnemosine posa la coppa. Non
+            parla forte:
+        gloss:
+          - io
+          - memoria (oggetto)
+          - non
+          - "mando (il segno · è come un punto e virgola)"
+          - "voi"
+          - "le (plurale, oggetto)"
+          - parole (oggetto)
+          - "dite (λέγω, «io dico»; -ετε: voi)"
+        means: Io non mando la memoria; siete voi a dire le parole.
+        ask: Che cosa fai?
+        options: [Aspetti che ti dia la memoria, Dici ad alta voce le parole del maestro, Chiedi un rimedio più forte]
+      dust:
+        title: Aspetti
+        alt: La polvere che si posa nel buio
+        text:
+          - >-
+            Tendi le mani. Aspetti. Un po' di polvere ti si posa sui palmi. Mnemosine continua a
+            mangiare olive.
+          - «Il mio no era molto chiaro» osserva. «E poi ho detto un'altra cosa, e parlava di voi.»
+      remedy:
+        title: Un rimedio più forte
+        alt: Un'anfora nel buio
+        text:
+          - >-
+            La dea ti porta un'anfora enorme. Togli il coperchio: è vuota. Dici «Oh». L'anfora
+            risponde «Oh».
+          - «Vedi?» dice Mnemosine. «Funziona solo se qualcuno parla.»
+      words:
+        title: Le parole tornano
+        alt: La luce del mattino all'imbocco della grotta
+        text:
+          - >-
+            Apri il rotolo e leggi ad alta voce: le lezioni, gli scherzi, la ricetta. Alla terza riga
+            si unisce il serpente. Alla decima, lontano, ad Atene, un vecchio alza la testa e finisce
+            la frase.
+          - >-
+            Non è una cura. Domani qualcuno dovrà dirle di nuovo. Ma una parola vive finché qualcuno
+            la dice.
+      home:
+        title: Di nuovo alla luce
+        alt: Due persone si incontrano sotto il sole del mattino
+        text:
+          - >-
+            Fuori è mattina, e ha smesso di piovere. Mnesiteo non ha saputo aspettare: è venuto fin
+            qui da Atene. Il cavallo gli ha già mangiato il cappello.
+          - "«Allora?» dice. «Adesso che cosa facciamo?» Questa volta nessuna risposta è sbagliata."
+        ask: Che cosa rispondi?
+        options: [Scriviamo., Insegniamo., Facciamo un sacrificio.]
+      we-write:
+        title: Su quello che c'è
+        text:
+          - >-
+            «E su che cosa? Ho finito il papiro!» Ti frughi in tasca: il coccio della prima notte è
+            ancora lì. Sul retro c'è posto. Cominciate dal nome del maestro.
+      we-teach:
+        title: Qualcuno a cui dirle
+        text:
+          - >-
+            Il bambino della scala ti ha seguito fino al sole. «Allora insegna a me. Pago in anticipo»
+            e ti mette in mano una trottola. Mnesiteo cerca già qualcosa su cui scrivere.
+      we-sacrifice:
+        title: Prima di tutto, grazie
+        text:
+          - >-
+            Prima si ringrazia. La vecchia della locanda ha pronto un ariete d'argilla: «Costa meno di
+            uno vero, e il cavallo ci va d'accordo». Lasciate alla dea un po' di vino e una parola. Lei
+            se la ricorderà.

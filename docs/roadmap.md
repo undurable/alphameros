@@ -19,7 +19,7 @@ approval (SPEC §3).
   faintest one before going on (never a lock); reading Greek reinforces the
   letters it is written with; lessons whose items all last 30 days are
   consolidated and stop asking (decisions.md, 2026-12-17).
-- **Oracle game (7b):** acts 1–2, for lessons 1–12.
+- **Oracle game (7b):** a story with choices, chapters 1–6, for lessons 1–12.
 - **Now:** stage 1 is written (lessons 009–030), and stage 2 has begun:
   lessons 031–040 (035 and 040 are reading/check lessons). Lessons 011–040 are
   drafts waiting for philological review. Next: lessons 041–045.
@@ -27,7 +27,7 @@ approval (SPEC §3).
   `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
   branch `feat/audio-prototype`. One English-Erasmian convention for both
   languages when it resumes.
-- **Not yet:** stage 2 beyond lesson 040, oracle act 3, fragments, shared
+- **Not yet:** stage 2 beyond lesson 040, oracle chapters after lesson 12, fragments, shared
   lexicon.
 
 ## Overview
@@ -241,11 +241,11 @@ total, loaded lesson by lesson and cached by the PWA. Fine for the VPS.
 
 ## 7b. The oracle game
 
-Done for lessons 1–12 (December 2026): a deciphering game offered after
-review, with its own page; see [oracle.md](oracle.md). Next: a new act (a
-chamber) with each group of new lessons, the scytale from stage 3, and real
-oracles at stages 6–7. Each act needs the same philological review as the
-lessons.
+Done for lessons 1–12 (December 2026): a story with choices offered after
+review, with its own page; see [oracle.md](oracle.md). It replaced a first
+version made of ciphers. Next: a chapter every two lessons from lesson 13, and
+real oracles at stages 6–7. Each chapter needs the same philological review as
+the lessons.
 
 ## 8. Phase 3: fragments and readings
 

@@ -420,3 +420,24 @@ learner types it. The first exercise in which Greek is written, not chosen.
   most learners have no Greek one installed. A physical Greek keyboard works.
 - **Latin letters are not converted**: the transliteration does not map back to
   one Greek spelling. The answer can be checked only once it is one Greek word.
+
+## 2026-12-31 — The oracle becomes a story with choices (owner's decision)
+
+Replaces the ciphers of 2026-12-16. The owner found them too hard, unclear and
+not engaging; the causes were that most tablets asked to break a cipher rather
+than to read Greek, that four puzzle types each had their own rules, and that
+no choice ever mattered.
+
+- **One rule:** read an easy Greek sentence, do what it says. A wrong choice is
+  a detour with its own small scene, then the deciding word is explained.
+- **Choices matter:** each chapter ends with a question answered in Greek; no
+  answer is wrong, and the answer decides the ending and its gift.
+- **A chapter every two lessons** (six for lessons 1–12), instead of one tablet
+  per lesson and a finale per act.
+- **Reading counts for review**, on the first choice only: words read without
+  help are correct, the deciding word is incorrect after a wrong choice.
+- **Progress starts again.** Steps of the old game (`oracle:vestibule-…`,
+  `oracle:descent-…`) stay in learners' data but are no longer shown; new ones
+  are keyed by ending, so no migration is needed.
+- **Drawings in inline SVG** after black-figure vases, composed in the content
+  from named figures: no licensed images, and they work offline.

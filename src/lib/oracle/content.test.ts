@@ -6,7 +6,7 @@ import { Lemma, Lesson } from '../content/schemas.ts';
 import { localize, readTranslation } from '../content/localize.ts';
 import { checkOracle, localizeOracle } from './content.ts';
 import { readOracle, readOracleTranslation } from './load.ts';
-import { OracleFile, type Oracle, type OracleTranslation } from './schemas.ts';
+import { OracleFile, type Oracle, type OracleTranslation, type Scene } from './schemas.ts';
 
 const lemma = (id: string, greek: string, translit: string) =>
   Lemma.parse({ id, greek, translit, gloss: id, pos: 'adv', stage: 0 });
@@ -38,61 +38,52 @@ const content: Content = {
   stages: [],
 };
 
+const picture = { alt: 'A lamp', figures: [{ name: 'lamp', x: 200 }] };
 const base = {
-  acts: [
-    {
-      id: 'act',
-      number: 1,
-      title: 'Act',
-      intro: 'In.',
-      finale: { id: 'act-end', prompt: 'Make the word', answer: ['ναί'], story: 'Yes.' },
-    },
-  ],
   offerings: [
-    { id: 'lamp', name: 'A lamp', note: 'Clay.' },
-    { id: 'owl', name: 'An owl', note: 'Silver.' },
-    { id: 'cup', name: 'A cup', note: 'Bronze.' },
+    { id: 'lamp', drawing: 'lamp', name: 'A lamp', greek: 'λύχνος', note: 'Clay.' },
+    { id: 'owl', drawing: 'owl', name: 'An owl', greek: 'γλαῦξ', note: 'Silver.' },
   ],
-  tablets: [
+  chapters: [
     {
-      id: 't1',
-      order: 1,
-      act: 'act',
-      unlockAfter: 'one',
-      title: 'First',
-      puzzle: { type: 'transcribe', prompt: 'Read', text: 'go on' },
-      story: 'Go.',
-      reward: { offering: 'lamp', fragment: 'Ν' },
-    },
-    {
-      id: 't2',
-      order: 2,
-      act: 'act',
-      unlockAfter: 'one',
-      title: 'Second',
-      puzzle: { type: 'shift', prompt: 'Turn', word: 'ναί', shift: 2 },
-      interpret: {
-        id: 't2-interpret',
-        type: 'read-greek',
-        prompt: 'Meaning?',
-        greek: 'ναί',
-        answers: ['yes'],
-        distractors: ['no'],
-        itemRefs: [{ itemType: 'lemma', itemId: 'nai' }],
-      },
-      story: 'Yes.',
-      reward: { offering: 'owl', fragment: 'Α' },
-    },
-    {
-      id: 't3',
-      order: 3,
-      act: 'act',
+      id: 'c1',
+      number: 1,
       unlockAfter: 'two',
-      title: 'Third',
-      puzzle: { type: 'cryptogram', prompt: 'Letters', text: 'ἀεὶ ναί', given: ['Α'] },
-      itemRefs: [{ itemType: 'lemma', itemId: 'aei' }],
-      story: 'Always.',
-      reward: { offering: 'cup', fragment: 'Ι' },
+      title: 'First',
+      scenes: [
+        {
+          id: 'start',
+          title: 'Start',
+          picture,
+          text: ['It says:'],
+          words: [
+            { greek: 'ἀεὶ', lemma: 'aei', gloss: 'always' },
+            { greek: 'ναί.', lemma: 'nai', gloss: 'yes' },
+          ],
+          key: 0,
+          means: 'Always yes.',
+          ask: 'What do you do?',
+          options: [
+            { text: 'Say no', to: 'oops' },
+            { text: 'Say yes', to: 'door', right: true },
+          ],
+        },
+        { id: 'oops', detour: true, title: 'Oops', picture, text: ['No.'] },
+        { id: 'door', title: 'Door', picture, text: ['Open.'], next: 'question' },
+        {
+          id: 'question',
+          title: 'Question',
+          picture,
+          text: ['Well?'],
+          ask: 'What do you answer?',
+          options: [
+            { greek: 'ναί.', lemma: 'nai', text: 'Yes.', to: 'end-a' },
+            { greek: 'ἀεί.', lemma: 'aei', text: 'Always.', to: 'end-b' },
+          ],
+        },
+        { id: 'end-a', title: 'A', text: ['Yes.'], ending: { id: 'c1-a', offering: 'lamp' } },
+        { id: 'end-b', title: 'B', text: ['Always.'], ending: { id: 'c1-b', offering: 'owl' } },
+      ],
     },
   ],
 };
@@ -102,10 +93,11 @@ function must<T>(x: T | undefined): T {
   if (x === undefined) throw new Error('missing in test data');
   return x;
 }
-const edit = (fn: (o: typeof base) => void): Oracle => {
-  const copy = structuredClone(base);
-  fn(copy);
-  return OracleFile.parse(copy);
+/** The good content with something changed. */
+const edit = (fn: (scene: (id: string) => Scene, o: Oracle) => void): Oracle => {
+  const copy = structuredClone(good);
+  fn((id) => must(must(copy.chapters[0]).scenes.find((s) => s.id === id)), copy);
+  return copy;
 };
 
 describe('checkOracle', () => {
@@ -113,120 +105,151 @@ describe('checkOracle', () => {
     expect(checkOracle(good, content)).toEqual([]);
   });
 
-  it('reports unknown acts, lessons, offerings and items', () => {
-    const bad = edit((o) => {
-      const t = o.tablets[0] as (typeof o.tablets)[number] & { itemRefs?: unknown };
-      t.act = 'nope';
-      t.unlockAfter = 'nope';
-      t.reward.offering = 'nope';
-      (o.tablets[2] as { itemRefs: { itemType: string; itemId: string }[] }).itemRefs = [
-        { itemType: 'lemma', itemId: 'nope' },
-      ];
-    });
-    expect(checkOracle(bad, content)).toEqual(
-      expect.arrayContaining([
-        'oracle tablet t1: unknown act "nope"',
-        'oracle tablet t1: unknown lesson "nope"',
-        'oracle tablet t1: unknown offering "nope"',
-        'oracle tablet t3: unknown lemma "nope"',
-      ]),
-    );
-  });
-
-  it('reports a tablet that needs a word its lesson has not taught yet', () => {
-    const bad = edit((o) => {
-      (o.tablets[2] as { unlockAfter: string }).unlockAfter = 'one';
-    });
-    expect(checkOracle(bad, content)).toContain(
-      'oracle tablet t3: lemma "aei" is not taught by lesson 1',
-    );
-  });
-
-  it('reports a path that goes back to an earlier lesson', () => {
-    const bad = edit((o) => {
-      (o.tablets[0] as { unlockAfter: string }).unlockAfter = 'two';
-    });
-    expect(checkOracle(bad, content)).toContain(
-      'oracle tablet t2: opens after lesson 1, before the tablet before it',
-    );
-  });
-
-  it('reports fragments that do not make the finale, and bad letters', () => {
-    const bad = edit((o) => {
-      must(o.tablets[0]).reward.fragment = 'Ω';
-      (must(o.tablets[2]).puzzle as { given: string[] }).given = ['Ω', 'a'];
+  it('reports unknown lessons, offerings and lemmas', () => {
+    const bad = edit((scene) => {
+      must(scene('end-a').ending).offering = 'nope';
+      must(must(scene('start').words)[0]).lemma = 'nope';
     });
     expect(checkOracle(bad, content)).toEqual([
-      'oracle tablet t3: given letter "Ω" is not in the text',
-      'oracle tablet t3: given letter "a" is not a Greek capital',
-      "oracle act act / finale act-end: the act's fragments (Ω Α Ι) do not make ΝΑΙ",
+      'oracle offering lamp: no ending gives it',
+      'oracle ending c1-a: unknown offering "nope"',
+      'oracle chapter c1 / start: unknown lemma "nope"',
+    ]);
+    const noLesson = edit((_, o) => {
+      must(o.chapters[0]).unlockAfter = 'nope';
+    });
+    expect(checkOracle(noLesson, content)).toEqual(['oracle chapter c1: unknown lesson "nope"']);
+  });
+
+  it('reports words its lesson has not taught yet, in sentences and in answers', () => {
+    const bad = edit((_, o) => {
+      must(o.chapters[0]).unlockAfter = 'one';
+    });
+    expect(checkOracle(bad, content)).toEqual([
+      'oracle chapter c1 / start: lemma "aei" is not taught by lesson 1',
+      'oracle chapter c1 / question: lemma "aei" is not taught by lesson 1',
     ]);
   });
 
-  it('reports duplicate step ids and offerings given twice', () => {
-    const bad = edit((o) => {
-      must(o.tablets[1]).id = 'act-end';
-      must(o.tablets[1]).reward.offering = 'lamp';
+  it('reports a path that goes back to an earlier lesson', () => {
+    const bad = edit((_, o) => {
+      o.chapters.push({ ...must(o.chapters[0]), id: 'c2', number: 2, unlockAfter: 'one' });
+    });
+    expect(checkOracle(bad, content)).toContain(
+      'oracle chapter c2: opens after lesson 1, before the one before it',
+    );
+  });
+
+  it('reports endings with the same id or gift', () => {
+    const bad = edit((scene) => {
+      scene('end-b').ending = { id: 'c1-a', offering: 'lamp' };
     });
     expect(checkOracle(bad, content)).toEqual(
       expect.arrayContaining([
-        'duplicate oracle step id: act-end',
+        'duplicate oracle ending id: c1-a',
         'duplicate oracle offering given by id: lamp',
       ]),
     );
+  });
+
+  it('reports a sentence whose choices do not work', () => {
+    const bad = edit((scene) => {
+      must(must(scene('start').options)[0]).to = 'door';
+      scene('start').key = 5;
+    });
+    expect(checkOracle(bad, content)).toEqual([
+      'oracle chapter c1 / start: key is not one of the words',
+      'oracle chapter c1 / start: option to "door": a wrong choice leads to a detour, the right one does not',
+      'oracle chapter c1 / oops: no scene leads here',
+    ]);
+  });
+
+  it('reports dead ends, loops and scenes that do not exist', () => {
+    const dead = edit((scene) => {
+      delete scene('end-a').ending;
+      scene('door').next = 'nowhere';
+    });
+    expect(checkOracle(dead, content)).toEqual(
+      expect.arrayContaining([
+        'oracle chapter c1 / end-a: needs exactly one of options, next, detour and ending',
+        'oracle chapter c1 / door: unknown scene "nowhere"',
+      ]),
+    );
+    const loop = edit((scene) => {
+      scene('door').next = 'start';
+    });
+    expect(checkOracle(loop, content)).toContain('oracle chapter c1 / start: the story loops');
   });
 });
 
 describe('localizeOracle', () => {
   const tr: OracleTranslation = {
-    acts: { act: { title: 'Atto', intro: 'Dentro.', finale: { prompt: 'Componi', story: 'Sì.' } } },
     offerings: {
       lamp: { name: 'Una lucerna', note: 'Argilla.' },
       owl: { name: 'Una civetta', note: 'Argento.' },
-      cup: { name: 'Una coppa', note: 'Bronzo.' },
     },
-    tablets: {
-      t1: { title: 'Prima', story: 'Va’.', prompt: 'Leggi', text: 'vai avanti' },
-      t2: {
-        title: 'Seconda',
-        story: 'Sì.',
-        prompt: 'Gira',
-        interpret: { prompt: 'Significato?', answers: ['sì'], distractors: ['no'] },
+    chapters: {
+      c1: {
+        title: 'Primo',
+        scenes: {
+          start: {
+            title: 'Inizio',
+            alt: 'Una lucerna',
+            text: ['Dice:'],
+            gloss: ['sempre', 'sì'],
+            means: 'Sempre sì.',
+            ask: 'Che fai?',
+            options: ['Dici no', 'Dici sì'],
+          },
+          oops: { title: 'Ops', alt: 'Una lucerna', text: ['No.'] },
+          door: { title: 'Porta', alt: 'Una lucerna', text: ['Aperta.'] },
+          question: {
+            title: 'Domanda',
+            alt: 'Una lucerna',
+            text: ['Allora?'],
+            ask: 'Che rispondi?',
+            options: ['Sì.', 'Sempre.'],
+          },
+          'end-a': { title: 'A', text: ['Sì.'] },
+          'end-b': { title: 'B', text: ['Sempre.'] },
+        },
       },
-      t3: { title: 'Terza', story: 'Sempre.', prompt: 'Lettere' },
     },
   };
 
-  it('applies the translation, transcribe messages included', () => {
+  it('translates the text and keeps the Greek and the story', () => {
     const { oracle, problems } = localizeOracle(good, tr, 'it');
     expect(problems).toEqual([]);
-    expect(oracle.acts[0]?.finale?.prompt).toBe('Componi');
-    expect(oracle.acts[0]?.finale?.answer).toEqual(['ναί']);
-    expect(oracle.tablets[0]?.puzzle).toMatchObject({
-      type: 'transcribe',
-      prompt: 'Leggi',
-      text: 'vai avanti',
-    });
-    expect(oracle.tablets[1]?.interpret).toMatchObject({
-      prompt: 'Significato?',
-      answers: ['sì'],
-      greek: 'ναί',
+    expect(oracle.offerings[0]).toMatchObject({ name: 'Una lucerna', greek: 'λύχνος' });
+    expect(oracle.chapters[0]?.scenes[0]).toMatchObject({
+      title: 'Inizio',
+      picture: { alt: 'Una lucerna' },
+      words: [
+        { greek: 'ἀεὶ', gloss: 'sempre' },
+        { greek: 'ναί.', gloss: 'sì' },
+      ],
+      means: 'Sempre sì.',
+      options: [
+        { text: 'Dici no', to: 'oops' },
+        { text: 'Dici sì', to: 'door', right: true },
+      ],
     });
   });
 
   it('reports what is missing or out of place', () => {
     const bad = structuredClone(tr);
-    delete must(bad.tablets.t1).text;
-    must(bad.tablets.t3).text = 'testo';
-    must(bad.tablets.t2).interpret = { prompt: 'Significato?', answers: ['sì'] };
-    delete bad.offerings.cup;
-    bad.offerings.extra = { name: 'x', note: 'y' };
+    const scenes = must(bad.chapters.c1).scenes;
+    must(scenes.start).gloss = ['sempre'];
+    delete must(scenes.start).means;
+    delete scenes['end-a'];
+    scenes.extra = { title: 'x', text: ['y'] };
+    delete bad.offerings.owl;
     expect(localizeOracle(good, bad, 'it').problems).toEqual([
-      'it: oracle offering cup: missing',
-      'it: oracle offerings: unknown id "extra"',
-      'it: oracle tablet t1: missing text',
-      'it: oracle tablet t2: interpret expects 1 distractor(s), got 0',
-      'it: oracle tablet t3: only transcribe tablets have a text',
+      'it: oracle offering owl: missing',
+      'it: oracle chapter c1 scenes: unknown id "extra"',
+      'it: oracle chapter c1 / start: expects 2 gloss(es), got 1',
+      'it: oracle chapter c1 / start: expects 1 means, got 0',
+      'it: oracle chapter c1 / end-a: missing',
     ]);
   });
 });
@@ -244,6 +267,6 @@ describe('the real oracle content', () => {
     const { translation: courseTr } = readTranslation(root, 'it');
     problems.push(...localize(course, courseTr, 'it').problems);
     expect(problems).toEqual([]);
-    expect(oracle.tablets.length).toBeGreaterThan(0);
+    expect(oracle.chapters.length).toBeGreaterThan(0);
   });
 });
