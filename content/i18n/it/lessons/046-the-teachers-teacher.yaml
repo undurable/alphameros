@@ -1,0 +1,68 @@
+# Italian: content/lessons/046-the-teachers-teacher.yaml. License: CC BY-SA 4.0.
+id: the-teachers-teacher
+title: Il maestro del maestro
+objectives:
+  - "Leggere l’imperfetto dei verbi che cominciano per vocale: ἀκούω, ἤκουον"
+  - "Impararne due particolari: εἶχον, avevo, e ηὕρισκον, trovavo"
+  - "Seguire la storia: il maestro che guardava il mare"
+exercises:
+  teacher-match-1: { prompt: Abbina ogni parola al suo significato }
+  teacher-match-2: { prompt: Abbina ogni parola al suo significato }
+  teacher-story-1:
+    prompt: "Capitolo trentottesimo. ἄγω comincia per vocale, e la vocale si allunga: ἦγον. ἀκτή è la riva. Che cosa dice Teodoro?"
+    answers: ["«Il mio maestro ci portava alla riva.»"]
+    distractors: ["«Il mio maestro ci porta alla riva.»", "«Noi portavamo il nostro maestro alla riva.»", "«I miei maestri mi portavano via dalla riva.»"]
+  teacher-story-2:
+    prompt: "ἀκούω vuole il genitivo della persona che si ascolta; ὀνομάζω è «chiamo». Che cosa significa?"
+    answers: ["«Ascoltavamo i marinai, e loro ci chiamavano amici.»"]
+    distractors: ["«I marinai ci ascoltavano, e noi li chiamavamo amici.»", "«Ascoltiamo i marinai, e loro ci chiamano amici.»", "«Ascoltavamo gli amici, e loro ci chiamavano marinai.»"]
+  teacher-story-3:
+    prompt: "κώπη è un remo; ἐλαύνω, «spingo»; ἄρχω con il genitivo, «comando». Che cosa significa?"
+    answers: ["«I marinai spingevano la nave con i remi, e il timoniere li comandava.»"]
+    distractors: ["«Il timoniere spingeva la nave con i remi, e i marinai lo comandavano.»", "«I marinai portavano i remi alla nave, e il timoniere li seguiva.»", "«I marinai spingono la nave con i remi, e il timoniere li comanda.»"]
+  teacher-story-4:
+    prompt: "ἔχω è particolare: εἶχον, «avevo». ἱστίον è una vela. Che cosa significa?"
+    answers: ["«La nave aveva una vela bianca.»"]
+    distractors: ["«La nave ha una vela bianca.»", "«Le navi avevano vele bianche.»", "«La nave bianca non aveva una vela.»"]
+  teacher-story-5:
+    prompt: "ἁρπάζω è «strappo via». Lo spirito resta aspro. Che cosa significa?"
+    answers: ["«E il vento spesso strappava via la vela.»"]
+    distractors: ["«E il vento non strappava mai via la vela.»", "«E la vela spesso fermava il vento.»", "«E il vento spesso strappa via i remi.»"]
+  teacher-story-6:
+    prompt: "Che cosa significa?"
+    answers: ["«Il maestro voleva andare nell’isola.»"]
+    distractors: ["«Il maestro vuole andare nell’isola.»", "«Il maestro non voleva lasciare l’isola.»", "«I maestri volevano restare nell’isola.»"]
+  teacher-story-7:
+    prompt: "ἐλπίζω è «spero». Perché voleva partire?"
+    answers: ["«La guerra infatti teneva il paese, ma lui sperava nella pace.»"]
+    distractors: ["«La pace infatti teneva il paese, ma lui sperava nella guerra.»", "«La guerra infatti tiene il paese, e noi speriamo nella pace.»", "«Lui infatti aveva della terra, ma sperava nell’oro.»"]
+  teacher-story-8:
+    prompt: "ἡδέως è «con piacere». Che cosa significa?"
+    answers: ["Il bambino ascoltava Teodoro con piacere."]
+    distractors: ["Teodoro ascoltava il bambino con piacere.", "Il bambino ascolta Teodoro con piacere.", "Il figlio di Teodoro parlava con piacere."]
+  teacher-parse-1: { prompt: "Presente o imperfetto? Indica la forma della parola evidenziata." }
+  teacher-parse-2: { prompt: "Guarda la prima lettera. Indica la forma della parola evidenziata." }
+  teacher-fill-1:
+    prompt: "Completa il verbo."
+    translation: "Tu spingevi le pecore."
+  teacher-fill-2:
+    prompt: "Completa il verbo."
+    translation: "Noi speravamo nella vittoria."
+  teacher-inflect-1: { prompt: "«Ascoltavo»: scrivi questa forma del verbo." }
+  teacher-inflect-2: { prompt: "«Guidavamo»: scrivi questa forma del verbo." }
+  teacher-form-1:
+    prompt: "Completa la frase: «Lo straniero aveva dell’oro.»"
+    answers: ["εἶχεν"]
+    distractors: ["ἔχει", "εἶχον", "εἴχομεν"]
+  teacher-form-2:
+    prompt: "Completa la frase: «I soldati volevano fuggire.»"
+    answers: ["ἤθελον"]
+    distractors: ["ἐθέλουσιν", "ἤθελεν", "ἠθέλομεν"]
+  teacher-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["I mantelli sono custoditi dai servi."]
+    distractors: ["I mantelli sono sotto i servi.", "I servi si custodiscono con i mantelli.", "Il servo è custodito dal mantello."]
+  teacher-motto:
+    prompt: "Dal Vangelo di Marco: Gesù insegna nel tempio. ὁ πολὺς ὄχλος è «la grande folla». Che cosa dice?"
+    answers: ["La grande folla lo ascoltava con piacere."]
+    distractors: ["La grande folla non lo ascoltava.", "Lui ascoltava la grande folla con piacere.", "La grande folla lo segue con piacere."]

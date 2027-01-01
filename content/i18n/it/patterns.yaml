@@ -306,3 +306,11 @@ imperfect-active:
     resto della frase.
   columns: [singolare, plurale]
   rows: [1ª persona, 2ª persona, 3ª persona]
+temporal-augment:
+  title: "L'imperfetto dei verbi che cominciano per vocale"
+  explanation: >-
+    Davanti a una vocale non c'è posto per ἐ-, e allora si allunga la vocale
+    stessa: α ed ε diventano η, ο diventa ω; αι diventa ᾐ, ευ diventa ηυ. Le
+    desinenze non cambiano. ἔχω fa da sé: εἶχον, «avevo».
+  columns: [esempio]
+  rows: [guidavo, ascoltavo, speravo, volevo, nominavo, trovavo, avevo]

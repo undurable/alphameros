@@ -386,3 +386,13 @@ dakryon: { gloss: 'lacrima' }
 aitia: { gloss: 'causa, motivo; colpa', derivatives: [eziologia] }
 syngnome: { gloss: 'perdono' }
 homou: { gloss: 'insieme' }
+# 45-the-teachers-teacher
+elpizo: { gloss: 'spero' }
+onomazo: { gloss: 'nomino, chiamo', derivatives: [onomastico] }
+elauno: { gloss: 'spingo, guido; remo' }
+harpazo: { gloss: 'afferro, strappo via' }
+archo: { gloss: 'comando, governo (+ genitivo); comincio', derivatives: [monarca] }
+kope: { gloss: 'remo' }
+histion: { gloss: 'vela' }
+akte: { gloss: 'riva, costa' }
+hedeos: { gloss: 'volentieri, con piacere' }

@@ -1,0 +1,20 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows a form and asks what it means.
+id: temporal-augment
+stage: 2
+title: 'The imperfect of verbs that begin with a vowel'
+explanation: >-
+  There is no room for ἐ- in front of a vowel, so the vowel itself grows long:
+  α and ε become η, ο becomes ω; αι becomes ᾐ, ευ becomes ηυ. The endings do
+  not change. ἔχω goes its own way: εἶχον, “I had”.
+table:
+  columns: [example]
+  rows:
+    - { label: I was leading, forms: [ἦγον] }
+    - { label: I was hearing, forms: [ἤκουον] }
+    - { label: I was hoping, forms: [ἤλπιζον] }
+    - { label: I wanted, forms: [ἤθελον] }
+    - { label: I was naming, forms: [ὠνόμαζον] }
+    - { label: I was finding, forms: [ηὕρισκον] }
+    - { label: I had, forms: [εἶχον] }
+related: [imperfect-active]
