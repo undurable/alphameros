@@ -1,0 +1,68 @@
+# Italian: content/lessons/044-long-ago.yaml. License: CC BY-SA 4.0.
+id: long-ago
+title: Molto tempo fa
+objectives:
+  - "Parlare del passato: ἔλεγον, dicevo"
+  - "Riconoscere l’imperfetto dalla ἐ- e dalle desinenze: -ον, -ες, -ε(ν); -ομεν, -ετε, -ον"
+  - "Seguire la storia: Teodoro da ragazzo"
+exercises:
+  longago-match-1: { prompt: Abbina ogni parola al suo significato }
+  longago-match-2: { prompt: Abbina ogni parola al suo significato }
+  longago-story-1:
+    prompt: "Capitolo trentaseiesimo. ἔ- davanti e -ον in fondo: ἔκλεπτον, «rubavo». ποτέ è «un tempo». Che cosa dice Teodoro al bambino?"
+    answers: ["«Anch’io un tempo rubavo.»"]
+    distractors: ["«Anche tu un tempo rubavi.»", "«Anch’io ora rubo.»", "«Io non rubavo mai.»"]
+  longago-story-2:
+    prompt: "πάλαι è «molto tempo fa» (paleontologia). Che cosa dice?"
+    answers: ["«Molto tempo fa infatti stavo in un piccolo villaggio.»"]
+    distractors: ["«Ora infatti sto in un piccolo villaggio.»", "«Molto tempo fa infatti lasciavo un grande villaggio.»", "«Molto tempo fa infatti stavi in un piccolo villaggio.»"]
+  longago-story-3:
+    prompt: "ῥάβδος è un bastone; κλαίω, «piango». -εν è «lui» o «lei». Che cosa dice?"
+    answers: ["«Il primo maestro portava un bastone, e io piangevo.»"]
+    distractors: ["«Il primo maestro piangeva, e io portavo un bastone.»", "«Il primo maestro porta un bastone, e io piango.»", "«Il primo maestro portava dei libri, e io giocavo.»"]
+  longago-story-4:
+    prompt: "τότε è «allora». Parla ancora di sé. Che cosa dice?"
+    answers: ["«Allora fuggivo e rubavo il pane nell’agorà.»"]
+    distractors: ["«Allora andavo nell’agorà e compravo il pane.»", "«Ora fuggo e rubo il pane nell’agorà.»", "«Allora fuggiva e rubava il pane nell’agorà.»"]
+  longago-story-5:
+    prompt: "ὅτε è «quando». Che cosa accadeva?"
+    answers: ["«Mentre rubavo, un maestro saggio guardava.»"]
+    distractors: ["«Mentre guardavo, un maestro saggio rubava.»", "«Quando rubi, un maestro saggio guarda.»", "«Mentre rubavo, i maestri saggi non guardavano.»"]
+  longago-story-6:
+    prompt: "Che cosa significa?"
+    answers: ["«Non mi inseguiva, ma portava pane e una penna.»"]
+    distractors: ["«Non lo inseguivo, ma portavo pane e una penna.»", "«Mi inseguiva e prendeva il mio pane e la mia penna.»", "«Non mi insegue, ma porta pane e vino.»"]
+  longago-story-7:
+    prompt: "Che cosa facevano insieme?"
+    answers: ["«Noi scrivevamo, e il maestro raccontava storie.»"]
+    distractors: ["«Noi scriviamo, e il maestro racconta storie.»", "«Loro scrivevano, e il maestro leggeva storie.»", "«Il maestro scriveva, e noi raccontavamo storie.»"]
+  longago-story-8:
+    prompt: "χθές è «ieri»; παίζω, «gioco» (παῖς). Che cosa significa?"
+    answers: ["Ieri il bambino piangeva, ma ora gioca."]
+    distractors: ["Ieri il bambino giocava, ma ora piange.", "Ieri i bambini piangevano, ma ora giocano.", "Ora il bambino piange, ma ieri non piangeva."]
+  longago-parse-1: { prompt: "ἔτρεχον può essere «io» o «loro»: decide il soggetto. Indica la forma della parola evidenziata." }
+  longago-parse-2: { prompt: "Presente o imperfetto? Indica la forma della parola evidenziata." }
+  longago-fill-1:
+    prompt: "Completa il verbo."
+    translation: "Allora io imparavo le lettere."
+  longago-fill-2:
+    prompt: "Completa il verbo."
+    translation: "Tu custodivi le pecore."
+  longago-inflect-1: { prompt: "«Diceva»: scrivi questa forma del verbo." }
+  longago-inflect-2: { prompt: "«Scrivevamo»: scrivi questa forma del verbo." }
+  longago-form-1:
+    prompt: "Completa la frase: «Gli schiavi bevevano vino.»"
+    answers: ["ἔπινον"]
+    distractors: ["πίνουσιν", "ἔπινεν", "ἐπίνομεν"]
+  longago-form-2:
+    prompt: "Completa la frase: «Ieri tu correvi.»"
+    answers: ["ἔτρεχες"]
+    distractors: ["τρέχεις", "ἔτρεχεν", "ἐτρέχετε"]
+  longago-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Il villaggio è custodito dai soldati."]
+    distractors: ["Il villaggio custodisce i soldati.", "I soldati sono custoditi dal villaggio.", "I soldati stanno sotto il villaggio."]
+  longago-motto:
+    prompt: "Che cosa diceva Socrate, secondo Diogene Laerzio. ἓν μόνον è «uno solo»; εἶναι dipende da «diceva»; ἐπιστήμη è la conoscenza. Che cosa significa?"
+    answers: ["E diceva anche che c’è un solo bene, la conoscenza."]
+    distractors: ["E dice anche che la conoscenza non è un bene.", "E diceva anche che solo i buoni hanno la conoscenza.", "E dicevo anche che ci sono molti beni."]

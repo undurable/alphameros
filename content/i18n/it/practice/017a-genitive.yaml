@@ -1,0 +1,48 @@
+# Italian: content/practice/017a-genitive.yaml. License: CC BY-SA 4.0.
+id: practice-genitive
+title: "Di chi è?"
+objectives:
+  - "Dire di chi è una cosa con il genitivo"
+  - "Scrivere da te il genitivo di nomi maschili, femminili e neutri"
+exercises:
+  practice-genitive-read-1:
+    prompt: "Che cosa significa?"
+    answers: ["Il libro del maestro è antico."]
+    distractors: ["Il maestro del libro antico è qui.", "I libri dei maestri sono antichi.", "Il vecchio maestro ha un libro."]
+  practice-genitive-read-2:
+    prompt: "Che cosa significa?"
+    answers: ["Il fratello della fanciulla è un medico."]
+    distractors: ["La figlia del fratello è un medico.", "La fanciulla è la sorella del medico.", "Il fratello delle fanciulle è un medico."]
+  practice-genitive-read-3:
+    prompt: "Che cosa significa?"
+    answers: ["Ascolto il parere degli amici."]
+    distractors: ["Gli amici ascoltano il mio parere.", "Ascolto il parere dell’amico.", "Ascolto i pareri degli amici."]
+  practice-genitive-parse-1:
+    prompt: "Indica la forma delle parole evidenziate."
+  practice-genitive-parse-2:
+    prompt: "Indica la forma delle parole evidenziate."
+  practice-genitive-fill-1:
+    prompt: "Completa la parola."
+    translation: "La casa del contadino è piccola."
+  practice-genitive-fill-2:
+    prompt: "Completa la parola."
+    translation: "Leggo la lettera della sorella."
+  practice-genitive-fill-3:
+    prompt: "Completa la parola."
+    translation: "I doni degli amici sono belli."
+  practice-genitive-inflect-1:
+    prompt: "«Del cavallo»: scrivi questa forma del nome."
+  practice-genitive-inflect-2:
+    prompt: "«Del giorno»: dopo ρ il femminile conserva α. Scrivi questa forma del nome."
+  practice-genitive-inflect-3:
+    prompt: "«Del mare»: qui α diventa η. Scrivi questa forma del nome."
+  practice-genitive-inflect-4:
+    prompt: "«Delle sorelle»: scrivi questa forma del nome."
+  practice-genitive-inflect-5:
+    prompt: "«Delle parole»: scrivi questa forma del nome."
+  practice-genitive-inflect-6:
+    prompt: "«Dell’opera»: qui i neutri hanno le desinenze di λόγος. Scrivi questa forma del nome."
+  practice-genitive-read-4:
+    prompt: "Completa la frase: «L’argento del mercante è nella nave.»"
+    answers: ["τοῦ ἐμπόρου"]
+    distractors: ["τῷ ἐμπόρῳ", "ὁ ἔμπορος", "τὸν ἔμπορον"]

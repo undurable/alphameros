@@ -12,7 +12,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = messages(locale).learn;
-const { lessons, lemmas, stages } = siteContent(locale);
+const { lessons, practices, lemmas, stages } = siteContent(locale);
 const upcoming = upcomingStages(stages, lessons);
 const lemmaById = new Map(lemmas.map((l) => [l.id, l]));
 const summaries = lessons.map(
@@ -39,7 +39,12 @@ const summaries = lessons.map(
     </span>
   </p>
   <h1>{t.title}</h1>
-  <LessonList client:load locale={locale} lessons={summaries} />
+  <LessonList
+    client:load
+    locale={locale}
+    lessons={summaries}
+    practices={practices.map(({ id, after, title }) => ({ id, after, title }))}
+  />
   {upcoming.length > 0 && (
     <section class="upcoming" aria-labelledby="upcoming-title">
       <h2 id="upcoming-title">{t.upcoming.title}</h2>

@@ -25,6 +25,10 @@ Course content is data in `/content`, validated by `npm run validate:content`
 content/alphabet/letters.yaml   the 24 letters
 content/lemmas/*.yaml           { lemmas: [...] }, one file per group
 content/lessons/NNN-slug.yaml   one lesson per file
+content/practice/NNN-slug.yaml  an optional practice: like a lesson, with `after`
+                                (a lesson id) and no order, letters or lemmas;
+                                NNN is that lesson's number, and two for the
+                                same lesson (017a, 017b) are shown in file order
 content/patterns/<id>.yaml      one grammar pattern per file
 content/fragments/*.yaml        one fragment per file (phase 3)
 content/stages.yaml             the stage map (curriculum.md §4); the lesson
@@ -173,6 +177,7 @@ content/i18n/it/patterns.yaml         <pattern id>: { title, explanation, column
                                       (rows: the row labels, in order)
 content/i18n/it/lessons/NNN-slug.yaml id, title, objectives,
                                       exercises: { <exercise id>: { prompt, answers?, distractors?, translation? } }
+content/i18n/it/practice/NNN-slug.yaml the same as a lesson
 ```
 
 - Greek, transliterations and references are never translated.

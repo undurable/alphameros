@@ -21,13 +21,14 @@ approval (SPEC §3).
   consolidated and stop asking (decisions.md, 2026-12-17).
 - **Oracle game (7b):** a story with choices, chapters 1–6, for lessons 1–12.
 - **Now:** stage 1 is written (lessons 009–030), and stage 2 has begun:
-  lessons 031–040 (035 and 040 are reading/check lessons). Lessons 011–040 are
-  drafts waiting for philological review. Next: lessons 041–045.
+  lessons 031–045 (035, 040 and 045 are reading/check lessons). Lessons 011–045 are
+  drafts waiting for philological review, like the six optional practices
+  (after lessons 011, 014, 017, 037 and 039). Next: lessons 046–052.
 - **Paused:** audio (step 7), by the owner's decision (2026-12-17).
   `ipa.ts` (English Erasmian) is on main; the eSpeak NG prototype is on the
   branch `feat/audio-prototype`. One English-Erasmian convention for both
   languages when it resumes.
-- **Not yet:** stage 2 beyond lesson 040, oracle chapters after lesson 12, fragments, shared
+- **Not yet:** stage 2 beyond lesson 045, oracle chapters after lesson 12, fragments, shared
   lexicon.
 
 ## Overview
@@ -259,8 +260,11 @@ and predicate position), 033 the wise barbarian (two-ending adjectives), 034 to
 the ship (ἐν, εἰς, ἐκ, ἀπό, σύν, πρό), 035 the first book (reading/check), 036
 through the gate (διά, κατά, μετά, ὑπέρ), 037 the stranger's table (παρά, πρός,
 ἐπί, ὑπό, περί), 038 you and I (personal pronouns, possessives), 039 the same
-letters (αὐτός), 040 the decision (reading/check). Next: the middle-passive and
-deponent verbs, the agent with ὑπό.
+letters (αὐτός), 040 the decision (reading/check), 041 the wrong wind (deponent verbs), 042 a
+day of waiting (the middle), 043 the thief (the passive, ὑπό and the dative of
+means), 044 long ago (the imperfect active), 045 the little thief
+(reading/check). Next: the temporal augment, the imperfect of εἰμί and of the
+middle-passive, compounds, and the final fable.
 
 ## 9. Phase 4: shared lexicon
 

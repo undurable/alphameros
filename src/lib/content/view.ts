@@ -17,8 +17,18 @@ import {
   type ParseAnswer,
   type ParseDimension,
   type Pattern,
+  type Practice,
   type Stage,
 } from './schemas.ts';
+
+/**
+ * A practice in the shape the lesson player plays. `order` is the number of
+ * the lesson it comes after; it teaches no letters or words.
+ */
+export function practiceAsLesson(practice: Practice, after: Pick<Lesson, 'order'>): Lesson {
+  const { id, title, objectives, patternIds, exercises } = practice;
+  return { id, order: after.order, title, objectives, letterIds: [], lemmaIds: [], patternIds, exercises };
+}
 
 export interface ItemLike {
   reviews: number;
@@ -323,9 +333,16 @@ export function parseQuestions(
   });
 }
 
-/** A parse answer in words, in grammar order: "accusative singular". */
+/** The order a parse is said in: "2nd person singular", not "singular 2nd person". */
+const SPOKEN_ORDER: readonly ParseDimension[] = [
+  'case',
+  'person',
+  ...PARSE_ORDER.filter((d) => d !== 'case' && d !== 'person'),
+];
+
+/** A parse answer in words, as it is said: "accusative singular". */
 export function parseLabel(answer: ParseAnswer, values: Record<string, string>): string {
-  return PARSE_ORDER.flatMap((d) => {
+  return SPOKEN_ORDER.flatMap((d) => {
     const v = answer[d];
     return v === undefined ? [] : [values[v] ?? v];
   }).join(' ');

@@ -1,0 +1,274 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 36: Theodoros hears about the little thief and tells of his own
+# childhood: he used to steal too, until he met his teacher (lesson 039).
+# Verbs that begin with a vowel, compounds, εἰμί and the middle-passive
+# imperfect come in the next lessons.
+# Closing line: ἔλεγε δὲ καὶ ἓν μόνον ἀγαθὸν εἶναι, τὴν ἐπιστήμην, on Socrates,
+# Diogenes Laertius 2.31, first half of the sentence; public domain, wording and
+# edition to verify in review.
+id: long-ago
+order: 44
+title: Long ago
+objectives:
+  - "Talk about the past: ἔλεγον, I was saying, I used to say"
+  - "Spot the imperfect by its ἐ- and its endings: -ον, -ες, -ε(ν); -ομεν, -ετε, -ον"
+  - "Follow the story: Theodoros as a boy"
+lemmaIds: [palai, tote, pote, chthes, hote, paizo, klaio, rhabdos]
+patternIds: [imperfect-active]
+exercises:
+  - id: longago-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: palai }
+      - { itemType: lemma, itemId: tote }
+      - { itemType: lemma, itemId: pote }
+      - { itemType: lemma, itemId: chthes }
+      - { itemType: lemma, itemId: hote }
+  - id: longago-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: paizo }
+      - { itemType: lemma, itemId: klaio }
+      - { itemType: lemma, itemId: rhabdos }
+      - { itemType: lemma, itemId: klepto }
+      - { itemType: lemma, itemId: dioko }
+  - id: longago-story-1
+    type: read-greek
+    prompt: "Chapter thirty-six. ἔ- in front and -ον at the end: ἔκλεπτον, “I was stealing, I used to steal”. ποτέ is “once”. What does Theodoros tell the child?"
+    greek: «καὶ ἐγώ ποτε ἔκλεπτον.»
+    answers: ["“I too once used to steal.”"]
+    distractors: ["“You too once used to steal.”", "“I too am stealing now.”", "“I never used to steal.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: pote }
+      - { itemType: lemma, itemId: klepto }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: longago-story-2
+    type: read-greek
+    prompt: "πάλαι is “long ago” (paleontology). What does he say?"
+    greek: «πάλαι γὰρ ἐν μικρᾷ κώμῃ ἔμενον.»
+    answers: ["“For long ago I was living in a small village.”"]
+    distractors: ["“For now I am living in a small village.”", "“For long ago I was leaving a big village.”", "“For long ago you were living in a small village.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: palai }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: longago-story-3
+    type: read-greek
+    prompt: "ῥάβδος is a stick; κλαίω, “I cry”. -εν is “he” or “she”. What does he say?"
+    greek: «ὁ πρῶτος διδάσκαλος ῥάβδον ἔφερεν, ἐγὼ δὲ ἔκλαιον.»
+    answers: ["“My first teacher used to carry a stick, and I used to cry.”"]
+    distractors: ["“My first teacher used to cry, and I used to carry a stick.”", "“My first teacher carries a stick, and I cry.”", "“My first teacher used to carry books, and I used to play.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: protos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: rhabdos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: klaio }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: longago-story-4
+    type: read-greek
+    prompt: "τότε is “then, at that time”. He is still speaking about himself. What does he say?"
+    greek: «τότε ἔφευγον καὶ ἐν τῇ ἀγορᾷ ἄρτον ἔκλεπτον.»
+    answers: ["“At that time I used to run away and steal bread in the agora.”"]
+    distractors: ["“At that time I used to walk to the agora and buy bread.”", "“Now I run away and steal bread in the agora.”", "“At that time he used to run away and steal bread in the agora.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: tote }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: klepto }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: longago-story-5
+    type: read-greek
+    prompt: "ὅτε is “when”. What happened?"
+    greek: «ὅτε ἔκλεπτον, σοφὸς διδάσκαλος ἔβλεπεν.»
+    answers: ["“When I was stealing, a wise teacher was watching.”"]
+    distractors: ["“When I was watching, a wise teacher was stealing.”", "“When you steal, a wise teacher is watching.”", "“When I was stealing, wise teachers were not watching.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: hote }
+      - { itemType: lemma, itemId: klepto }
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: longago-story-6
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: «οὐκ ἐδίωκεν ἐμέ· ἄρτον δὲ καὶ κάλαμον ἔφερεν.»
+    answers: ["“He did not chase me, but brought bread and a pen.”"]
+    distractors: ["“I did not chase him, but brought bread and a pen.”", "“He chased me and took my bread and my pen.”", "“He does not chase me, but is bringing bread and wine.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: dioko }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: longago-story-7
+    type: read-greek
+    prompt: "What did they do together?"
+    greek: «ἡμεῖς μὲν ἐγράφομεν, ὁ δὲ διδάσκαλος μύθους ἔλεγεν.»
+    answers: ["“We used to write, and the teacher used to tell stories.”"]
+    distractors: ["“We write, and the teacher tells stories.”", "“They used to write, and the teacher used to read stories.”", "“The teacher used to write, and we used to tell stories.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: longago-story-8
+    type: read-greek
+    prompt: "χθές is “yesterday”; παίζω, “I play” (παῖς). What does this mean?"
+    greek: χθὲς μὲν ὁ παῖς ἔκλαιεν, νῦν δὲ παίζει.
+    answers: ["Yesterday the child was crying, but now he is playing."]
+    distractors: ["Yesterday the child was playing, but now he is crying.", "Yesterday the children were crying, but now they are playing.", "Now the child is crying, but yesterday he was not crying."]
+    itemRefs:
+      - { itemType: lemma, itemId: chthes }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: klaio }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: paizo }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: present-third-person }
+  - id: longago-parse-1
+    type: parse
+    prompt: "ἔτρεχον can be “I” or “they”: the subject decides. Name the form of the marked word."
+    greek: οἱ στρατιῶται ἔτρεχον.
+    form: ἔτρεχον
+    answer: { person: '3', number: pl, tense: impf }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: longago-parse-2
+    type: parse
+    prompt: "Present or imperfect? Name the form of the marked word."
+    greek: τὴν θύραν φυλάττομεν.
+    form: φυλάττομεν
+    answer: { person: '1', number: pl, tense: pres }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: present-active }
+  - id: longago-fill-1
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ἐγὼ τότε γράμματα ἐμάνθαν[[ον]].
+    distractors: [ες, εν, ετε]
+    translation: "At that time I was learning letters."
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: tote }
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: longago-fill-2
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: σὺ τὰ πρόβατα ἐφύλαττ[[ες]].
+    distractors: [ον, εν, ετε]
+    translation: "You were guarding the sheep."
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: probaton }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: longago-inflect-1
+    type: inflect
+    prompt: "“He was saying”: write this form of the verb."
+    greek: λέγω
+    parse: { person: '3', number: sg, tense: impf }
+    forms: [ἔλεγεν, ἔλεγε]
+    itemRefs:
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: longago-inflect-2
+    type: inflect
+    prompt: "“We were writing”: write this form of the verb."
+    greek: γράφω
+    parse: { person: '1', number: pl, tense: impf }
+    forms: [ἐγράφομεν]
+    itemRefs:
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: longago-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The slaves were drinking wine.”"
+    greek: οἱ δοῦλοι οἶνον ….
+    answers: ["ἔπινον"]
+    distractors: ["πίνουσιν", "ἔπινεν", "ἐπίνομεν"]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: pino }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: longago-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “Yesterday you were running.” (one person)"
+    greek: χθὲς σὺ ….
+    answers: ["ἔτρεχες"]
+    distractors: ["τρέχεις", "ἔτρεχεν", "ἐτρέχετε"]
+    itemRefs:
+      - { itemType: lemma, itemId: chthes }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: longago-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἡ κώμη ὑπὸ τῶν στρατιωτῶν φυλάττεται.
+    answers: ["The village is guarded by the soldiers."]
+    distractors: ["The village guards the soldiers.", "The soldiers are guarded by the village.", "The soldiers live below the village."]
+    itemRefs:
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: longago-motto
+    type: read-greek
+    prompt: "What Socrates used to say, according to Diogenes Laertius. ἓν μόνον is “only one”; εἶναι depends on “he used to say”; ἐπιστήμη is knowledge. What does this mean?"
+    greek: ἔλεγε δὲ καὶ ἓν μόνον ἀγαθὸν εἶναι, τὴν ἐπιστήμην.
+    answers: ["And he also used to say that there is only one good, knowledge."]
+    distractors: ["And he also says that knowledge is not good.", "And he also used to say that only good people have knowledge.", "And I also used to say that there are many goods."]
+    itemRefs:
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: monos }
+      - { itemType: lemma, itemId: agathos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: present-infinitive }

@@ -1,0 +1,21 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows a phrase and asks what it means.
+id: passive-agent
+stage: 2
+title: 'The passive: by whom, with what'
+explanation: >-
+  In the present the passive looks like the middle: φυλάττεται, “is guarded”.
+  The sentence tells them apart. The person who does it is ὑπό with the
+  genitive, “by”: ὑπὸ τοῦ δούλου. The thing it is done with is the dative
+  alone: τῷ καλάμῳ, “with the pen”.
+table:
+  columns: [example]
+  rows:
+    - { label: the book is guarded, forms: [τὸ βιβλίον φυλάττεται] }
+    - { label: the books are guarded, forms: [τὰ βιβλία φυλάττεται] }
+    - { label: the thieves are chased, forms: [οἱ κλέπται διώκονται] }
+    - { label: I am sent, forms: [πέμπομαι] }
+    - { label: by the slave, forms: [ὑπὸ τοῦ δούλου] }
+    - { label: by the sailors, forms: [ὑπὸ τῶν ναυτῶν] }
+    - { label: with the pen, forms: [τῷ καλάμῳ] }
+related: [middle-voice, deponent-verbs, prepositions-three-cases]

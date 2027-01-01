@@ -1,0 +1,17 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: imperfect-active
+stage: 2
+title: 'The imperfect: I was saying, I used to say'
+explanation: >-
+  Put ἐ- in front of a verb that begins with a consonant, and use these
+  endings. The imperfect shows a past action going on or repeated: ἔγραφον,
+  “I was writing, I used to write”. “I” and “they” have the same form: the
+  rest of the sentence tells them apart.
+table:
+  columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
+  rows:
+    - { label: 1st person, parse: { person: '1' }, forms: [ἔλυον, ἐλύομεν] }
+    - { label: 2nd person, parse: { person: '2' }, forms: [ἔλυες, ἐλύετε] }
+    - { label: 3rd person, parse: { person: '3' }, forms: [ἔλυε(ν), ἔλυον] }
+related: [present-active]

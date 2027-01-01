@@ -1,0 +1,68 @@
+# Italian: content/lessons/042-a-day-of-waiting.yaml. License: CC BY-SA 4.0.
+id: a-day-of-waiting
+title: Un giorno di attesa
+objectives:
+  - "Vedere che cosa aggiunge il medio: παύω, fermo qualcosa, παύομαι, smetto"
+  - "Imparare πείθομαι con il dativo e ἅπτομαι con il genitivo"
+  - "Seguire la storia: un giorno libero vicino al porto"
+exercises:
+  waiting-match-1: { prompt: Abbina ogni parola al suo significato }
+  waiting-match-2: { prompt: Abbina ogni parola al suo significato }
+  waiting-story-1:
+    prompt: "Capitolo trentaquattresimo. παύεται è «smette»; σχολή è il tempo libero. Che cosa dice lo straniero?"
+    answers: ["«Il vento non smette: dunque abbiamo tempo libero.»"]
+    distractors: ["«Non fermiamo il vento: dunque abbiamo da fare.»", "«Il vento smette: dunque non abbiamo tempo libero.»", "«Il vento non smette: dunque hanno tempo libero.»"]
+  waiting-story-2:
+    prompt: "Attivo e medio fianco a fianco. Che cosa significa?"
+    answers: ["Il medico ferma la malattia, ma il vento cessa da sé."]
+    distractors: ["Il medico smette, ma la malattia non cessa.", "La malattia ferma il medico, e anche il vento lo ferma.", "Il medico ferma il vento, ma la malattia cessa da sé."]
+  waiting-story-3:
+    prompt: "παλαίστρα è la palestra di lotta; γυμνάζομαι, «mi alleno». Che cosa significa?"
+    answers: ["I giovani si allenano nella palestra."]
+    distractors: ["Il giovane si allena nella palestra.", "Alleniamo i giovani nella palestra.", "I giovani camminano verso la palestra."]
+  waiting-story-4:
+    prompt: "Che cosa significa?"
+    answers: ["Il maestro allena i giovani, ma lui non si allena."]
+    distractors: ["Il maestro si allena, ma non allena i giovani.", "I giovani allenano lo stesso maestro, ma non si allenano.", "Il maestro allena sé stesso, e anche i giovani si allenano."]
+  waiting-story-5:
+    prompt: "λουτρόν è il bagno; φαίνεται, «appare, sembra». Che cosa significa?"
+    answers: ["Poi vanno al bagno; l’acqua sembra pulita."]
+    distractors: ["Poi vengono dal bagno; loro sembrano puliti.", "Poi lui va al bagno e mostra loro l’acqua pulita.", "Poi vanno al fiume; l’acqua sembra alta."]
+  waiting-story-6:
+    prompt: "παρασκευάζω è «preparo» qualcosa; al medio, «mi preparo». Che cosa significa?"
+    answers: ["I marinai preparano la nave, e lo straniero si prepara."]
+    distractors: ["I marinai si preparano, e lo straniero prepara la nave.", "I marinai preparano la nave per lo straniero.", "La nave e lo straniero non sono pronti."]
+  waiting-story-7:
+    prompt: "ἅπτομαι, «tocco», vuole il genitivo; davanti ad ἁ- la parola οὐ diventa οὐχ. Che cosa significa?"
+    answers: ["Lo schiavo non tocca il libro antico, ma lo custodisce."]
+    distractors: ["Lo schiavo tocca il libro antico e lo prende.", "Il vecchio schiavo non tocca il libro, ma lo legge.", "Lo schiavo non custodisce il libro antico, ma lo tocca."]
+  waiting-story-8:
+    prompt: "πείθω è «persuado»; πείθομαι con il dativo, «mi lascio persuadere, obbedisco». Che cosa dice lo schiavo?"
+    answers: ["«Obbedisco allo straniero; ma tu non mi persuadi.»"]
+    distractors: ["«Persuado lo straniero; ma tu non mi obbedisci.»", "«Lo straniero mi obbedisce; ma io non obbedisco a te.»", "«Obbedisco a te; ma lo straniero non mi persuade.»"]
+  waiting-parse-1: { prompt: "Attivo o medio? Indica la forma della parola evidenziata." }
+  waiting-parse-2: { prompt: "E qui? Indica la forma della parola evidenziata." }
+  waiting-fill-1:
+    prompt: "παύομαι con il genitivo: «smetto» di fare qualcosa. Completa il verbo."
+    translation: "I soldati smettono di combattere."
+  waiting-fill-2:
+    prompt: "«Sembra» è medio. Completa il verbo."
+    translation: "La fanciulla sembra saggia."
+  waiting-inflect-1: { prompt: "«Ci alleniamo»: scrivi questa forma del verbo." }
+  waiting-inflect-2: { prompt: "«Smettono»: scrivi questa forma del verbo." }
+  waiting-form-1:
+    prompt: "Completa la frase: «Il medico ferma la malattia.»"
+    answers: ["παύει"]
+    distractors: ["παύεται", "παύονται", "παύουσιν"]
+  waiting-form-2:
+    prompt: "Completa la frase: «Obbediamo alla legge.»"
+    answers: ["πειθόμεθα"]
+    distractors: ["πείθομεν", "πείθονται", "πείθεσθε"]
+  waiting-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Gli stessi giovani sono sempre con il maestro."]
+    distractors: ["I giovani in persona vengono dopo il maestro.", "Gli stessi giovani non rimangono mai con il maestro.", "I giovani sono sempre con lo stesso maestro."]
+  waiting-motto:
+    prompt: "Solone, legislatore e poeta, da vecchio. γηράσκω è «invecchio»; αἰεί è ἀεί; διδασκόμενος, «facendomi istruire, imparando». Che cosa dice?"
+    answers: ["Invecchio imparando sempre molte cose."]
+    distractors: ["Invecchio istruendo sempre molta gente.", "Sono vecchio e non imparo più nulla.", "I vecchi mi insegnano sempre molte cose."]

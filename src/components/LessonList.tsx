@@ -23,12 +23,21 @@ export interface LessonSummary {
   glyph: string;
 }
 
+export interface PracticeSummary {
+  id: string;
+  /** The id of the lesson it comes after. */
+  after: string;
+  title: string;
+}
+
 export default function LessonList({
   locale,
   lessons,
+  practices,
 }: {
   locale: Locale;
   lessons: LessonSummary[];
+  practices: PracticeSummary[];
 }) {
   const t = messages(locale).lessonList;
   const link = (p: string) => localePath(locale, p);
@@ -116,7 +125,7 @@ export default function LessonList({
           const s = status(l, p, state);
           const fadingNow = s.tagClass === 'fading';
           const cls = [i === nextIndex ? 'next' : '', `lesson-${state}`].join(' ').trim();
-          return (
+          const lessonItem = (
             <li key={l.id} className={cls}>
               <a href={link(`/learn/${l.id}/`)}>
                 <span className="lesson-glyph" lang="grc" aria-hidden="true">
@@ -145,6 +154,21 @@ export default function LessonList({
               )}
             </li>
           );
+          return [
+            lessonItem,
+            ...practices
+              .filter((x) => x.after === l.id)
+              .map((x) => (
+                <li key={x.id} className="practice">
+                  <a href={link(`/learn/${x.id}/`)}>
+                    <span className="lesson-text">
+                      <span className="lesson-title">{x.title}</span>
+                      <span className="lesson-sub">{t.practice}</span>
+                    </span>
+                  </a>
+                </li>
+              )),
+          ];
         })}
       </ol>
     </>

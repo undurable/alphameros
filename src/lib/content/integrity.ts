@@ -4,6 +4,7 @@
 import { transliterate } from '../greek/transliterate.ts';
 import type { Content } from './load.ts';
 import type { ItemRef } from './schemas.ts';
+import { exerciseRefs, lessonItemKeys, refKey } from './view.ts';
 
 function duplicates(ids: string[]): string[] {
   const seen = new Set<string>();
@@ -22,13 +23,14 @@ export function checkIntegrity(content: Content): string[] {
     ['letter', content.letters.map((l) => l.id)],
     ['letter order', content.letters.map((l) => String(l.order))],
     ['lemma', content.lemmas.map((l) => l.id)],
-    ['lesson', content.lessons.map((l) => l.id)],
+    // Lessons and practices share their addresses.
+    ['lesson', [...content.lessons, ...content.practices].map((l) => l.id)],
     ['pattern', content.patterns.map((p) => p.id)],
     ['lesson order', content.lessons.map((l) => String(l.order))],
     ['fragment', content.fragments.map((f) => f.id)],
     ['stage', content.stages.map((s) => s.id)],
     ['stage number', content.stages.map((s) => String(s.number))],
-    ['exercise', content.lessons.flatMap((l) => l.exercises.map((e) => e.id))],
+    ['exercise', [...content.lessons, ...content.practices].flatMap((l) => l.exercises.map((e) => e.id))],
   ];
   for (const [kind, ids] of dupChecks) {
     for (const id of duplicates(ids)) problems.push(`duplicate ${kind} id: ${id}`);
@@ -68,6 +70,31 @@ export function checkIntegrity(content: Content): string[] {
       const refs = ex.type === 'match' ? ex.pairs : ex.itemRefs;
       for (const ref of refs) checkRef(`${where} / exercise ${ex.id}`, ref);
       // A match shows each item in Greek next to its meaning: a pattern has neither.
+      if (ex.type === 'match' && ex.pairs.some((p) => p.itemType === 'pattern')) {
+        problems.push(`${where} / exercise ${ex.id}: a match cannot pair patterns`);
+      }
+    }
+  }
+
+  // A practice can use only what the lessons up to its own have taught.
+  for (const practice of content.practices) {
+    const where = `practice ${practice.id}`;
+    const after = content.lessons.find((l) => l.id === practice.after);
+    if (!after) {
+      problems.push(`${where}: unknown lesson "${practice.after}"`);
+      continue;
+    }
+    const taught = new Set(
+      content.lessons.filter((l) => l.order <= after.order).flatMap(lessonItemKeys),
+    );
+    const checkTaught = (at: string, ref: ItemRef): void => {
+      if (!taught.has(refKey(ref))) {
+        problems.push(`${at}: ${ref.itemType} "${ref.itemId}" is not taught by lesson ${after.order}`);
+      }
+    };
+    for (const itemId of practice.patternIds) checkTaught(where, { itemType: 'pattern', itemId });
+    for (const ex of practice.exercises) {
+      for (const ref of exerciseRefs(ex)) checkTaught(`${where} / exercise ${ex.id}`, ref);
       if (ex.type === 'match' && ex.pairs.some((p) => p.itemType === 'pattern')) {
         problems.push(`${where} / exercise ${ex.id}: a match cannot pair patterns`);
       }

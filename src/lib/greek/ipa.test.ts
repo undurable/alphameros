@@ -62,7 +62,7 @@ describe('toIpa on the course content', () => {
     const texts = [
       ...content.letters.map((l) => l.name.greek),
       ...content.lemmas.flatMap((l) => [l.greek, ...l.forms.map((f) => f.greek)]),
-      ...content.lessons.flatMap((l) =>
+      ...[...content.lessons, ...content.practices].flatMap((l) =>
         l.exercises.flatMap((e) => ('greek' in e ? [e.greek] : 'text' in e ? [e.text] : [])),
       ),
     ];

@@ -376,6 +376,21 @@ export const Lesson = z.object({
 });
 export type Lesson = z.infer<typeof Lesson>;
 
+/**
+ * An optional lesson of exercises on grammar already taught. It introduces
+ * nothing and has no number: it belongs to the lesson it comes after.
+ */
+export const Practice = z.strictObject({
+  id: Id,
+  /** The lesson it comes after: its words and patterns, and those before, are all it can use. */
+  after: Id,
+  title: z.string().min(1),
+  objectives: z.array(z.string().min(1)).min(1),
+  patternIds: z.array(Id).min(1),
+  exercises: z.array(Exercise).min(1),
+});
+export type Practice = z.infer<typeof Practice>;
+
 /** A stage of the course (docs/curriculum.md §4). Its lessons may not be written yet. */
 export const Stage = z.object({
   id: Id,

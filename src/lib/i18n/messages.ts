@@ -46,6 +46,8 @@ const en = {
       'All the lessons of the Alphameros Ancient Greek course, from the alphabet to the first words of Homer. Short exercises, no account needed.',
     lessonDescription: (order: number, title: string, objectives: string) =>
       `Ancient Greek, lesson ${order}: ${title}. ${objectives}. A short, free interactive lesson.`,
+    practiceDescription: (order: number, title: string, objectives: string) =>
+      `Ancient Greek, practice after lesson ${order}: ${title}. ${objectives}. Short, free interactive exercises.`,
     hello: 'hello',
     upcoming: {
       title: 'Coming next',
@@ -90,6 +92,7 @@ const en = {
     seeThem: 'Review them',
     guest: 'You are learning as a guest: progress is kept only in this browser.',
     createAccount: 'Create an account',
+    practice: 'Optional practice',
     toKeepIt: 'to keep it.',
   },
   lesson: {
@@ -117,6 +120,16 @@ const en = {
     next: (title: string) => `Next: ${title}`,
     yourWords: 'Your words',
     allLessons: 'All lessons',
+    practice: {
+      link: (title: string) => `Practice: ${title}`,
+      eyebrow: (title: string) => `Practice · ${title}`,
+      redoEyebrow: 'Practice · Your mistakes, again',
+      introEyebrow: (after: number, exercises: number) =>
+        `Optional practice after lesson ${after} · ${exercises} exercises`,
+      objectives: 'In this practice',
+      start: 'Start the practice',
+      meet: 'The grammar to practise',
+    },
     intro: {
       eyebrow: (order: number, exercises: number) => `Lesson ${order} · ${exercises} exercises`,
       objectives: 'In this lesson',
@@ -365,6 +378,8 @@ const it: Messages = {
       'Tutte le lezioni del corso di greco antico Alphameros, dall’alfabeto alle prime parole di Omero. Esercizi brevi, senza account.',
     lessonDescription: (order: number, title: string, objectives: string) =>
       `Greco antico, lezione ${order}: ${title}. ${objectives}. Una lezione interattiva breve e gratuita.`,
+    practiceDescription: (order: number, title: string, objectives: string) =>
+      `Greco antico, pratica dopo la lezione ${order}: ${title}. ${objectives}. Esercizi interattivi brevi e gratuiti.`,
     hello: 'salve',
     upcoming: {
       title: 'In arrivo',
@@ -411,6 +426,7 @@ const it: Messages = {
     seeThem: 'Ripassali',
     guest: 'Stai imparando come ospite: i progressi restano solo in questo browser.',
     createAccount: 'Crea un account',
+    practice: 'Pratica facoltativa',
     toKeepIt: 'per conservarli.',
   },
   lesson: {
@@ -436,6 +452,16 @@ const it: Messages = {
     next: (title: string) => `Prossima: ${title}`,
     yourWords: 'Le tue parole',
     allLessons: 'Tutte le lezioni',
+    practice: {
+      link: (title: string) => `Pratica: ${title}`,
+      eyebrow: (title: string) => `Pratica · ${title}`,
+      redoEyebrow: 'Pratica · Di nuovo i tuoi errori',
+      introEyebrow: (after: number, exercises: number) =>
+        `Pratica facoltativa dopo la lezione ${after} · ${exercises} esercizi`,
+      objectives: 'In questa pratica',
+      start: 'Inizia la pratica',
+      meet: 'La grammatica da esercitare',
+    },
     intro: {
       eyebrow: (order: number, exercises: number) => `Lezione ${order} · ${exercises} esercizi`,
       objectives: 'In questa lezione',

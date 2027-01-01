@@ -1,0 +1,78 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: boulomai
+    greek: βούλομαι
+    translit: boulomai
+    gloss: I want, I wish
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-41
+  - id: erchomai
+    greek: ἔρχομαι
+    translit: erchomai
+    gloss: I come, I go
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-41
+  - id: dechomai
+    greek: δέχομαι
+    translit: dechomai
+    gloss: I receive, I welcome
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-41
+  - id: gignomai
+    greek: γίγνομαι
+    translit: gignomai
+    gloss: I become; I happen, I arise
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-41
+  - id: hepomai
+    greek: ἕπομαι
+    translit: hepomai
+    gloss: I follow (+ dative)
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-41
+  - id: machomai
+    greek: μάχομαι
+    translit: machomai
+    gloss: I fight (+ dative)
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-41
+  - id: ergazomai
+    greek: ἐργάζομαι
+    translit: ergazomai
+    gloss: I work
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-41
+  - id: kybernetes
+    greek: κυβερνήτης
+    translit: kybernētēs
+    gloss: helmsman
+    pos: noun
+    genitive: κυβερνήτου
+    gender: m
+    derivatives: [cybernetics]
+    stage: 2
+    tags:
+      - lesson-41
+  - id: enantios
+    greek: ἐναντίος
+    translit: enantios
+    gloss: opposite, contrary
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-41

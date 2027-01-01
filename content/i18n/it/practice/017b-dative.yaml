@@ -1,0 +1,48 @@
+# Italian: content/practice/017b-dative.yaml. License: CC BY-SA 4.0.
+id: practice-dative
+title: "A chi, e dove?"
+objectives:
+  - "Usare il dativo per la persona a cui si dà, si parla o si sacrifica, e dopo ἐν"
+  - "Scrivere da te il dativo, con lo iota sotto la vocale"
+exercises:
+  practice-dative-read-1:
+    prompt: "Che cosa significa?"
+    answers: ["Il mercante manda un dono alla sorella."]
+    distractors: ["La sorella del mercante manda un dono.", "La sorella manda un dono al mercante.", "Il mercante manda doni alle sorelle."]
+  practice-dative-read-2:
+    prompt: "Che cosa significa?"
+    answers: ["Sacrifichiamo agli dèi."]
+    distractors: ["Gli dèi sacrificano a noi.", "Voi sacrificate agli dèi.", "Sacrifichiamo al dio."]
+  practice-dative-read-3:
+    prompt: "Genitivo e dativo insieme. Che cosa significa?"
+    answers: ["Lo schiavo del medico porta acqua allo straniero."]
+    distractors: ["Lo schiavo dello straniero porta acqua al medico.", "Il medico porta acqua allo schiavo dello straniero.", "Lo schiavo porta al medico l’acqua dello straniero."]
+  practice-dative-parse-1:
+    prompt: "Indica la forma delle parole evidenziate."
+  practice-dative-parse-2:
+    prompt: "Indica la forma delle parole evidenziate."
+  practice-dative-fill-1:
+    prompt: "Completa la parola."
+    translation: "Il medico porta una medicina al contadino."
+  practice-dative-fill-2:
+    prompt: "Completa la parola."
+    translation: "Le fanciulle sacrificano alle dee."
+  practice-dative-fill-3:
+    prompt: "Completa la parola."
+    translation: "Nella nave c’è vino."
+  practice-dative-inflect-1:
+    prompt: "«All’amico»: scrivi questa forma del nome."
+  practice-dative-inflect-2:
+    prompt: "«Alla fanciulla»: scrivi questa forma del nome."
+  practice-dative-inflect-3:
+    prompt: "ἐν τῇ …, «nel mare»: scrivi questa forma del nome."
+  practice-dative-inflect-4:
+    prompt: "«Alla sacerdotessa»: dopo ι il femminile conserva α. Scrivi questa forma del nome."
+  practice-dative-inflect-5:
+    prompt: "«Agli stranieri»: scrivi questa forma del nome."
+  practice-dative-inflect-6:
+    prompt: "«Al figlio»: scrivi questa forma del nome."
+  practice-dative-read-4:
+    prompt: "Completa la frase: «Il maestro scrive una lettera agli amici.»"
+    answers: ["τοῖς φίλοις"]
+    distractors: ["τοὺς φίλους", "τῶν φίλων", "οἱ φίλοι"]
