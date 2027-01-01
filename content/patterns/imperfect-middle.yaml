@@ -1,0 +1,17 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: imperfect-middle
+stage: 2
+title: 'The imperfect in -όμην: I wanted'
+explanation: >-
+  Verbs in -ομαι have their own endings in the past too: ἐβουλόμην, “I wanted”.
+  The augment is the same as in the active: ἐ- before a consonant, a long vowel
+  in place of a short one (ἠσπαζόμην). As in the present, these forms serve for
+  the middle and for the passive.
+table:
+  columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
+  rows:
+    - { label: 1st person, parse: { person: '1' }, forms: [ἐδεχόμην, ἐδεχόμεθα] }
+    - { label: 2nd person, parse: { person: '2' }, forms: [ἐδέχου, ἐδέχεσθε] }
+    - { label: 3rd person, parse: { person: '3' }, forms: [ἐδέχετο, ἐδέχοντο] }
+related: [deponent-verbs, middle-voice, imperfect-active]

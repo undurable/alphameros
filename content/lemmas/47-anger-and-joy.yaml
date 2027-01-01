@@ -1,0 +1,76 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: poreuomai
+    greek: πορεύομαι
+    translit: poreuomai
+    gloss: I go, I travel
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-48
+  - id: aspazomai
+    greek: ἀσπάζομαι
+    translit: aspazomai
+    gloss: I greet, I embrace
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-48
+  - id: euchomai
+    greek: εὔχομαι
+    translit: euchomai
+    gloss: I pray (+ dative); I wish
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-48
+  - id: orgizomai
+    greek: ὀργίζομαι
+    translit: orgizomai
+    gloss: I am angry (+ dative)
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-48
+  - id: orge
+    greek: ὀργή
+    translit: orgē
+    gloss: anger
+    pos: noun
+    genitive: ὀργῆς
+    gender: f
+    stage: 2
+    tags:
+      - lesson-48
+  - id: lype
+    greek: λύπη
+    translit: lypē
+    gloss: grief, pain
+    pos: noun
+    genitive: λύπης
+    gender: f
+    stage: 2
+    tags:
+      - lesson-48
+  - id: chara
+    greek: χαρά
+    translit: chara
+    gloss: joy
+    pos: noun
+    genitive: χαρᾶς
+    gender: f
+    stage: 2
+    tags:
+      - lesson-48
+  - id: stephanos
+    greek: στέφανος
+    translit: stephanos
+    gloss: wreath, crown
+    pos: noun
+    genitive: στεφάνου
+    gender: m
+    derivatives: [Stephen]
+    stage: 2
+    tags:
+      - lesson-48

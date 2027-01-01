@@ -1,0 +1,83 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: elpizo
+    greek: ἐλπίζω
+    translit: elpizō
+    gloss: I hope, I hope for
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-46
+  - id: onomazo
+    greek: ὀνομάζω
+    translit: onomazō
+    gloss: I name, I call
+    pos: verb
+    derivatives: [onomastics]
+    stage: 2
+    tags:
+      - lesson-46
+  - id: elauno
+    greek: ἐλαύνω
+    translit: elaunō
+    gloss: I drive; I row
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-46
+  - id: harpazo
+    greek: ἁρπάζω
+    translit: harpazō
+    gloss: I snatch, seize
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-46
+  - id: archo
+    greek: ἄρχω
+    translit: archō
+    gloss: I rule, command (+ genitive); I begin
+    pos: verb
+    derivatives: [monarch]
+    stage: 2
+    tags:
+      - lesson-46
+  - id: kope
+    greek: κώπη
+    translit: kōpē
+    gloss: oar
+    pos: noun
+    genitive: κώπης
+    gender: f
+    stage: 2
+    tags:
+      - lesson-46
+  - id: histion
+    greek: ἱστίον
+    translit: histion
+    gloss: sail
+    pos: noun
+    genitive: ἱστίου
+    gender: n
+    stage: 2
+    tags:
+      - lesson-46
+  - id: akte
+    greek: ἀκτή
+    translit: aktē
+    gloss: shore, coast
+    pos: noun
+    genitive: ἀκτῆς
+    gender: f
+    stage: 2
+    tags:
+      - lesson-46
+  - id: hedeos
+    greek: ἡδέως
+    translit: hēdeōs
+    gloss: gladly, with pleasure
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-46

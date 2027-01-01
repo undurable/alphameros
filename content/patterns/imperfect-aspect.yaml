@@ -1,0 +1,19 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows a phrase and asks what it means.
+id: imperfect-aspect
+stage: 2
+title: 'What the imperfect shows: an action from the inside'
+explanation: >-
+  The imperfect does not say that an action was finished. It shows it going on
+  (ἔγραφεν, “he was writing”), repeated (πολλάκις ἔγραφεν, “he often wrote”)
+  or only attempted (ἔπειθεν, “he was trying to persuade”). For an action seen
+  whole, done once, Greek has another past, the aorist: it comes in stage 3.
+table:
+  columns: [example]
+  rows:
+    - { label: now he is writing, forms: [νῦν γράφει] }
+    - { label: at that time he was writing, forms: [τότε ἔγραφεν] }
+    - { label: he often used to write, forms: [πολλάκις ἔγραφεν] }
+    - { label: he was trying to persuade him, forms: [ἔπειθεν αὐτόν] }
+    - { label: he was hardly able to speak, forms: [μόλις ἔλεγεν] }
+related: [imperfect-active, temporal-augment]

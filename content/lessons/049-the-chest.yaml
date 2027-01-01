@@ -1,0 +1,279 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 41: the ship is loaded; the child tries to hide among the cargo,
+# and Theodoros calms him with a story.
+# Closing line: αὐτὸς δὲ περὶ τῶν ἀνθρωπείων ἀεὶ διελέγετο, Xenophon,
+# Memorabilia 1.1.16, of Socrates; public domain, wording and edition to
+# verify in review (some editions have ἂν ἀεὶ).
+id: the-chest
+order: 49
+title: The chest
+objectives:
+  - "Take apart verbs with a prefix: κατα-βαίνω, I go down"
+  - "Find the augment after the prefix: κατ-έ-βαινον"
+  - "Follow the story: somebody is hiding among the cargo"
+lemmaIds: [katabaino, anabaino, eisphero, apopempo, syllego, ballo, ekballo, phortion, kibotos]
+patternIds: [compound-augment]
+exercises:
+  - id: chest-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: katabaino }
+      - { itemType: lemma, itemId: anabaino }
+      - { itemType: lemma, itemId: eisphero }
+      - { itemType: lemma, itemId: apopempo }
+      - { itemType: lemma, itemId: syllego }
+  - id: chest-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: ballo }
+      - { itemType: lemma, itemId: ekballo }
+      - { itemType: lemma, itemId: phortion }
+      - { itemType: lemma, itemId: kibotos }
+      - { itemType: lemma, itemId: stephanos }
+  - id: chest-story-1
+    type: read-greek
+    prompt: "Chapter forty-one. κατά + βαίνω is “I go down”. The ἐ- slips in between: κατ-έ-βαινον. What does this mean?"
+    greek: οἱ φίλοι εἰς τὴν ἀκτὴν κατέβαινον.
+    answers: ["The friends were going down to the shore."]
+    distractors: ["The friends are going down to the shore.", "The friends were coming up from the shore.", "The friend was going down to the river."]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: akte }
+      - { itemType: lemma, itemId: katabaino }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: chest-story-2
+    type: read-greek
+    prompt: "φορτία is the cargo, κιβωτός a chest; εἰσφέρω is “I carry in”. What does this mean?"
+    greek: οἱ δοῦλοι φορτία καὶ κιβωτὸν εἰς τὸ πλοῖον εἰσέφερον.
+    answers: ["The slaves were carrying cargo and a chest into the ship."]
+    distractors: ["The slaves were carrying the cargo and the chest out of the ship.", "The slave is carrying cargo and a chest into the ship.", "The slaves were hiding a chest in the house."]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: phortion }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: kibotos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: eisphero }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: chest-story-3
+    type: read-greek
+    prompt: "σύν + λέγω is συλλέγω, “I gather”; before ἐ- the ν comes back: συν-έ-λεγον. What does this mean?"
+    greek: ὁ Μνησίθεος καλάμους καὶ χάρτας συνέλεγεν.
+    answers: ["Mnesitheos was gathering pens and sheets of papyrus."]
+    distractors: ["Mnesitheos was buying pens and sheets of papyrus.", "Mnesitheos gathers pens and books.", "Mnesitheos was talking about pens and papyrus."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: chartes }
+      - { itemType: lemma, itemId: syllego }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: chest-story-4
+    type: read-greek
+    prompt: "ἀνά + βαίνω is “I go up, go on board”. What was the child doing?"
+    greek: ὁ δὲ παῖς εἰς τὸ πλοῖον ἀνέβαινεν καὶ ἐν τοῖς φορτίοις ἐκρύπτετο.
+    answers: ["But the child was climbing into the ship and hiding among the cargo."]
+    distractors: ["But the child was coming down from the ship and hiding in the house.", "But the children climb into the ship and hide the cargo.", "But the child was hiding the chest and going home."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: anabaino }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: phortion }
+      - { itemType: lemma, itemId: krypto }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: chest-story-5
+    type: read-greek
+    prompt: "ἐκ + βάλλω is “I throw out”; before ἐ- it is ἐξ: ἐξ-έ-βαλλον. It happens again and again. What does this mean?"
+    greek: οἱ ναῦται αὐτὸν ηὕρισκον καὶ ἐξέβαλλον.
+    answers: ["The sailors kept finding him and throwing him out."]
+    distractors: ["The sailors kept looking for him, but he was running away.", "He kept finding the sailors and throwing them out.", "The sailors find him and throw out the cargo."]
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: heurisko }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: ekballo }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: autos }
+  - id: chest-story-6
+    type: read-greek
+    prompt: "βάλλω is “I throw”. What does this mean?"
+    greek: ὁ παῖς ὠργίζετο καὶ λίθους εἰς τὴν θάλατταν ἔβαλλεν.
+    answers: ["The child was angry and was throwing stones into the sea."]
+    distractors: ["The child was glad and was throwing stones out of the sea.", "The child is angry and throws his cloak into the sea.", "The sailors were angry and were throwing stones at the child."]
+    itemRefs:
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: orgizomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: lithos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: thalassa }
+      - { itemType: lemma, itemId: ballo }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: chest-story-7
+    type: read-greek
+    prompt: "You have known ἀνα-γιγνώσκω for a long time. What does this mean?"
+    greek: ὁ δὲ Θεόδωρος μῦθον ἀνεγίγνωσκεν, καὶ ὁ παῖς ἡδέως ἤκουεν.
+    answers: ["But Theodoros was reading a story aloud, and the child was listening with pleasure."]
+    distractors: ["But the child was reading a story aloud, and Theodoros was listening with pleasure.", "But Theodoros reads a story aloud, and the child does not listen.", "But Theodoros was writing a story, and the child was sleeping."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: hedeos }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: temporal-augment }
+  - id: chest-story-8
+    type: read-greek
+    prompt: "ἀποπέμπω is “I send away”. What does Theodoros say about the sea?"
+    greek: «ἡ θάλαττα πολλοὺς ναύτας ἀπέπεμπεν, ἀλλὰ καὶ οἴκαδε ἔφερεν.»
+    answers: ["“The sea used to send many sailors away, but it also brought them home.”"]
+    distractors: ["“The sea sends many sailors away, and does not bring them home.”", "“Many sailors used to send their sons away, but not to the sea.”", "“The sea used to bring few sailors home.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: thalassa }
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: apopempo }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: oikade }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: chest-parse-1
+    type: parse
+    prompt: "Present or imperfect? Name the form of the marked word."
+    greek: οἱ στρατιῶται εἰς τὴν κώμην ἀνέβαινον.
+    form: ἀνέβαινον
+    answer: { person: '3', number: pl, tense: impf }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: anabaino }
+      - { itemType: pattern, itemId: compound-augment }
+  - id: chest-parse-2
+    type: parse
+    prompt: "Look between the prefix and the verb. Name the form of the marked word."
+    greek: ὁ δεσπότης τὸν δοῦλον ἀποπέμπει.
+    form: ἀποπέμπει
+    answer: { person: '3', number: sg, tense: pres }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: despotes }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: apopempo }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: present-active }
+  - id: chest-fill-1
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ἐγὼ τὴν ἐπιστολὴν ἀνεγίγνωσκ[[ον]].
+    distractors: [ες, εν, ομεν]
+    translation: "I was reading the letter."
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: compound-augment }
+  - id: chest-fill-2
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ἡμεῖς τὰ ξύλα εἰσεφέρ[[ομεν]].
+    distractors: [ετε, ον, εν]
+    translation: "We were carrying the wood in."
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: xylon }
+      - { itemType: lemma, itemId: eisphero }
+      - { itemType: pattern, itemId: compound-augment }
+  - id: chest-inflect-1
+    type: inflect
+    prompt: "“I was going down”: write this form of the verb."
+    greek: καταβαίνω
+    parse: { person: '1', number: sg, tense: impf }
+    forms: [κατέβαινον]
+    itemRefs:
+      - { itemType: lemma, itemId: katabaino }
+      - { itemType: pattern, itemId: compound-augment }
+  - id: chest-inflect-2
+    type: inflect
+    prompt: "“They were sending away”: write this form of the verb."
+    greek: ἀποπέμπω
+    parse: { person: '3', number: pl, tense: impf }
+    forms: [ἀπέπεμπον]
+    itemRefs:
+      - { itemType: lemma, itemId: apopempo }
+      - { itemType: pattern, itemId: compound-augment }
+  - id: chest-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The sailors were throwing out the cargo.”"
+    greek: οἱ ναῦται τὰ φορτία ….
+    answers: ["ἐξέβαλλον"]
+    distractors: ["ἐκβάλλουσιν", "ἐξέβαλλεν", "ἐξεβάλλομεν"]
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: phortion }
+      - { itemType: lemma, itemId: ekballo }
+      - { itemType: pattern, itemId: compound-augment }
+  - id: chest-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The farmer was gathering the fruit.”"
+    greek: ὁ γεωργὸς τοὺς καρποὺς ….
+    answers: ["συνέλεγεν"]
+    distractors: ["συλλέγει", "συνέλεγον", "συνέλεγες"]
+    itemRefs:
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: karpos }
+      - { itemType: lemma, itemId: syllego }
+      - { itemType: pattern, itemId: compound-augment }
+  - id: chest-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: αἱ κόραι τῇ θεᾷ ηὔχοντο καὶ στεφάνους ἔφερον.
+    answers: ["The girls were praying to the goddess and bringing wreaths."]
+    distractors: ["The girls are praying to the goddess and bringing wreaths.", "The goddess was giving the girls wreaths.", "The girl was praying to the gods and bringing a wreath."]
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: euchomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: stephanos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: chest-motto
+    type: read-greek
+    prompt: "Xenophon on Socrates. τῶν ἀνθρωπείων is “human things”; διελέγετο, “he used to converse” (δια-λέγομαι). What does he say?"
+    greek: αὐτὸς δὲ περὶ τῶν ἀνθρωπείων ἀεὶ διελέγετο.
+    answers: ["But he himself was always talking about human things."]
+    distractors: ["But he himself never spoke about human things.", "But the same people were always talking about the gods.", "But he himself always ran away from human beings."]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: aei }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: prepositions-three-cases }

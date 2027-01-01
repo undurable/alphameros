@@ -1,0 +1,80 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: katabaino
+    greek: καταβαίνω
+    translit: katabainō
+    gloss: I go down
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-49
+  - id: anabaino
+    greek: ἀναβαίνω
+    translit: anabainō
+    gloss: I go up, go on board
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-49
+  - id: eisphero
+    greek: εἰσφέρω
+    translit: eispherō
+    gloss: I carry in
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-49
+  - id: apopempo
+    greek: ἀποπέμπω
+    translit: apopempō
+    gloss: I send away, see off
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-49
+  - id: syllego
+    greek: συλλέγω
+    translit: syllegō
+    gloss: I gather, collect
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-49
+  - id: ballo
+    greek: βάλλω
+    translit: ballō
+    gloss: I throw
+    pos: verb
+    derivatives: [ballistics]
+    stage: 2
+    tags:
+      - lesson-49
+  - id: ekballo
+    greek: ἐκβάλλω
+    translit: ekballō
+    gloss: I throw out
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-49
+  - id: phortion
+    greek: φορτίον
+    translit: phortion
+    gloss: load, (plural) cargo
+    pos: noun
+    genitive: φορτίου
+    gender: n
+    stage: 2
+    tags:
+      - lesson-49
+  - id: kibotos
+    greek: κιβωτός
+    translit: kibōtos
+    gloss: chest, box
+    pos: noun
+    genitive: κιβωτοῦ
+    gender: f
+    stage: 2
+    tags:
+      - lesson-49

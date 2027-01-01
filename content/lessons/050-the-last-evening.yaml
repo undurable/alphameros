@@ -1,0 +1,303 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Reading/check lesson (curriculum.md §3): no new grammar, four new lemmas,
+# cumulative review of lessons 046-049 (the imperfect: temporal augment, εἰμί,
+# the middle and passive, compounds).
+# Story, chapter 42: the night before the voyage, in front of Theodoros' house.
+# Closing line: ὁμοῦ πάντα χρήματα ἦν, Anaxagoras, DK 59 B 1, first words;
+# public domain (Diels), edition to record in review.
+id: the-last-evening
+order: 50
+title: The last evening
+objectives:
+  - "Read a longer chapter: the night before the voyage"
+  - "Review every form of the imperfect"
+  - "The first words of a book about the universe"
+lemmaIds: [selene, astron, sige, opse]
+exercises:
+  - id: evening-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: selene }
+      - { itemType: lemma, itemId: astron }
+      - { itemType: lemma, itemId: sige }
+      - { itemType: lemma, itemId: opse }
+      - { itemType: lemma, itemId: kibotos }
+  - id: evening-story-1
+    type: read-greek
+    prompt: "Chapter forty-two. ὀψέ is “late”; σελήνη, the moon. What does this mean?"
+    greek: ὀψὲ ἦν, καὶ ἡ σελήνη ὑπὲρ τῆς θαλάττης ἐφαίνετο.
+    answers: ["It was late, and the moon was appearing above the sea."]
+    distractors: ["It is late, and the moon is appearing above the sea.", "It was late, and the sun was no longer on the sea.", "It was dawn, and the moon was hiding behind the clouds."]
+    itemRefs:
+      - { itemType: lemma, itemId: opse }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: selene }
+      - { itemType: lemma, itemId: hyper }
+      - { itemType: lemma, itemId: thalassa }
+      - { itemType: lemma, itemId: phaino }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: evening-story-2
+    type: read-greek
+    prompt: "σιγή is silence. What does this mean?"
+    greek: σιγὴ ἦν ἐν τῇ οἰκίᾳ· οἱ δὲ φίλοι πρὸ τῆς θύρας ἐκάθιζον.
+    answers: ["There was silence in the house; the friends were sitting in front of the door."]
+    distractors: ["There was silence in the house; the friends were sleeping under the roof.", "There was a shout in the house, and the friends were running to the door.", "There is silence in the house; the friend is sitting in front of the door."]
+    itemRefs:
+      - { itemType: lemma, itemId: sige }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: pro }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: evening-story-3
+    type: read-greek
+    prompt: "ἄστρον is a star. What does this mean?"
+    greek: ὁ παῖς τὰ ἄστρα ἔβλεπεν καὶ αὐτὰ ὠνόμαζεν.
+    answers: ["The child was looking at the stars and naming them."]
+    distractors: ["The child is looking at the stars and naming them.", "The child was looking at the moon and was afraid.", "The children were looking at the star and naming it."]
+    itemRefs:
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: astron }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: onomazo }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: autos }
+  - id: evening-story-4
+    type: read-greek
+    prompt: "διδάσκω takes two accusatives: whom, and what. What does the child say?"
+    greek: «ὅτε μικρὸς ἦν, ὁ ἀδελφὸς ἐδίδασκέν με τὰ ἄστρα.»
+    answers: ["“When I was small, my brother used to teach me the stars.”"]
+    distractors: ["“When my brother was small, I used to teach him the stars.”", "“When I was small, my sister used to show me the sea.”", "“Now that I am small, my brother teaches me the stars.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: hote }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: didasko }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: astron }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: evening-story-5
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ Μνησίθεος τὰ παλαιὰ βιβλία εἰς τὴν κιβωτὸν συνέλεγεν, ὁ δὲ μαθητὴς τὸν λύχνον εἶχεν.
+    answers: ["Mnesitheos was gathering the old books into the chest, and the pupil was holding the lamp."]
+    distractors: ["Mnesitheos was throwing the old books out of the chest, and the pupil was holding the lamp.", "The pupil was gathering the old books into the chest, and Mnesitheos was holding the lamp.", "Mnesitheos gathers new books into the chest, and the pupil holds the lamp."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: kibotos }
+      - { itemType: lemma, itemId: syllego }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: lychnos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: evening-story-6
+    type: read-greek
+    prompt: "ἀποπέμπω is also “I see off”. What does Theodoros say?"
+    greek: «πρότερον τὸν ἐμὸν διδάσκαλον ἀπέπεμπον, νῦν δὲ σέ, ὦ τέκνον.»
+    answers: ["“Before, I was seeing off my teacher, and now you, my child.”"]
+    distractors: ["“Before, my teacher was seeing me off, and now you, my child.”", "“Before, I was following my teacher, and now you follow me, my child.”", "“Now I am seeing off my teacher, and tomorrow you, my child.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: proteron }
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: apopempo }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: vocative }
+  - id: evening-story-7
+    type: read-greek
+    prompt: "What does Mnesitheos answer?"
+    greek: «ὅπου σὺ εἶ, ἐκεῖ ἡ ἐμὴ οἰκία ἐστίν.»
+    answers: ["“Where you are, there my home is.”"]
+    distractors: ["“Where you were, there my home was.”", "“Where I am, there your home is.”", "“Where my home is, there you stay.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: hopou }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: ekei }
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: evening-story-8
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ Θεόδωρος ἔχαιρεν καὶ ἔκλαιεν· χαρὰ γὰρ καὶ λύπη ἀδελφαί εἰσιν.
+    answers: ["Theodoros was glad, and was crying; for joy and grief are sisters."]
+    distractors: ["Theodoros was glad and did not cry; for joy has no sisters.", "Theodoros was angry and was crying; for anger and grief are sisters.", "Theodoros is glad and cries; for his sisters are here."]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: chairo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: klaio }
+      - { itemType: lemma, itemId: chara }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: lype }
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: evening-story-9
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: οἱ μὲν ἄλλοι ἐκάθευδον, ὁ δὲ παῖς τὴν θύραν ἐφύλαττεν.
+    answers: ["The others were sleeping, but the child was guarding the door."]
+    distractors: ["The child was sleeping, but the others were guarding the door.", "The others are sleeping, but the child is opening the door.", "The others were sleeping, and the door was guarded by a slave."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: allos }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: evening-parse-1
+    type: parse
+    prompt: "Present or imperfect? Name the form of the marked word."
+    greek: εἰς τὴν νῆσον ἐπορευόμεθα.
+    form: ἐπορευόμεθα
+    answer: { person: '1', number: pl, tense: impf }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: poreuomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+  - id: evening-parse-2
+    type: parse
+    prompt: "Active or passive? Name the form of the marked word."
+    greek: ἡ κιβωτὸς ὑπὸ τῶν δούλων εἰσεφέρετο.
+    form: εἰσεφέρετο
+    answer: { person: '3', number: sg, voice: pass }
+    choices: { voice: [act, pass] }
+    itemRefs:
+      - { itemType: lemma, itemId: kibotos }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: eisphero }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: evening-fill-1
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: σὺ τὴν φωνὴν ἤκου[[ες]].
+    distractors: [ον, εν, ετε]
+    translation: "You were hearing the voice."
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: temporal-augment }
+  - id: evening-fill-2
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: οἱ ναῦται μένειν ἐβούλ[[οντο]].
+    distractors: [ετο, όμην, εσθε]
+    translation: "The sailors wanted to stay."
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: boulomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: evening-inflect-1
+    type: inflect
+    prompt: "“You were”, one person: write this form of the verb."
+    greek: εἰμί
+    parse: { person: '2', number: sg, tense: impf }
+    forms: [ἦσθα]
+    itemRefs:
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+  - id: evening-inflect-2
+    type: inflect
+    prompt: "“They had”: write this form of the verb."
+    greek: ἔχω
+    parse: { person: '3', number: pl, tense: impf }
+    forms: [εἶχον]
+    itemRefs:
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: temporal-augment }
+  - id: evening-form-1
+    type: read-greek
+    prompt: "A neuter plural, remember. Complete the sentence: “The stars were appearing.”"
+    greek: τὰ ἄστρα ….
+    answers: ["ἐφαίνετο"]
+    distractors: ["ἐφαινόμην", "φαίνεται", "ἔφαινεν"]
+    itemRefs:
+      - { itemType: lemma, itemId: astron }
+      - { itemType: lemma, itemId: phaino }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: evening-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The young men were going up to the temple.”"
+    greek: οἱ νεανίαι πρὸς τὸ ἱερὸν ….
+    answers: ["ἀνέβαινον"]
+    distractors: ["ἀναβαίνουσιν", "ἀνέβαινεν", "κατέβαινον"]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: anabaino }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: evening-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὑμεῖς μὲν ἐμάχεσθε, ἡμεῖς δὲ τὴν κώμην ἐφυλάττομεν.
+    answers: ["You were fighting, and we were guarding the village."]
+    distractors: ["We were fighting, and you were guarding the village.", "You are fighting, and we are guarding the village.", "They were fighting, and you were leaving the village."]
+    itemRefs:
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: machomai }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: evening-motto
+    type: read-greek
+    prompt: "Anaxagoras' book on the universe opened with these words. πάντα χρήματα is “all things”, a neuter plural. What do they say?"
+    greek: ὁμοῦ πάντα χρήματα ἦν.
+    answers: ["All things were together."]
+    distractors: ["All things are alike.", "There was nothing at all.", "All things were far from each other."]
+    itemRefs:
+      - { itemType: lemma, itemId: homou }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: second-declension-neuter }
