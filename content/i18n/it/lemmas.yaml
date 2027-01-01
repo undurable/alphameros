@@ -381,3 +381,8 @@ hote: { gloss: 'quando' }
 paizo: { gloss: 'gioco' }
 klaio: { gloss: 'piango' }
 rhabdos: { gloss: 'bastone, verga', derivatives: [rabdomante] }
+# 44-the-little-thief
+dakryon: { gloss: 'lacrima' }
+aitia: { gloss: 'causa, motivo; colpa', derivatives: [eziologia] }
+syngnome: { gloss: 'perdono' }
+homou: { gloss: 'insieme' }

@@ -1,0 +1,42 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: dakryon
+    greek: δάκρυον
+    translit: dakryon
+    gloss: tear
+    pos: noun
+    genitive: δακρύου
+    gender: n
+    stage: 2
+    tags:
+      - lesson-45
+  - id: aitia
+    greek: αἰτία
+    translit: aitia
+    gloss: cause, reason; blame
+    pos: noun
+    genitive: αἰτίας
+    gender: f
+    derivatives: [aetiology]
+    stage: 2
+    tags:
+      - lesson-45
+  - id: syngnome
+    greek: συγγνώμη
+    translit: syngnōmē
+    gloss: forgiveness
+    pos: noun
+    genitive: συγγνώμης
+    gender: f
+    stage: 2
+    tags:
+      - lesson-45
+  - id: homou
+    greek: ὁμοῦ
+    translit: homou
+    gloss: together
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-45
