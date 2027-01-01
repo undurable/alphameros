@@ -1,0 +1,71 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: speudo
+    greek: σπεύδω
+    translit: speudō
+    gloss: I hurry
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-51
+  - id: anankazo
+    greek: ἀναγκάζω
+    translit: anankazō
+    gloss: I force
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-51
+  - id: spoude
+    greek: σπουδή
+    translit: spoudē
+    gloss: haste; seriousness
+    pos: noun
+    genitive: σπουδῆς
+    gender: f
+    stage: 2
+    tags:
+      - lesson-51
+  - id: hesychia
+    greek: ἡσυχία
+    translit: hēsychia
+    gloss: quiet, calm
+    pos: noun
+    genitive: ἡσυχίας
+    gender: f
+    stage: 2
+    tags:
+      - lesson-51
+  - id: eniote
+    greek: ἐνίοτε
+    translit: eniote
+    gloss: sometimes
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-51
+  - id: hama
+    greek: ἅμα
+    translit: hama
+    gloss: at the same time; together with (+ dative)
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-51
+  - id: molis
+    greek: μόλις
+    translit: molis
+    gloss: hardly, with difficulty
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-51
+  - id: exaiphnes
+    greek: ἐξαίφνης
+    translit: exaiphnēs
+    gloss: suddenly
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-51

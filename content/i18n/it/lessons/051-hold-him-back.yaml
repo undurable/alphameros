@@ -1,0 +1,68 @@
+# Italian: content/lessons/051-hold-him-back.yaml. License: CC BY-SA 4.0.
+id: hold-him-back
+title: Non partire
+objectives:
+  - "Vedere che cosa mostra l’imperfetto: un’azione dall’interno"
+  - "Riconoscere il tentativo: ἔπειθεν, cercava di persuadere"
+  - "Seguire la storia: un addio sulla riva"
+exercises:
+  hold-match-1: { prompt: Abbina ogni parola al suo significato }
+  hold-match-2: { prompt: Abbina ogni parola al suo significato }
+  hold-story-1:
+    prompt: "Capitolo quarantatreesimo. ἅμα τῷ ἡλίῳ è «insieme al sole»; σπεύδω, «mi affretto». Che cosa significa?"
+    answers: ["Al sorgere del sole gli amici si affrettavano verso la riva."]
+    distractors: ["Al sorgere del sole gli amici si affrettano verso la riva.", "Di sera gli amici camminavano lungo la riva.", "Al sorgere del sole l’amico si affrettava verso casa."]
+  hold-story-2:
+    prompt: "L’imperfetto può indicare ripetizione: «continuava a ordinare». Che cosa significa?"
+    answers: ["Il timoniere continuava a ordinare di affrettarsi, ma Mnesiteo aspettava."]
+    distractors: ["Il timoniere ordina di affrettarsi, e Mnesiteo non aspetta.", "Mnesiteo continuava a ordinare al timoniere di affrettarsi, ma lui aspettava.", "Il timoniere continuava a ordinare di aspettare, ma Mnesiteo si affrettava."]
+  hold-story-3:
+    prompt: "ἀναγκάζω è «costringo». Non ci riesce: l’imperfetto può essere solo un tentativo. Che cosa significa?"
+    answers: ["Il bambino cercava di costringerlo a restare: gli teneva infatti il mantello."]
+    distractors: ["Il bambino era costretto a restare: non aveva infatti il mantello.", "Lui cercava di costringere il bambino a partire: gli teneva infatti la mano.", "Il bambino lo costringe a restare: ha infatti nascosto il suo mantello."]
+  hold-story-4:
+    prompt: "Un altro tentativo che non riesce. Che cosa significa?"
+    answers: ["Teodoro cercava di persuaderlo, ma il bambino non ascoltava."]
+    distractors: ["Teodoro gli obbediva, ma il bambino non ascoltava.", "Il bambino cercava di persuadere Teodoro, ma lui non ascoltava.", "Teodoro lo persuade, e il bambino ascolta."]
+  hold-story-5:
+    prompt: "ἐνίοτε è «talvolta». Che cosa dice Teodoro?"
+    answers: ["«Talvolta gli amici ci lasciano, ma poi ritornano.»"]
+    distractors: ["«Gli amici ci lasciano sempre e non ritornano mai.»", "«Talvolta lasciamo gli amici, ma poi ritorniamo.»", "«Talvolta gli amici ci lasciavano, ma noi restavamo.»"]
+  hold-story-6:
+    prompt: "ἐξαίφνης è «all’improvviso»; ἡσυχία, «quiete». Che cosa significa?"
+    answers: ["All’improvviso ci fu quiete: il bambino infatti non piangeva più."]
+    distractors: ["All’improvviso ci fu un grido: il bambino infatti piangeva di nuovo.", "C’è quiete: il bambino infatti non è più qui.", "All’improvviso ci fu quiete: i marinai infatti non gridavano più."]
+  hold-story-7:
+    prompt: "μόλις è «a stento». Che cosa significa?"
+    answers: ["A stento diceva: «Addio, compagno.»"]
+    distractors: ["Continuava a gridare: «Addio, compagno.»", "Diceva con gioia: «Salve, compagni.»", "Non voleva dire: «Addio, maestro.»"]
+  hold-story-8:
+    prompt: "μετὰ σπουδῆς è «in fretta». Che cosa significa?"
+    answers: ["Mnesiteo saliva a bordo in fretta, e il suo dolore era grande."]
+    distractors: ["Mnesiteo scendeva in fretta, e la sua gioia era grande.", "Mnesiteo sale a bordo con il bambino, e il suo dolore è grande.", "Mnesiteo saliva a bordo con calma, e il suo dolore era piccolo."]
+  hold-parse-1: { prompt: "Indica la forma della parola evidenziata." }
+  hold-parse-2: { prompt: "Attivo o passivo? Indica la forma della parola evidenziata." }
+  hold-fill-1:
+    prompt: "Completa il verbo."
+    translation: "La paura ci costringeva a fuggire."
+  hold-fill-2:
+    prompt: "Completa il verbo."
+    translation: "I mercanti viaggiavano in fretta."
+  hold-inflect-1: { prompt: "«Si affrettavano»: scrivi questa forma del verbo." }
+  hold-inflect-2: { prompt: "«Cercavo di costringere»: scrivi questa forma del verbo." }
+  hold-form-1:
+    prompt: "Completa la frase: «Cercava di persuadere il generale.»"
+    answers: ["ἔπειθεν"]
+    distractors: ["πείθει", "ἐπείθετο", "ἔπειθον"]
+  hold-form-2:
+    prompt: "Completa la frase: «Spesso ci affrettavamo verso l’agorà.»"
+    answers: ["ἐσπεύδομεν"]
+    distractors: ["σπεύδομεν", "ἔσπευδον", "ἐσπεύδετε"]
+  hold-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["La luna era sopra gli alberi, e si faceva silenzio."]
+    distractors: ["La luna è sopra gli alberi, e c’è silenzio.", "Le stelle erano sopra gli alberi, e si udiva un grido.", "La luna era dietro le nuvole, e arrivava la notte."]
+  hold-motto:
+    prompt: "La firma su una statua famosa, l’Ercole Farnese. Gli artisti greci firmavano spesso all’imperfetto, come se l’opera non fosse ancora finita. ἐποίει viene da ποιέω. Che cosa dice?"
+    answers: ["Lo faceva Glicone ateniese."]
+    distractors: ["Glicone lo compra ad Atene.", "Gli Ateniesi lo facevano per Glicone.", "Glicone ateniese lo finirà."]

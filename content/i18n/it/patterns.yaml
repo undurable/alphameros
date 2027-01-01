@@ -349,3 +349,20 @@ compound-augment:
       raccoglievo,
       leggevo,
     ]
+imperfect-aspect:
+  title: "Che cosa mostra l'imperfetto: un'azione dall'interno"
+  explanation: >-
+    L'imperfetto non dice che un'azione fu compiuta. La mostra mentre dura
+    (ἔγραφεν, «scriveva»), mentre si ripete (πολλάκις ἔγραφεν, «scriveva
+    spesso») o solo tentata (ἔπειθεν, «cercava di persuadere»). Per un'azione
+    vista intera, avvenuta una volta, il greco ha un altro passato, l'aoristo:
+    arriva nello stadio 3.
+  columns: [esempio]
+  rows:
+    [
+      ora scrive,
+      allora scriveva,
+      scriveva spesso,
+      cercava di persuaderlo,
+      parlava a stento,
+    ]

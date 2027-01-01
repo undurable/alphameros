@@ -1,0 +1,295 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 43: the farewell on the shore. Everybody is in the middle of
+# doing something, and nobody finishes: the imperfect as process, habit and
+# attempt. The aorist, its counterpart, opens in stage 3 (curriculum.md §4).
+# Closing line: Γλύκων Ἀθηναῖος ἐποίει, the signature on the Farnese Hercules
+# (Naples); public domain, inscription number (IG XIV) to record in review.
+# Pliny (Natural History, preface 26-27) explains why artists signed in the
+# imperfect.
+id: hold-him-back
+order: 51
+title: Do not go
+objectives:
+  - "See what the imperfect shows: an action from the inside"
+  - "Recognize the attempt: ἔπειθεν, he was trying to persuade"
+  - "Follow the story: a farewell on the shore"
+lemmaIds: [speudo, anankazo, spoude, hesychia, eniote, hama, molis, exaiphnes]
+patternIds: [imperfect-aspect]
+exercises:
+  - id: hold-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: speudo }
+      - { itemType: lemma, itemId: anankazo }
+      - { itemType: lemma, itemId: spoude }
+      - { itemType: lemma, itemId: hesychia }
+  - id: hold-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: eniote }
+      - { itemType: lemma, itemId: hama }
+      - { itemType: lemma, itemId: molis }
+      - { itemType: lemma, itemId: exaiphnes }
+      - { itemType: lemma, itemId: opse }
+  - id: hold-story-1
+    type: read-greek
+    prompt: "Chapter forty-three. ἅμα τῷ ἡλίῳ is “together with the sun”; σπεύδω, “I hurry”. What does this mean?"
+    greek: ἅμα τῷ ἡλίῳ οἱ φίλοι εἰς τὴν ἀκτὴν ἔσπευδον.
+    answers: ["At sunrise the friends were hurrying to the shore."]
+    distractors: ["At sunrise the friends are hurrying to the shore.", "In the evening the friends were walking along the shore.", "At sunrise the friend was hurrying home."]
+    itemRefs:
+      - { itemType: lemma, itemId: hama }
+      - { itemType: lemma, itemId: helios }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: akte }
+      - { itemType: lemma, itemId: speudo }
+      - { itemType: pattern, itemId: imperfect-aspect }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: hold-story-2
+    type: read-greek
+    prompt: "The imperfect can repeat: “kept ordering”. What does this mean?"
+    greek: ὁ κυβερνήτης πολλάκις σπεύδειν ἐκέλευεν, ὁ δὲ Μνησίθεος ἔμενεν.
+    answers: ["The helmsman kept telling them to hurry, but Mnesitheos was waiting."]
+    distractors: ["The helmsman tells them to hurry, and Mnesitheos does not wait.", "Mnesitheos kept telling the helmsman to hurry, but he was waiting.", "The helmsman kept telling them to wait, but Mnesitheos was hurrying."]
+    itemRefs:
+      - { itemType: lemma, itemId: kybernetes }
+      - { itemType: lemma, itemId: pollakis }
+      - { itemType: lemma, itemId: speudo }
+      - { itemType: lemma, itemId: keleuo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: imperfect-aspect }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: hold-story-3
+    type: read-greek
+    prompt: "ἀναγκάζω is “I force”. He does not succeed: the imperfect can be only an attempt. What does this mean?"
+    greek: ὁ παῖς αὐτὸν μένειν ἠνάγκαζεν· τὸ γὰρ ἱμάτιον αὐτοῦ εἶχεν.
+    answers: ["The child was trying to force him to stay; for he was holding his cloak."]
+    distractors: ["The child was forced to stay; for he did not have a cloak.", "He was trying to force the child to leave; for he was holding his hand.", "The child forces him to stay; for he has hidden his cloak."]
+    itemRefs:
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: lemma, itemId: anankazo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: himation }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: imperfect-aspect }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: hold-story-4
+    type: read-greek
+    prompt: "Another attempt that fails. What does this mean?"
+    greek: ὁ μὲν Θεόδωρος αὐτὸν ἔπειθεν, ὁ δὲ παῖς οὐκ ἤκουεν.
+    answers: ["Theodoros was trying to persuade him, but the child was not listening."]
+    distractors: ["Theodoros was obeying him, but the child was not listening.", "The child was trying to persuade Theodoros, but he was not listening.", "Theodoros persuades him, and the child listens."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: peitho }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: imperfect-aspect }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: negation }
+  - id: hold-story-5
+    type: read-greek
+    prompt: "ἐνίοτε is “sometimes”. What does Theodoros say?"
+    greek: «ἐνίοτε οἱ φίλοι ἡμᾶς λείπουσιν, ἀλλὰ πάλιν ἥκουσιν.»
+    answers: ["“Sometimes friends leave us, but they come back again.”"]
+    distractors: ["“Friends always leave us and never come back.”", "“Sometimes we leave our friends, but we come back again.”", "“Sometimes friends were leaving us, but we were staying.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: eniote }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: leipo }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: palin }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: present-active }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: hold-story-6
+    type: read-greek
+    prompt: "ἐξαίφνης is “suddenly”; ἡσυχία, “quiet”. What does this mean?"
+    greek: ἐξαίφνης ἡσυχία ἦν· ὁ γὰρ παῖς οὐκέτι ἔκλαιεν.
+    answers: ["Suddenly it was quiet; for the child was no longer crying."]
+    distractors: ["Suddenly there was a shout; for the child was crying again.", "It is quiet; for the child is no longer here.", "Suddenly it was quiet; for the sailors were no longer shouting."]
+    itemRefs:
+      - { itemType: lemma, itemId: exaiphnes }
+      - { itemType: lemma, itemId: hesychia }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: klaio }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: imperfect-aspect }
+      - { itemType: pattern, itemId: negation }
+  - id: hold-story-7
+    type: read-greek
+    prompt: "μόλις is “hardly, with difficulty”. What does this mean?"
+    greek: μόλις ἔλεγεν· «χαῖρε, ὦ ἑταῖρε.»
+    answers: ["He was hardly able to say: “Farewell, comrade.”"]
+    distractors: ["He kept shouting: “Farewell, comrade.”", "He was saying with joy: “Hello, comrades.”", "He did not want to say: “Farewell, teacher.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: molis }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: chaire }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: pattern, itemId: imperfect-aspect }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: vocative }
+  - id: hold-story-8
+    type: read-greek
+    prompt: "μετὰ σπουδῆς is “with haste”. What does this mean?"
+    greek: ὁ Μνησίθεος μετὰ σπουδῆς ἀνέβαινεν, ἡ δὲ λύπη αὐτοῦ μεγάλη ἦν.
+    answers: ["Mnesitheos was going on board in haste, and his grief was great."]
+    distractors: ["Mnesitheos was coming down in haste, and his joy was great.", "Mnesitheos goes on board with the child, and his grief is great.", "Mnesitheos was going on board calmly, and his grief was small."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: spoude }
+      - { itemType: lemma, itemId: anabaino }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: lype }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: imperfect-aspect }
+      - { itemType: pattern, itemId: compound-augment }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: hold-parse-1
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: αἱ νεφέλαι τὸν ἥλιον ἐκάλυπτον.
+    form: ἐκάλυπτον
+    answer: { person: '3', number: pl, tense: impf }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: nephele }
+      - { itemType: lemma, itemId: helios }
+      - { itemType: lemma, itemId: kalypto }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: imperfect-aspect }
+  - id: hold-parse-2
+    type: parse
+    prompt: "Active or passive? Name the form of the marked word."
+    greek: ἡ ἐπιστολὴ ὑπὸ τῆς κόρης ἐγράφετο.
+    form: ἐγράφετο
+    answer: { person: '3', number: sg, voice: pass }
+    choices: { voice: [act, pass] }
+    itemRefs:
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: hold-fill-1
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ὁ φόβος ἡμᾶς φεύγειν ἠνάγκαζ[[εν]].
+    distractors: [ον, ες, ομεν]
+    translation: "Fear was forcing us to run away."
+    itemRefs:
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: anankazo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: hold-fill-2
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: οἱ ἔμποροι μετὰ σπουδῆς ἐπορεύ[[οντο]].
+    distractors: [ετο, όμην, ου]
+    translation: "The merchants were travelling in haste."
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: spoude }
+      - { itemType: lemma, itemId: poreuomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: hold-inflect-1
+    type: inflect
+    prompt: "“They were hurrying”: write this form of the verb."
+    greek: σπεύδω
+    parse: { person: '3', number: pl, tense: impf }
+    forms: [ἔσπευδον]
+    itemRefs:
+      - { itemType: lemma, itemId: speudo }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: hold-inflect-2
+    type: inflect
+    prompt: "“I was trying to force”: write this form of the verb."
+    greek: ἀναγκάζω
+    parse: { person: '1', number: sg, tense: impf }
+    forms: [ἠνάγκαζον]
+    itemRefs:
+      - { itemType: lemma, itemId: anankazo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: imperfect-aspect }
+  - id: hold-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “He was trying to persuade the general.”"
+    greek: τὸν στρατηγὸν ….
+    answers: ["ἔπειθεν"]
+    distractors: ["πείθει", "ἐπείθετο", "ἔπειθον"]
+    itemRefs:
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: peitho }
+      - { itemType: pattern, itemId: imperfect-aspect }
+      - { itemType: pattern, itemId: middle-voice }
+  - id: hold-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “We often used to hurry to the agora.”"
+    greek: πολλάκις εἰς τὴν ἀγορὰν ….
+    answers: ["ἐσπεύδομεν"]
+    distractors: ["σπεύδομεν", "ἔσπευδον", "ἐσπεύδετε"]
+    itemRefs:
+      - { itemType: lemma, itemId: pollakis }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: speudo }
+      - { itemType: pattern, itemId: imperfect-aspect }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: hold-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἡ σελήνη ὑπὲρ τῶν δένδρων ἦν, καὶ σιγὴ ἐγίγνετο.
+    answers: ["The moon was above the trees, and silence was falling."]
+    distractors: ["The moon is above the trees, and there is silence.", "The stars were above the trees, and a shout was heard.", "The moon was behind the clouds, and night was coming."]
+    itemRefs:
+      - { itemType: lemma, itemId: selene }
+      - { itemType: lemma, itemId: hyper }
+      - { itemType: lemma, itemId: dendron }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: sige }
+      - { itemType: lemma, itemId: gignomai }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: hold-motto
+    type: read-greek
+    prompt: "The signature on a famous statue, the Farnese Hercules. Greek artists often signed in the imperfect, as if the work were still unfinished. ἐποίει is from ποιέω. What does it say?"
+    greek: Γλύκων Ἀθηναῖος ἐποίει.
+    answers: ["Glykon the Athenian was making this."]
+    distractors: ["Glykon is buying this in Athens.", "The Athenians were making this for Glykon.", "Glykon the Athenian will finish this."]
+    itemRefs:
+      - { itemType: lemma, itemId: athenaios }
+      - { itemType: lemma, itemId: poieo }
+      - { itemType: pattern, itemId: imperfect-aspect }
