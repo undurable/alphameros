@@ -439,3 +439,9 @@ eniote: { gloss: 'talvolta' }
 hama: { gloss: 'nello stesso tempo; insieme a (+ dativo)' }
 molis: { gloss: 'a stento, a fatica' }
 exaiphnes: { gloss: 'all’improvviso' }
+# 51-the-lioness
+leaina: { gloss: 'leonessa' }
+leon: { gloss: 'leone', derivatives: [camaleonte] }
+alopex: { gloss: 'volpe', derivatives: [alopecia] }
+tikto: { gloss: 'partorisco, genero' }
+phemi: { gloss: 'dico', derivatives: [profeta, eufemismo] }

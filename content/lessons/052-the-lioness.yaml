@@ -1,0 +1,272 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Stage final (curriculum.md §3): an Aesop fable in the original, and a
+# cumulative review of stage 2. The gaps are fill-ending exercises until
+# fill-lacuna exists (decisions.md, 2026-12-23).
+# Story, chapter 44: Theodoros' parting gift, and the ship casts off. The voyage
+# itself opens stage 3.
+# The fable: Aesop, The lioness and the fox (Perry 257), unabridged. The text
+# was read at https://greciantiga.org/arquivo.asp?num=1103, which follows Perry
+# (1952) and Chambry (1927). The ancient text is in the public domain; in
+# review, compare Halm's edition, whose wording may differ, and record it
+# (curriculum.md asks for a 19th-century edition).
+id: the-lioness
+order: 52
+title: The lioness and the fox
+objectives:
+  - "Read a whole fable of Aesop, in the original"
+  - "Look back over stage 2: adjectives, pronouns, the middle, the past"
+  - "Finish stage 2: the ship leaves"
+lemmaIds: [leaina, leon, alopex, tikto, phemi]
+exercises:
+  - id: lioness-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: leaina }
+      - { itemType: lemma, itemId: leon }
+      - { itemType: lemma, itemId: alopex }
+      - { itemType: lemma, itemId: tikto }
+      - { itemType: lemma, itemId: phemi }
+  - id: lioness-story-1
+    type: read-greek
+    prompt: "Chapter forty-four, the last in Athens. What does this mean?"
+    greek: ὁ Θεόδωρος μικρὸν βιβλίον φέρει καὶ λέγει· «τὸ δῶρον ὑμῖν ἐστιν.»
+    answers: ["Theodoros brings a small book and says: “The gift is for you.”"]
+    distractors: ["Theodoros takes a small book and says: “The gift is mine.”", "Theodoros was bringing many books and saying: “They are gifts.”", "Theodoros brings a small book and asks: “Is the gift for me?”"]
+    itemRefs:
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: lioness-story-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: οἱ φίλοι ὁμοῦ τὸν μῦθον ἀνεγίγνωσκον.
+    answers: ["The friends were reading the story together."]
+    distractors: ["The friends are writing the story together.", "The friend was reading the story alone.", "The friends were listening to the same story."]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: homou }
+      - { itemType: lemma, itemId: mythos }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: compound-augment }
+  - id: lioness-fable-1
+    type: read-greek
+    prompt: "Now the fable, as it has come down to us. First, its title. What does it mean?"
+    greek: λέαινα καὶ ἀλώπηξ.
+    answers: ["The lioness and the fox."]
+    distractors: ["The lion and the fox.", "The lioness and the sheep.", "The fox and the vine."]
+    itemRefs:
+      - { itemType: lemma, itemId: leaina }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: alopex }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: lioness-fable-2
+    type: read-greek
+    prompt: "ὀνειδιζομένη is “being mocked”; ἀλώπεκος is the genitive of ἀλώπηξ. By whom is the lioness mocked?"
+    greek: λέαινα ὀνειδιζομένη ὑπὸ ἀλώπεκος …
+    answers: ["A lioness, mocked by a fox …"]
+    distractors: ["A fox, mocked by a lioness …", "A lioness, sleeping under a fox …", "A lioness, mocking a fox …"]
+    itemRefs:
+      - { itemType: lemma, itemId: leaina }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: alopex }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: lioness-fable-3
+    type: read-greek
+    prompt: "Mocked for what? ἐπὶ τῷ … τίκτειν is “for bearing”; διὰ παντός, “always”; ἕνα, “one”. What does this mean?"
+    greek: … ἐπὶ τῷ διὰ παντὸς ἕνα τίκτειν …
+    answers: ["… for always bearing only one …"]
+    distractors: ["… for never bearing a single one …", "… for always bearing many …", "… for always running after one …"]
+    itemRefs:
+      - { itemType: lemma, itemId: epi }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: tikto }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: lioness-fable-4
+    type: read-greek
+    prompt: "ἔφη is “she said”, the past of φημί; λέοντα is the accusative of λέων. What does the lioness answer?"
+    greek: … ἔφη· «ἀλλὰ λέοντα.»
+    answers: ["… said: “But a lion.”"]
+    distractors: ["… said: “And not a lion.”", "… says: “I am not a lion.”", "… said: “But a fox.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: phemi }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: leon }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+  - id: lioness-fable-5
+    type: read-greek
+    prompt: "The whole fable, in one sentence. What does it say?"
+    greek: λέαινα ὀνειδιζομένη ὑπὸ ἀλώπεκος ἐπὶ τῷ διὰ παντὸς ἕνα τίκτειν ἔφη· «ἀλλὰ λέοντα.»
+    answers: ["A lioness, mocked by a fox for always bearing only one, said: “But a lion.”"]
+    distractors: ["A fox, mocked by a lioness for always bearing only one, said: “But a fox.”", "A lioness, mocked by a fox for always bearing many, said: “But not lions.”", "A lioness said to a fox: “You always bear only one, but I bear many.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: leaina }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: alopex }
+      - { itemType: lemma, itemId: epi }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: tikto }
+      - { itemType: lemma, itemId: phemi }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: leon }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: lioness-lacuna-1
+    type: fill-ending
+    prompt: "The old book has a gap. Complete the infinitive."
+    text: ἐπὶ τῷ διὰ παντὸς ἕνα τίκτ[[ειν]].
+    distractors: [ει, ομεν, ουσιν]
+    translation: "for always bearing only one."
+    itemRefs:
+      - { itemType: lemma, itemId: epi }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: tikto }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: lioness-lacuna-2
+    type: fill-ending
+    prompt: "A second gap, in the moral. Complete the noun after ἐν. οὐκ ἐν πλήθει is “not in number”."
+    text: τὸ καλὸν οὐκ ἐν πλήθει, ἀλλ’ ἐν ἀρετ[[ῇ]].
+    distractors: [ή, ήν, ῆς]
+    translation: "What is fine lies not in number, but in excellence."
+    itemRefs:
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: arete }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: lioness-story-3
+    type: read-greek
+    prompt: "What does the child ask?"
+    greek: «ἆρα καὶ ἐγὼ λέων εἰμί, ὦ διδάσκαλε;»
+    answers: ["“Am I a lion too, teacher?”"]
+    distractors: ["“Are you a lion too, teacher?”", "“Was I a lion too, teacher?”", "“Is the lion coming too, teacher?”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: leon }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: vocative }
+  - id: lioness-story-4
+    type: read-greek
+    prompt: "What does Theodoros answer?"
+    greek: «πρότερον μὲν κλέπτης ἦσθα, νῦν δὲ ἄριστος μαθητὴς εἶ.»
+    answers: ["“Before, you were a thief, but now you are an excellent pupil.”"]
+    distractors: ["“Before, he was a thief, but now he is an excellent pupil.”", "“Before, you were an excellent pupil, but now you are a thief.”", "“Before, I was a thief, but now I am an excellent teacher.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: proteron }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: kleptes }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: aristos }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: lioness-story-5
+    type: read-greek
+    prompt: "λύω is “I untie”. The end of stage 2. What does this mean?"
+    greek: οἱ μὲν ναῦται τὸ πλοῖον ἔλυον, ὁ δὲ Μνησίθεος τοὺς φίλους ἔβλεπεν.
+    answers: ["The sailors were untying the ship, and Mnesitheos was looking at his friends."]
+    distractors: ["The sailors are untying the ship, and the friends are looking at Mnesitheos.", "Mnesitheos was untying the ship, and the sailors were looking at the sea.", "The sailors were leaving the ship, and Mnesitheos was going home."]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: lyo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: imperfect-aspect }
+  - id: lioness-parse-1
+    type: parse
+    prompt: "Present or imperfect? Name the form of the marked word."
+    greek: αἱ λέαιναι ὑπὸ τῶν νεανιῶν ἐδιώκοντο.
+    form: ἐδιώκοντο
+    answer: { person: '3', number: pl, tense: impf }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: leaina }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: dioko }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: lioness-parse-2
+    type: parse
+    prompt: "Name the case and number of the marked word."
+    greek: ὁ ξένος ἡμᾶς ἠσπάζετο.
+    form: ἡμᾶς
+    answer: { case: acc, number: pl }
+    choices: { case: [nom, gen, dat, acc] }
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: aspazomai }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: lioness-inflect-1
+    type: inflect
+    prompt: "“Of the lioness”: write this form of the noun."
+    greek: λέαινα
+    parse: { case: gen, number: sg }
+    forms: [λεαίνης]
+    itemRefs:
+      - { itemType: lemma, itemId: leaina }
+      - { itemType: pattern, itemId: first-declension-feminine }
+  - id: lioness-inflect-2
+    type: inflect
+    prompt: "“We were carrying in”: write this form of the verb."
+    greek: εἰσφέρω
+    parse: { person: '1', number: pl, tense: impf }
+    forms: [εἰσεφέρομεν]
+    itemRefs:
+      - { itemType: lemma, itemId: eisphero }
+      - { itemType: pattern, itemId: compound-augment }
+  - id: lioness-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “We were learning from the same teacher.”"
+    greek: παρὰ … ἐμανθάνομεν.
+    answers: ["τοῦ αὐτοῦ διδασκάλου"]
+    distractors: ["αὐτοῦ τοῦ διδασκάλου", "τὸν αὐτὸν διδάσκαλον", "τοῦ διδασκάλου αὐτοῦ"]
+    itemRefs:
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: lioness-moral
+    type: read-greek
+    prompt: "The last line: the moral. ὁ λόγος δηλοῖ ὅτι is “the story shows that”. What does it teach?"
+    greek: ὁ λόγος δηλοῖ ὅτι τὸ καλὸν οὐκ ἐν πλήθει, ἀλλ’ ἐν ἀρετῇ.
+    answers: ["The story shows that what is fine lies not in number, but in excellence."]
+    distractors: ["The story shows that what is fine lies not in excellence, but in number.", "The story shows that it is fine to have many children.", "The story shows that words without virtue are beautiful."]
+    itemRefs:
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: arete }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: adjective-position }

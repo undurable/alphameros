@@ -1,0 +1,67 @@
+# Italian: content/lessons/052-the-lioness.yaml. License: CC BY-SA 4.0.
+id: the-lioness
+title: La leonessa e la volpe
+objectives:
+  - "Leggere un’intera favola di Esopo, in originale"
+  - "Ripercorrere lo stadio 2: aggettivi, pronomi, medio, passato"
+  - "Finire lo stadio 2: la nave parte"
+exercises:
+  lioness-match-1: { prompt: Abbina ogni parola al suo significato }
+  lioness-story-1:
+    prompt: "Capitolo quarantaquattresimo, l’ultimo ad Atene. Che cosa significa?"
+    answers: ["Teodoro porta un piccolo libro e dice: «Il dono è per voi.»"]
+    distractors: ["Teodoro prende un piccolo libro e dice: «Il dono è mio.»", "Teodoro portava molti libri e diceva: «Sono doni.»", "Teodoro porta un piccolo libro e chiede: «Il dono è per me?»"]
+  lioness-story-2:
+    prompt: "Che cosa significa?"
+    answers: ["Gli amici leggevano insieme la favola."]
+    distractors: ["Gli amici scrivono insieme la favola.", "L’amico leggeva la favola da solo.", "Gli amici ascoltavano la stessa favola."]
+  lioness-fable-1:
+    prompt: "Ora la favola, così come ci è arrivata. Prima il titolo. Che cosa significa?"
+    answers: ["La leonessa e la volpe."]
+    distractors: ["Il leone e la volpe.", "La leonessa e la pecora.", "La volpe e la vite."]
+  lioness-fable-2:
+    prompt: "ὀνειδιζομένη è «derisa»; ἀλώπεκος è il genitivo di ἀλώπηξ. Da chi è derisa la leonessa?"
+    answers: ["Una leonessa, derisa da una volpe …"]
+    distractors: ["Una volpe, derisa da una leonessa …", "Una leonessa, che dorme sotto una volpe …", "Una leonessa, che deride una volpe …"]
+  lioness-fable-3:
+    prompt: "Derisa perché? ἐπὶ τῷ … τίκτειν è «per il fatto di partorire»; διὰ παντός, «sempre»; ἕνα, «uno». Che cosa significa?"
+    answers: ["… perché ne partoriva sempre uno solo …"]
+    distractors: ["… perché non ne partoriva mai nemmeno uno …", "… perché ne partoriva sempre molti …", "… perché ne inseguiva sempre uno …"]
+  lioness-fable-4:
+    prompt: "ἔφη è «disse», il passato di φημί; λέοντα è l’accusativo di λέων. Che cosa risponde la leonessa?"
+    answers: ["… disse: «Ma un leone.»"]
+    distractors: ["… disse: «E non un leone.»", "… dice: «Non sono un leone.»", "… disse: «Ma una volpe.»"]
+  lioness-fable-5:
+    prompt: "Tutta la favola, in una frase sola. Che cosa dice?"
+    answers: ["Una leonessa, derisa da una volpe perché partoriva sempre un figlio solo, disse: «Ma un leone.»"]
+    distractors: ["Una volpe, derisa da una leonessa perché partoriva sempre un figlio solo, disse: «Ma una volpe.»", "Una leonessa, derisa da una volpe perché partoriva sempre molti figli, disse: «Ma non leoni.»", "Una leonessa disse a una volpe: «Tu partorisci sempre un figlio solo, io invece molti.»"]
+  lioness-lacuna-1:
+    prompt: "Il vecchio libro ha una lacuna. Completa l’infinito."
+    translation: "perché ne partoriva sempre uno solo."
+  lioness-lacuna-2:
+    prompt: "Una seconda lacuna, nella morale. Completa il nome dopo ἐν. οὐκ ἐν πλήθει è «non nel numero»."
+    translation: "Il bello non sta nel numero, ma nel valore."
+  lioness-story-3:
+    prompt: "Che cosa chiede il bambino?"
+    answers: ["«Anch’io sono un leone, maestro?»"]
+    distractors: ["«Anche tu sei un leone, maestro?»", "«Anch’io ero un leone, maestro?»", "«Viene anche il leone, maestro?»"]
+  lioness-story-4:
+    prompt: "Che cosa risponde Teodoro?"
+    answers: ["«Prima eri un ladro, ma ora sei un ottimo allievo.»"]
+    distractors: ["«Prima lui era un ladro, ma ora è un ottimo allievo.»", "«Prima eri un ottimo allievo, ma ora sei un ladro.»", "«Prima ero un ladro, ma ora sono un ottimo maestro.»"]
+  lioness-story-5:
+    prompt: "λύω è «sciolgo». La fine dello stadio 2. Che cosa significa?"
+    answers: ["I marinai scioglievano la nave, e Mnesiteo guardava gli amici."]
+    distractors: ["I marinai sciolgono la nave, e gli amici guardano Mnesiteo.", "Mnesiteo scioglieva la nave, e i marinai guardavano il mare.", "I marinai lasciavano la nave, e Mnesiteo andava a casa."]
+  lioness-parse-1: { prompt: "Presente o imperfetto? Indica la forma della parola evidenziata." }
+  lioness-parse-2: { prompt: "Indica il caso e il numero della parola evidenziata." }
+  lioness-inflect-1: { prompt: "«Della leonessa»: scrivi questa forma del nome." }
+  lioness-inflect-2: { prompt: "«Portavamo dentro»: scrivi questa forma del verbo." }
+  lioness-form-1:
+    prompt: "Completa la frase: «Imparavamo dallo stesso maestro.»"
+    answers: ["τοῦ αὐτοῦ διδασκάλου"]
+    distractors: ["αὐτοῦ τοῦ διδασκάλου", "τὸν αὐτὸν διδάσκαλον", "τοῦ διδασκάλου αὐτοῦ"]
+  lioness-moral:
+    prompt: "L’ultima riga: la morale. ὁ λόγος δηλοῖ ὅτι è «la favola mostra che». Che cosa insegna?"
+    answers: ["La favola mostra che il bello non sta nel numero, ma nel valore."]
+    distractors: ["La favola mostra che il bello non sta nel valore, ma nel numero.", "La favola mostra che è bello avere molti figli.", "La favola mostra che le parole senza virtù sono belle."]
