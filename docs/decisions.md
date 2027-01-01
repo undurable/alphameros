@@ -440,3 +440,17 @@ be recognised: few exercises asked for a form, and none asked to write a verb.
   from a later lesson.
 - **Not chosen:** numbered lessons, which would renumber everything after
   them; adding exercises to the existing lessons, already at 17 to 21.
+
+## 2027-01-01 — Theory to open on request
+
+The owner found the grammar explained too quickly: a few lines over a table.
+
+- **Longer explanations, closed by default**, with worked examples: under the
+  table on the lesson intro, and behind a **Theory** button during the
+  exercises. The lesson is no longer for those who do not open them.
+- **Opening it costs nothing**: the answer counts as usual. No guilt (SPEC §2).
+  To keep the exercise an exercise, no example is a sentence asked about.
+- **Not in reviews**, which ask about the very tables the theory shows.
+- **One per pattern, in files of their own** (`content/theory`), so the same
+  text serves every lesson and practice that uses the pattern. Written first
+  for the patterns of lessons 009–011; the others show their table until then.
