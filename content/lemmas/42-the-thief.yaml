@@ -1,0 +1,78 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: kleptes
+    greek: κλέπτης
+    translit: kleptēs
+    gloss: thief
+    pos: noun
+    genitive: κλέπτου
+    gender: m
+    derivatives: [kleptomania]
+    stage: 2
+    tags:
+      - lesson-43
+  - id: klepto
+    greek: κλέπτω
+    translit: kleptō
+    gloss: I steal
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-43
+  - id: dioko
+    greek: διώκω
+    translit: diōkō
+    gloss: I chase, pursue
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-43
+  - id: kalypto
+    greek: καλύπτω
+    translit: kalyptō
+    gloss: I cover
+    pos: verb
+    derivatives: [apocalypse]
+    stage: 2
+    tags:
+      - lesson-43
+  - id: kolyo
+    greek: κωλύω
+    translit: kōlyō
+    gloss: I hinder, hold back
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-43
+  - id: himation
+    greek: ἱμάτιον
+    translit: himation
+    gloss: cloak
+    pos: noun
+    genitive: ἱματίου
+    gender: n
+    stage: 2
+    tags:
+      - lesson-43
+  - id: boe
+    greek: βοή
+    translit: boē
+    gloss: shout
+    pos: noun
+    genitive: βοῆς
+    gender: f
+    stage: 2
+    tags:
+      - lesson-43
+  - id: ochlos
+    greek: ὄχλος
+    translit: ochlos
+    gloss: crowd
+    pos: noun
+    genitive: ὄχλου
+    gender: m
+    derivatives: [ochlocracy]
+    stage: 2
+    tags:
+      - lesson-43

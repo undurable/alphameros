@@ -363,3 +363,12 @@ hapto: { gloss: 'attacco; accendo; (medio) tocco (+ genitivo)' }
 loutron: { gloss: 'bagno' }
 palaistra: { gloss: 'palestra', derivatives: [palestra] }
 schole: { gloss: 'tempo libero; scuola', derivatives: [scuola, scolastico] }
+# 42-the-thief
+kleptes: { gloss: 'ladro', derivatives: [cleptomane] }
+klepto: { gloss: 'rubo' }
+dioko: { gloss: 'inseguo' }
+kalypto: { gloss: 'copro', derivatives: [apocalisse] }
+kolyo: { gloss: 'impedisco, trattengo' }
+himation: { gloss: 'mantello' }
+boe: { gloss: 'grido' }
+ochlos: { gloss: 'folla', derivatives: [oclocrazia] }

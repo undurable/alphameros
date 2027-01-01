@@ -279,3 +279,21 @@ middle-voice:
       mostro,
       'appaio, sembro',
     ]
+passive-agent:
+  title: 'Il passivo: da chi, con che cosa'
+  explanation: >-
+    Al presente il passivo è uguale al medio: φυλάττεται, «è custodito». Li
+    distingue la frase. La persona che compie l'azione è ὑπό con il genitivo,
+    «da»: ὑπὸ τοῦ δούλου. La cosa con cui si compie è il solo dativo: τῷ
+    καλάμῳ, «con la penna».
+  columns: [esempio]
+  rows:
+    [
+      il libro è custodito,
+      i libri sono custoditi,
+      i ladri sono inseguiti,
+      sono mandato,
+      dallo schiavo,
+      dai marinai,
+      con la penna,
+    ]

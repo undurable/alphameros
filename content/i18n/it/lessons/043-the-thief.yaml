@@ -1,0 +1,68 @@
+# Italian: content/lessons/043-the-thief.yaml. License: CC BY-SA 4.0.
+id: the-thief
+title: Il ladro
+objectives:
+  - "Leggere il passivo: φυλάττεται, è custodito"
+  - "Dire da chi, ὑπό con il genitivo, e con che cosa, il solo dativo"
+  - "Seguire la storia: un furto nella notte"
+exercises:
+  thief-match-1: { prompt: Abbina ogni parola al suo significato }
+  thief-match-2: { prompt: Abbina ogni parola al suo significato }
+  thief-story-1:
+    prompt: "Capitolo trentacinquesimo. Il passivo ha le desinenze del medio; ὑπό con il genitivo è «da». Che cosa significa?"
+    answers: ["Il libro antico è custodito dallo schiavo."]
+    distractors: ["Il libro antico è sotto lo schiavo.", "Il vecchio schiavo custodisce il libro.", "Lo schiavo è custodito a causa del libro antico."]
+  thief-story-2:
+    prompt: "ἱμάτιον è un mantello. «Con» una cosa è il dativo, senza preposizione. Che cosa significa?"
+    answers: ["È notte; lo schiavo è coperto con il mantello e dorme."]
+    distractors: ["È notte; lo schiavo copre il mantello e non dorme.", "È notte; lo schiavo è nascosto dal padrone e dorme.", "È notte; lo schiavo dorme sotto il letto."]
+  thief-story-3:
+    prompt: "κλέπτης è un ladro, κλέπτω «rubo». Che cosa significa?"
+    answers: ["Un ladro viene alla nave, e il libro è rubato."]
+    distractors: ["Un ladro viene dalla nave e nasconde il libro.", "Il ladro è rubato dalla nave con il libro.", "Un ladro viene alla nave, ma il libro è custodito."]
+  thief-story-4:
+    prompt: "βοή è un grido. Che cosa significa?"
+    answers: ["C’è un gran grido, e i marinai sono svegliati dal grido."]
+    distractors: ["C’è un gran grido, e i marinai svegliano lo schiavo.", "I marinai gridano, e lo schiavo è svegliato da loro.", "Non c’è nessun grido, e i marinai dormono."]
+  thief-story-5:
+    prompt: "διώκω è «inseguo». Che cosa significa?"
+    answers: ["Il ladro è inseguito dai marinai."]
+    distractors: ["Il ladro insegue i marinai.", "I ladri sono inseguiti dal marinaio.", "I marinai sono inseguiti dal ladro."]
+  thief-story-6:
+    prompt: "ὄχλος è la folla; κωλύω, «trattengo». Che cosa significa?"
+    answers: ["Corre attraverso l’agorà, ma è trattenuto dalla folla."]
+    distractors: ["Corre nell’agorà e trattiene la folla.", "A causa dell’agorà corre via dalla folla.", "La folla corre attraverso l’agorà, ma è trattenuta da lui."]
+  thief-story-7:
+    prompt: "Chi è? Che cosa significa?"
+    answers: ["Il ladro è portato da Mnesiteo; è un bambino."]
+    distractors: ["Il ladro porta via Mnesiteo; è un bambino.", "Mnesiteo è portato dal figlio del ladro.", "Il ladro è inseguito da Mnesiteo; è un soldato."]
+  thief-story-8:
+    prompt: "Che cosa dice il bambino?"
+    answers: ["«Non sono un ladro: sono mandato infatti dal padrone.»"]
+    distractors: ["«Sono un ladro: mando infatti a chiamare il padrone.»", "«Non sei un ladro: sei mandato infatti dal padrone.»", "«Non sono un ladro: cerco infatti il mio padrone.»"]
+  thief-parse-1: { prompt: "Attivo o passivo? Indica la forma della parola evidenziata." }
+  thief-parse-2: { prompt: "Con che cosa? Indica la forma delle parole evidenziate." }
+  thief-fill-1:
+    prompt: "Completa la parola: da chi?"
+    translation: "La porta è aperta dallo schiavo."
+  thief-fill-2:
+    prompt: "Il neutro plurale ha il verbo al singolare. Completa il passivo."
+    translation: "Le pecore sono condotte dal contadino."
+  thief-inflect-1: { prompt: "«Sono inseguito»: scrivi questa forma del verbo." }
+  thief-inflect-2: { prompt: "ὑπὸ τῶν …, «dai cittadini»: scrivi la forma del nome." }
+  thief-form-1:
+    prompt: "Completa la frase: «Il vino è portato dagli schiavi.»"
+    answers: ["ὑπὸ τῶν δούλων"]
+    distractors: ["ὑπὸ τοῖς δούλοις", "τοὺς δούλους", "παρὰ τοὺς δούλους"]
+  thief-form-2:
+    prompt: "Completa la frase: «Le preghiere sono ascoltate dalla dea.»"
+    answers: ["ἀκούονται"]
+    distractors: ["ἀκούουσιν", "ἀκούεται", "ἀκούει"]
+  thief-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Vogliamo la pace, ma combattiamo gli ingiusti."]
+    distractors: ["Vogliono la pace, ma gli ingiusti combattono.", "Vogliamo la guerra, e gli ingiusti ci combattono.", "Volete la pace, ma combattete i giusti."]
+  thief-motto:
+    prompt: "Dal Vangelo di Matteo. γινώσκεται è una grafia più tarda di γιγνώσκεται. Che cosa dice?"
+    answers: ["L’albero infatti si riconosce dal frutto."]
+    distractors: ["Il frutto infatti è nascosto dall’albero.", "L’albero infatti conosce il proprio frutto.", "Dall’albero infatti viene un buon frutto."]
