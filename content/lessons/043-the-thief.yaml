@@ -1,0 +1,280 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 35: by night the old book is stolen from the ship; the sailors
+# chase the thief, the crowd stops him, and he turns out to be a child.
+# Closing line: ἐκ γὰρ τοῦ καρποῦ τὸ δένδρον γινώσκεται, Matthew 12:33; public
+# domain (Westcott and Hort), edition to record in review. γινώσκεται is the
+# later spelling of γιγνώσκεται.
+id: the-thief
+order: 43
+title: The thief
+objectives:
+  - "Read the passive: φυλάττεται, is guarded"
+  - "Say by whom, ὑπό with the genitive, and with what, the dative alone"
+  - "Follow the story: a theft by night"
+lemmaIds: [kleptes, klepto, dioko, kalypto, kolyo, himation, boe, ochlos]
+patternIds: [passive-agent]
+exercises:
+  - id: thief-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: kleptes }
+      - { itemType: lemma, itemId: klepto }
+      - { itemType: lemma, itemId: dioko }
+      - { itemType: lemma, itemId: kalypto }
+      - { itemType: lemma, itemId: kolyo }
+  - id: thief-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: himation }
+      - { itemType: lemma, itemId: boe }
+      - { itemType: lemma, itemId: ochlos }
+      - { itemType: lemma, itemId: schole }
+      - { itemType: lemma, itemId: loutron }
+  - id: thief-story-1
+    type: read-greek
+    prompt: "Chapter thirty-five. The passive has the endings of the middle; ὑπό with the genitive is “by”. What does this mean?"
+    greek: τὸ παλαιὸν βιβλίον ὑπὸ τοῦ δούλου φυλάττεται.
+    answers: ["The old book is guarded by the slave."]
+    distractors: ["The old book is under the slave.", "The old slave guards the book.", "The slave is guarded because of the old book."]
+    itemRefs:
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: thief-story-2
+    type: read-greek
+    prompt: "ἱμάτιον is a cloak. “With” a thing is the dative, without a preposition. What does this mean?"
+    greek: νύξ ἐστιν· ὁ δοῦλος τῷ ἱματίῳ καλύπτεται καὶ καθεύδει.
+    answers: ["It is night; the slave is covered with his cloak and sleeps."]
+    distractors: ["It is night; the slave covers the cloak and does not sleep.", "It is night; the slave is hidden by his master and sleeps.", "It is night; the slave sleeps under the couch."]
+    itemRefs:
+      - { itemType: lemma, itemId: nyx }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: himation }
+      - { itemType: lemma, itemId: kalypto }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: thief-story-3
+    type: read-greek
+    prompt: "κλέπτης is a thief, κλέπτω “I steal”. What does this mean?"
+    greek: κλέπτης εἰς τὸ πλοῖον ἔρχεται, καὶ τὸ βιβλίον κλέπτεται.
+    answers: ["A thief comes to the ship, and the book is stolen."]
+    distractors: ["A thief comes from the ship and hides the book.", "The thief is stolen from the ship with the book.", "A thief comes to the ship, but the book is guarded."]
+    itemRefs:
+      - { itemType: lemma, itemId: kleptes }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: erchomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: klepto }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: thief-story-4
+    type: read-greek
+    prompt: "βοή is a shout. What does this mean?"
+    greek: βοὴ μεγάλη γίγνεται, καὶ οἱ ναῦται τῇ βοῇ ἐγείρονται.
+    answers: ["There is a great shout, and the sailors are woken by the shout."]
+    distractors: ["There is a great shout, and the sailors wake the slave.", "The sailors shout, and the slave is woken by them.", "There is no shout, and the sailors sleep."]
+    itemRefs:
+      - { itemType: lemma, itemId: boe }
+      - { itemType: lemma, itemId: megas }
+      - { itemType: lemma, itemId: gignomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: egeiro }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: deponent-verbs }
+  - id: thief-story-5
+    type: read-greek
+    prompt: "διώκω is “I chase”. What does this mean?"
+    greek: ὁ κλέπτης ὑπὸ τῶν ναυτῶν διώκεται.
+    answers: ["The thief is chased by the sailors."]
+    distractors: ["The thief chases the sailors.", "The thieves are chased by the sailor.", "The sailors are chased by the thief."]
+    itemRefs:
+      - { itemType: lemma, itemId: kleptes }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: dioko }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: thief-story-6
+    type: read-greek
+    prompt: "ὄχλος is the crowd; κωλύω, “I hold back”. What does this mean?"
+    greek: διὰ τῆς ἀγορᾶς τρέχει, ὑπὸ δὲ τοῦ ὄχλου κωλύεται.
+    answers: ["He runs through the agora, but is held back by the crowd."]
+    distractors: ["He runs into the agora and holds back the crowd.", "Because of the agora he runs away from the crowd.", "The crowd runs through the agora, but is held back by him."]
+    itemRefs:
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: ochlos }
+      - { itemType: lemma, itemId: kolyo }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: thief-story-7
+    type: read-greek
+    prompt: "Who is he? What does this mean?"
+    greek: ὁ κλέπτης πρὸς τὸν Μνησίθεον ἄγεται· παῖς ἐστιν.
+    answers: ["The thief is brought to Mnesitheos; he is a child."]
+    distractors: ["The thief leads Mnesitheos away; he is a child.", "Mnesitheos is brought to the thief's child.", "The thief is brought by Mnesitheos; he is a soldier."]
+    itemRefs:
+      - { itemType: lemma, itemId: kleptes }
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: thief-story-8
+    type: read-greek
+    prompt: "What does the child say?"
+    greek: «οὐ κλέπτης εἰμί· ὑπὸ γὰρ τοῦ δεσπότου πέμπομαι.»
+    answers: ["“I am not a thief; for I am sent by my master.”"]
+    distractors: ["“I am a thief; for I am sending for my master.”", "“You are not a thief; for you are sent by your master.”", "“I am not a thief; for I am looking for my master.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: kleptes }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: despotes }
+      - { itemType: lemma, itemId: pempo }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: thief-parse-1
+    type: parse
+    prompt: "Active or passive? Name the form of the marked word."
+    greek: οἱ λόγοι ὑπὸ τῶν μαθητῶν γράφονται.
+    form: γράφονται
+    answer: { person: '3', number: pl, voice: pass }
+    choices: { voice: [act, pass] }
+    itemRefs:
+      - { itemType: lemma, itemId: logos }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: thief-parse-2
+    type: parse
+    prompt: "With what? Name the form of the marked words."
+    greek: ἡ ἐπιστολὴ τῷ καλάμῳ γράφεται.
+    form: τῷ καλάμῳ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: thief-fill-1
+    type: fill-ending
+    prompt: "Complete the word: by whom?"
+    text: ἡ θύρα ὑπὸ τοῦ δούλ[[ου]] ἀνοίγεται.
+    distractors: [ῳ, ον, ος]
+    translation: "The door is opened by the slave."
+    itemRefs:
+      - { itemType: lemma, itemId: thyra }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: anoigo }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: thief-fill-2
+    type: fill-ending
+    prompt: "A neuter plural has its verb in the singular. Complete the passive."
+    text: τὰ πρόβατα ὑπὸ τοῦ γεωργοῦ ἄγ[[εται]].
+    distractors: [ει, ουσιν, ετε]
+    translation: "The sheep are led by the farmer."
+    itemRefs:
+      - { itemType: lemma, itemId: probaton }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: thief-inflect-1
+    type: inflect
+    prompt: "“I am chased”: write this form of the verb."
+    greek: διώκω
+    parse: { person: '1', number: sg, voice: pass }
+    forms: [διώκομαι]
+    itemRefs:
+      - { itemType: lemma, itemId: dioko }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: thief-inflect-2
+    type: inflect
+    prompt: "ὑπὸ τῶν …, “by the citizens”: write the form of the noun."
+    greek: πολίτης
+    parse: { case: gen, number: pl }
+    forms: [πολιτῶν]
+    itemRefs:
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: thief-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The wine is carried by the slaves.”"
+    greek: ὁ οἶνος … φέρεται.
+    answers: ["ὑπὸ τῶν δούλων"]
+    distractors: ["ὑπὸ τοῖς δούλοις", "τοὺς δούλους", "παρὰ τοὺς δούλους"]
+    itemRefs:
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: thief-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The prayers are heard by the goddess.”"
+    greek: αἱ εὐχαὶ ὑπὸ τῆς θεᾶς ….
+    answers: ["ἀκούονται"]
+    distractors: ["ἀκούουσιν", "ἀκούεται", "ἀκούει"]
+    itemRefs:
+      - { itemType: lemma, itemId: euche }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: thief-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: εἰρήνην μὲν βουλόμεθα, τοῖς δὲ ἀδίκοις μαχόμεθα.
+    answers: ["We want peace, but we fight the unjust."]
+    distractors: ["They want peace, but the unjust fight.", "We want war, and the unjust fight us.", "You want peace, but you fight the just."]
+    itemRefs:
+      - { itemType: lemma, itemId: eirene }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: boulomai }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: adikos }
+      - { itemType: lemma, itemId: machomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+  - id: thief-motto
+    type: read-greek
+    prompt: "From the Gospel of Matthew. γινώσκεται is a later spelling of γιγνώσκεται. What does it say?"
+    greek: ἐκ γὰρ τοῦ καρποῦ τὸ δένδρον γινώσκεται.
+    answers: ["For the tree is known by its fruit."]
+    distractors: ["For the fruit is hidden by the tree.", "For the tree knows its own fruit.", "For out of the tree comes good fruit."]
+    itemRefs:
+      - { itemType: lemma, itemId: ek }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: karpos }
+      - { itemType: lemma, itemId: dendron }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: prepositions-one-case }

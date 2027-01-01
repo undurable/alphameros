@@ -1,0 +1,70 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: palai
+    greek: πάλαι
+    translit: palai
+    gloss: long ago
+    pos: adv
+    derivatives: [paleography, paleontology]
+    stage: 2
+    tags:
+      - lesson-44
+  - id: tote
+    greek: τότε
+    translit: tote
+    gloss: then, at that time
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-44
+  - id: pote
+    greek: ποτέ
+    translit: pote
+    gloss: once, at some time
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-44
+  - id: chthes
+    greek: χθές
+    translit: chthes
+    gloss: yesterday
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-44
+  - id: hote
+    greek: ὅτε
+    translit: hote
+    gloss: when
+    pos: conj
+    stage: 2
+    tags:
+      - lesson-44
+  - id: paizo
+    greek: παίζω
+    translit: paizō
+    gloss: I play
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-44
+  - id: klaio
+    greek: κλαίω
+    translit: klaiō
+    gloss: I cry, weep
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-44
+  - id: rhabdos
+    greek: ῥάβδος
+    translit: rhabdos
+    gloss: stick, rod
+    pos: noun
+    genitive: ῥάβδου
+    gender: f
+    stage: 2
+    tags:
+      - lesson-44

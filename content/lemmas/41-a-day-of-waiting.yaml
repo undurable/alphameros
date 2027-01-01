@@ -1,0 +1,77 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: pauo
+    greek: παύω
+    translit: pauō
+    gloss: I stop (something); (middle) I stop, cease
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-42
+  - id: phaino
+    greek: φαίνω
+    translit: phainō
+    gloss: I show; (middle) I appear, seem
+    pos: verb
+    derivatives: [phenomenon, phase]
+    stage: 2
+    tags:
+      - lesson-42
+  - id: paraskeuazo
+    greek: παρασκευάζω
+    translit: paraskeuazō
+    gloss: I prepare; (middle) I get ready
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-42
+  - id: gymnazo
+    greek: γυμνάζω
+    translit: gymnazō
+    gloss: I train; (middle) I exercise
+    pos: verb
+    derivatives: [gymnasium, gymnastics]
+    stage: 2
+    tags:
+      - lesson-42
+  - id: hapto
+    greek: ἅπτω
+    translit: haptō
+    gloss: I fasten; I light; (middle) I touch (+ genitive)
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-42
+  - id: loutron
+    greek: λουτρόν
+    translit: loutron
+    gloss: bath
+    pos: noun
+    genitive: λουτροῦ
+    gender: n
+    stage: 2
+    tags:
+      - lesson-42
+  - id: palaistra
+    greek: παλαίστρα
+    translit: palaistra
+    gloss: wrestling school
+    pos: noun
+    genitive: παλαίστρας
+    gender: f
+    derivatives: [palaestra]
+    stage: 2
+    tags:
+      - lesson-42
+  - id: schole
+    greek: σχολή
+    translit: scholē
+    gloss: free time, leisure; school
+    pos: noun
+    genitive: σχολῆς
+    gender: f
+    derivatives: [school, scholar]
+    stage: 2
+    tags:
+      - lesson-42

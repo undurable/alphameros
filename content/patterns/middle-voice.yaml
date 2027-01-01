@@ -1,0 +1,22 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows a form and asks what it means.
+id: middle-voice
+stage: 2
+title: 'The middle: I stop it, I stop'
+explanation: >-
+  Many verbs have both sets of endings. With -ω the action goes to something
+  else; with -ομαι, the middle, it stays with the one who does it: παύω τὴν
+  μάχην, “I stop the battle”; παύομαι, “I stop”. Sometimes English needs
+  another verb: πείθω, “I persuade”, πείθομαι, “I obey”.
+table:
+  columns: [example]
+  rows:
+    - { label: I stop something, forms: [παύω] }
+    - { label: 'I stop, I cease', forms: [παύομαι] }
+    - { label: I train someone, forms: [γυμνάζω] }
+    - { label: I exercise, forms: [γυμνάζομαι] }
+    - { label: I persuade, forms: [πείθω] }
+    - { label: I obey, forms: [πείθομαι] }
+    - { label: I show, forms: [φαίνω] }
+    - { label: 'I appear, I seem', forms: [φαίνομαι] }
+related: [deponent-verbs, present-active]

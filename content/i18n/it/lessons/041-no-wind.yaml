@@ -1,0 +1,68 @@
+# Italian: content/lessons/041-no-wind.yaml. License: CC BY-SA 4.0.
+id: no-wind
+title: Il vento contrario
+objectives:
+  - "Leggere i verbi in -ομαι con significato attivo: ἔρχομαι, βούλομαι, δέχομαι"
+  - "Conoscere le loro desinenze: -ομαι, -ῃ, -εται; -όμεθα, -εσθε, -ονται"
+  - "Seguire la storia: la nave non può partire"
+exercises:
+  nowind-match-1: { prompt: Abbina ogni parola al suo significato }
+  nowind-match-2: { prompt: Abbina ogni parola al suo significato }
+  nowind-story-1:
+    prompt: "Capitolo trentatreesimo. ἔρχομαι è «vengo, vado»: -εται è la desinenza di lui o lei. Che cosa significa?"
+    answers: ["Mnesiteo va alla nave con lo straniero."]
+    distractors: ["Mnesiteo viene dalla nave dopo lo straniero.", "Lo straniero va alla nave senza Mnesiteo.", "Mnesiteo e lo straniero rimangono nella nave."]
+  nowind-story-2:
+    prompt: "κυβερνήτης è il timoniere; δέχομαι, «accolgo». Che cosa significa?"
+    answers: ["Il timoniere li accoglie e offre del vino."]
+    distractors: ["Il timoniere stesso è accolto e beve vino.", "Loro accolgono il timoniere e gli offrono del vino.", "Il timoniere riceve da loro del vino."]
+  nowind-story-3:
+    prompt: "βουλόμεθα: chi vuole? ἐναντίος è «contrario». Che cosa dice lo straniero?"
+    answers: ["«Noi vogliamo partire, ma il vento è contrario.»"]
+    distractors: ["«Voi volete partire, ma il vento è contrario.»", "«Noi vogliamo restare, ma il vento è forte.»", "«Loro vogliono partire, e il vento è buono.»"]
+  nowind-story-4:
+    prompt: "γίγνομαι è «divento». Che cosa significa?"
+    answers: ["Arrivano delle nuvole, e il giorno diventa notte."]
+    distractors: ["Arrivano delle nuvole, e la notte diventa giorno.", "Le nuvole se ne vanno, e arriva il giorno.", "Arriva la notte, e non ci sono nuvole."]
+  nowind-story-5:
+    prompt: "μάχομαι vuole il dativo: si combatte «con» qualcuno. Che cosa significa?"
+    answers: ["I marinai non combattono il vento, ma aspettano."]
+    distractors: ["I marinai combattono il vento e non aspettano.", "Il marinaio non combatte il vento, ma aspetta.", "Il vento non combatte i marinai, ma rimane."]
+  nowind-story-6:
+    prompt: "Anche ἕπομαι, «seguo», vuole il dativo. Che cosa significa?"
+    answers: ["L’allievo segue i compagni e porta loro del pane."]
+    distractors: ["I compagni seguono l’allievo e gli portano del pane.", "L’allievo lascia i compagni e prende il loro pane.", "Gli allievi seguono il compagno e gli portano del pane."]
+  nowind-story-7:
+    prompt: "-ῃ è «tu». Che cosa chiede Mnesiteo?"
+    answers: ["«Vieni anche tu, compagno?»"]
+    distractors: ["«Viene anche lui, compagno?»", "«Vengo anch’io, compagno?»", "«Andiamo anche noi, compagni?»"]
+  nowind-story-8:
+    prompt: "ἐργάζομαι è «lavoro» (ἔργον). Che cosa risponde l’allievo?"
+    answers: ["«Non vengo: lavoro infatti nella bottega.»"]
+    distractors: ["«Vengo: non lavoro infatti nella bottega.»", "«Lui non viene: lavora infatti nella bottega.»", "«Non veniamo: lavoriamo infatti nei campi.»"]
+  nowind-parse-1: { prompt: "Indica la forma della parola evidenziata." }
+  nowind-parse-2: { prompt: "Indica la forma della parola evidenziata." }
+  nowind-fill-1:
+    prompt: "Completa il verbo."
+    translation: "Io voglio la pace."
+  nowind-fill-2:
+    prompt: "Completa il verbo."
+    translation: "Gli schiavi lavorano nei campi."
+  nowind-inflect-1: { prompt: "«Voi venite»: scrivi questa forma del verbo." }
+  nowind-inflect-2: { prompt: "«Diventa»: scrivi questa forma del verbo." }
+  nowind-form-1:
+    prompt: "Completa la frase: «Accogliamo lo straniero.»"
+    answers: ["δεχόμεθα"]
+    distractors: ["δέχονται", "δέχεσθε", "δέχομαι"]
+  nowind-form-2:
+    prompt: "Completa la frase: «I bambini seguono il maestro.»"
+    answers: ["τῷ διδασκάλῳ"]
+    distractors: ["τὸν διδάσκαλον", "τοῦ διδασκάλου", "ὁ διδάσκαλος"]
+  nowind-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Il maestro in persona parla della virtù."]
+    distractors: ["Lo stesso maestro parla della virtù.", "Il maestro parla della virtù di lui.", "Il maestro in persona parla contro la virtù."]
+  nowind-motto:
+    prompt: "Le prime parole della Metafisica di Aristotele. πάντες è «tutti»; τοῦ εἰδέναι ὀρέγονται, «tendono al sapere»; φύσει, «per natura». Che cosa dice?"
+    answers: ["Tutti gli uomini per natura tendono al sapere."]
+    distractors: ["Tutti gli uomini per natura fuggono il sapere.", "Pochi uomini conoscono la propria natura.", "La natura istruisce tutti gli uomini."]

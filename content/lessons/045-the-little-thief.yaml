@@ -1,0 +1,293 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Reading/check lesson (curriculum.md §3): no new grammar, four new lemmas,
+# cumulative review of lessons 041-044 (deponents, the middle, the passive with
+# ὑπό, the imperfect active).
+# Story, chapter 37: the child explains himself and is forgiven; he stays in the
+# workshop, and the wind changes.
+# Closing line: συγγνώμη τιμωρίας κρείσσων, told of Pittacus, Diogenes Laertius
+# 1.76 (on the authority of Heraclitus); public domain, edition to record in
+# review.
+id: the-little-thief
+order: 45
+title: The little thief
+objectives:
+  - "Read a longer chapter: the child tells the truth"
+  - "Review the middle, the passive and the imperfect"
+  - "A saying about forgiveness"
+lemmaIds: [dakryon, aitia, syngnome, homou]
+exercises:
+  - id: littlethief-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: dakryon }
+      - { itemType: lemma, itemId: aitia }
+      - { itemType: lemma, itemId: syngnome }
+      - { itemType: lemma, itemId: homou }
+      - { itemType: lemma, itemId: himation }
+  - id: littlethief-story-1
+    type: read-greek
+    prompt: "Chapter thirty-seven. δάκρυον is a tear. What does this mean?"
+    greek: ὁ παῖς ἐν τῷ ἐργαστηρίῳ καθίζει καὶ δάκρυα ἐν τοῖς ὀφθαλμοῖς ἔχει.
+    answers: ["The child is sitting in the workshop and has tears in his eyes."]
+    distractors: ["The child is playing in the workshop and has a book in front of his eyes.", "The child was sitting in the workshop and had tears in his eyes.", "The child comes out of the workshop and hides his tears."]
+    itemRefs:
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: ergasterion }
+      - { itemType: lemma, itemId: kathizo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: dakryon }
+      - { itemType: lemma, itemId: ophthalmos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: littlethief-story-2
+    type: read-greek
+    prompt: "αἰτία is the reason. What does this mean?"
+    greek: ὁ ξένος ἔρχεται καὶ τὴν αἰτίαν ἀκούειν βούλεται.
+    answers: ["The stranger comes and wants to hear the reason."]
+    distractors: ["The stranger goes away and does not want to hear the reason.", "The strangers come and want to hear the child.", "The stranger comes and wants to hide the truth."]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: erchomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: aitia }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: lemma, itemId: boulomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: littlethief-story-3
+    type: read-greek
+    prompt: "What does the child say?"
+    greek: «ὁ μὲν δεσπότης ἐκέλευεν, ἐγὼ δὲ ἔκλαιον.»
+    answers: ["“My master kept giving orders, and I kept crying.”"]
+    distractors: ["“I kept giving orders, and my master kept crying.”", "“My master gives orders, and I cry.”", "“My master was crying, and I was running away.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: despotes }
+      - { itemType: lemma, itemId: keleuo }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: klaio }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: littlethief-story-4
+    type: read-greek
+    prompt: "He is still speaking about himself. What does he say?"
+    greek: «ὅτε οἱ ναῦται ἐδίωκον ἐμέ, τὸ βιβλίον τῷ ἱματίῳ ἐκάλυπτον.»
+    answers: ["“When the sailors were chasing me, I was covering the book with my cloak.”"]
+    distractors: ["“When I was chasing the sailors, they were covering the book with a cloak.”", "“When the sailors chase me, I cover the book with my cloak.”", "“When the sailors were sleeping, I was hiding their cloaks.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: hote }
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: dioko }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: himation }
+      - { itemType: lemma, itemId: kalypto }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: littlethief-story-5
+    type: read-greek
+    prompt: "συγγνώμη is forgiveness. What does Theodoros say?"
+    greek: «συγγνώμης ἄξιός ἐστιν· ὑπὸ γὰρ τοῦ φόβου ἄγεται.»
+    answers: ["“He deserves forgiveness; for he is led by fear.”"]
+    distractors: ["“He does not deserve forgiveness; for he leads the others.”", "“You deserve forgiveness; for you are led by fear.”", "“He deserves forgiveness; for he drives away fear.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: syngnome }
+      - { itemType: lemma, itemId: axios }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: phobos }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: littlethief-story-6
+    type: read-greek
+    prompt: "παύομαι with the genitive again. What does this mean?"
+    greek: ὁ ξένος τὸ βιβλίον δέχεται, καὶ ὁ παῖς τῶν δακρύων παύεται.
+    answers: ["The stranger receives the book, and the child stops crying."]
+    distractors: ["The stranger stops the child's tears with a book.", "The child receives the book, and the stranger stops crying.", "The stranger receives the book, but the child does not stop crying."]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: dechomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: dakryon }
+      - { itemType: lemma, itemId: pauo }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: littlethief-story-7
+    type: read-greek
+    prompt: "ὁμοῦ is “together”. What does this mean?"
+    greek: οἱ φίλοι ὁμοῦ ἐσθίουσιν, καὶ ὁ μαθητὴς τῷ μικρῷ κλέπτῃ καλάμους φέρει.
+    answers: ["The friends eat together, and the pupil brings the little thief pens."]
+    distractors: ["The friends eat alone, and the little thief brings the pupil pens.", "The friends were eating together, and the pupil was playing with the little thief.", "The friends work together, and the pupil takes the little thief's pens."]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: homou }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: kleptes }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: littlethief-story-8
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ δὲ παῖς τοῦ καλάμου ἅπτεται καὶ λέγει· «μανθάνειν βούλομαι.»
+    answers: ["And the child touches the pen and says: “I want to learn.”"]
+    distractors: ["And the child takes the book and says: “I want to read.”", "And the child touches the pen and says: “He wants to learn.”", "And the child hides the pen and says: “I do not want to learn.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: kalamos }
+      - { itemType: lemma, itemId: hapto }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: lemma, itemId: boulomai }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: littlethief-story-9
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὄρθρος ἐστίν· ὁ ἄνεμος οὐκέτι ἐναντίος ἐστίν, καὶ τὸ πλοῖον παρασκευάζεται.
+    answers: ["It is dawn; the wind is no longer contrary, and the ship is being made ready."]
+    distractors: ["It is dawn; the wind is still contrary, and the ship stays in the harbour.", "It is evening; the wind stops, and the sailors go home.", "It is dawn; the wind is no longer strong, but there is no ship."]
+    itemRefs:
+      - { itemType: lemma, itemId: orthros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: ouketi }
+      - { itemType: lemma, itemId: enantios }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: paraskeuazo }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: negation }
+  - id: littlethief-parse-1
+    type: parse
+    prompt: "A neuter plural with its verb in the singular. Name the form of the marked word."
+    greek: χθὲς τὰ τέκνα ἔπαιζεν.
+    form: ἔπαιζεν
+    answer: { person: '3', number: sg, tense: impf }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: chthes }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: paizo }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: littlethief-parse-2
+    type: parse
+    prompt: "Active or passive? Name the form of the marked word."
+    greek: τὸ ἱμάτιον ὑπὸ τῆς ἀδελφῆς φέρεται.
+    form: φέρεται
+    answer: { person: '3', number: sg, voice: pass }
+    choices: { voice: [act, pass] }
+    itemRefs:
+      - { itemType: lemma, itemId: himation }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: littlethief-fill-1
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ὑμεῖς τότε ἐπιστολὰς ἐγράφ[[ετε]].
+    distractors: [ομεν, ον, ες]
+    translation: "At that time you were writing letters."
+    itemRefs:
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: tote }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: littlethief-fill-2
+    type: fill-ending
+    prompt: "“Obey” is middle. Complete the verb."
+    text: οἱ πολῖται τοῖς νόμοις πείθ[[ονται]].
+    distractors: [ουσιν, εται, εσθε]
+    translation: "The citizens obey the laws."
+    itemRefs:
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: peitho }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: littlethief-inflect-1
+    type: inflect
+    prompt: "“We receive”: write this form of the verb."
+    greek: δέχομαι
+    parse: { person: '1', number: pl }
+    forms: [δεχόμεθα]
+    itemRefs:
+      - { itemType: lemma, itemId: dechomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+  - id: littlethief-inflect-2
+    type: inflect
+    prompt: "“I was sending”: write this form of the verb."
+    greek: πέμπω
+    parse: { person: '1', number: sg, tense: impf }
+    forms: [ἔπεμπον]
+    itemRefs:
+      - { itemType: lemma, itemId: pempo }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: littlethief-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The army is led by the general.”"
+    greek: ὁ στρατὸς … ἄγεται.
+    answers: ["ὑπὸ τοῦ στρατηγοῦ"]
+    distractors: ["ὑπὸ τῷ στρατηγῷ", "ὁ στρατηγὸς", "πρὸς τὸν στρατηγὸν"]
+    itemRefs:
+      - { itemType: lemma, itemId: stratos }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: littlethief-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “At that time the sailors were staying on the island.”"
+    greek: τότε οἱ ναῦται ἐν τῇ νήσῳ ….
+    answers: ["ἔμενον"]
+    distractors: ["μένουσιν", "ἔμενεν", "ἐμένομεν"]
+    itemRefs:
+      - { itemType: lemma, itemId: tote }
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: imperfect-active }
+  - id: littlethief-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ἡ σχολὴ τοῖς ἐλευθέροις πολίταις ἀρέσκει.
+    answers: ["Free citizens like leisure."]
+    distractors: ["The citizens have no free time.", "Leisure makes the citizens free.", "The school belongs to the free citizens."]
+    itemRefs:
+      - { itemType: lemma, itemId: schole }
+      - { itemType: lemma, itemId: eleutheros }
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: aresko }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: littlethief-motto
+    type: read-greek
+    prompt: "Told of Pittacus, one of the Seven Sages, who let go the man who had killed his son. τιμωρίας is “than punishment”; κρείσσων, “better, stronger”. What did he say?"
+    greek: συγγνώμη τιμωρίας κρείσσων.
+    answers: ["Forgiveness is better than punishment."]
+    distractors: ["Punishment is better than forgiveness.", "Forgiveness is a punishment.", "Without punishment there is no forgiveness."]
+    itemRefs:
+      - { itemType: lemma, itemId: syngnome }
+      - { itemType: pattern, itemId: adjective-position }

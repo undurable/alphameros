@@ -250,3 +250,59 @@ autos:
       il libro di lui,
       il libro di lei,
     ]
+deponent-verbs:
+  title: 'Verbi in -ομαι: vengo, voglio'
+  explanation: >-
+    Alcuni verbi hanno un'altra serie di desinenze, ma significano
+    semplicemente «io faccio»: ἔρχομαι, «vengo», βούλομαι, «voglio». Si
+    chiamano deponenti. Due di questi, ἕπομαι e μάχομαι, vogliono il dativo:
+    ἕπεται τῷ διδασκάλῳ, «segue il maestro». «Tu vuoi» di solito è βούλει, non
+    βούλῃ.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]
+middle-voice:
+  title: 'Il medio: lo fermo, mi fermo'
+  explanation: >-
+    Molti verbi hanno tutte e due le serie di desinenze. Con -ω l'azione passa
+    a qualcos'altro; con -ομαι, il medio, resta a chi la compie: παύω τὴν
+    μάχην, «fermo la battaglia»; παύομαι, «smetto». A volte in italiano serve
+    un altro verbo: πείθω, «persuado», πείθομαι, «obbedisco».
+  columns: [esempio]
+  rows:
+    [
+      fermo qualcosa,
+      'smetto, cesso',
+      alleno qualcuno,
+      mi alleno,
+      persuado,
+      obbedisco,
+      mostro,
+      'appaio, sembro',
+    ]
+passive-agent:
+  title: 'Il passivo: da chi, con che cosa'
+  explanation: >-
+    Al presente il passivo è uguale al medio: φυλάττεται, «è custodito». Li
+    distingue la frase. La persona che compie l'azione è ὑπό con il genitivo,
+    «da»: ὑπὸ τοῦ δούλου. La cosa con cui si compie è il solo dativo: τῷ
+    καλάμῳ, «con la penna».
+  columns: [esempio]
+  rows:
+    [
+      il libro è custodito,
+      i libri sono custoditi,
+      i ladri sono inseguiti,
+      sono mandato,
+      dallo schiavo,
+      dai marinai,
+      con la penna,
+    ]
+imperfect-active:
+  title: "L'imperfetto: dicevo"
+  explanation: >-
+    Metti ἐ- davanti a un verbo che comincia per consonante e usa queste
+    desinenze. L'imperfetto mostra un'azione passata che durava o si ripeteva:
+    ἔγραφον, «scrivevo». «Io» e «loro» hanno la stessa forma: li distingue il
+    resto della frase.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]

@@ -1,0 +1,71 @@
+# Italian: content/lessons/045-the-little-thief.yaml. License: CC BY-SA 4.0.
+id: the-little-thief
+title: Il piccolo ladro
+objectives:
+  - "Leggere un capitolo più lungo: il bambino dice la verità"
+  - "Ripassare il medio, il passivo e l’imperfetto"
+  - "Un detto sul perdono"
+exercises:
+  littlethief-match-1: { prompt: Abbina ogni parola al suo significato }
+  littlethief-story-1:
+    prompt: "Capitolo trentasettesimo. δάκρυον è una lacrima. Che cosa significa?"
+    answers: ["Il bambino siede nella bottega e ha le lacrime agli occhi."]
+    distractors: ["Il bambino gioca nella bottega e ha un libro davanti agli occhi.", "Il bambino sedeva nella bottega e aveva le lacrime agli occhi.", "Il bambino esce dalla bottega e nasconde le lacrime."]
+  littlethief-story-2:
+    prompt: "αἰτία è il motivo. Che cosa significa?"
+    answers: ["Lo straniero viene e vuole ascoltare il motivo."]
+    distractors: ["Lo straniero se ne va e non vuole ascoltare il motivo.", "Gli stranieri vengono e vogliono ascoltare il bambino.", "Lo straniero viene e vuole nascondere la verità."]
+  littlethief-story-3:
+    prompt: "Che cosa dice il bambino?"
+    answers: ["«Il padrone ordinava, e io piangevo.»"]
+    distractors: ["«Io ordinavo, e il padrone piangeva.»", "«Il padrone ordina, e io piango.»", "«Il padrone piangeva, e io fuggivo.»"]
+  littlethief-story-4:
+    prompt: "Parla ancora di sé. Che cosa dice?"
+    answers: ["«Mentre i marinai mi inseguivano, coprivo il libro con il mantello.»"]
+    distractors: ["«Mentre inseguivo i marinai, loro coprivano il libro con un mantello.»", "«Quando i marinai mi inseguono, copro il libro con il mantello.»", "«Mentre i marinai dormivano, nascondevo i loro mantelli.»"]
+  littlethief-story-5:
+    prompt: "συγγνώμη è il perdono. Che cosa dice Teodoro?"
+    answers: ["«È degno di perdono: è guidato infatti dalla paura.»"]
+    distractors: ["«Non è degno di perdono: guida infatti gli altri.»", "«Sei degno di perdono: sei guidato infatti dalla paura.»", "«È degno di perdono: scaccia infatti la paura.»"]
+  littlethief-story-6:
+    prompt: "Di nuovo παύομαι con il genitivo. Che cosa significa?"
+    answers: ["Lo straniero riceve il libro, e il bambino smette di piangere."]
+    distractors: ["Lo straniero ferma le lacrime del bambino con un libro.", "Il bambino riceve il libro, e lo straniero smette di piangere.", "Lo straniero riceve il libro, ma il bambino non smette di piangere."]
+  littlethief-story-7:
+    prompt: "ὁμοῦ è «insieme». Che cosa significa?"
+    answers: ["Gli amici mangiano insieme, e l’allievo porta al piccolo ladro delle penne."]
+    distractors: ["Gli amici mangiano da soli, e il piccolo ladro porta all’allievo delle penne.", "Gli amici mangiavano insieme, e l’allievo giocava con il piccolo ladro.", "Gli amici lavorano insieme, e l’allievo prende le penne del piccolo ladro."]
+  littlethief-story-8:
+    prompt: "Che cosa significa?"
+    answers: ["E il bambino tocca la penna e dice: «Voglio imparare.»"]
+    distractors: ["E il bambino prende il libro e dice: «Voglio leggere.»", "E il bambino tocca la penna e dice: «Lui vuole imparare.»", "E il bambino nasconde la penna e dice: «Non voglio imparare.»"]
+  littlethief-story-9:
+    prompt: "Che cosa significa?"
+    answers: ["È l’alba; il vento non è più contrario, e la nave viene preparata."]
+    distractors: ["È l’alba; il vento è ancora contrario, e la nave resta nel porto.", "È sera; il vento cessa, e i marinai vanno a casa.", "È l’alba; il vento non è più forte, ma la nave non c’è."]
+  littlethief-parse-1: { prompt: "Un neutro plurale con il verbo al singolare. Indica la forma della parola evidenziata." }
+  littlethief-parse-2: { prompt: "Attivo o passivo? Indica la forma della parola evidenziata." }
+  littlethief-fill-1:
+    prompt: "Completa il verbo."
+    translation: "Allora voi scrivevate lettere."
+  littlethief-fill-2:
+    prompt: "«Obbedire» è medio. Completa il verbo."
+    translation: "I cittadini obbediscono alle leggi."
+  littlethief-inflect-1: { prompt: "«Riceviamo»: scrivi questa forma del verbo." }
+  littlethief-inflect-2: { prompt: "«Mandavo»: scrivi questa forma del verbo." }
+  littlethief-form-1:
+    prompt: "Completa la frase: «L’esercito è guidato dal generale.»"
+    answers: ["ὑπὸ τοῦ στρατηγοῦ"]
+    distractors: ["ὑπὸ τῷ στρατηγῷ", "ὁ στρατηγὸς", "πρὸς τὸν στρατηγὸν"]
+  littlethief-form-2:
+    prompt: "Completa la frase: «Allora i marinai rimanevano nell’isola.»"
+    answers: ["ἔμενον"]
+    distractors: ["μένουσιν", "ἔμενεν", "ἐμένομεν"]
+  littlethief-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Ai cittadini liberi piace il tempo libero."]
+    distractors: ["I cittadini non hanno tempo libero.", "Il tempo libero rende liberi i cittadini.", "La scuola è dei cittadini liberi."]
+  littlethief-motto:
+    prompt: "Si racconta di Pittaco, uno dei Sette Sapienti, che lasciò libero l’uccisore di suo figlio. τιμωρίας è «della punizione»; κρείσσων, «migliore, più forte». Che cosa disse?"
+    answers: ["Il perdono è migliore della punizione."]
+    distractors: ["La punizione è migliore del perdono.", "Il perdono è una punizione.", "Senza punizione non c’è perdono."]
