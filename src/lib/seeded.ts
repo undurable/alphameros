@@ -1,7 +1,7 @@
 /**
  * Deterministic randomness from a string: the same id always gives the same
  * sequence. Used where content must look random but never change between
- * visits (the order letters fade in, an oracle tablet's cipher).
+ * visits (the order letters fade in).
  */
 
 /** 32-bit FNV-1a hash of a string. */

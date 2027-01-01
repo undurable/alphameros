@@ -4,154 +4,162 @@
  * content/i18n/<locale>/oracle.yaml holds only the translatable text.
  */
 import { z } from 'zod';
-import { Greek, Id, ItemRef, type Exercise } from '../content/schemas.ts';
+import { Greek, Id } from '../content/schemas.ts';
 
 const Text = z.string().min(1);
 
-/** A message in the learner's language, written in Greek letters: read it back. */
-const Transcribe = z.strictObject({
-  type: z.literal('transcribe'),
-  prompt: Text,
-  /** The message, in Latin letters; the tablet shows it in Greek ones (latinToGreek). */
-  text: Text,
-});
+/** The drawings a scene or a gift can use (src/components/oracle/drawings.tsx). */
+export const Drawing = z.enum([
+  // People and animals
+  'talker',
+  'silent',
+  'scholar',
+  'woman',
+  'scribe',
+  'god',
+  'goddess',
+  'horse',
+  'serpent',
+  // Places and things
+  'door',
+  'stone',
+  'spring',
+  'spring-dark',
+  'boat',
+  'table',
+  'amphora',
+  'bread',
+  'sun',
+  'rain',
+  'dust',
+  'lamp-out',
+  // Gifts
+  'tunic',
+  'honey-cake',
+  'owl',
+  'knucklebones',
+  'lamp',
+  'reed-pen',
+  'roll',
+  'clay-snake',
+  'wax-tablet',
+  'cup',
+  'lyre',
+  'ladder',
+  'votive-tablet',
+  'wreath',
+  'boots',
+  'ram',
+  'potsherd',
+  'top',
+]);
+export type Drawing = z.infer<typeof Drawing>;
 
-/** A known Greek word with every letter moved `shift` places along the alphabet: turn the wheel back. */
-const Shift = z.strictObject({
-  type: z.literal('shift'),
-  prompt: Text,
-  word: Greek,
-  shift: z.number().int().min(1).max(23),
+/** One drawing on the 400 × 260 picture; `y` is the ground unless given. */
+const Figure = z.strictObject({
+  name: Drawing,
+  x: z.number(),
+  y: z.number().default(236),
+  scale: z.number().positive().default(1),
+  /** Facing left. */
+  flip: z.boolean().default(false),
 });
+export type Figure = z.infer<typeof Figure>;
 
-/** A known Greek sentence, each letter replaced by another (fixed by the tablet id): find the letters. */
-const Cryptogram = z.strictObject({
-  type: z.literal('cryptogram'),
-  prompt: Text,
-  text: Greek,
-  /** Plain letters given from the start, as capitals: the way in. */
-  given: z.array(z.string().length(1)).default([]),
+const Picture = z.strictObject({
+  /** What the picture shows, for screen readers. */
+  alt: Text,
+  figures: z.array(Figure).min(1),
 });
+export type Picture = z.infer<typeof Picture>;
 
-/** A riddle whose answer is a known word, spelled with letter tiles. */
-const Riddle = z.strictObject({
-  type: z.literal('riddle'),
-  prompt: Text,
-  /** The riddle itself, in Greek, when there is one; otherwise the prompt says it all. */
-  clue: Greek.optional(),
-  answer: Greek,
-  /** Extra tiles that are not in the answer, as capitals. */
-  decoys: z.array(z.string().length(1)).default([]),
-});
-
-export const Puzzle = z.discriminatedUnion('type', [Transcribe, Shift, Cryptogram, Riddle]);
-export type Puzzle = z.infer<typeof Puzzle>;
-export type PuzzleType = Puzzle['type'];
+/** One word of the oracle's sentence, as written there, and what it means there. */
+const Word = z.strictObject({ greek: Greek, lemma: Id, gloss: Text });
+export type Word = z.infer<typeof Word>;
 
 /**
- * "What does the oracle say?": the step that counts for review. The same
- * shape as a read-greek exercise, so the lesson player's component plays it.
+ * Something the learner can do or say. After a sentence, options are actions
+ * and one is `right`. In an open question they are answers in Greek, `text`
+ * is their meaning, and none is wrong.
  */
-const Interpret = z.object({
-  id: Id,
-  type: z.literal('read-greek'),
-  prompt: Text,
-  greek: Greek,
-  answers: z.array(Text).min(1),
-  distractors: z.array(Text).default([]),
-  itemRefs: z.array(ItemRef).min(1),
+const Option = z.strictObject({
+  text: Text,
+  greek: Greek.optional(),
+  lemma: Id.optional(),
+  to: Id,
+  right: z.literal(true).optional(),
 });
-export type Interpret = Extract<Exercise, { type: 'read-greek' }>;
+export type Option = z.infer<typeof Option>;
 
-export const Tablet = z.strictObject({
+/**
+ * One screen of the story. It leads on in exactly one way: `options`, `next`
+ * or `ending`; or it is a `detour`, which goes back to the scene it came from.
+ */
+export const Scene = z.strictObject({
   id: Id,
-  order: z.number().int().positive(),
-  act: Id,
-  /** The lesson that must be complete before the tablet opens. */
-  unlockAfter: Id,
   title: Text,
-  puzzle: Puzzle,
-  interpret: Interpret.optional(),
-  /** Lemmas the tablet relies on beyond `interpret`; checked against unlockAfter. */
-  itemRefs: z.array(ItemRef).default([]),
-  /** What the tablet says once read: one or two lines of the story. */
-  story: Text,
-  reward: z.strictObject({
-    offering: Id,
-    /** A letter or a word of the act's final prophecy, as capitals. */
-    fragment: z.string().min(1),
-  }),
+  /** An ending has none: it shows its gift. */
+  picture: Picture.optional(),
+  text: z.array(Text).min(1),
+  /** What the oracle says: a sentence to read and act on. */
+  words: z.array(Word).min(1).optional(),
+  /** Index of the word that decides, explained after a wrong choice. */
+  key: z.number().int().nonnegative().optional(),
+  /** The sentence in the learner's language, shown once it is understood. */
+  means: Text.optional(),
+  ask: Text.optional(),
+  options: z.array(Option).min(2).optional(),
+  next: Id.optional(),
+  /** Where a wrong choice leads. */
+  detour: z.literal(true).optional(),
+  /** The chapter ends here. The ending's id keys the learner's progress: never rename it. */
+  ending: z.strictObject({ id: Id, offering: Id }).optional(),
 });
-export type Tablet = z.infer<typeof Tablet>;
+export type Scene = z.infer<typeof Scene>;
 
-/** The act's last step: put the fragments together. */
-export const Finale = z.strictObject({
-  id: Id,
-  prompt: Text,
-  /** The words the fragments make, in order (Greek, with accents: shown once solved). */
-  answer: z.array(Greek).min(1),
-  story: Text,
-});
-export type Finale = z.infer<typeof Finale>;
-
-export const Act = z.strictObject({
+export const Chapter = z.strictObject({
   id: Id,
   number: z.number().int().positive(),
+  /** The lesson that must be complete before the chapter opens. */
+  unlockAfter: Id,
   title: Text,
-  intro: Text,
-  /** Missing while the act's tablets are still being written. */
-  finale: Finale.optional(),
+  /** The first scene is where the chapter starts. */
+  scenes: z.array(Scene).min(1),
 });
-export type Act = z.infer<typeof Act>;
+export type Chapter = z.infer<typeof Chapter>;
 
-/** A votive offering (ἀνάθημα) in the sanctuary's treasury: the reward for a tablet. */
+/** A gift: the reward for an ending, kept in the treasury. */
 export const Offering = z.strictObject({
   id: Id,
+  drawing: Drawing,
   name: Text,
-  /** Greek name of the object, when it has a simple one. */
-  greek: Greek.optional(),
+  /** Greek name of the object. */
+  greek: Greek,
   /** Two lines on the real object. */
   note: Text,
 });
 export type Offering = z.infer<typeof Offering>;
 
 export const OracleFile = z.strictObject({
-  acts: z.array(Act).min(1),
   offerings: z.array(Offering).default([]),
-  tablets: z.array(Tablet).default([]),
+  chapters: z.array(Chapter).min(1),
 });
 export type Oracle = z.infer<typeof OracleFile>;
 
-export const EMPTY_ORACLE: Oracle = { acts: [], offerings: [], tablets: [] };
+export const EMPTY_ORACLE: Oracle = { offerings: [], chapters: [] };
 
-/** content/i18n/<locale>/oracle.yaml: the translatable text, by id. */
-const InterpretTranslation = z.strictObject({
-  prompt: Text,
-  answers: z.array(Text).min(1).optional(),
-  distractors: z.array(Text).optional(),
+/** content/i18n/<locale>/oracle.yaml: the translatable text, by id; lists in the source's order. */
+const SceneTranslation = z.strictObject({
+  title: Text,
+  alt: Text.optional(),
+  text: z.array(Text).min(1),
+  gloss: z.array(Text).optional(),
+  means: Text.optional(),
+  ask: Text.optional(),
+  options: z.array(Text).optional(),
 });
 export const OracleTranslation = z.strictObject({
-  acts: z.record(
-    Id,
-    z.strictObject({
-      title: Text,
-      intro: Text,
-      finale: z.strictObject({ prompt: Text, story: Text }).optional(),
-    }),
-  ),
   offerings: z.record(Id, z.strictObject({ name: Text, note: Text })).default({}),
-  tablets: z
-    .record(
-      Id,
-      z.strictObject({
-        title: Text,
-        story: Text,
-        prompt: Text,
-        /** transcribe only: the message in this language. */
-        text: Text.optional(),
-        interpret: InterpretTranslation.optional(),
-      }),
-    )
-    .default({}),
+  chapters: z.record(Id, z.strictObject({ title: Text, scenes: z.record(Id, SceneTranslation) })),
 });
 export type OracleTranslation = z.infer<typeof OracleTranslation>;

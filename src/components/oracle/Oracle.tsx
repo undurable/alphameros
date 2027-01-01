@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { ItemData } from '../../lib/content/view.ts';
 import { vitalityAt } from '../../lib/decay/model.ts';
 import { localePath, type Locale } from '../../lib/i18n/locales.ts';
 import { messages } from '../../lib/i18n/messages.ts';
-import type { Oracle as OracleContent } from '../../lib/oracle/schemas.ts';
 import {
-  oracleKey,
-  oracleSteps,
-  stepStates,
-  type Step,
-  type StepState,
-} from '../../lib/oracle/steps.ts';
+  chaptersInOrder,
+  chapterStates,
+  endingsOf,
+  reachedEndings,
+  sentenceOf,
+} from '../../lib/oracle/chapters.ts';
+import type { Oracle as OracleContent } from '../../lib/oracle/schemas.ts';
 import { FadingWord } from '../FadingWord.tsx';
 import { useLearner } from '../learner.ts';
-import { StepPlayer } from './StepPlayer.tsx';
+import { ChapterPlayer } from './ChapterPlayer.tsx';
+import { GiftDrawing } from './drawings.tsx';
 
 export interface OracleLesson {
   id: string;
@@ -28,74 +28,62 @@ interface Props {
   locale: Locale;
   oracle: OracleContent;
   lessons: OracleLesson[];
-  /** The items the tablets' questions refer to. */
-  data: ItemData;
 }
 
-/** The hash that opens the current step at once (the review's link). */
+/** The hash that opens the current chapter at once (the review's link). */
 export const PLAY_HASH = '#play';
 
 /**
- * The oracle game: the cave, act by act, with the current tablet on top and
- * the treasury of gifts below. Playing a step replaces the page until the
- * learner goes back to the cave.
+ * The oracle game: the chapter to read now on top, then the story so far and
+ * the treasury of gifts. A chapter replaces the page until the learner goes
+ * back to the cave.
  */
-export default function Oracle({ locale, oracle, lessons, data }: Props) {
+export default function Oracle({ locale, oracle, lessons }: Props) {
   const m = messages(locale);
   const t = m.oracle;
-  const link = (p: string) => localePath(locale, p);
   const { snapshot } = useLearner();
-  const steps = useMemo(() => oracleSteps(oracle), [oracle]);
-  const [playing, setPlaying] = useState<Step | null>(null);
+  const chapters = useMemo(() => chaptersInOrder(oracle), [oracle]);
+  /** The chapter being read, and how many times it was started again. */
+  const [playing, setPlaying] = useState<{ id: string; run: number } | null>(null);
   const items = snapshot?.items ?? new Map();
-  const states = stepStates(steps, lessons, items);
+  const states = chapterStates(chapters, lessons, items);
   const currentIndex = states.findIndex((s) => s === 'open' || s === 'waiting');
-  const current = steps[currentIndex];
+  const current = chapters[currentIndex];
 
-  // Arriving from the review's "go to the oracle": open the current step straight away.
+  // Arriving from the review's "go to the oracle": open the current chapter straight away.
   const [autoplay, setAutoplay] = useState(() => window.location.hash === PLAY_HASH);
   useEffect(() => {
     if (!autoplay || !snapshot) return;
     setAutoplay(false);
     history.replaceState(null, '', window.location.pathname);
-    if (current && states[currentIndex] === 'open') setPlaying(current);
+    if (current && states[currentIndex] === 'open') setPlaying({ id: current.id, run: 0 });
   }, [autoplay, snapshot, current, currentIndex, states]);
 
   if (!snapshot) return <p className="muted">{m.loading}</p>;
 
-  if (playing) {
+  const chapter = playing && chapters.find((c) => c.id === playing.id);
+  if (chapter) {
     return (
-      <StepPlayer
-        key={playing.id}
+      <ChapterPlayer
+        key={`${chapter.id}-${playing.run}`}
         locale={locale}
-        step={playing}
+        chapter={chapter}
         oracle={oracle}
-        data={data}
         onClose={() => {
           setPlaying(null);
           window.scrollTo({ top: 0 });
         }}
+        onReplay={() => setPlaying({ id: chapter.id, run: playing.run + 1 })}
       />
     );
   }
 
-  const waitingLesson =
-    current?.kind === 'tablet'
-      ? lessons.find((l) => l.id === current.tablet.unlockAfter)
-      : undefined;
-  const solvedTablets = steps.filter((s, i) => s.kind === 'tablet' && states[i] === 'solved');
-  const gifts = solvedTablets.flatMap((s) =>
-    s.kind === 'tablet' ? oracle.offerings.filter((o) => o.id === s.tablet.reward.offering) : [],
-  );
-  /** How alive a solved tablet's words are: the faintest of them. */
-  const vitalityOf = (s: Step) =>
-    s.kind === 'tablet' && s.tablet.interpret
-      ? Math.min(
-          ...s.tablet.interpret.itemRefs.map((r) =>
-            vitalityAt(items.get(`${r.itemType}:${r.itemId}`), snapshot.now),
-          ),
-        )
-      : 1;
+  const waitingLesson = lessons.find((l) => l.id === current?.unlockAfter);
+  const read = chapters.filter((_, i) => states[i] === 'read');
+  const reached = new Set(read.flatMap((c) => reachedEndings(c, items).map((e) => e.offering)));
+  const gifts = chapters
+    .flatMap(endingsOf)
+    .flatMap((e) => oracle.offerings.filter((o) => o.id === e.offering && reached.has(o.id)));
 
   return (
     <>
@@ -107,28 +95,26 @@ export default function Oracle({ locale, oracle, lessons, data }: Props) {
           <p>{t.allDone}</p>
         ) : (
           <>
-            <p className="eyebrow">
-              {t.act(current.act.number, current.act.title)} ·{' '}
-              {current.kind === 'tablet' ? t.current : t.finale}
+            <p className="eyebrow">{t.current}</p>
+            <p>
+              <strong>{t.chapter(current.number, current.title)}</strong>
             </p>
-            {current.kind === 'tablet' && (
-              <p>
-                <strong>{current.tablet.title}</strong>
-              </p>
-            )}
             {states[currentIndex] === 'open' ? (
               <button
                 type="button"
                 className="button primary block"
-                onClick={() => setPlaying(current)}
+                onClick={() => setPlaying({ id: current.id, run: 0 })}
               >
-                {current.kind === 'tablet' ? t.play : t.playFinale}
+                {t.play}
               </button>
             ) : (
               waitingLesson && (
                 <>
                   <p className="small">{t.waiting(waitingLesson.order, waitingLesson.title)}</p>
-                  <a className="button block" href={link(`/learn/${waitingLesson.id}/`)}>
+                  <a
+                    className="button block"
+                    href={localePath(locale, `/learn/${waitingLesson.id}/`)}
+                  >
                     {t.toLesson}
                   </a>
                 </>
@@ -138,86 +124,65 @@ export default function Oracle({ locale, oracle, lessons, data }: Props) {
         )}
       </div>
 
-      {[...oracle.acts]
-        .sort((a, b) => a.number - b.number)
-        .map((act) => {
-          const own = steps
-            .map((s, i) => ({ s, state: states[i] as StepState }))
-            .filter((x) => x.s.act.id === act.id);
-          // An act is shown once the learner has reached it.
-          if (own.every((x) => x.state === 'locked')) return null;
-          return (
-            <section key={act.id} className="oracle-act">
-              <h2>{t.act(act.number, act.title)}</h2>
-              <p className="small muted">{act.intro}</p>
-              <ol className="oracle-steps">
-                {own.map(({ s, state }) => (
-                  <li key={s.id} className={`oracle-step-${state}`}>
-                    <span className="lesson-glyph" lang="grc" aria-hidden="true">
-                      {state === 'solved'
-                        ? s.kind === 'tablet'
-                          ? s.tablet.reward.fragment.slice(0, 1)
-                          : 'Ω'
-                        : '·'}
-                    </span>
-                    <span className="lesson-text">
-                      <span className="lesson-title">
-                        {state === 'locked'
-                          ? t.locked
-                          : s.kind === 'tablet'
-                            ? s.tablet.title
-                            : t.finale}
-                      </span>
-                      {state === 'solved' && s.kind === 'tablet' && s.tablet.interpret && (
-                        <span className="lesson-sub">
-                          <FadingWord
-                            id={oracleKey(s.id)}
-                            text={s.tablet.interpret.greek}
-                            vitality={vitalityOf(s)}
-                            hint={t.hold}
-                          />
-                        </span>
-                      )}
-                      {state === 'solved' && s.kind === 'finale' && (
-                        <span className="lesson-sub greek" lang="grc">
-                          {s.finale.answer.join(' ')}
-                        </span>
-                      )}
-                    </span>
-                    {state === 'solved' && <span className="lesson-tag done">{t.solved}</span>}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          );
-        })}
+      {read.length > 0 && (
+        <section className="oracle-story">
+          <h2>{t.soFar}</h2>
+          <p className="small muted">{t.soFarHint}</p>
+          <ol className="oracle-chapters">
+            {read.map((c) => (
+              <li key={c.id}>
+                <p className="lesson-title">{t.chapter(c.number, c.title)}</p>
+                {c.scenes.map(
+                  (s) =>
+                    s.words && (
+                      <p key={s.id} className="oracle-said">
+                        <FadingWord
+                          id={`oracle:${c.id}-${s.id}`}
+                          text={sentenceOf(s.words)}
+                          vitality={Math.min(
+                            ...s.words.map((w) =>
+                              vitalityAt(items.get(`lemma:${w.lemma}`), snapshot.now),
+                            ),
+                          )}
+                          hint={t.hold}
+                        />
+                      </p>
+                    ),
+                )}
+                <div className="oracle-chapter-foot">
+                  <span className="small muted">
+                    {t.endings(reachedEndings(c, items).length, endingsOf(c).length)}
+                  </span>
+                  <button type="button" onClick={() => setPlaying({ id: c.id, run: 0 })}>
+                    {t.readAgain}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className="oracle-treasury">
         <h2>{t.treasury}</h2>
         {gifts.length ? (
-          <>
-            <p className="small muted">{t.treasuryHint}</p>
-            <ul className="words">
-              {gifts.map((g) => (
-                <li key={g.id}>
-                  <span className="word-main">
-                    <span>
-                      <strong>{g.name}</strong>
-                      {g.greek && (
-                        <>
-                          {' · '}
-                          <span lang="grc" className="greek">
-                            {g.greek}
-                          </span>
-                        </>
-                      )}
+          <ul className="gifts">
+            {gifts.map((g) => (
+              <li key={g.id}>
+                <GiftDrawing name={g.drawing} />
+                <div>
+                  <p>
+                    <strong>{g.name}</strong>
+                    {' · '}
+                    <span lang="grc" className="greek">
+                      {g.greek}
                     </span>
-                    <span className="gloss">{g.note}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </>
+                  </p>
+                  <p className="small muted">{g.note}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         ) : (
           <p className="small muted">{t.treasuryEmpty}</p>
         )}

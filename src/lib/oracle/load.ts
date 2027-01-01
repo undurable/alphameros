@@ -46,10 +46,10 @@ export function readOracleTranslation(
   oracle: Oracle,
 ): { translation: OracleTranslation; problems: string[] } {
   const problems: string[] = [];
-  const empty: OracleTranslation = { acts: {}, offerings: {}, tablets: {} };
+  const empty: OracleTranslation = { offerings: {}, chapters: {} };
   const file = join(root, 'i18n', locale, 'oracle.yaml');
   if (!existsSync(file)) {
-    if (oracle.acts.length) problems.push(`${file}: missing`);
+    if (oracle.chapters.length) problems.push(`${file}: missing`);
     return { translation: empty, problems };
   }
   return { translation: parseFile(file, OracleTranslation, problems) ?? empty, problems };
