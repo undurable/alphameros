@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Oracle from '../components/oracle/Oracle.tsx';
 import { siteContent, siteOracle } from '../lib/content/site.ts';
-import { itemDataFor } from '../lib/content/view.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 
@@ -21,10 +20,6 @@ const lessons = content.lessons.map(({ id, order, title, letterIds, lemmaIds, pa
   lemmaIds,
   patternIds,
 }));
-const data = itemDataFor(
-  oracle.tablets.flatMap((t) => t.interpret?.itemRefs ?? []),
-  content,
-);
 ---
 
 <Base
@@ -34,7 +29,7 @@ const data = itemDataFor(
   current="oracle"
   noindex
 >
-  <Oracle client:only="react" locale={locale} oracle={oracle} lessons={lessons} data={data} />
+  <Oracle client:only="react" locale={locale} oracle={oracle} lessons={lessons} />
   <noscript>
     <h1>{m.oracle.title}</h1>
     <p>{m.oracle.intro}</p>

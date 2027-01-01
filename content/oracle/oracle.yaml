@@ -1,422 +1,1176 @@
 # License: CC BY-SA 4.0 (written for Alphameros).
-# The oracle game: docs/oracle.md. Mnesitheos goes down into the oracle of
-# Trophonius at Lebadeia (Pausanias 9.39) to ask how to save his teacher's
-# memory. Each tablet is solved with what the course has taught up to its
-# lesson (checked by validate:content). Italian: content/i18n/it/oracle.yaml.
+# The oracle game: docs/oracle.md. A story with choices, one chapter every two
+# lessons. In each chapter the learner reads short Greek sentences and acts on
+# them, then answers one question in Greek; the answer decides the gift.
+# Italian: content/i18n/it/oracle.yaml.
 #
-# Ciphers are computed, not written here: transcribe tablets are the message
-# in Greek letters, shift tablets turn the word along the alphabet, and a
-# cryptogram's substitution is fixed by the tablet id. Never rename an id:
-# it keys the learner's progress and the cryptogram's cipher.
-acts:
-  - id: vestibule
-    number: 1
-    title: The vestibule
-    intro: >-
-      Lebadeia, in Boeotia. Mnesitheos has walked here from Athens to consult
-      Trophonius, the oracle under the earth, and to ask how to save his
-      teacher's memory. Before the descent come the tablets: the oracle answers
-      only those who can read.
-    finale:
-      id: vestibule-springs
-      prompt: >-
-        At the end of the vestibule there are two springs. You drink first from
-        one, to forget your life above; then from the other, to remember what
-        you will see below. Name them with your nine letters, in the order you
-        drink.
-      answer: [λήθη, μνήμη]
-      story: >-
-        Forgetting, then memory: so Pausanias tells it (9.39.8). Mnesitheos
-        drinks from both springs, and the priests lower the ladder into the
-        cave.
-  - id: descent
-    number: 2
-    title: The descent
-    intro: >-
-      The ladder goes down into the dark. Here the oracle no longer writes in
-      your language: its tablets are in Greek, and even the letters are in
-      disguise.
-    finale:
-      id: descent-answer
-      prompt: >-
-        Four words from four tablets: the oracle's answer. Put them in order:
-        the subject first (article, then noun), then what is sent, then the
-        verb.
-      answer: [ἡ, θεὰ, μνήμην, πέμπει]
-      story: >-
-        The goddess sends memory: Mnemosyne, Myrrhine's goddess. But a gift
-        like this has to be fetched again and again. The way goes deeper, and
-        the next chamber opens as the course goes on.
-
+# Every Greek word belongs to a lemma taught by the chapter's lesson or before
+# (checked by validate:content). Never rename an ending id: it keys the
+# learner's progress.
 offerings:
+  - id: tunic
+    drawing: tunic
+    name: A linen tunic
+    greek: χιτών
+    note: >-
+      Before the descent the visitor put on a linen tunic tied with ribbons
+      (Pausanias 9.39.8).
   - id: honey-cake
+    drawing: honey-cake
     name: A honey cake
     greek: μελιτοῦττα
     note: >-
       Visitors carried honey cakes down into the cave of Trophonius, to calm the
       snakes. In Aristophanes' Clouds (506–508) Strepsiades asks for one, as if
       he were going down there.
-  - id: lamp
-    name: A clay lamp
-    greek: λύχνος
-    note: >-
-      Small clay lamps filled with olive oil lit houses, temples and tombs.
-      Thousands have been found all over the Greek world.
-  - id: tunic
-    name: A linen tunic
-    greek: χιτών
-    note: >-
-      Before the descent the visitor put on a linen tunic tied with ribbons,
-      and local boots (Pausanias 9.39.8).
   - id: owl
+    drawing: owl
     name: A silver owl
     greek: γλαῦξ
     note: >-
       The Athenian four-drachma coin had Athena on one side and her owl on the
       other. People simply called the coins "owls".
-  - id: votive-tablet
-    name: A votive tablet
-    greek: πινάκιον
-    note: >-
-      Whoever consulted Trophonius had to dedicate a tablet with everything they
-      had seen and heard below (Pausanias 9.39.14).
-  - id: ram
-    name: A ram figurine
-    greek: κριός
-    note: >-
-      On the night of the descent a ram was sacrificed, and its entrails told the
-      priests whether Trophonius would receive the visitor (Pausanias 9.39.6).
-  - id: ladder
-    name: A light ladder
-    greek: κλῖμαξ
-    note: >-
-      The priests brought a light, narrow ladder for climbing down into the
-      chasm (Pausanias 9.39.10).
   - id: knucklebones
+    drawing: knucklebones
     name: Knucklebones
     greek: ἀστράγαλοι
     note: >-
       Sheep knucklebones were a children's game, and also a way to ask the gods:
       at some oracles the answer came from how they fell.
-  - id: snake
-    name: A clay snake
-    greek: δράκων
+  - id: lamp
+    drawing: lamp
+    name: A clay lamp
+    greek: λύχνος
     note: >-
-      Snakes belonged to the gods of the earth and of healing, like Asclepius.
-      People said that snakes lived in the cave of Trophonius.
+      Small clay lamps filled with olive oil lit houses, temples and tombs.
+      Thousands have been found all over the Greek world.
   - id: reed-pen
+    drawing: reed-pen
     name: A reed pen
     greek: κάλαμος
     note: >-
       Scribes wrote on papyrus with a cut reed, dipped in ink made of soot and
       gum.
   - id: papyrus-roll
+    drawing: roll
     name: A papyrus roll
     greek: βιβλίον
     note: >-
       Greek books were rolls of papyrus from Egypt. You read by unrolling with
       one hand and rolling up with the other.
-  - id: incense
-    name: Frankincense
-    greek: λιβανωτός
+  - id: snake
+    drawing: clay-snake
+    name: A clay snake
+    greek: δράκων
     note: >-
-      A resin from Arabia, burnt on altars so that its smoke would rise to the
-      gods.
+      Snakes belonged to the gods of the earth and of healing, like Asclepius.
+      People said that snakes lived in the cave of Trophonius.
   - id: wax-tablet
+    drawing: wax-tablet
     name: A wax tablet
     greek: δέλτος
     note: >-
       Wooden boards coated with wax, written with a pointed stylus and smoothed
       over to write again: the notebook of schoolchildren and scribes.
+  - id: cup
+    drawing: cup
+    name: A wine cup
+    greek: κύλιξ
+    note: >-
+      A wide, shallow cup with two handles, for drinking wine lying on a couch.
+      Painters often hid a picture at the bottom, which appeared as you drank.
+  - id: lyre
+    drawing: lyre
+    name: A lyre
+    greek: λύρα
+    note: >-
+      Its sound box was a tortoise shell. Athenian children learned to play it
+      at school, and to sing the poets to it.
+  - id: ladder
+    drawing: ladder
+    name: A light ladder
+    greek: κλῖμαξ
+    note: >-
+      The priests brought a light, narrow ladder for climbing down into the
+      chasm (Pausanias 9.39.10).
+  - id: votive-tablet
+    drawing: votive-tablet
+    name: A votive tablet
+    greek: πινάκιον
+    note: >-
+      Whoever consulted Trophonius had to dedicate a tablet with everything they
+      had seen and heard below (Pausanias 9.39.14).
+  - id: wreath
+    drawing: wreath
+    name: A wreath
+    greek: στέφανος
+    note: >-
+      Leaves woven into a ring: worn at feasts, at sacrifices and by the winners
+      of the games. At Olympia it was wild olive.
+  - id: boots
+    drawing: boots
+    name: A pair of boots
+    greek: κρηπῖδες
+    note: >-
+      Whoever went down to Trophonius put on boots of the local make (Pausanias
+      9.39.8).
+  - id: ram
+    drawing: ram
+    name: A ram figurine
+    greek: κριός
+    note: >-
+      On the night of the descent a ram was sacrificed, and its entrails told the
+      priests whether Trophonius would receive the visitor (Pausanias 9.39.6).
+  - id: potsherd
+    drawing: potsherd
+    name: A potsherd
+    greek: ὄστρακον
+    note: >-
+      Pieces of broken pots cost nothing, so people wrote on them: notes, lists,
+      school exercises. The Athenians voted with them to send a man into exile.
+  - id: top
+    drawing: top
+    name: A spinning top
+    greek: στρόβιλος
+    note: >-
+      Children who grew up gave their toys to the gods. Many tops were found in
+      the sanctuary of the Kabeiroi near Thebes, not far from Lebadeia.
 
-tablets:
-  # Act 1, the vestibule (stage 0): letters. The fragments spell ΛΗΘΗ ΜΝΗΜΗ.
-  - id: vestibule-mouth
-    order: 1
-    act: vestibule
-    unlockAfter: alphabet
-    title: The mouth of the cave
-    puzzle:
-      type: transcribe
-      prompt: >-
-        The oracle speaks to every visitor in their own language, but it writes
-        only in Greek letters. Read the tablet and write the message in your
-        own letters.
-      text: the cave is open
-    story: >-
-      A priest reads the tablet over your shoulder and nods. The way down is
-      open to anyone who can read.
-    reward: { offering: honey-cake, fragment: Μ }
-
-  - id: vestibule-wheel
-    order: 2
-    act: vestibule
-    unlockAfter: alphabet
-    title: The wheel of letters
-    puzzle:
-      type: shift
-      prompt: >-
-        This tablet makes no sense: the oracle has turned the wheel of letters.
-        Turn it back until you read the name of a letter.
-      word: ἄλφα
-      shift: 2
-    itemRefs: [{ itemType: letter, itemId: alpha }]
-    story: Alpha, the first letter. Every alphabet starts here, and so does the descent.
-    reward: { offering: lamp, fragment: Η }
-
-  - id: vestibule-visitor
-    order: 3
-    act: vestibule
+chapters:
+  - id: inn
+    number: 1
     unlockAfter: first-words
-    title: Who comes down here
-    puzzle:
-      type: shift
-      prompt: Turn the wheel back. The word names every visitor of the cave.
-      word: ἄνθρωπος
-      shift: 5
-    interpret:
-      id: vestibule-visitor-meaning
-      type: read-greek
-      prompt: What does the word mean?
-      greek: ἄνθρωπος
-      answers: [human being]
-      distractors: [god, horse, friend]
-      itemRefs: [{ itemType: lemma, itemId: anthropos }]
-    story: >-
-      A human being: mortal, the one who asks. The gods have no need of
-      oracles.
-    reward: { offering: tunic, fragment: Λ }
+    title: The inn
+    scenes:
+      - id: rain
+        title: Rain at Lebadeia
+        picture:
+          alt: Three doors in the rain; a stone god beside one, a horse beside another
+          figures:
+            - { name: god, x: 62, scale: 0.62 }
+            - { name: door, x: 128 }
+            - { name: door, x: 222 }
+            - { name: door, x: 292 }
+            - { name: horse, x: 352, scale: 0.55, flip: true }
+            - { name: rain, x: 0 }
+        text:
+          - >-
+            You have walked here from Athens. Mnesitheos, a copyist, has sent you
+            to ask the oracle one thing: how can the memory of his old teacher be
+            saved?
+          - >-
+            It is night, it is raining, and in the village three doors are shut.
+            One has a god carved beside it. Behind one, something is chewing hay.
+            From the one in the middle comes the smell of soup.
+          - "A child runs past, puts a potsherd in your hand and vanishes. It says:"
+        words:
+          - { greek: ὁ, lemma: ho, gloss: the }
+          - { greek: οἶκος., lemma: oikos, gloss: house }
+        key: 1
+        means: The house.
+        ask: Which door do you knock at?
+        options:
+          - { text: The one with the god, to: shrine }
+          - { text: The one that smells of soup, to: house, right: true }
+          - { text: The one with the hay, to: stable }
+      - id: shrine
+        detour: true
+        title: Nobody but a god
+        picture:
+          alt: The statue of a god in the dark
+          figures: [{ name: god, x: 200 }]
+        text:
+          - >-
+            Inside there is only a statue. You say good evening. You wait for an
+            answer. You begin to feel you are being judged for your shoes.
+          - There is no bed here, and no soup. You go back out into the rain.
+      - id: stable
+        detour: true
+        title: Someone's bed
+        picture:
+          alt: A horse in the dark
+          figures: [{ name: horse, x: 190, scale: 1.25 }]
+        text:
+          - >-
+            A horse looks at you, then at the hay, then at you again. It lies down
+            across the whole bed of straw, slowly, so that there is no
+            misunderstanding.
+          - You go back out into the rain.
+      - id: house
+        title: The door opens
+        picture:
+          alt: An old woman at an open door, with a lamp
+          figures:
+            - { name: door, x: 90 }
+            - { name: woman, x: 210 }
+            - { name: lamp, x: 262, y: 134 }
+        text:
+          - >-
+            An old woman lifts her lamp and looks at the potsherd, not at you. "So
+            you can read. Good. Those who can't read, I send to the horse."
+          - The house is one warm room. The horse lives there too, behind a curtain.
+        next: supper
+      - id: supper
+        title: One cake
+        picture:
+          alt: A honey cake on a table, between an old woman and a horse
+          figures:
+            - { name: woman, x: 70 }
+            - { name: table, x: 180 }
+            - { name: honey-cake, x: 180, y: 162, scale: 0.6 }
+            - { name: horse, x: 312, scale: 0.9, flip: true }
+        text:
+          - >-
+            On the table there is one honey cake. "In this house we all keep the
+            rule," says the old woman, and points at the wall. "It says who eats."
+        words:
+          - { greek: ὁ, lemma: ho, gloss: the }
+          - { greek: ἄνθρωπος, lemma: anthropos, gloss: human being }
+          - { greek: καὶ, lemma: kai, gloss: and }
+          - { greek: ὁ, lemma: ho, gloss: the }
+          - { greek: ἵππος., lemma: hippos, gloss: horse }
+        key: 4
+        means: The human being and the horse.
+        ask: What do you do with the cake?
+        options:
+          - { text: You share it with the horse, to: shared, right: true }
+          - { text: You offer it all to the god, to: offered }
+          - { text: You eat it all, to: greedy }
+      - id: offered
+        detour: true
+        title: The god is not hungry
+        picture:
+          alt: A honey cake at the feet of a statue, in the dark
+          figures:
+            - { name: god, x: 170 }
+            - { name: honey-cake, x: 280, y: 214, scale: 0.6 }
+        text:
+          - >-
+            You lay the cake at the feet of the little statue by the hearth. The
+            statue does not touch it. Behind the curtain somebody stamps a hoof.
+          - '"Very devout," says the old woman. "But that is not what the wall says."'
+      - id: greedy
+        detour: true
+        title: A look from the curtain
+        picture:
+          alt: A horse staring in the dark
+          figures: [{ name: horse, x: 200, scale: 1.3, flip: true }]
+        text:
+          - >-
+            You open your mouth. The curtain moves. Two large wet eyes watch the
+            cake travel through the air, and they have never seen anything so sad.
+          - You put the cake back on the table.
+      - id: shared
+        title: Half each
+        picture:
+          alt: A horse bending over half a honey cake
+          figures:
+            - { name: horse, x: 160, scale: 1.1 }
+            - { name: honey-cake, x: 318, y: 200, scale: 0.6 }
+        text:
+          - >-
+            The horse takes its half with great politeness, then rests its chin on
+            your shoulder. You have a friend for life, and a wet shoulder.
+          - The old woman laughs. Then she turns serious and sits down in front of you.
+        next: who
+      - id: who
+        title: The old woman's question
+        picture:
+          alt: The old woman sitting by the lamp
+          figures:
+            - { name: woman, x: 160, scale: 1.1 }
+            - { name: table, x: 280 }
+            - { name: lamp, x: 280, y: 176 }
+        text:
+          - >-
+            "Tomorrow you go down into the cave. Down there they will ask who you
+            are, and they will ask in Greek. Let us practise."
+          - No answer is wrong this time. But the old woman will remember it.
+        ask: What do you answer?
+        options:
+          - { greek: ἄνθρωπος., lemma: anthropos, text: A human being., to: human }
+          - { greek: φίλος., lemma: philos, text: A friend., to: friend }
+          - { greek: θεός., lemma: theos, text: A god., to: god }
+      - id: human
+        title: An honest answer
+        ending: { id: inn-human, offering: tunic }
+        text:
+          - >-
+            "At last, somebody honest." She opens a chest and shakes out a white
+            tunic. "Human beings feel the cold. The cave is damp, and nobody ever
+            thinks of it."
+      - id: friend
+        title: A friend of the house
+        ending: { id: inn-friend, offering: honey-cake }
+        text:
+          - >-
+            "Friends of the horse are friends of mine." There was another cake, it
+            turns out. There is always another cake. "Don't eat it. Down there you
+            will meet someone who likes honey."
+      - id: god
+        title: A god at supper
+        ending: { id: inn-god, offering: owl }
+        text:
+          - >-
+            The old woman laughs until she has to sit down again. "A god! And soaked
+            to the bone!" She drops a silver coin into your palm. "Then take this. A
+            god without a penny makes a bad impression."
 
-  - id: vestibule-dark
-    order: 4
-    act: vestibule
-    unlockAfter: the-world
-    title: In the dark
-    puzzle:
-      type: shift
-      prompt: A short word, for where you are going. Turn the wheel back.
-      word: φῶς
-      shift: 7
-    interpret:
-      id: vestibule-dark-meaning
-      type: read-greek
-      prompt: What does the word mean?
-      greek: φῶς
-      answers: [light]
-      distractors: [night, sun, day]
-      itemRefs: [{ itemType: lemma, itemId: phos }]
-    story: >-
-      Light. Below there will be none: what you have learned is all you carry
-      with you.
-    reward: { offering: owl, fragment: Η }
-
-  - id: vestibule-rule
-    order: 5
-    act: vestibule
+  - id: crossroads
+    number: 2
     unlockAfter: saying-and-seeing
-    title: The rule of the cave
-    puzzle:
-      type: transcribe
-      prompt: Another message in your own language. It is the rule of the cave.
-      text: remember all you will see
-    story: >-
-      Whoever came back up from Trophonius had to write down everything they had
-      seen and heard. Mnesitheos is a copyist: keeping words is his trade.
-    reward: { offering: votive-tablet, fragment: Θ }
+    title: The crossroads
+    scenes:
+      - id: fork
+        title: The crossroads
+        picture:
+          alt: Two men at a crossroads; one calls with his arm raised, the other is silent
+          figures:
+            - { name: talker, x: 92 }
+            - { name: stone, x: 200 }
+            - { name: silent, x: 308, flip: true }
+        text:
+          - >-
+            Under the cave of Trophonius the road divides. You have a lamp in your
+            hand, and not much oil.
+          - >-
+            On the left a man is calling you: "Come, this way! I know the road!" On
+            the right another looks at you, and does not open his mouth.
+          - "On the stone between them the oracle has written:"
+        words:
+          - { greek: ὁ, lemma: ho, gloss: the }
+          - { greek: φίλος, lemma: philos, gloss: friend }
+          - { greek: οὐ, lemma: ou, gloss: not }
+          - { greek: λέγει., lemma: lego, gloss: "speaks, says (λέγω, “I speak”)" }
+        key: 2
+        means: The friend does not speak.
+        ask: Whom do you follow?
+        options:
+          - { text: The man who is calling you, to: lamp-out }
+          - { text: The man who says nothing, to: silent-friend, right: true }
+      - id: lamp-out
+        detour: true
+        title: The lamp goes out
+        picture:
+          alt: "Darkness: the lamp is out, and a man is laughing"
+          figures:
+            - { name: talker, x: 110, flip: true }
+            - { name: talker, x: 270 }
+            - { name: lamp-out, x: 196, y: 226 }
+        text:
+          - >-
+            The man talks, and talks, and talks. He knows everybody, he knows
+            everything. After the third bend he turns round and blows out your lamp.
+          - >-
+            "The road? Never knew it. But it was so nice to chat!" His laughter goes
+            off into the dark.
+          - >-
+            You feel your way back to the crossroads. There is still a little light
+            on the stone, and a word you may have missed.
+      - id: silent-friend
+        title: A silent friend
+        picture:
+          alt: The silent man walks ahead with your lamp
+          figures:
+            - { name: silent, x: 200 }
+            - { name: lamp, x: 246, y: 132 }
+        text:
+          - >-
+            The man smiles, takes your lamp and walks ahead. Behind you the other one
+            goes on calling: by now he is calling nobody.
+          - >-
+            Your friend stops at a stone door, gives you back the light and makes a
+            sign: go in.
+        next: whisper
+      - id: whisper
+        title: Only one ear
+        picture:
+          alt: A stone horse, the statue of a god, and a scribe
+          figures:
+            - { name: horse, x: 76, scale: 0.86 }
+            - { name: god, x: 212, scale: 0.98 }
+            - { name: scribe, x: 322, scale: 0.98 }
+        text:
+          - >-
+            In the hall there are a stone horse, the statue of a god, and a scribe of
+            flesh and blood, bent over his tablet.
+          - >-
+            You are here to ask how a teacher's memory can be saved. You may whisper
+            it into one ear only. On the wall is written:
+        words:
+          - { greek: ὁ, lemma: ho, gloss: the }
+          - { greek: θεὸς, lemma: theos, gloss: god }
+          - { greek: ἀκούει., lemma: akouo, gloss: "hears, listens (ἀκούω, “I hear”)" }
+        key: 1
+        means: The god is listening.
+        ask: Whom do you whisper it to?
+        options:
+          - { text: The stone horse, to: sneeze }
+          - { text: The statue of the god, to: opening, right: true }
+          - { text: The scribe, to: notes }
+      - id: sneeze
+        detour: true
+        title: The horse sneezes
+        picture:
+          alt: The stone horse in a cloud of dust
+          figures:
+            - { name: horse, x: 180, scale: 1.2 }
+            - { name: dust, x: 320, y: 90 }
+        text:
+          - >-
+            You stand on tiptoe and whisper. Out of the ear comes a cloud of dust:
+            centuries of dust.
+          - >-
+            The horse sneezes. It is made of stone, but it felt it had to. To your
+            question, however, it gives no answer.
+      - id: notes
+        detour: true
+        title: The scribe takes notes
+        picture:
+          alt: The scribe writes without looking up
+          figures: [{ name: scribe, x: 190, scale: 1.05 }]
+        text:
+          - >-
+            "Name? City? Reason for your visit?" The scribe fills the tablet, smooths
+            it with a thumb and starts again from the top.
+          - Of your question he has not heard a single word.
+      - id: opening
+        title: The stone opens
+        picture:
+          alt: The statue of the god, with a burning lamp at its feet
+          figures:
+            - { name: god, x: 180 }
+            - { name: lamp, x: 310, y: 226 }
+        text:
+          - >-
+            The statue does not move, but your voice goes down into the stone, down,
+            much further down than the hall is high.
+          - Then the floor shakes. Something comes crawling up from below, and speaks.
+        next: serpent
+      - id: serpent
+        title: The voice of the serpent
+        picture:
+          alt: A great coiled snake
+          figures:
+            - { name: serpent, x: 0 }
+            - { name: lamp, x: 340, y: 226 }
+        text:
+          - >-
+            "Many come down here," says the serpent. "Few can say why. You there: what
+            do you do?"
+          - >-
+            No answer is wrong this time. But the serpent understands only Greek, and
+            it will remember what you say.
+        ask: What do you answer?
+        options:
+          - { greek: ἀκούω., lemma: akouo, text: I listen., to: listen }
+          - { greek: βλέπω., lemma: blepo, text: I look., to: look }
+          - { greek: γράφω., lemma: grapho, text: I write., to: write }
+      - id: listen
+        title: A gift for the ears
+        ending: { id: crossroads-listen, offering: knucklebones }
+        text:
+          - >-
+            "Then listen well," says the serpent. Something rolls across the stone:
+            three little bones. This is how the gods answered at some oracles, and you
+            had to prick up your ears.
+      - id: look
+        title: A gift for the eyes
+        ending: { id: crossroads-look, offering: lamp }
+        text:
+          - >-
+            "Then you will need more light." The serpent pushes a lamp towards you,
+            full of oil and already lit. Now you can see how far down the stairs go.
+      - id: write
+        title: A gift for the hand
+        ending: { id: crossroads-write, offering: reed-pen }
+        text:
+          - >-
+            "Like Mnesitheos," says the serpent. "Those who write, save." At your feet
+            lies a cut reed, still stained with ink.
 
-  - id: vestibule-mortal
-    order: 6
-    act: vestibule
-    unlockAfter: mortal-and-immortal
-    title: What you are not
-    puzzle:
-      type: shift
-      prompt: A longer word, turned further. Turn the wheel back.
-      word: ἀθάνατος
-      shift: 11
-    interpret:
-      id: vestibule-mortal-meaning
-      type: read-greek
-      prompt: What does the word mean?
-      greek: ἀθάνατος
-      answers: [immortal]
-      distractors: [mortal, wise, old]
-      itemRefs: [{ itemType: lemma, itemId: athanatos }]
-    story: Immortal. The oracle reminds you of what you are not.
-    reward: { offering: ram, fragment: Ν }
-
-  - id: vestibule-price
-    order: 7
-    act: vestibule
+  - id: springs
+    number: 3
     unlockAfter: memory
-    title: The price of entry
-    puzzle:
-      type: shift
-      prompt: Two words this time, turned together. Turn the wheel back.
-      word: ἀεὶ μανθάνω
-      shift: 9
-    interpret:
-      id: vestibule-price-meaning
-      type: read-greek
-      prompt: What does the oracle say?
-      greek: ἀεὶ μανθάνω.
-      answers: [I am always learning.]
-      distractors: [I never learn., Now I am learning., I always write.]
-      itemRefs:
-        - { itemType: lemma, itemId: aei }
-        - { itemType: lemma, itemId: manthano }
-    story: >-
-      "I am always learning." The priest says it is the only price the oracle
-      asks.
-    reward: { offering: ladder, fragment: Η }
+    title: The two springs
+    scenes:
+      - id: water
+        title: Two springs
+        picture:
+          alt: Two springs in the rock, one clear and one dark
+          figures:
+            - { name: spring, x: 105 }
+            - { name: spring-dark, x: 295 }
+        text:
+          - >-
+            The stairs end at two springs. One is so clear that it shines. The other
+            is black, and gives off a pleasant warmth.
+          - >-
+            One gives memory, the other takes it away. "The clear one is a trap," a
+            voice whispers from who knows where. "It is far too pretty." On the rock
+            you read:
+        words:
+          - { greek: ἡ, lemma: he, gloss: the }
+          - { greek: μνήμη, lemma: mneme, gloss: memory }
+          - { greek: καλή, lemma: kalos, gloss: beautiful }
+          - { greek: ἐστιν., lemma: eimi, gloss: "is (εἰμί, “I am”)" }
+        key: 2
+        means: Memory is beautiful.
+        ask: Where do you drink?
+        options:
+          - { text: From the clear spring, to: remembered, right: true }
+          - { text: From the dark spring, to: forgotten }
+      - id: forgotten
+        detour: true
+        title: Pleased to meet you
+        picture:
+          alt: Someone in the dark, facing a lamp that has gone out
+          figures:
+            - { name: silent, x: 130 }
+            - { name: lamp-out, x: 260, y: 226 }
+        text:
+          - >-
+            Delicious. You feel light. You notice a lamp in your hand, and introduce
+            yourself. The lamp does not answer: how rude.
+          - >-
+            Luckily it was only a sip. Bit by bit it all comes back: the rain, the
+            horse, Mnesitheos, the question. And the writing on the rock.
+      - id: remembered
+        title: Everything comes back
+        picture:
+          alt: The clear spring, with a lamp beside it
+          figures:
+            - { name: spring, x: 160 }
+            - { name: lamp, x: 300, y: 226 }
+        text:
+          - >-
+            The water is icy. All at once you remember everything: every word the
+            serpent said, the weight of the horse's chin, even what you had for supper
+            on your birthday nine years ago.
+          - "Beyond the springs the passage opens. Three figures are waiting for you."
+        next: guides
+      - id: guides
+        title: Three guides
+        picture:
+          alt: An old man speaking, a statue on its base, and a child
+          figures:
+            - { name: talker, x: 76 }
+            - { name: god, x: 210, scale: 0.98 }
+            - { name: silent, x: 330, scale: 0.62, flip: true }
+        text:
+          - >-
+            There is an old man with a splendid beard, who bows to you. There is an
+            ancient statue, very sure of itself. And there is a child who is counting
+            the steps, and has lost count.
+          - "One of them will be your guide. On the floor someone has scratched:"
+        words:
+          - { greek: ὁ, lemma: ho, gloss: the }
+          - { greek: φίλος, lemma: philos, gloss: friend }
+          - { greek: νέος, lemma: neos, gloss: young; new }
+          - { greek: ἐστίν., lemma: eimi, gloss: "is (εἰμί, “I am”)" }
+        key: 2
+        means: The friend is young.
+        ask: Whose hand do you take?
+        options:
+          - { text: The old man's, to: long-story }
+          - { text: The statue's, to: waiting }
+          - { text: The child's, to: child, right: true }
+      - id: long-story
+        detour: true
+        title: From the beginning
+        picture:
+          alt: The old man talking in the dark
+          figures: [{ name: talker, x: 170 }]
+        text:
+          - >-
+            "I will tell you the way," says the old man. "But to understand it, we must
+            start with my grandfather." It is a good grandfather. There are eleven
+            brothers.
+          - At the seventh brother you slip back to the hall on tiptoe.
+      - id: waiting
+        detour: true
+        title: Hand in hand
+        picture:
+          alt: The statue in the dark
+          figures: [{ name: god, x: 200, scale: 1.1 }]
+        text:
+          - >-
+            You take the statue by the hand. You wait for it to set off. It is a firm
+            handshake, you must admit. Very firm. It takes you some time to get your
+            fingers back.
+      - id: child
+        title: The one who knows the way
+        picture:
+          alt: The child walks ahead with a lamp
+          figures:
+            - { name: silent, x: 190, scale: 0.66 }
+            - { name: lamp, x: 226, y: 168, scale: 0.8 }
+        text:
+          - >-
+            "I know the way," says the child. "I am always getting lost here, so I know
+            all of it." You go down together, counting the steps aloud.
+          - At three hundred the child stops and looks at you.
+        next: rescue
+      - id: rescue
+        title: The child's question
+        picture:
+          alt: The child sitting beside the lamp
+          figures:
+            - { name: silent, x: 150, scale: 0.72 }
+            - { name: lamp, x: 270, y: 226 }
+        text:
+          - >-
+            "If you forgot everything, everything, and you could keep one thing only:
+            what would you keep?"
+          - No answer is wrong this time.
+        ask: What do you answer?
+        options:
+          - { greek: ὁ λόγος., lemma: logos, text: The word., to: word }
+          - { greek: ἡ ψυχή., lemma: psyche, text: The soul., to: soul }
+          - { greek: ἡ γλῶττα., lemma: glossa, text: Language., to: language }
+      - id: word
+        title: Something to keep words in
+        ending: { id: springs-word, offering: papyrus-roll }
+        text:
+          - >-
+            "Words get lost as well," says the child, "unless you put them somewhere."
+            From under the cloak comes a papyrus roll, a little squashed. It is blank:
+            you will have to see to that.
+      - id: soul
+        title: Something that comes back
+        ending: { id: springs-soul, offering: snake }
+        text:
+          - >-
+            The child thinks about it, then gives you a small clay snake. "It loses its
+            skin and it is still itself. I think the soul does the same."
+      - id: language
+        title: Something to practise on
+        ending: { id: springs-language, offering: wax-tablet }
+        text:
+          - >-
+            "Then you will have to practise," says the child, with the face of someone
+            who knows about it, and hands you a wax tablet. There is an exercise on it,
+            half finished. It is not yours. "You could finish it, though."
 
-  - id: vestibule-way
-    order: 8
-    act: vestibule
-    unlockAfter: breathings-and-diphthongs
-    title: The way down
-    puzzle:
-      type: shift
-      prompt: >-
-        On an inscription there are no breathings and no accents. Turn the wheel
-        back and read the word anyway.
-      word: ὁδός
-      shift: 13
-    interpret:
-      id: vestibule-way-meaning
-      type: read-greek
-      prompt: What does the word mean?
-      greek: ὁδός
-      answers: [road, way]
-      distractors: [ship, sky, son]
-      itemRefs: [{ itemType: lemma, itemId: hodos }]
-    story: The way. From here it only goes down.
-    reward: { offering: knucklebones, fragment: Μ }
-
-  - id: vestibule-guardian
-    order: 9
-    act: vestibule
+  - id: ferry
+    number: 4
     unlockAfter: accents-and-punctuation
-    title: The guardian's riddle
-    puzzle:
-      type: riddle
-      prompt: >-
-        The guardian of the threshold asks: "I live in every book. I have no
-        voice, yet I speak to whoever looks at me. What am I?" Spell the answer
-        in Greek.
-      answer: γράμμα
-      decoys: [Ο, Σ]
-    itemRefs:
-      - { itemType: lemma, itemId: gramma }
-      - { itemType: lemma, itemId: biblion }
-    story: >-
-      A letter, a piece of writing: it speaks without a voice, as long as
-      someone reads it. The guardian steps aside.
-    reward: { offering: snake, fragment: Η }
+    title: The black river
+    scenes:
+      - id: voice
+        title: A voice on the river
+        picture:
+          alt: A boat on a river, with a ferryman; a child on the bank
+          figures:
+            - { name: silent, x: 70, scale: 0.66 }
+            - { name: boat, x: 260 }
+            - { name: talker, x: 270, y: 208, scale: 0.8, flip: true }
+        text:
+          - >-
+            The stairs end in water: a river, black and slow. The child hides behind a
+            rock and signs to you to keep quiet.
+          - "A boat comes out of the dark. The ferryman lifts his lantern and shouts:"
+        words:
+          - { greek: ποῦ, lemma: pou, gloss: where }
+          - { greek: ἐστιν, lemma: eimi, gloss: "is (εἰμί, “I am”)" }
+          - { greek: ὁ, lemma: ho, gloss: the }
+          - { greek: παῖς;, lemma: pais, gloss: "child, boy (the mark ; is a question mark)" }
+        key: 3
+        means: Where is the child?
+        ask: What do you do?
+        options:
+          - { text: You say your name, to: echo }
+          - { text: You point to the rock, to: father, right: true }
+          - { text: You point to the stairs, to: upstairs }
+      - id: echo
+        detour: true
+        title: Nice to meet you
+        picture:
+          alt: The ferryman shouting in the dark
+          figures:
+            - { name: boat, x: 200 }
+            - { name: talker, x: 200, y: 208, scale: 0.9 }
+        text:
+          - >-
+            You say your name. The echo repeats it eleven times, each time a little less
+            convinced.
+          - '"A fine name," says the ferryman. "But I was looking for someone else."'
+      - id: upstairs
+        detour: true
+        title: Three hundred steps
+        picture:
+          alt: The ferryman, tired, in the dark
+          figures: [{ name: talker, x: 190 }]
+        text:
+          - >-
+            The ferryman ties up the boat and climbs all three hundred steps. Then he
+            comes all the way down again. He looks at you without a word, breathing
+            hard.
+          - He goes back to the boat and starts from the beginning.
+      - id: father
+        title: Found
+        picture:
+          alt: The ferryman and the child on the bank
+          figures:
+            - { name: talker, x: 130, scale: 0.95 }
+            - { name: silent, x: 260, scale: 0.62, flip: true }
+        text:
+          - >-
+            "There you are! Supper is cold!" The ferryman hugs the child, then scolds
+            him, then hugs him again. He is his father.
+          - >-
+            "Get in," he tells you. "But there are rules on board. And there is already
+            a passenger."
+        next: orator
+      - id: orator
+        title: The famous orator
+        picture:
+          alt: A boat with a solemn man standing in it
+          figures:
+            - { name: boat, x: 200 }
+            - { name: silent, x: 200, y: 208, scale: 0.95 }
+        text:
+          - >-
+            In the boat stands a man you have seen in statues: the greatest orator in
+            Greece. He clears his throat. Everyone holds their breath.
+          - >-
+            "The boat moves only while someone is talking," the ferryman explains.
+            "That's how it's made." On the side of the boat is written:
+        words:
+          - { greek: ὁ, lemma: ho, gloss: the }
+          - { greek: ῥήτωρ, lemma: rhetor, gloss: orator }
+          - { greek: οὐ, lemma: ou, gloss: not }
+          - { greek: "λέγει,", lemma: lego, gloss: "speaks (λέγω, “I speak”)" }
+          - { greek: ἀλλ’, lemma: alla, gloss: "but (ἀλλά)" }
+          - { greek: ἀκούει., lemma: akouo, gloss: "listens (ἀκούω, “I hear”)" }
+        key: 5
+        means: The orator does not speak, but listens.
+        ask: What do you do?
+        options:
+          - { text: You wait for his speech, to: silence }
+          - { text: You start talking yourself, to: crossing, right: true }
+      - id: silence
+        detour: true
+        title: A long silence
+        picture:
+          alt: The boat, motionless in the dark
+          figures:
+            - { name: boat, x: 200 }
+            - { name: silent, x: 200, y: 208, scale: 0.95 }
+        text:
+          - >-
+            You wait. The orator raises a finger. He lowers it. A fish goes by, slowly,
+            and then comes back.
+          - The boat has not moved by a hair. The ferryman coughs and looks at the writing.
+      - id: crossing
+        title: The best audience in Greece
+        picture:
+          alt: The boat crossing the river with its lamp lit
+          figures:
+            - { name: boat, x: 190 }
+            - { name: silent, x: 180, y: 208, scale: 0.95 }
+            - { name: lamp, x: 262, y: 194, scale: 0.8 }
+        text:
+          - >-
+            You tell him everything: the rain, the horse, the teacher who is forgetting.
+            The boat glides away. The orator listens with his chin on his hand, and at
+            the sad part he takes out a handkerchief.
+          - >-
+            "All my life I have talked," he says at last. "I had no idea what I was
+            missing."
+        next: toll
+      - id: toll
+        title: The toll
+        picture:
+          alt: The ferryman holding out his hand on the shore
+          figures:
+            - { name: talker, x: 140 }
+            - { name: boat, x: 310, scale: 0.7 }
+        text:
+          - >-
+            On the other shore the ferryman holds out his hand. "There is a toll. No
+            coins: down here there is nothing to buy. What will you pay with?"
+          - No answer is wrong this time.
+        ask: What do you answer?
+        options:
+          - { greek: οἶνος., lemma: oinos, text: Wine., to: wine }
+          - { greek: ᾠδή., lemma: ode, text: A song., to: song }
+          - { greek: λόγος., lemma: logos, text: A word., to: story }
+      - id: wine
+        title: Paid in wine
+        ending: { id: ferry-wine, offering: cup }
+        text:
+          - >-
+            You haven't any wine, it turns out. The ferryman has. "Then you owe me one,"
+            he says, and fills two cups. He lets you keep yours, so that you remember
+            the debt.
+      - id: song
+        title: Paid with a song
+        ending: { id: ferry-song, offering: lyre }
+        text:
+          - >-
+            You sing the only song you know. The child joins in, then the orator, out of
+            tune. The ferryman goes to the boat and comes back with an old lyre. "It has
+            been waiting for somebody."
+      - id: story
+        title: Paid with a word
+        ending: { id: ferry-story, offering: ladder }
+        text:
+          - >-
+            You lean over and say one word in his ear. The ferryman thinks about it for a
+            long time. "That is worth more than the crossing," he decides, and gives you
+            the change: a light ladder. "For going back up."
 
-  # Act 2, the descent (lessons 9–12): words. The fragments are the words of
-  # the act's answer, ἡ θεὰ μνήμην πέμπει.
-  - id: descent-name
-    order: 10
-    act: descent
-    unlockAfter: the-copyist
-    title: A name in the dark
-    puzzle:
-      type: cryptogram
-      prompt: >-
-        Each letter on this tablet stands for another. Two are given. Look for
-        the names you know, then fill in the rest: a letter you find is filled
-        in everywhere it occurs.
-      text: ὁ Θεόδωρος διδάσκει τὸν Μνησίθεον.
-      given: [Θ, Δ]
-    interpret:
-      id: descent-name-meaning
-      type: read-greek
-      prompt: What does the oracle say?
-      greek: ὁ Θεόδωρος διδάσκει τὸν Μνησίθεον.
-      answers: [Theodoros teaches Mnesitheos.]
-      distractors: [Mnesitheos teaches Theodoros., Theodoros sees Mnesitheos., Theodoros and Mnesitheos teach.]
-      itemRefs:
-        - { itemType: lemma, itemId: theodoros }
-        - { itemType: lemma, itemId: didasko }
-        - { itemType: lemma, itemId: mnesitheos }
-    story: >-
-      The cave knows your teacher's name, and yours. Theodoros taught you; now
-      you must remember for him.
-    reward: { offering: reed-pen, fragment: ΜΝΗΜΗΝ }
-
-  - id: descent-gift
-    order: 11
-    act: descent
+  - id: shadows
+    number: 5
     unlockAfter: the-merchant
-    title: The merchant's riddle
-    puzzle:
-      type: riddle
-      prompt: >-
-        A voice from the dark: "The merchant brings me, yet nobody pays for me.
-        What am I?" Spell the answer in Greek.
-      answer: δῶρον
-      decoys: [Λ, Σ]
-    itemRefs:
-      - { itemType: lemma, itemId: doron }
-      - { itemType: lemma, itemId: emporos }
-    story: >-
-      A gift, like the book Kallias brought. A gift is not bought, and neither
-      is memory.
-    reward: { offering: papyrus-roll, fragment: ΠΕΜΠΕΙ }
+    title: The hall of shadows
+    scenes:
+      - id: wall
+        title: The shadows of Athens
+        picture:
+          alt: "Two shadows on a wall: a young man on the left, an old man on the right"
+          figures:
+            - { name: silent, x: 110 }
+            - { name: scholar, x: 290, flip: true }
+        text:
+          - >-
+            Beyond the river there is a smooth wall, and on the wall two shadows move.
+            You know them: one is young, the copyist Mnesitheos. The other is old, his
+            teacher.
+          - >-
+            Touch the right shadow, and it will speak. But only one of the two is looking
+            at the other. Under the wall is written:
+        words:
+          - { greek: τὸν, lemma: ho, gloss: "the (object: the one who is seen)" }
+          - { greek: διδάσκαλον, lemma: didaskalos, gloss: "teacher (-ον: the one who is seen)" }
+          - { greek: βλέπει, lemma: blepo, gloss: "sees, looks at (βλέπω, “I see”)" }
+          - { greek: ὁ, lemma: ho, gloss: "the (subject: the one who sees)" }
+          - { greek: Μνησίθεος., lemma: mnesitheos, gloss: "Mnesitheos (-ος: the one who sees)" }
+        key: 1
+        means: Mnesitheos is looking at the teacher.
+        ask: Touch the one who is looking. Which shadow is it?
+        options:
+          - { text: The teacher, to: lost-thread }
+          - { text: Mnesitheos, to: copyist, right: true }
+      - id: lost-thread
+        detour: true
+        title: The teacher turns round
+        picture:
+          alt: The old teacher's shadow in the dark
+          figures: [{ name: scholar, x: 200 }]
+        text:
+          - >-
+            The old man's shadow turns round, very kind. "Was I looking at someone?
+            Perhaps. There was a boy, I think. He wrote so well." He smiles at you. "And
+            who are you?"
+          - >-
+            He asks you twice more. Then you go back to the writing, and look at how the
+            words end.
+      - id: copyist
+        title: Mnesitheos speaks
+        picture:
+          alt: The shadow of Mnesitheos with a pen
+          figures:
+            - { name: silent, x: 170 }
+            - { name: reed-pen, x: 270, y: 120, scale: 0.7 }
+        text:
+          - >-
+            "I look at him all day," says the shadow of Mnesitheos. "One of us has to
+            remember, and it is my turn now. Have you found the answer?"
+          - "Not yet. But the wall is changing: a harbour appears, and a man with a great deal of luggage."
+        next: merchant
+      - id: merchant
+        title: Kallias's goods
+        picture:
+          alt: "A merchant with his goods: an amphora, a papyrus roll and a bronze horse"
+          figures:
+            - { name: talker, x: 70 }
+            - { name: amphora, x: 180 }
+            - { name: roll, x: 256, y: 200, scale: 0.7 }
+            - { name: horse, x: 336, scale: 0.45 }
+        text:
+          - >-
+            Kallias the merchant sets out his goods at your feet: a jar of wine, a papyrus
+            roll, a little bronze horse. "Take one! One of them is a gift. The others," he
+            adds, very fast, "are not."
+          - "On the lid of his chest you read:"
+        words:
+          - { greek: τὸ, lemma: to, gloss: the }
+          - { greek: δῶρον, lemma: doron, gloss: gift }
+          - { greek: βιβλίον, lemma: biblion, gloss: book }
+          - { greek: ἐστίν., lemma: eimi, gloss: "is (εἰμί, “I am”)" }
+        key: 2
+        means: The gift is a book.
+        ask: What do you take?
+        options:
+          - { text: The jar of wine, to: bill }
+          - { text: The roll, to: book, right: true }
+          - { text: The bronze horse, to: runaway }
+      - id: bill
+        detour: true
+        title: The bill
+        picture:
+          alt: The merchant in the dark, beside a jar
+          figures:
+            - { name: talker, x: 130 }
+            - { name: amphora, x: 280 }
+        text:
+          - >-
+            "Excellent choice!" says Kallias, and unrolls a bill. There is the wine. There
+            is the jar. There is the harbour tax, the sea breeze, and "conversation".
+          - You put the jar down very gently.
+      - id: runaway
+        detour: true
+        title: Not very bronze
+        picture:
+          alt: A horse running off in the dark
+          figures:
+            - { name: horse, x: 250, scale: 0.9 }
+            - { name: dust, x: 90, y: 180 }
+        text:
+          - >-
+            You pick up the little horse. It bites you, jumps down and gallops off along
+            the harbour, growing bigger all the time.
+          - '"They always do that," sighs Kallias. "That is why it is not a gift."'
+      - id: book
+        title: A gift from far away
+        picture:
+          alt: An open papyrus roll beside a lamp
+          figures:
+            - { name: roll, x: 170, y: 150, scale: 1.5 }
+            - { name: lamp, x: 310, y: 226 }
+        text:
+          - >-
+            You unroll it. It is in the teacher's own hand: lessons, jokes, a recipe, the
+            names of all his pupils. Somebody wrote it down, somebody carried it over the
+            sea, and here it is.
+          - >-
+            "Funny thing, books," says Kallias. "I sell jars and they break. I give away
+            words and they come back."
+        next: message
+      - id: message
+        title: News from home
+        picture:
+          alt: The merchant, ready to leave
+          figures:
+            - { name: talker, x: 130 }
+            - { name: boat, x: 300, scale: 0.8 }
+        text:
+          - >-
+            "I sail for Athens tonight. I shall see the old teacher: he always asks after
+            his pupil. What shall I tell him?"
+          - No answer is wrong this time.
+        ask: What do you answer?
+        options:
+          - { greek: ὁ Μνησίθεος γράφει., lemma: grapho, text: Mnesitheos is writing., to: writes }
+          - { greek: ὁ Μνησίθεος χαίρει., lemma: chairo, text: Mnesitheos is glad., to: glad }
+          - { greek: ὁ Μνησίθεος ἥκει., lemma: heko, text: Mnesitheos is here., to: here }
+      - id: writes
+        title: He will be proud
+        ending: { id: shadows-writes, offering: votive-tablet }
+        text:
+          - >-
+            "He will be proud. He will ask what, and I shall make something up." Kallias
+            gives you a small painted tablet. "For writing down what you see here. Later
+            you won't believe it."
+      - id: glad
+        title: Good news weighs nothing
+        ending: { id: shadows-glad, offering: wreath }
+        text:
+          - >-
+            "At last some good news. It weighs nothing and everyone wants it." He takes
+            the wreath off his own head and puts it on yours. It is slightly too big.
+      - id: here
+        title: News that travels
+        ending: { id: shadows-here, offering: boots }
+        text:
+          - >-
+            "Here? Then I must hurry, or he will arrive before me!" In his haste he leaves
+            a pair of boots on the quay. They are your size. With Kallias you never know
+            whether it is chance.
 
-  - id: descent-honour
-    order: 12
-    act: descent
-    unlockAfter: the-priestess
-    title: The goddess's honour
-    puzzle:
-      type: cryptogram
-      prompt: >-
-        Another tablet in disguise, about Myrrhine and her goddess. One letter is
-        given; the short words are the way in.
-      text: ἡ ἱέρεια θύει, καὶ ἡ θεὰ τιμὴν ἔχει.
-      given: [Η]
-    interpret:
-      id: descent-honour-meaning
-      type: read-greek
-      prompt: What does the oracle say?
-      greek: ἡ ἱέρεια θύει, καὶ ἡ θεὰ τιμὴν ἔχει.
-      answers: ["The priestess sacrifices, and the goddess has honour."]
-      distractors:
-        ["The goddess sacrifices, and the priestess has honour.", "The priestess sacrifices, and the goddess is glad.", "The girls sacrifice, and the goddess has honour."]
-      itemRefs:
-        - { itemType: lemma, itemId: hiereia }
-        - { itemType: lemma, itemId: thyo }
-        - { itemType: lemma, itemId: thea }
-        - { itemType: lemma, itemId: time }
-        - { itemType: lemma, itemId: echo }
-    story: >-
-      In Athens, Myrrhine sacrifices to Mnemosyne. Down here you understand why:
-      memory is honoured because it can be lost.
-    reward: { offering: incense, fragment: Η }
-
-  - id: descent-question
-    order: 13
-    act: descent
+  - id: goddess
+    number: 6
     unlockAfter: what-are-you-writing
-    title: The teacher's question
-    puzzle:
-      type: shift
-      prompt: The wheel again, on a whole question. Turn it back.
-      word: τί γράφεις;
-      shift: 4
-    interpret:
-      id: descent-question-meaning
-      type: read-greek
-      prompt: What does the oracle ask?
-      greek: τί γράφεις;
-      answers: ["What are you writing?"]
-      distractors: ["What is he writing?", "What am I writing?", "Who is writing?"]
-      itemRefs:
-        - { itemType: lemma, itemId: tis }
-        - { itemType: lemma, itemId: grapho }
-    story: >-
-      The question Theodoros used to ask his pupils. Mnesitheos knows his
-      answer: what must not be forgotten.
-    reward: { offering: wax-tablet, fragment: ΘΕΑ }
+    title: The goddess
+    scenes:
+      - id: table
+        title: Supper with a goddess
+        picture:
+          alt: A goddess and a table with bread and wine
+          figures:
+            - { name: goddess, x: 110 }
+            - { name: table, x: 280 }
+            - { name: bread, x: 256, y: 176 }
+            - { name: cup, x: 308, y: 156, scale: 0.55 }
+        text:
+          - >-
+            The last hall is small, and looks like a kitchen. At the table sits Mnemosyne,
+            the goddess of memory. She has been expecting you: she remembers everything,
+            even what has not happened yet.
+          - "There is bread on the table, and one cup of wine. The goddess says:"
+        words:
+          - { greek: σὺ, lemma: sy, gloss: you }
+          - { greek: ἄρτον, lemma: artos, gloss: bread }
+          - { greek: "ἐσθίεις,", lemma: esthio, gloss: "eat (ἐσθίω, “I eat”; -εις: you)" }
+          - { greek: ἐγὼ, lemma: ego, gloss: I }
+          - { greek: δὲ, lemma: de, gloss: and; but }
+          - { greek: οἶνον, lemma: oinos, gloss: wine }
+          - { greek: πίνω., lemma: pino, gloss: drink }
+        key: 3
+        means: You eat bread, and I drink wine.
+        ask: What do you do?
+        options:
+          - { text: You drink the wine and offer her the bread, to: hiccup }
+          - { text: You eat the bread and pass her the wine, to: toast, right: true }
+          - { text: You eat and drink everything, to: crumbs }
+      - id: hiccup
+        detour: true
+        title: Divine wine
+        picture:
+          alt: A cup in the dark
+          figures: [{ name: cup, x: 200, y: 130, scale: 1.4 }]
+        text:
+          - >-
+            It is wine for goddesses. At the first sip you remember your whole life. At
+            the second, somebody else's. It is a very eventful life, with a lot of goats.
+          - Mnemosyne takes back the cup, and waits for the goats to pass.
+      - id: crumbs
+        detour: true
+        title: She will remember this
+        picture:
+          alt: The goddess, motionless in the dark
+          figures: [{ name: goddess, x: 200 }]
+        text:
+          - >-
+            Mnemosyne watches you finish the last crumb. She is not angry. She only says
+            that she will remember it. For ever.
+          - A new loaf appears, and a full cup. You decide to look at who does what.
+      - id: toast
+        title: The question, at last
+        picture:
+          alt: The goddess lifting her cup
+          figures:
+            - { name: goddess, x: 170 }
+            - { name: cup, x: 262, y: 110, scale: 0.6 }
+        text:
+          - >-
+            The goddess raises her cup to you. The bread is still warm. Then she says: "Now
+            ask."
+          - >-
+            And you ask, at last: how can the memory of an old teacher be saved, when he is
+            forgetting everything?
+        next: answer
+      - id: answer
+        title: The answer
+        picture:
+          alt: The goddess and the great snake
+          figures:
+            - { name: goddess, x: 330, flip: true }
+            - { name: serpent, x: -40 }
+        text:
+          - >-
+            The serpent comes in and coils up at her feet to listen. Mnemosyne puts down
+            the cup. She does not speak loudly:
+        words:
+          - { greek: ἐγὼ, lemma: ego, gloss: I }
+          - { greek: μνήμην, lemma: mneme, gloss: "memory (object)" }
+          - { greek: οὐ, lemma: ou, gloss: not }
+          - { greek: πέμπω·, lemma: pempo, gloss: "send (the mark · is like a semicolon)" }
+          - { greek: ὑμεῖς, lemma: hymeis, gloss: "you (more than one)" }
+          - { greek: τοὺς, lemma: ho, gloss: "the (plural, object)" }
+          - { greek: λόγους, lemma: logos, gloss: "words (object)" }
+          - { greek: λέγετε., lemma: lego, gloss: "say (λέγω, “I say”; -ετε: you all)" }
+        key: 4
+        means: I do not send memory; it is you who say the words.
+        ask: What do you do?
+        options:
+          - { text: You wait for her to give you memory, to: dust }
+          - { text: You say the teacher's words aloud, to: words, right: true }
+          - { text: You ask for a stronger remedy, to: remedy }
+      - id: dust
+        detour: true
+        title: You wait
+        picture:
+          alt: Dust settling in the dark
+          figures:
+            - { name: silent, x: 140 }
+            - { name: dust, x: 230, y: 90 }
+        text:
+          - >-
+            You hold out your hands. You wait. A little dust settles on your palms.
+            Mnemosyne goes on eating olives.
+          - >-
+            "I said no very clearly," she remarks. "And then I said something else, and it
+            was about you."
+      - id: remedy
+        detour: true
+        title: A stronger remedy
+        picture:
+          alt: A jar in the dark
+          figures: [{ name: amphora, x: 200, scale: 1.4 }]
+        text:
+          - >-
+            The goddess brings you an enormous jar. You take off the lid: it is empty. You
+            say "Oh". The jar answers "Oh".
+          - '"You see?" says Mnemosyne. "It works only if somebody speaks."'
+      - id: words
+        title: The words come back
+        picture:
+          alt: Morning light at the mouth of the cave
+          figures:
+            - { name: sun, x: 290, y: 100 }
+            - { name: silent, x: 110 }
+            - { name: scholar, x: 210, scale: 0.98 }
+        text:
+          - >-
+            You open the roll and read aloud: the lessons, the jokes, the recipe. At the
+            third line the serpent joins in. At the tenth, far away in Athens, an old man
+            looks up and finishes the sentence.
+          - >-
+            It is not a cure. Tomorrow someone will have to say them again. But a word lives
+            as long as someone says it.
+        next: home
+      - id: home
+        title: Back in the light
+        picture:
+          alt: Two people meeting under the morning sun
+          figures:
+            - { name: sun, x: 200, y: 90 }
+            - { name: silent, x: 100 }
+            - { name: horse, x: 306, scale: 0.8, flip: true }
+        text:
+          - >-
+            Outside it is morning, and it has stopped raining. Mnesitheos could not wait: he
+            has come all the way from Athens. The horse has already eaten his hat.
+          - '"Well?" he says. "What do we do now?" No answer is wrong this time.'
+        ask: What do you answer?
+        options:
+          - { greek: γράφομεν., lemma: grapho, text: We write., to: we-write }
+          - { greek: διδάσκομεν., lemma: didasko, text: We teach., to: we-teach }
+          - { greek: θύομεν., lemma: thyo, text: We sacrifice., to: we-sacrifice }
+      - id: we-write
+        title: On whatever there is
+        ending: { id: goddess-write, offering: potsherd }
+        text:
+          - >-
+            "On what? I have finished the papyrus!" You look in your pocket: the potsherd
+            from the first night is still there. There is room on the back. You begin with
+            the teacher's name.
+      - id: we-teach
+        title: Someone to say them to
+        ending: { id: goddess-teach, offering: top }
+        text:
+          - >-
+            The child from the stairs has followed you out into the sun. "Then teach me.
+            I'll pay in advance," and puts a spinning top in your hand. Mnesitheos is
+            already looking for something to write on.
+      - id: we-sacrifice
+        title: Thanks, first of all
+        ending: { id: goddess-sacrifice, offering: ram }
+        text:
+          - >-
+            Thanks come first. The old woman from the inn has a clay ram ready: "It costs
+            less than a real one, and the horse gets on with it." You leave a little wine
+            and a word for the goddess. She will remember.
