@@ -415,3 +415,13 @@ orge: { gloss: 'ira' }
 lype: { gloss: 'dolore, tristezza' }
 chara: { gloss: 'gioia' }
 stephanos: { gloss: 'corona', derivatives: [Stefano] }
+# 48-the-chest
+katabaino: { gloss: 'scendo' }
+anabaino: { gloss: 'salgo, mi imbarco' }
+eisphero: { gloss: 'porto dentro' }
+apopempo: { gloss: 'mando via, congedo' }
+syllego: { gloss: 'raccolgo' }
+ballo: { gloss: 'getto, lancio', derivatives: [balistica] }
+ekballo: { gloss: 'butto fuori' }
+phortion: { gloss: 'peso, (plurale) carico' }
+kibotos: { gloss: 'cassa' }

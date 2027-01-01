@@ -1,0 +1,21 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# One column: review shows a form and asks what it means.
+id: compound-augment
+stage: 2
+title: 'Verbs with a prefix: I was going down'
+explanation: >-
+  Many verbs are a preposition and a verb: κατά + βαίνω, “I go down”. The
+  augment goes between the two: κατ-έ-βαινον. The prefix loses its last vowel
+  before ἐ- (only περι- and προ- keep it); ἐκ- becomes ἐξ-, and συλ- goes back
+  to συν-.
+table:
+  columns: [example]
+  rows:
+    - { label: I was going down, forms: [κατέβαινον] }
+    - { label: I was going up, forms: [ἀνέβαινον] }
+    - { label: I was sending away, forms: [ἀπέπεμπον] }
+    - { label: I was carrying in, forms: [εἰσέφερον] }
+    - { label: I was throwing out, forms: [ἐξέβαλλον] }
+    - { label: I was gathering, forms: [συνέλεγον] }
+    - { label: I was reading, forms: [ἀνεγίγνωσκον] }
+related: [imperfect-active, temporal-augment]
