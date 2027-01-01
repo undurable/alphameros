@@ -260,3 +260,22 @@ deponent-verbs:
     βούλῃ.
   columns: [singolare, plurale]
   rows: [1ª persona, 2ª persona, 3ª persona]
+middle-voice:
+  title: 'Il medio: lo fermo, mi fermo'
+  explanation: >-
+    Molti verbi hanno tutte e due le serie di desinenze. Con -ω l'azione passa
+    a qualcos'altro; con -ομαι, il medio, resta a chi la compie: παύω τὴν
+    μάχην, «fermo la battaglia»; παύομαι, «smetto». A volte in italiano serve
+    un altro verbo: πείθω, «persuado», πείθομαι, «obbedisco».
+  columns: [esempio]
+  rows:
+    [
+      fermo qualcosa,
+      'smetto, cesso',
+      alleno qualcuno,
+      mi alleno,
+      persuado,
+      obbedisco,
+      mostro,
+      'appaio, sembro',
+    ]

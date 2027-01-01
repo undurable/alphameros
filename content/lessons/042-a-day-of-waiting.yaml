@@ -1,0 +1,273 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 34: while the ship waits for the wind, the friends spend the day
+# at the wrestling school and the baths; a slave guards the old book.
+# Closing line: γηράσκω δ᾽ αἰεὶ πολλὰ διδασκόμενος, Solon, fr. 18 West; public
+# domain, edition to record in review.
+id: a-day-of-waiting
+order: 42
+title: A day of waiting
+objectives:
+  - "See what the middle adds: παύω, I stop something, παύομαι, I stop"
+  - "Learn πείθομαι with the dative and ἅπτομαι with the genitive"
+  - "Follow the story: a free day near the harbour"
+lemmaIds: [pauo, phaino, paraskeuazo, gymnazo, hapto, loutron, palaistra, schole]
+patternIds: [middle-voice]
+exercises:
+  - id: waiting-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: pauo }
+      - { itemType: lemma, itemId: phaino }
+      - { itemType: lemma, itemId: paraskeuazo }
+      - { itemType: lemma, itemId: gymnazo }
+      - { itemType: lemma, itemId: hapto }
+  - id: waiting-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: loutron }
+      - { itemType: lemma, itemId: palaistra }
+      - { itemType: lemma, itemId: schole }
+      - { itemType: lemma, itemId: enantios }
+      - { itemType: lemma, itemId: kybernetes }
+  - id: waiting-story-1
+    type: read-greek
+    prompt: "Chapter thirty-four. παύεται is “stops” by itself; σχολή is free time. What does the stranger say?"
+    greek: «ὁ ἄνεμος οὐ παύεται· σχολὴν οὖν ἔχομεν.»
+    answers: ["“The wind does not stop; so we have free time.”"]
+    distractors: ["“We do not stop the wind; so we have work.”", "“The wind is stopping; so we have no free time.”", "“The wind does not stop; so they have free time.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: pauo }
+      - { itemType: lemma, itemId: schole }
+      - { itemType: lemma, itemId: oun }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: waiting-story-2
+    type: read-greek
+    prompt: "Active and middle side by side. What does this mean?"
+    greek: ὁ ἰατρὸς τὴν νόσον παύει, ὁ δὲ ἄνεμος αὐτὸς παύεται.
+    answers: ["The doctor stops the illness, but the wind stops by itself."]
+    distractors: ["The doctor stops, but the illness does not stop.", "The illness stops the doctor, and the wind stops him too.", "The doctor stops the wind, but the illness stops by itself."]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: nosos }
+      - { itemType: lemma, itemId: pauo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: autos }
+  - id: waiting-story-3
+    type: read-greek
+    prompt: "παλαίστρα is the wrestling school; γυμνάζομαι, “I exercise”. What does this mean?"
+    greek: οἱ νεανίαι ἐν τῇ παλαίστρᾳ γυμνάζονται.
+    answers: ["The young men are exercising in the wrestling school."]
+    distractors: ["The young man is exercising in the wrestling school.", "We are training the young men in the wrestling school.", "The young men are walking to the wrestling school."]
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: palaistra }
+      - { itemType: lemma, itemId: gymnazo }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: waiting-story-4
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ διδάσκαλος τοὺς νεανίας γυμνάζει, αὐτὸς δὲ οὐ γυμνάζεται.
+    answers: ["The teacher trains the young men, but does not exercise himself."]
+    distractors: ["The teacher exercises, but does not train the young men.", "The young men train the same teacher, but do not exercise.", "The teacher trains himself, and the young men exercise too."]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: gymnazo }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: negation }
+  - id: waiting-story-5
+    type: read-greek
+    prompt: "λουτρόν is the bath; φαίνεται, “appears, seems”. What does this mean?"
+    greek: ἔπειτα πρὸς τὸ λουτρὸν ἔρχονται· τὸ ὕδωρ καθαρὸν φαίνεται.
+    answers: ["Then they go to the bath; the water seems clean."]
+    distractors: ["Then they come from the bath; they seem clean.", "Then he goes to the bath and shows them the clean water.", "Then they go to the river; the water seems deep."]
+    itemRefs:
+      - { itemType: lemma, itemId: epeita }
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: loutron }
+      - { itemType: lemma, itemId: erchomai }
+      - { itemType: lemma, itemId: hydor }
+      - { itemType: lemma, itemId: katharos }
+      - { itemType: lemma, itemId: phaino }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: waiting-story-6
+    type: read-greek
+    prompt: "παρασκευάζω is “I prepare” something; in the middle, “I get ready”. What does this mean?"
+    greek: οἱ ναῦται τὸ πλοῖον παρασκευάζουσιν, ὁ δὲ ξένος παρασκευάζεται.
+    answers: ["The sailors prepare the ship, and the stranger gets ready."]
+    distractors: ["The sailors get ready, and the stranger prepares the ship.", "The sailors prepare the ship for the stranger.", "The ship and the stranger are not ready."]
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: paraskeuazo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: waiting-story-7
+    type: read-greek
+    prompt: "ἅπτομαι, “I touch”, takes the genitive; before ἁ- the word οὐ is οὐχ. What does this mean?"
+    greek: ὁ δοῦλος τοῦ παλαιοῦ βιβλίου οὐχ ἅπτεται· φυλάττει δὲ αὐτό.
+    answers: ["The slave does not touch the old book, but guards it."]
+    distractors: ["The slave touches the old book and takes it.", "The old slave does not touch the book, but reads it.", "The slave does not guard the old book, but touches it."]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: hapto }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: waiting-story-8
+    type: read-greek
+    prompt: "πείθω is “I persuade”; πείθομαι with the dative, “I let myself be persuaded, I obey”. What does the slave say?"
+    greek: «τῷ ξένῳ πείθομαι· σὺ δὲ οὐ πείθεις ἐμέ.»
+    answers: ["“I obey the stranger; but you do not persuade me.”"]
+    distractors: ["“I persuade the stranger; but you do not obey me.”", "“The stranger obeys me; but I do not obey you.”", "“I obey you; but the stranger does not persuade me.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: peitho }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: ego }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: waiting-parse-1
+    type: parse
+    prompt: "Active or middle? Name the form of the marked word."
+    greek: ἡ μάχη παύεται.
+    form: παύεται
+    answer: { person: '3', number: sg, voice: mid }
+    choices: { voice: [act, mid] }
+    itemRefs:
+      - { itemType: lemma, itemId: mache }
+      - { itemType: lemma, itemId: pauo }
+      - { itemType: pattern, itemId: middle-voice }
+  - id: waiting-parse-2
+    type: parse
+    prompt: "And here? Name the form of the marked word."
+    greek: οἱ δοῦλοι τὸ δεῖπνον παρασκευάζουσιν.
+    form: παρασκευάζουσιν
+    answer: { person: '3', number: pl, voice: act }
+    choices: { voice: [act, mid] }
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: deipnon }
+      - { itemType: lemma, itemId: paraskeuazo }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: present-active }
+  - id: waiting-fill-1
+    type: fill-ending
+    prompt: "παύομαι with the genitive: “I stop” doing something. Complete the verb."
+    text: οἱ στρατιῶται τῆς μάχης παύ[[ονται]].
+    distractors: [ουσιν, εται, ει]
+    translation: "The soldiers stop fighting."
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: mache }
+      - { itemType: lemma, itemId: pauo }
+      - { itemType: pattern, itemId: middle-voice }
+  - id: waiting-fill-2
+    type: fill-ending
+    prompt: "“Seems” is middle. Complete the verb."
+    text: ἡ κόρη σοφὴ φαίν[[εται]].
+    distractors: [ει, ονται, ομαι]
+    translation: "The girl seems wise."
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: phaino }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: adjective-position }
+  - id: waiting-inflect-1
+    type: inflect
+    prompt: "“We exercise”: write this form of the verb."
+    greek: γυμνάζω
+    parse: { person: '1', number: pl, voice: mid }
+    forms: [γυμναζόμεθα]
+    itemRefs:
+      - { itemType: lemma, itemId: gymnazo }
+      - { itemType: pattern, itemId: middle-voice }
+  - id: waiting-inflect-2
+    type: inflect
+    prompt: "“They stop”, by themselves: write this form of the verb."
+    greek: παύω
+    parse: { person: '3', number: pl, voice: mid }
+    forms: [παύονται]
+    itemRefs:
+      - { itemType: lemma, itemId: pauo }
+      - { itemType: pattern, itemId: middle-voice }
+  - id: waiting-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The doctor stops the illness.”"
+    greek: ὁ ἰατρὸς τὴν νόσον ….
+    answers: ["παύει"]
+    distractors: ["παύεται", "παύονται", "παύουσιν"]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: nosos }
+      - { itemType: lemma, itemId: pauo }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: present-active }
+  - id: waiting-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “We obey the law.”"
+    greek: τῷ νόμῳ ….
+    answers: ["πειθόμεθα"]
+    distractors: ["πείθομεν", "πείθονται", "πείθεσθε"]
+    itemRefs:
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: peitho }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: waiting-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: οἱ αὐτοὶ νεανίαι ἀεὶ μετὰ τοῦ διδασκάλου εἰσίν.
+    answers: ["The same young men are always with the teacher."]
+    distractors: ["The young men themselves come after the teacher.", "The same young men never stay with the teacher.", "The young men are always with the same teacher."]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: aei }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: waiting-motto
+    type: read-greek
+    prompt: "Solon, lawgiver and poet, as an old man. γηράσκω is “I grow old”; αἰεί is ἀεί; διδασκόμενος, “having myself taught, learning”. What does he say?"
+    greek: γηράσκω δ’ αἰεὶ πολλὰ διδασκόμενος.
+    answers: ["I grow old always learning many things."]
+    distractors: ["I grow old always teaching many people.", "I am old and no longer learn anything.", "Old people always teach me many things."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: aei }
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: didasko }
+      - { itemType: pattern, itemId: middle-voice }

@@ -354,3 +354,12 @@ machomai: { gloss: 'combatto (+ dativo)' }
 ergazomai: { gloss: 'lavoro' }
 kybernetes: { gloss: 'timoniere', derivatives: [cibernetica] }
 enantios: { gloss: 'opposto, contrario' }
+# 41-a-day-of-waiting
+pauo: { gloss: 'fermo; (medio) smetto, cesso' }
+phaino: { gloss: 'mostro; (medio) appaio, sembro', derivatives: [fenomeno, fase] }
+paraskeuazo: { gloss: 'preparo; (medio) mi preparo' }
+gymnazo: { gloss: 'alleno; (medio) mi alleno', derivatives: [ginnasio, ginnastica] }
+hapto: { gloss: 'attacco; accendo; (medio) tocco (+ genitivo)' }
+loutron: { gloss: 'bagno' }
+palaistra: { gloss: 'palestra', derivatives: [palestra] }
+schole: { gloss: 'tempo libero; scuola', derivatives: [scuola, scolastico] }
