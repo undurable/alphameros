@@ -314,3 +314,11 @@ temporal-augment:
     desinenze non cambiano. ἔχω fa da sé: εἶχον, «avevo».
   columns: [esempio]
   rows: [guidavo, ascoltavo, speravo, volevo, nominavo, trovavo, avevo]
+eimi-imperfect:
+  title: 'εἰμί: ero, eri'
+  explanation: >-
+    Il passato di «essere». «Ero» è ἦ nell'attico più antico, e presto anche
+    ἦν, come «era»; questo corso usa ἦν. Queste forme non si appoggiano alla
+    parola precedente: conservano il loro accento.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]

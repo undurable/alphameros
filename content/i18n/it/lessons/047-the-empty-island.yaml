@@ -1,0 +1,68 @@
+# Italian: content/lessons/047-the-empty-island.yaml. License: CC BY-SA 4.0.
+id: the-empty-island
+title: L’isola deserta
+objectives:
+  - "Dire com’erano le cose: ἦν, ἦσαν"
+  - "Imparare tutto l’imperfetto di εἰμί"
+  - "Seguire la storia: un’isola in mezzo al mare"
+exercises:
+  island-match-1: { prompt: Abbina ogni parola al suo significato }
+  island-match-2: { prompt: Abbina ogni parola al suo significato }
+  island-story-1:
+    prompt: "Capitolo trentanovesimo. ἦν è «era»; πρότερον, «prima»; ἔρημος, «deserto». Che cosa dice Teodoro?"
+    answers: ["«Prima l’isola era deserta.»"]
+    distractors: ["«Ora l’isola è deserta.»", "«Prima le isole erano deserte.»", "«Prima l’isola era bella.»"]
+  island-story-2:
+    prompt: "ἐν μέσῃ τῇ νήσῳ è «in mezzo all’isola»; ὑψηλός è «alto». Che cosa significa?"
+    answers: ["«In mezzo all’isola c’era un tempio alto.»"]
+    distractors: ["«In mezzo al tempio c’era un albero alto.»", "«In mezzo all’isola c’è un piccolo tempio.»", "«Il tempio alto era lontano dall’isola.»"]
+  island-story-3:
+    prompt: "ἐγγύς con il genitivo è «vicino a»; κρήνη è una fonte. Che cosa significa?"
+    answers: ["«Vicino al tempio c’era una fonte, e l’acqua era pulita.»"]
+    distractors: ["«Vicino alla fonte c’era un tempio, e la strada era pulita.»", "«Nel tempio c’è una fonte, e l’acqua è pulita.»", "«Vicino al tempio c’erano delle fonti, ma l’acqua non era pulita.»"]
+  island-story-4:
+    prompt: "ἦσαν è «erano»; ἐκεῖ, «là»; μακρός, «lungo». Che cosa significa?"
+    answers: ["«Là gli allievi erano pochi, e la strada era lunga.»"]
+    distractors: ["«Là gli allievi erano molti, e la strada era facile.»", "«Là gli allievi sono pochi, e il libro è lungo.»", "«L’allievo era là da solo, e la strada era lunga.»"]
+  island-story-5:
+    prompt: "ἦσθα è «tu eri». Che cosa chiede il bambino?"
+    answers: ["«Anche tu eri con il tuo maestro?»"]
+    distractors: ["«Anche lui era con il maestro?»", "«Anche tu sei con il tuo maestro?»", "«Venivi dopo il maestro?»"]
+  island-story-6:
+    prompt: "ἦν può essere anche «io»: lo dice il verbo che segue. Che cosa risponde Teodoro?"
+    answers: ["«Non ero là: ero giovane, infatti, e restavo qui.»"]
+    distractors: ["«Non era qui: era giovane, infatti, e restava là.»", "«Non sono là: sono vecchio, infatti, e resto qui.»", "«Ero là: ero giovane, infatti, e non restavo qui.»"]
+  island-story-7:
+    prompt: "ἦμεν è «eravamo». Che cosa dice del suo maestro e di sé?"
+    answers: ["«Eravamo amici; ma ora sono solo.»"]
+    distractors: ["«Erano amici; ma ora lui è solo.»", "«Siamo amici; ma prima ero solo.»", "«Eravamo soli; ma ora siamo amici.»"]
+  island-story-8:
+    prompt: "ὅπου è «dove». Che cosa risponde il bambino?"
+    answers: ["«Non sei solo: dove sei tu, infatti, là siamo anche noi.»"]
+    distractors: ["«Non eri solo: dove eravamo noi, infatti, là eri anche tu.»", "«Non sono solo: dove sono io, infatti, là sei anche tu.»", "«Sei solo: dove siamo noi, infatti, tu non ci sei.»"]
+  island-parse-1: { prompt: "Presente o imperfetto? Indica la forma della parola evidenziata." }
+  island-parse-2: { prompt: "E qui? Indica la forma della parola evidenziata." }
+  island-fill-1:
+    prompt: "ἔρημος ha due sole uscite. Completa l’aggettivo."
+    translation: "Il villaggio era deserto."
+  island-fill-2:
+    prompt: "Completa l’aggettivo."
+    translation: "I marinai erano esperti."
+  island-inflect-1: { prompt: "«Erano»: scrivi questa forma del verbo." }
+  island-inflect-2: { prompt: "«Eravamo»: scrivi questa forma del verbo." }
+  island-form-1:
+    prompt: "Completa la frase: «Tu eri saggio.»"
+    answers: ["ἦσθα"]
+    distractors: ["εἶ", "ἦτε", "ἦσαν"]
+  island-form-2:
+    prompt: "Completa la frase: «La strada era lunga.»"
+    answers: ["μακρὰ"]
+    distractors: ["μακρὸς", "μακρὸν", "μακραὶ"]
+  island-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Lo schiavo portava un remo e una vela alla nave."]
+    distractors: ["Lo schiavo porta un remo e una vela fuori dalla nave.", "Gli schiavi portavano dei remi alla riva.", "La nave portava lo schiavo e i marinai."]
+  island-motto:
+    prompt: "Le prime parole del Vangelo di Giovanni. Le conosci tutte. Che cosa dicono?"
+    answers: ["In principio era il Verbo."]
+    distractors: ["La parola è il principio di tutto.", "Il Verbo era senza principio.", "In principio non c’erano parole."]

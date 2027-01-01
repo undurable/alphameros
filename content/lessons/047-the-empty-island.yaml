@@ -1,0 +1,280 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 39: Theodoros describes the island as his teacher found it; the
+# child asks whether he was there too.
+# Closing line: ἐν ἀρχῇ ἦν ὁ λόγος, John 1:1; public domain (Westcott and
+# Hort), edition to record in review.
+id: the-empty-island
+order: 47
+title: The empty island
+objectives:
+  - "Say how things were: ἦν, ἦσαν"
+  - "Learn the whole imperfect of εἰμί"
+  - "Follow the story: an island in the middle of the sea"
+lemmaIds: [ekei, hopou, engys, proteron, eremos, hypselos, makros, mesos, krene]
+patternIds: [eimi-imperfect]
+exercises:
+  - id: island-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: ekei }
+      - { itemType: lemma, itemId: hopou }
+      - { itemType: lemma, itemId: engys }
+      - { itemType: lemma, itemId: proteron }
+      - { itemType: lemma, itemId: eremos }
+  - id: island-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: hypselos }
+      - { itemType: lemma, itemId: makros }
+      - { itemType: lemma, itemId: mesos }
+      - { itemType: lemma, itemId: krene }
+      - { itemType: lemma, itemId: akte }
+  - id: island-story-1
+    type: read-greek
+    prompt: "Chapter thirty-nine. ἦν is “was”; πρότερον, “before”; ἔρημος, “deserted”. What does Theodoros say?"
+    greek: «πρότερον ἡ νῆσος ἔρημος ἦν.»
+    answers: ["“Before, the island was deserted.”"]
+    distractors: ["“Now the island is deserted.”", "“Before, the islands were deserted.”", "“Before, the island was beautiful.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: proteron }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: eremos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+  - id: island-story-2
+    type: read-greek
+    prompt: "ἐν μέσῃ τῇ νήσῳ is “in the middle of the island”; ὑψηλός is “high”. What does this mean?"
+    greek: «ἐν μέσῃ τῇ νήσῳ ὑψηλὸν ἱερὸν ἦν.»
+    answers: ["“In the middle of the island there was a high temple.”"]
+    distractors: ["“In the middle of the temple there was a high tree.”", "“In the middle of the island there is a small temple.”", "“The high temple was far from the island.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: mesos }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: hypselos }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: adjective-position }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: island-story-3
+    type: read-greek
+    prompt: "ἐγγύς with the genitive is “near”; κρήνη is a spring. What does this mean?"
+    greek: «ἐγγὺς τοῦ ἱεροῦ κρήνη ἦν, καὶ τὸ ὕδωρ καθαρὸν ἦν.»
+    answers: ["“Near the temple there was a spring, and the water was clean.”"]
+    distractors: ["“Near the spring there was a temple, and the road was clean.”", "“In the temple there is a spring, and the water is clean.”", "“Near the temple there were springs, but the water was not clean.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: engys }
+      - { itemType: lemma, itemId: hieron }
+      - { itemType: lemma, itemId: krene }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: hydor }
+      - { itemType: lemma, itemId: katharos }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: island-story-4
+    type: read-greek
+    prompt: "ἦσαν is “they were”; ἐκεῖ, “there”; μακρός, “long”. What does this mean?"
+    greek: «ἐκεῖ οἱ μαθηταὶ ὀλίγοι ἦσαν, ἡ δὲ ὁδὸς μακρά.»
+    answers: ["“The pupils there were few, and the road was long.”"]
+    distractors: ["“The pupils there were many, and the road was easy.”", "“The pupils there are few, and the book is long.”", "“The pupil was there alone, and the road was long.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ekei }
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: oligos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: makros }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: first-declension-masculine }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: island-story-5
+    type: read-greek
+    prompt: "ἦσθα is “you were”, one person. What does the child ask?"
+    greek: «ἆρα καὶ σὺ μετὰ τοῦ διδασκάλου ἦσθα;»
+    answers: ["“Were you with your teacher too?”"]
+    distractors: ["“Was he with the teacher too?”", "“Are you with your teacher too?”", "“Were you coming after the teacher?”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: island-story-6
+    type: read-greek
+    prompt: "ἦν can be “I” too: the next verb tells you. What does Theodoros answer?"
+    greek: «οὐκ ἦν ἐκεῖ· νέος γὰρ ἦν, καὶ ἐνθάδε ἔμενον.»
+    answers: ["“I was not there; for I was young, and I was staying here.”"]
+    distractors: ["“He was not here; for he was young, and he was staying there.”", "“I am not there; for I am old, and I am staying here.”", "“I was there; for I was young, and I was not staying here.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: ekei }
+      - { itemType: lemma, itemId: neos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: enthade }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: negation }
+  - id: island-story-7
+    type: read-greek
+    prompt: "ἦμεν is “we were”. What does he say about his teacher and himself?"
+    greek: «φίλοι ἦμεν· νῦν δὲ μόνος εἰμί.»
+    answers: ["“We were friends; but now I am alone.”"]
+    distractors: ["“They were friends; but now he is alone.”", "“We are friends; but before I was alone.”", "“We were alone; but now we are friends.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: monos }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: island-story-8
+    type: read-greek
+    prompt: "ὅπου is “where”. What does the child answer?"
+    greek: «οὐ μόνος εἶ· ὅπου γὰρ σὺ εἶ, ἐκεῖ καὶ ἡμεῖς ἐσμεν.»
+    answers: ["“You are not alone; for where you are, there we are too.”"]
+    distractors: ["“You were not alone; for where we were, there you were too.”", "“I am not alone; for where I am, there you are too.”", "“You are alone; for where we are, you are not.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: monos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: hopou }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: ekei }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: island-parse-1
+    type: parse
+    prompt: "Present or imperfect? Name the form of the marked word."
+    greek: αἱ πύλαι ὑψηλαὶ ἦσαν.
+    form: ἦσαν
+    answer: { person: '3', number: pl, tense: impf }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: pyle }
+      - { itemType: lemma, itemId: hypselos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+  - id: island-parse-2
+    type: parse
+    prompt: "And here? Name the form of the marked word."
+    greek: ὑμεῖς ἐλεύθεροί ἐστε.
+    form: ἐστε
+    answer: { person: '2', number: pl, tense: pres }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: eleutheros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+      - { itemType: pattern, itemId: eimi-imperfect }
+  - id: island-fill-1
+    type: fill-ending
+    prompt: "ἔρημος has two endings only. Complete the adjective."
+    text: ἡ κώμη ἔρημ[[ος]] ἦν.
+    distractors: [η, ον, οι]
+    translation: "The village was deserted."
+    itemRefs:
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: eremos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+      - { itemType: pattern, itemId: eimi-imperfect }
+  - id: island-fill-2
+    type: fill-ending
+    prompt: "Complete the adjective."
+    text: οἱ ναῦται ἔμπειρ[[οι]] ἦσαν.
+    distractors: [ος, ους, α]
+    translation: "The sailors were experienced."
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: empeiros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: island-inflect-1
+    type: inflect
+    prompt: "“They were”: write this form of the verb."
+    greek: εἰμί
+    parse: { person: '3', number: pl, tense: impf }
+    forms: [ἦσαν]
+    itemRefs:
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+  - id: island-inflect-2
+    type: inflect
+    prompt: "“We were”: write this form of the verb."
+    greek: εἰμί
+    parse: { person: '1', number: pl, tense: impf }
+    forms: [ἦμεν]
+    itemRefs:
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+  - id: island-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “You were wise.” (one person)"
+    greek: σὺ σοφὸς ….
+    answers: ["ἦσθα"]
+    distractors: ["εἶ", "ἦτε", "ἦσαν"]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: sophos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+  - id: island-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The road was long.”"
+    greek: ἡ ὁδὸς … ἦν.
+    answers: ["μακρὰ"]
+    distractors: ["μακρὸς", "μακρὸν", "μακραὶ"]
+    itemRefs:
+      - { itemType: lemma, itemId: hodos }
+      - { itemType: lemma, itemId: makros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: island-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: ὁ δοῦλος κώπην καὶ ἱστίον εἰς τὸ πλοῖον ἔφερεν.
+    answers: ["The slave was carrying an oar and a sail to the ship."]
+    distractors: ["The slave is carrying an oar and a sail out of the ship.", "The slaves were carrying oars to the shore.", "The ship was carrying the slave and the sailors."]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: kope }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: histion }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: imperfect-active }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: island-motto
+    type: read-greek
+    prompt: "The first words of the Gospel of John. You know them all. What do they say?"
+    greek: ἐν ἀρχῇ ἦν ὁ λόγος.
+    answers: ["In the beginning was the Word."]
+    distractors: ["The word is the beginning of all.", "The Word was without beginning.", "In the beginning there were no words."]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: arche }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: logos }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: prepositions-one-case }

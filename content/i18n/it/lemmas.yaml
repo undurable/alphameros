@@ -396,3 +396,13 @@ kope: { gloss: 'remo' }
 histion: { gloss: 'vela' }
 akte: { gloss: 'riva, costa' }
 hedeos: { gloss: 'volentieri, con piacere' }
+# 46-the-empty-island
+ekei: { gloss: 'là, lì' }
+hopou: { gloss: 'dove (nel luogo in cui)' }
+engys: { gloss: 'vicino (con il genitivo)' }
+proteron: { gloss: 'prima, in precedenza' }
+eremos: { gloss: 'deserto, vuoto', derivatives: [eremita] }
+hypselos: { gloss: 'alto' }
+makros: { gloss: 'lungo', derivatives: [macroscopico] }
+mesos: { gloss: 'medio, che sta in mezzo', derivatives: [Mesopotamia] }
+krene: { gloss: 'fonte, fontana' }
