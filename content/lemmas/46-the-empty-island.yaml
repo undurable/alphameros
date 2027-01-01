@@ -1,0 +1,80 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: ekei
+    greek: ἐκεῖ
+    translit: ekei
+    gloss: there
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-47
+  - id: hopou
+    greek: ὅπου
+    translit: hopou
+    gloss: where (in the place where)
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-47
+  - id: engys
+    greek: ἐγγύς
+    translit: engys
+    gloss: near (with the genitive)
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-47
+  - id: proteron
+    greek: πρότερον
+    translit: proteron
+    gloss: before, earlier
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-47
+  - id: eremos
+    greek: ἔρημος
+    translit: erēmos
+    gloss: deserted, empty
+    pos: adj
+    derivatives: [hermit]
+    stage: 2
+    tags:
+      - lesson-47
+  - id: hypselos
+    greek: ὑψηλός
+    translit: hypsēlos
+    gloss: high, tall
+    pos: adj
+    stage: 2
+    tags:
+      - lesson-47
+  - id: makros
+    greek: μακρός
+    translit: makros
+    gloss: long
+    pos: adj
+    derivatives: [macron, macroscopic]
+    stage: 2
+    tags:
+      - lesson-47
+  - id: mesos
+    greek: μέσος
+    translit: mesos
+    gloss: middle, in the middle
+    pos: adj
+    derivatives: [Mesopotamia]
+    stage: 2
+    tags:
+      - lesson-47
+  - id: krene
+    greek: κρήνη
+    translit: krēnē
+    gloss: spring, fountain
+    pos: noun
+    genitive: κρήνης
+    gender: f
+    stage: 2
+    tags:
+      - lesson-47

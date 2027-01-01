@@ -1,0 +1,270 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 38: while the ship is made ready, Theodoros tells the little
+# thief about his own teacher, who used to go down to the sea.
+# Closing line: ὁ πολὺς ὄχλος ἤκουεν αὐτοῦ ἡδέως, Mark 12:37; public domain
+# (Westcott and Hort), edition to record in review.
+id: the-teachers-teacher
+order: 46
+title: The teacher's teacher
+objectives:
+  - "Read the imperfect of verbs that begin with a vowel: ἀκούω, ἤκουον"
+  - "Learn two that go their own way: εἶχον, I had, and ηὕρισκον, I was finding"
+  - "Follow the story: the teacher who looked at the sea"
+lemmaIds: [elpizo, onomazo, elauno, harpazo, archo, kope, histion, akte, hedeos]
+patternIds: [temporal-augment]
+exercises:
+  - id: teacher-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: elpizo }
+      - { itemType: lemma, itemId: onomazo }
+      - { itemType: lemma, itemId: elauno }
+      - { itemType: lemma, itemId: harpazo }
+      - { itemType: lemma, itemId: archo }
+  - id: teacher-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: kope }
+      - { itemType: lemma, itemId: histion }
+      - { itemType: lemma, itemId: akte }
+      - { itemType: lemma, itemId: hedeos }
+      - { itemType: lemma, itemId: homou }
+  - id: teacher-story-1
+    type: read-greek
+    prompt: "Chapter thirty-eight. ἄγω begins with a vowel, so the vowel grows long: ἦγον. ἀκτή is the shore. What does Theodoros say?"
+    greek: «ὁ ἐμὸς διδάσκαλος ἡμᾶς πρὸς τὴν ἀκτὴν ἦγεν.»
+    answers: ["“My teacher used to lead us to the shore.”"]
+    distractors: ["“My teacher leads us to the shore.”", "“We used to lead our teacher to the shore.”", "“My teachers used to lead me away from the shore.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: emos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: akte }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: teacher-story-2
+    type: read-greek
+    prompt: "ἀκούω takes the genitive of the person you listen to; ὀνομάζω is “I call”. What does this mean?"
+    greek: «τῶν ναυτῶν ἠκούομεν, καὶ φίλους ἡμᾶς ὠνόμαζον.»
+    answers: ["“We used to listen to the sailors, and they called us friends.”"]
+    distractors: ["“The sailors used to listen to us, and we called them friends.”", "“We listen to the sailors, and they call us friends.”", "“We used to hear our friends, and they called us sailors.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: onomazo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: personal-pronouns }
+      - { itemType: pattern, itemId: first-declension-masculine }
+  - id: teacher-story-3
+    type: read-greek
+    prompt: "κώπη is an oar; ἐλαύνω, “I drive”; ἄρχω with the genitive, “I command”. What does this mean?"
+    greek: «οἱ μὲν ναῦται ταῖς κώπαις τὸ πλοῖον ἤλαυνον, ὁ δὲ κυβερνήτης αὐτῶν ἦρχεν.»
+    answers: ["“The sailors drove the ship with the oars, and the helmsman commanded them.”"]
+    distractors: ["“The helmsman drove the ship with the oars, and the sailors commanded him.”", "“The sailors carried the oars to the ship, and the helmsman followed them.”", "“The sailors drive the ship with the oars, and the helmsman commands them.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: kope }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: elauno }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: kybernetes }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: archo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: teacher-story-4
+    type: read-greek
+    prompt: "ἔχω goes its own way: εἶχον, “I had”. ἱστίον is a sail. What does this mean?"
+    greek: «τὸ πλοῖον λευκὸν ἱστίον εἶχεν.»
+    answers: ["“The ship had a white sail.”"]
+    distractors: ["“The ship has a white sail.”", "“The ships had white sails.”", "“The white ship had no sail.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: leukos }
+      - { itemType: lemma, itemId: histion }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: adjective-agreement }
+  - id: teacher-story-5
+    type: read-greek
+    prompt: "ἁρπάζω is “I snatch”. Its breathing stays rough. What does this mean?"
+    greek: «ὁ δὲ ἄνεμος πολλάκις τὸ ἱστίον ἥρπαζεν.»
+    answers: ["“And the wind often snatched the sail away.”"]
+    distractors: ["“And the wind never snatched the sail away.”", "“And the sail often stopped the wind.”", "“And the wind often snatches the oars away.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: pollakis }
+      - { itemType: lemma, itemId: histion }
+      - { itemType: lemma, itemId: harpazo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: teacher-story-6
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: «ὁ διδάσκαλος εἰς τὴν νῆσον βαίνειν ἤθελεν.»
+    answers: ["“The teacher wanted to go to the island.”"]
+    distractors: ["“The teacher wants to go to the island.”", "“The teacher did not want to leave the island.”", "“The teachers wanted to stay on the island.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: teacher-story-7
+    type: read-greek
+    prompt: "ἐλπίζω is “I hope for”. Why did he want to go?"
+    greek: «πόλεμος γὰρ τὴν χώραν εἶχεν, αὐτὸς δὲ εἰρήνην ἤλπιζεν.»
+    answers: ["“For war held the country, but he hoped for peace.”"]
+    distractors: ["“For peace held the country, but he hoped for war.”", "“For war holds the country, and we hope for peace.”", "“For he had land, but he hoped for gold.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: chora }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: eirene }
+      - { itemType: lemma, itemId: elpizo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: teacher-story-8
+    type: read-greek
+    prompt: "ἡδέως is “with pleasure”. What does this mean?"
+    greek: ὁ παῖς τοῦ Θεοδώρου ἡδέως ἤκουεν.
+    answers: ["The child was listening to Theodoros with pleasure."]
+    distractors: ["Theodoros was listening to the child with pleasure.", "The child is listening to Theodoros with pleasure.", "Theodoros' child was speaking with pleasure."]
+    itemRefs:
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: hedeos }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: teacher-parse-1
+    type: parse
+    prompt: "Present or imperfect? Name the form of the marked word."
+    greek: οἱ δοῦλοι τὸν ἵππον ἦγον.
+    form: ἦγον
+    answer: { person: '3', number: pl, tense: impf }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: temporal-augment }
+  - id: teacher-parse-2
+    type: parse
+    prompt: "Look at the first letter. Name the form of the marked word."
+    greek: τὴν φωνὴν ἀκούομεν.
+    form: ἀκούομεν
+    answer: { person: '1', number: pl, tense: pres }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: phone }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: present-active }
+  - id: teacher-fill-1
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: σὺ τὰ πρόβατα ἤλαυν[[ες]].
+    distractors: [ον, εν, ομεν]
+    translation: "You were driving the sheep."
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: probaton }
+      - { itemType: lemma, itemId: elauno }
+      - { itemType: pattern, itemId: temporal-augment }
+  - id: teacher-fill-2
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ἡμεῖς τὴν νίκην ἠλπίζ[[ομεν]].
+    distractors: [ετε, ον, εν]
+    translation: "We were hoping for victory."
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: nike }
+      - { itemType: lemma, itemId: elpizo }
+      - { itemType: pattern, itemId: temporal-augment }
+  - id: teacher-inflect-1
+    type: inflect
+    prompt: "“I was hearing”: write this form of the verb."
+    greek: ἀκούω
+    parse: { person: '1', number: sg, tense: impf }
+    forms: [ἤκουον]
+    itemRefs:
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: temporal-augment }
+  - id: teacher-inflect-2
+    type: inflect
+    prompt: "“We were leading”: write this form of the verb."
+    greek: ἄγω
+    parse: { person: '1', number: pl, tense: impf }
+    forms: [ἤγομεν]
+    itemRefs:
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: temporal-augment }
+  - id: teacher-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The stranger had gold.”"
+    greek: ὁ ξένος χρυσὸν ….
+    answers: ["εἶχεν"]
+    distractors: ["ἔχει", "εἶχον", "εἴχομεν"]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: chrysos }
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: temporal-augment }
+  - id: teacher-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The soldiers wanted to run away.”"
+    greek: οἱ στρατιῶται φεύγειν ….
+    answers: ["ἤθελον"]
+    distractors: ["ἐθέλουσιν", "ἤθελεν", "ἠθέλομεν"]
+    itemRefs:
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: pheugo }
+      - { itemType: lemma, itemId: ethelo }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: teacher-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: τὰ ἱμάτια ὑπὸ τῶν οἰκετῶν φυλάττεται.
+    answers: ["The cloaks are guarded by the servants."]
+    distractors: ["The cloaks are under the servants.", "The servants guard themselves with cloaks.", "The servant is guarded by his cloak."]
+    itemRefs:
+      - { itemType: lemma, itemId: himation }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: oiketes }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: passive-agent }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: teacher-motto
+    type: read-greek
+    prompt: "From the Gospel of Mark: Jesus is teaching in the temple. ὁ πολὺς ὄχλος is “the great crowd”. What does it say?"
+    greek: ὁ πολὺς ὄχλος ἤκουεν αὐτοῦ ἡδέως.
+    answers: ["The great crowd was listening to him with pleasure."]
+    distractors: ["The great crowd was not listening to him.", "He was listening to the great crowd with pleasure.", "The great crowd is following him with pleasure."]
+    itemRefs:
+      - { itemType: lemma, itemId: polys }
+      - { itemType: lemma, itemId: ochlos }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: hedeos }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: autos }

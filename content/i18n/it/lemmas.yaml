@@ -386,3 +386,62 @@ dakryon: { gloss: 'lacrima' }
 aitia: { gloss: 'causa, motivo; colpa', derivatives: [eziologia] }
 syngnome: { gloss: 'perdono' }
 homou: { gloss: 'insieme' }
+# 45-the-teachers-teacher
+elpizo: { gloss: 'spero' }
+onomazo: { gloss: 'nomino, chiamo', derivatives: [onomastico] }
+elauno: { gloss: 'spingo, guido; remo' }
+harpazo: { gloss: 'afferro, strappo via' }
+archo: { gloss: 'comando, governo (+ genitivo); comincio', derivatives: [monarca] }
+kope: { gloss: 'remo' }
+histion: { gloss: 'vela' }
+akte: { gloss: 'riva, costa' }
+hedeos: { gloss: 'volentieri, con piacere' }
+# 46-the-empty-island
+ekei: { gloss: 'là, lì' }
+hopou: { gloss: 'dove (nel luogo in cui)' }
+engys: { gloss: 'vicino (con il genitivo)' }
+proteron: { gloss: 'prima, in precedenza' }
+eremos: { gloss: 'deserto, vuoto', derivatives: [eremita] }
+hypselos: { gloss: 'alto' }
+makros: { gloss: 'lungo', derivatives: [macroscopico] }
+mesos: { gloss: 'medio, che sta in mezzo', derivatives: [Mesopotamia] }
+krene: { gloss: 'fonte, fontana' }
+# 47-anger-and-joy
+poreuomai: { gloss: 'vado, viaggio' }
+aspazomai: { gloss: 'saluto, abbraccio' }
+euchomai: { gloss: 'prego (+ dativo); auguro' }
+orgizomai: { gloss: 'mi arrabbio (+ dativo)' }
+orge: { gloss: 'ira' }
+lype: { gloss: 'dolore, tristezza' }
+chara: { gloss: 'gioia' }
+stephanos: { gloss: 'corona', derivatives: [Stefano] }
+# 48-the-chest
+katabaino: { gloss: 'scendo' }
+anabaino: { gloss: 'salgo, mi imbarco' }
+eisphero: { gloss: 'porto dentro' }
+apopempo: { gloss: 'mando via, congedo' }
+syllego: { gloss: 'raccolgo' }
+ballo: { gloss: 'getto, lancio', derivatives: [balistica] }
+ekballo: { gloss: 'butto fuori' }
+phortion: { gloss: 'peso, (plurale) carico' }
+kibotos: { gloss: 'cassa' }
+# 49-the-last-evening
+selene: { gloss: 'luna', derivatives: [selenio] }
+astron: { gloss: 'stella, astro', derivatives: [astronomia] }
+sige: { gloss: 'silenzio' }
+opse: { gloss: 'tardi' }
+# 50-hold-him-back
+speudo: { gloss: 'mi affretto' }
+anankazo: { gloss: 'costringo' }
+spoude: { gloss: 'fretta; serietà, impegno' }
+hesychia: { gloss: 'quiete, calma' }
+eniote: { gloss: 'talvolta' }
+hama: { gloss: 'nello stesso tempo; insieme a (+ dativo)' }
+molis: { gloss: 'a stento, a fatica' }
+exaiphnes: { gloss: 'all’improvviso' }
+# 51-the-lioness
+leaina: { gloss: 'leonessa' }
+leon: { gloss: 'leone', derivatives: [camaleonte] }
+alopex: { gloss: 'volpe', derivatives: [alopecia] }
+tikto: { gloss: 'partorisco, genero' }
+phemi: { gloss: 'dico', derivatives: [profeta, eufemismo] }

@@ -1,0 +1,52 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: leaina
+    greek: λέαινα
+    translit: leaina
+    gloss: lioness
+    pos: noun
+    genitive: λεαίνης
+    gender: f
+    stage: 2
+    tags:
+      - lesson-52
+  - id: leon
+    greek: λέων
+    translit: leōn
+    gloss: lion
+    pos: noun
+    genitive: λέοντος
+    gender: m
+    derivatives: [chameleon]
+    stage: 2
+    tags:
+      - lesson-52
+  - id: alopex
+    greek: ἀλώπηξ
+    translit: alōpēx
+    gloss: fox
+    pos: noun
+    genitive: ἀλώπεκος
+    gender: f
+    derivatives: [alopecia]
+    stage: 2
+    tags:
+      - lesson-52
+  - id: tikto
+    greek: τίκτω
+    translit: tiktō
+    gloss: I give birth to
+    pos: verb
+    stage: 2
+    tags:
+      - lesson-52
+  - id: phemi
+    greek: φημί
+    translit: phēmi
+    gloss: I say
+    pos: verb
+    derivatives: [prophet, euphemism]
+    stage: 2
+    tags:
+      - lesson-52

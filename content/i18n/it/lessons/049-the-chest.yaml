@@ -1,0 +1,68 @@
+# Italian: content/lessons/049-the-chest.yaml. License: CC BY-SA 4.0.
+id: the-chest
+title: La cassa
+objectives:
+  - "Smontare i verbi con prefisso: κατα-βαίνω, scendo"
+  - "Trovare l’aumento dopo il prefisso: κατ-έ-βαινον"
+  - "Seguire la storia: qualcuno si nasconde fra il carico"
+exercises:
+  chest-match-1: { prompt: Abbina ogni parola al suo significato }
+  chest-match-2: { prompt: Abbina ogni parola al suo significato }
+  chest-story-1:
+    prompt: "Capitolo quarantunesimo. κατά + βαίνω è «scendo». La ἐ- si infila in mezzo: κατ-έ-βαινον. Che cosa significa?"
+    answers: ["Gli amici scendevano alla riva."]
+    distractors: ["Gli amici scendono alla riva.", "Gli amici salivano dalla riva.", "L’amico scendeva al fiume."]
+  chest-story-2:
+    prompt: "φορτία è il carico, κιβωτός una cassa; εἰσφέρω è «porto dentro». Che cosa significa?"
+    answers: ["Gli schiavi portavano nella nave il carico e una cassa."]
+    distractors: ["Gli schiavi portavano fuori dalla nave il carico e la cassa.", "Lo schiavo porta nella nave il carico e una cassa.", "Gli schiavi nascondevano una cassa nella casa."]
+  chest-story-3:
+    prompt: "σύν + λέγω dà συλλέγω, «raccolgo»; davanti a ἐ- torna la ν: συν-έ-λεγον. Che cosa significa?"
+    answers: ["Mnesiteo raccoglieva penne e fogli di papiro."]
+    distractors: ["Mnesiteo comprava penne e fogli di papiro.", "Mnesiteo raccoglie penne e libri.", "Mnesiteo parlava di penne e di papiro."]
+  chest-story-4:
+    prompt: "ἀνά + βαίνω è «salgo, mi imbarco». Che cosa faceva il bambino?"
+    answers: ["Ma il bambino saliva sulla nave e si nascondeva fra il carico."]
+    distractors: ["Ma il bambino scendeva dalla nave e si nascondeva in casa.", "Ma i bambini salgono sulla nave e nascondono il carico.", "Ma il bambino nascondeva la cassa e andava a casa."]
+  chest-story-5:
+    prompt: "ἐκ + βάλλω è «butto fuori»; davanti a ἐ- diventa ἐξ: ἐξ-έ-βαλλον. Succede più volte. Che cosa significa?"
+    answers: ["I marinai lo trovavano e lo buttavano fuori ogni volta."]
+    distractors: ["I marinai lo cercavano, ma lui fuggiva.", "Lui trovava i marinai e li buttava fuori ogni volta.", "I marinai lo trovano e buttano fuori il carico."]
+  chest-story-6:
+    prompt: "βάλλω è «getto». Che cosa significa?"
+    answers: ["Il bambino era arrabbiato e gettava pietre nel mare."]
+    distractors: ["Il bambino era contento e gettava pietre fuori dal mare.", "Il bambino è arrabbiato e getta il mantello nel mare.", "I marinai erano arrabbiati e gettavano pietre al bambino."]
+  chest-story-7:
+    prompt: "Conosci ἀνα-γιγνώσκω da molto. Che cosa significa?"
+    answers: ["Ma Teodoro leggeva una storia ad alta voce, e il bambino ascoltava con piacere."]
+    distractors: ["Ma il bambino leggeva una storia ad alta voce, e Teodoro ascoltava con piacere.", "Ma Teodoro legge una storia ad alta voce, e il bambino non ascolta.", "Ma Teodoro scriveva una storia, e il bambino dormiva."]
+  chest-story-8:
+    prompt: "ἀποπέμπω è «mando via». Che cosa dice Teodoro del mare?"
+    answers: ["«Il mare mandava via molti marinai, ma li riportava anche a casa.»"]
+    distractors: ["«Il mare manda via molti marinai, e non li riporta a casa.»", "«Molti marinai mandavano via i figli, ma non per mare.»", "«Il mare riportava a casa pochi marinai.»"]
+  chest-parse-1: { prompt: "Presente o imperfetto? Indica la forma della parola evidenziata." }
+  chest-parse-2: { prompt: "Guarda fra il prefisso e il verbo. Indica la forma della parola evidenziata." }
+  chest-fill-1:
+    prompt: "Completa il verbo."
+    translation: "Io leggevo la lettera."
+  chest-fill-2:
+    prompt: "Completa il verbo."
+    translation: "Noi portavamo dentro la legna."
+  chest-inflect-1: { prompt: "«Scendevo»: scrivi questa forma del verbo." }
+  chest-inflect-2: { prompt: "«Mandavano via»: scrivi questa forma del verbo." }
+  chest-form-1:
+    prompt: "Completa la frase: «I marinai buttavano fuori il carico.»"
+    answers: ["ἐξέβαλλον"]
+    distractors: ["ἐκβάλλουσιν", "ἐξέβαλλεν", "ἐξεβάλλομεν"]
+  chest-form-2:
+    prompt: "Completa la frase: «Il contadino raccoglieva i frutti.»"
+    answers: ["συνέλεγεν"]
+    distractors: ["συλλέγει", "συνέλεγον", "συνέλεγες"]
+  chest-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Le fanciulle pregavano la dea e portavano corone."]
+    distractors: ["Le fanciulle pregano la dea e portano corone.", "La dea dava alle fanciulle delle corone.", "La fanciulla pregava gli dèi e portava una corona."]
+  chest-motto:
+    prompt: "Senofonte su Socrate. τῶν ἀνθρωπείων è «le cose umane»; διελέγετο, «conversava» (δια-λέγομαι). Che cosa dice?"
+    answers: ["Lui invece conversava sempre delle cose umane."]
+    distractors: ["Lui invece non parlava mai delle cose umane.", "Le stesse persone invece parlavano sempre degli dèi.", "Lui invece fuggiva sempre dagli esseri umani."]

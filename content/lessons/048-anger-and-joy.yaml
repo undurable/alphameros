@@ -1,0 +1,278 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 40: the friends come to say goodbye, and the child is angry
+# because Mnesitheos is leaving.
+# The imperfect of ἔρχομαι is left out on purpose: Attic prose uses ᾖα.
+# Closing line: Διὸς δ’ ἐτελείετο βουλή, Homer, Iliad 1.5; public domain,
+# edition to record in review.
+id: anger-and-joy
+order: 48
+title: Anger and joy
+objectives:
+  - "Read the imperfect of the verbs in -ομαι: ἐβουλόμην, I wanted"
+  - "Know its endings: -όμην, -ου, -ετο; -όμεθα, -εσθε, -οντο"
+  - "Follow the story: a farewell, with one angry child"
+lemmaIds: [poreuomai, aspazomai, euchomai, orgizomai, orge, lype, chara, stephanos]
+patternIds: [imperfect-middle]
+exercises:
+  - id: joy-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: poreuomai }
+      - { itemType: lemma, itemId: aspazomai }
+      - { itemType: lemma, itemId: euchomai }
+      - { itemType: lemma, itemId: orgizomai }
+  - id: joy-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: orge }
+      - { itemType: lemma, itemId: lype }
+      - { itemType: lemma, itemId: chara }
+      - { itemType: lemma, itemId: stephanos }
+      - { itemType: lemma, itemId: krene }
+  - id: joy-story-1
+    type: read-greek
+    prompt: "Chapter forty. πορεύομαι is “I go, I travel”; -οντο is “they”, in the past. What does this mean?"
+    greek: οἱ φίλοι εἰς τὴν οἰκίαν τοῦ Θεοδώρου ἐπορεύοντο.
+    answers: ["The friends were going to Theodoros' house."]
+    distractors: ["The friends are going to Theodoros' house.", "The friend was going to Theodoros' house.", "The friends of Theodoros were leaving the house."]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: poreuomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: joy-story-2
+    type: read-greek
+    prompt: "ἀσπάζομαι is “I greet”: its first vowel grows long. στέφανος is a wreath. What does this mean?"
+    greek: ὁ Μνησίθεος αὐτοὺς ἠσπάζετο, ἡ δὲ Μυρρίνη στεφάνους ἔφερεν.
+    answers: ["Mnesitheos was greeting them, and Myrrhine was bringing wreaths."]
+    distractors: ["They were greeting Mnesitheos, and he was bringing Myrrhine wreaths.", "Mnesitheos greets them, and Myrrhine brings a wreath.", "Mnesitheos was leaving them, and Myrrhine was buying wreaths."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: aspazomai }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: myrrhine }
+      - { itemType: lemma, itemId: stephanos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: autos }
+  - id: joy-story-3
+    type: read-greek
+    prompt: "εὔχομαι is “I pray” (εὐχή); its past is ηὐχόμην. What was the priestess doing?"
+    greek: ἡ ἱέρεια τοῖς θεοῖς ηὔχετο· «φυλάττετε τὸ πλοῖον.»
+    answers: ["The priestess was praying to the gods: “Guard the ship.”"]
+    distractors: ["The priestess is praying to the gods: “We guard the ship.”", "The gods were ordering the priestess: “Guard the ship.”", "The priestesses were praying to the goddess: “Guard the sailors.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: hiereia }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: euchomai }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: present-imperative }
+  - id: joy-story-4
+    type: read-greek
+    prompt: "ὀργίζομαι with the dative, “I am angry with”; ὀργή is anger, λύπη grief. What does this mean?"
+    greek: ὁ δὲ παῖς τῷ Μνησιθέῳ ὠργίζετο, καὶ ἡ ὀργὴ λύπη ἐγίγνετο.
+    answers: ["But the child was angry with Mnesitheos, and his anger was turning into grief."]
+    distractors: ["But Mnesitheos was angry with the child, and his grief was turning into anger.", "But the child is not angry with Mnesitheos, and his grief is turning into joy.", "But the child was following Mnesitheos, and there was neither anger nor grief."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: pais }
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: orgizomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: orge }
+      - { itemType: lemma, itemId: lype }
+      - { itemType: lemma, itemId: gignomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: temporal-augment }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: joy-story-5
+    type: read-greek
+    prompt: "-όμην is “I”. What does the child say?"
+    greek: «ἐβουλόμην μετὰ σοῦ βαίνειν.»
+    answers: ["“I wanted to go with you.”"]
+    distractors: ["“You wanted to go with me.”", "“I want to go with you.”", "“We wanted to go after you.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: boulomai }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: joy-story-6
+    type: read-greek
+    prompt: "-ου is “you”, one person. What does Mnesitheos answer?"
+    greek: «σὺ δὲ τὰ γράμματα μανθάνειν ἐβούλου.»
+    answers: ["“But you wanted to learn the letters.”"]
+    distractors: ["“But I wanted to learn the letters.”", "“But you want to write the letters.”", "“But he wanted to teach the letters.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: gramma }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: lemma, itemId: boulomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: present-infinitive }
+  - id: joy-story-7
+    type: read-greek
+    prompt: "The pupil comes closer. What does he say to the child?"
+    greek: «καὶ ἡμεῖς πρότερον ἐμαχόμεθα, νῦν δὲ φίλοι ἐσμέν.»
+    answers: ["“We too used to fight before, but now we are friends.”"]
+    distractors: ["“They too used to fight before, but now they are friends.”", "“We too were friends before, but now we fight.”", "“You too used to fight before, but now you are friends.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: proteron }
+      - { itemType: lemma, itemId: machomai }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: joy-story-8
+    type: read-greek
+    prompt: "χαρά is joy. What does this mean?"
+    greek: ἐν τῇ οἰκίᾳ λύπη καὶ χαρὰ ὁμοῦ ἦσαν.
+    answers: ["In the house grief and joy were together."]
+    distractors: ["In the house there was grief, but no joy.", "In the house anger and grief were together.", "Joy is coming into the house together with grief."]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: lype }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: chara }
+      - { itemType: lemma, itemId: homou }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: joy-parse-1
+    type: parse
+    prompt: "Present or imperfect? Name the form of the marked word."
+    greek: οἱ νεανίαι ἐν τῇ παλαίστρᾳ ἐγυμνάζοντο.
+    form: ἐγυμνάζοντο
+    answer: { person: '3', number: pl, tense: impf }
+    choices: { tense: [pres, impf] }
+    itemRefs:
+      - { itemType: lemma, itemId: neanias }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: palaistra }
+      - { itemType: lemma, itemId: gymnazo }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: middle-voice }
+  - id: joy-parse-2
+    type: parse
+    prompt: "The same endings serve for the passive. Name the form of the marked word."
+    greek: τὸ βιβλίον ὑπὸ τοῦ κλέπτου ἐκλέπτετο.
+    form: ἐκλέπτετο
+    answer: { person: '3', number: sg, voice: pass }
+    choices: { voice: [act, pass] }
+    itemRefs:
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: kleptes }
+      - { itemType: lemma, itemId: klepto }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: passive-agent }
+  - id: joy-fill-1
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ἐγὼ τὸν ξένον ἐδεχ[[όμην]].
+    distractors: [ετο, ου, όμεθα]
+    translation: "I was welcoming the stranger."
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: dechomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+  - id: joy-fill-2
+    type: fill-ending
+    prompt: "“Obeyed” is middle. Complete the verb."
+    text: οἱ πολῖται τοῖς νόμοις ἐπείθ[[οντο]].
+    distractors: [ετο, ον, εσθε]
+    translation: "The citizens used to obey the laws."
+    itemRefs:
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: peitho }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: middle-voice }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: joy-inflect-1
+    type: inflect
+    prompt: "“He was travelling”: write this form of the verb."
+    greek: πορεύομαι
+    parse: { person: '3', number: sg, tense: impf }
+    forms: [ἐπορεύετο]
+    itemRefs:
+      - { itemType: lemma, itemId: poreuomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+  - id: joy-inflect-2
+    type: inflect
+    prompt: "“We were receiving”: write this form of the verb."
+    greek: δέχομαι
+    parse: { person: '1', number: pl, tense: impf }
+    forms: [ἐδεχόμεθα]
+    itemRefs:
+      - { itemType: lemma, itemId: dechomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+  - id: joy-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “The wind was stopping.”"
+    greek: ὁ ἄνεμος ….
+    answers: ["ἐπαύετο"]
+    distractors: ["παύεται", "ἐπαύοντο", "ἔπαυον"]
+    itemRefs:
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: pauo }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: middle-voice }
+  - id: joy-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “You were fighting the soldiers.” (more than one person)"
+    greek: ὑμεῖς τοῖς στρατιώταις ….
+    answers: ["ἐμάχεσθε"]
+    distractors: ["μάχεσθε", "ἐμάχετο", "ἐμαχόμεθα"]
+    itemRefs:
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: machomai }
+      - { itemType: pattern, itemId: imperfect-middle }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: joy-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: πρότερον ἡ κώμη ἔρημος ἦν, νῦν δὲ ἄνθρωποι ἐκεῖ εἰσιν.
+    answers: ["Before, the village was deserted, but now there are people there."]
+    distractors: ["Before, there were people in the village, but now it is deserted.", "The village is deserted, and there are no people there.", "Before, the villages were small, but now there are many people."]
+    itemRefs:
+      - { itemType: lemma, itemId: proteron }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: eremos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: nyn }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: lemma, itemId: ekei }
+      - { itemType: pattern, itemId: eimi-imperfect }
+      - { itemType: pattern, itemId: two-ending-adjectives }
+  - id: joy-motto
+    type: read-greek
+    prompt: "From the opening of Homer's Iliad. Διός is “of Zeus”; ἐτελείετο, “was being fulfilled”. What does it say?"
+    greek: Διὸς δ’ ἐτελείετο βουλή.
+    answers: ["And the plan of Zeus was being fulfilled."]
+    distractors: ["And Zeus was fulfilling his oath.", "And Zeus was hiding his plan.", "And the anger of Zeus was ending."]
+    itemRefs:
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: boule }
+      - { itemType: pattern, itemId: imperfect-middle }

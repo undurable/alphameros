@@ -306,3 +306,63 @@ imperfect-active:
     resto della frase.
   columns: [singolare, plurale]
   rows: [1ª persona, 2ª persona, 3ª persona]
+temporal-augment:
+  title: "L'imperfetto dei verbi che cominciano per vocale"
+  explanation: >-
+    Davanti a una vocale non c'è posto per ἐ-, e allora si allunga la vocale
+    stessa: α ed ε diventano η, ο diventa ω; αι diventa ᾐ, ευ diventa ηυ. Le
+    desinenze non cambiano. ἔχω fa da sé: εἶχον, «avevo».
+  columns: [esempio]
+  rows: [guidavo, ascoltavo, speravo, volevo, nominavo, trovavo, avevo]
+eimi-imperfect:
+  title: 'εἰμί: ero, eri'
+  explanation: >-
+    Il passato di «essere». «Ero» è ἦ nell'attico più antico, e presto anche
+    ἦν, come «era»; questo corso usa ἦν. Queste forme non si appoggiano alla
+    parola precedente: conservano il loro accento.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]
+imperfect-middle:
+  title: "L'imperfetto in -όμην: volevo"
+  explanation: >-
+    I verbi in -ομαι hanno desinenze proprie anche al passato: ἐβουλόμην,
+    «volevo». L'aumento è lo stesso dell'attivo: ἐ- davanti a consonante, la
+    vocale lunga al posto della breve (ἠσπαζόμην). Come al presente, queste
+    forme valgono per il medio e per il passivo.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]
+compound-augment:
+  title: 'I verbi con prefisso: scendevo'
+  explanation: >-
+    Molti verbi sono una preposizione più un verbo: κατά + βαίνω, «scendo».
+    L'aumento sta fra i due: κατ-έ-βαινον. Il prefisso perde l'ultima vocale
+    davanti a ἐ- (la tengono solo περι- e προ-); ἐκ- diventa ἐξ-, e συλ- torna
+    συν-.
+  columns: [esempio]
+  rows:
+    [
+      scendevo,
+      salivo,
+      mandavo via,
+      portavo dentro,
+      buttavo fuori,
+      raccoglievo,
+      leggevo,
+    ]
+imperfect-aspect:
+  title: "Che cosa mostra l'imperfetto: un'azione dall'interno"
+  explanation: >-
+    L'imperfetto non dice che un'azione fu compiuta. La mostra mentre dura
+    (ἔγραφεν, «scriveva»), mentre si ripete (πολλάκις ἔγραφεν, «scriveva
+    spesso») o solo tentata (ἔπειθεν, «cercava di persuadere»). Per un'azione
+    vista intera, avvenuta una volta, il greco ha un altro passato, l'aoristo:
+    arriva nello stadio 3.
+  columns: [esempio]
+  rows:
+    [
+      ora scrive,
+      allora scriveva,
+      scriveva spesso,
+      cercava di persuaderlo,
+      parlava a stento,
+    ]
