@@ -344,3 +344,13 @@ boule: { gloss: 'consiglio, piano; assemblea' }
 horkos: { gloss: 'giuramento' }
 eleutheros: { gloss: 'libero' }
 aristos: { gloss: 'il migliore, ottimo', derivatives: [aristocrazia] }
+# 40-no-wind
+boulomai: { gloss: 'voglio, desidero' }
+erchomai: { gloss: 'vengo, vado' }
+dechomai: { gloss: 'ricevo, accolgo' }
+gignomai: { gloss: 'divento; accado, nasco' }
+hepomai: { gloss: 'seguo (+ dativo)' }
+machomai: { gloss: 'combatto (+ dativo)' }
+ergazomai: { gloss: 'lavoro' }
+kybernetes: { gloss: 'timoniere', derivatives: [cibernetica] }
+enantios: { gloss: 'opposto, contrario' }

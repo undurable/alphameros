@@ -250,3 +250,13 @@ autos:
       il libro di lui,
       il libro di lei,
     ]
+deponent-verbs:
+  title: 'Verbi in -ομαι: vengo, voglio'
+  explanation: >-
+    Alcuni verbi hanno un'altra serie di desinenze, ma significano
+    semplicemente «io faccio»: ἔρχομαι, «vengo», βούλομαι, «voglio». Si
+    chiamano deponenti. Due di questi, ἕπομαι e μάχομαι, vogliono il dativo:
+    ἕπεται τῷ διδασκάλῳ, «segue il maestro». «Tu vuoi» di solito è βούλει, non
+    βούλῃ.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]

@@ -1,0 +1,17 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: deponent-verbs
+stage: 2
+title: 'Verbs in -ομαι: I come, I want'
+explanation: >-
+  Some verbs have another set of endings, though they simply mean “I do”:
+  ἔρχομαι, “I come”, βούλομαι, “I want”. They are called deponent. Two of
+  these, ἕπομαι and μάχομαι, take the dative: ἕπεται τῷ διδασκάλῳ, “he follows
+  the teacher”. “You want” is usually βούλει, not βούλῃ.
+table:
+  columns: [singular, plural]
+  columnParse: [{ number: sg }, { number: pl }]
+  rows:
+    - { label: 1st person, parse: { person: '1' }, forms: [δέχομαι, δεχόμεθα] }
+    - { label: 2nd person, parse: { person: '2' }, forms: [δέχῃ, δέχεσθε] }
+    - { label: 3rd person, parse: { person: '3' }, forms: [δέχεται, δέχονται] }
+related: [present-active]

@@ -1,0 +1,271 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Story, chapter 33: Mnesitheos goes down to the ship with the stranger, but the
+# wind is against them, and they cannot sail. The voyage itself is kept for
+# stage 3 (curriculum.md §5).
+# Closing line: πάντες ἄνθρωποι τοῦ εἰδέναι ὀρέγονται φύσει, Aristotle,
+# Metaphysics 1.1, 980a21, the first words; public domain, edition to record in
+# review.
+id: no-wind
+order: 41
+title: The wrong wind
+objectives:
+  - "Read the verbs in -ομαι that mean I do something: ἔρχομαι, βούλομαι, δέχομαι"
+  - "Know their endings: -ομαι, -ῃ, -εται; -όμεθα, -εσθε, -ονται"
+  - "Follow the story: the ship cannot leave"
+lemmaIds: [boulomai, erchomai, dechomai, gignomai, hepomai, machomai, ergazomai, kybernetes, enantios]
+patternIds: [deponent-verbs]
+exercises:
+  - id: nowind-match-1
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: boulomai }
+      - { itemType: lemma, itemId: erchomai }
+      - { itemType: lemma, itemId: dechomai }
+      - { itemType: lemma, itemId: gignomai }
+      - { itemType: lemma, itemId: hepomai }
+  - id: nowind-match-2
+    type: match
+    prompt: Match each word to its meaning
+    pairs:
+      - { itemType: lemma, itemId: machomai }
+      - { itemType: lemma, itemId: ergazomai }
+      - { itemType: lemma, itemId: kybernetes }
+      - { itemType: lemma, itemId: enantios }
+      - { itemType: lemma, itemId: anemos }
+  - id: nowind-story-1
+    type: read-greek
+    prompt: "Chapter thirty-three. ἔρχομαι is “I come, I go”: -εται is its ending for he or she. What does this mean?"
+    greek: ὁ Μνησίθεος μετὰ τοῦ ξένου εἰς τὸ πλοῖον ἔρχεται.
+    answers: ["Mnesitheos goes to the ship with the stranger."]
+    distractors: ["Mnesitheos comes from the ship after the stranger.", "The stranger goes to the ship without Mnesitheos.", "Mnesitheos and the stranger stay in the ship."]
+    itemRefs:
+      - { itemType: lemma, itemId: mnesitheos }
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: erchomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: nowind-story-2
+    type: read-greek
+    prompt: "κυβερνήτης is the helmsman; δέχομαι, “I receive”. What does this mean?"
+    greek: ὁ κυβερνήτης αὐτοὺς δέχεται καὶ οἶνον παρέχει.
+    answers: ["The helmsman welcomes them and offers them wine."]
+    distractors: ["The helmsman himself is welcomed and drinks wine.", "They welcome the helmsman and offer him wine.", "The helmsman receives wine from them."]
+    itemRefs:
+      - { itemType: lemma, itemId: kybernetes }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: dechomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: parecho }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: autos }
+  - id: nowind-story-3
+    type: read-greek
+    prompt: "βουλόμεθα: who wants? ἐναντίος is “contrary”. What does the stranger say?"
+    greek: «ἡμεῖς μὲν βαίνειν βουλόμεθα, ὁ δὲ ἄνεμος ἐναντίος ἐστίν.»
+    answers: ["“We want to go, but the wind is against us.”"]
+    distractors: ["“You want to go, but the wind is against you.”", "“We want to stay, but the wind is strong.”", "“They want to go, and the wind is good.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: men }
+      - { itemType: lemma, itemId: baino }
+      - { itemType: lemma, itemId: boulomai }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: enantios }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: present-infinitive }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: nowind-story-4
+    type: read-greek
+    prompt: "γίγνομαι is “I become”. What does this mean?"
+    greek: νεφέλαι ἔρχονται, καὶ ἡ ἡμέρα νὺξ γίγνεται.
+    answers: ["Clouds are coming, and the day becomes night."]
+    distractors: ["Clouds are coming, and the night becomes day.", "The clouds are going away, and day is coming.", "Night is coming, and there are no clouds."]
+    itemRefs:
+      - { itemType: lemma, itemId: nephele }
+      - { itemType: lemma, itemId: erchomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: lemma, itemId: nyx }
+      - { itemType: lemma, itemId: gignomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: nominative-and-accusative }
+  - id: nowind-story-5
+    type: read-greek
+    prompt: "μάχομαι takes the dative: you fight “with” someone. What does this mean?"
+    greek: οἱ ναῦται οὐ μάχονται τῷ ἀνέμῳ, ἀλλὰ μένουσιν.
+    answers: ["The sailors do not fight the wind but wait."]
+    distractors: ["The sailors fight the wind and do not wait.", "The sailor does not fight the wind but waits.", "The wind does not fight the sailors but stays."]
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: machomai }
+      - { itemType: lemma, itemId: anemos }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: negation }
+  - id: nowind-story-6
+    type: read-greek
+    prompt: "ἕπομαι, “I follow”, takes the dative too. What does this mean?"
+    greek: ὁ μαθητὴς τοῖς ἑταίροις ἕπεται καὶ ἄρτον αὐτοῖς φέρει.
+    answers: ["The pupil follows his companions and brings them bread."]
+    distractors: ["The companions follow the pupil and bring him bread.", "The pupil leaves his companions and takes their bread.", "The pupils follow their companion and bring him bread."]
+    itemRefs:
+      - { itemType: lemma, itemId: mathetes }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: lemma, itemId: hepomai }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: nowind-story-7
+    type: read-greek
+    prompt: "-ῃ is “you”, one person. What does Mnesitheos ask?"
+    greek: «ἆρα καὶ σὺ ἔρχῃ, ὦ ἑταῖρε;»
+    answers: ["“Are you coming too, comrade?”"]
+    distractors: ["“Is he coming too, comrade?”", "“Am I coming too, comrade?”", "“Are we going too, comrades?”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: erchomai }
+      - { itemType: lemma, itemId: o }
+      - { itemType: lemma, itemId: hetairos }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: vocative }
+  - id: nowind-story-8
+    type: read-greek
+    prompt: "ἐργάζομαι is “I work” (ἔργον). What does the pupil answer?"
+    greek: «οὐκ ἔρχομαι· ἐν γὰρ τῷ ἐργαστηρίῳ ἐργάζομαι.»
+    answers: ["“I am not coming; for I work in the workshop.”"]
+    distractors: ["“I am coming; for I do not work in the workshop.”", "“He is not coming; for he works in the workshop.”", "“We are not coming; for we work in the fields.”"]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: erchomai }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: gar }
+      - { itemType: lemma, itemId: ergasterion }
+      - { itemType: lemma, itemId: ergazomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: negation }
+      - { itemType: pattern, itemId: postpositive-particles }
+  - id: nowind-parse-1
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: οἱ πολῖται τοὺς ξένους δέχονται.
+    form: δέχονται
+    answer: { person: '3', number: pl }
+    itemRefs:
+      - { itemType: lemma, itemId: polites }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: dechomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+  - id: nowind-parse-2
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: τῷ στρατηγῷ ἑπόμεθα.
+    form: ἑπόμεθα
+    answer: { person: '1', number: pl }
+    itemRefs:
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: hepomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+  - id: nowind-fill-1
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ἐγὼ εἰρήνην βούλ[[ομαι]].
+    distractors: [εται, ῃ, ονται]
+    translation: "I want peace."
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: eirene }
+      - { itemType: lemma, itemId: boulomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+  - id: nowind-fill-2
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: οἱ δοῦλοι ἐν τοῖς ἀγροῖς ἐργάζ[[ονται]].
+    distractors: [εται, ομαι, εσθε]
+    translation: "The slaves work in the fields."
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agros }
+      - { itemType: lemma, itemId: ergazomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: nowind-inflect-1
+    type: inflect
+    prompt: "“You come”, to more than one person: write this form of the verb."
+    greek: ἔρχομαι
+    parse: { person: '2', number: pl }
+    forms: [ἔρχεσθε]
+    itemRefs:
+      - { itemType: lemma, itemId: erchomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+  - id: nowind-inflect-2
+    type: inflect
+    prompt: "“It becomes”: write this form of the verb."
+    greek: γίγνομαι
+    parse: { person: '3', number: sg }
+    forms: [γίγνεται]
+    itemRefs:
+      - { itemType: lemma, itemId: gignomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+  - id: nowind-form-1
+    type: read-greek
+    prompt: "Complete the sentence: “We welcome the stranger.”"
+    greek: τὸν ξένον ….
+    answers: ["δεχόμεθα"]
+    distractors: ["δέχονται", "δέχεσθε", "δέχομαι"]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: dechomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+  - id: nowind-form-2
+    type: read-greek
+    prompt: "Complete the sentence: “The children follow their teacher.”"
+    greek: τὰ τέκνα … ἕπεται.
+    answers: ["τῷ διδασκάλῳ"]
+    distractors: ["τὸν διδάσκαλον", "τοῦ διδασκάλου", "ὁ διδάσκαλος"]
+    itemRefs:
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: hepomai }
+      - { itemType: pattern, itemId: deponent-verbs }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: nowind-review-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: αὐτὸς ὁ διδάσκαλος περὶ τῆς ἀρετῆς λέγει.
+    answers: ["The teacher himself speaks about virtue."]
+    distractors: ["The same teacher speaks about virtue.", "The teacher speaks about his virtue.", "The teacher himself speaks against virtue."]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: arete }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: nowind-motto
+    type: read-greek
+    prompt: "The first words of Aristotle's Metaphysics. πάντες is “all”; τοῦ εἰδέναι ὀρέγονται, “reach out for knowing”; φύσει, “by nature”. What does he say?"
+    greek: πάντες ἄνθρωποι τοῦ εἰδέναι ὀρέγονται φύσει.
+    answers: ["All human beings by nature reach out for knowledge."]
+    distractors: ["All human beings by nature run away from knowledge.", "Few human beings know their own nature.", "Nature teaches all human beings."]
+    itemRefs:
+      - { itemType: lemma, itemId: anthropos }
+      - { itemType: pattern, itemId: deponent-verbs }
