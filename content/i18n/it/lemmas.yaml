@@ -406,3 +406,12 @@ hypselos: { gloss: 'alto' }
 makros: { gloss: 'lungo', derivatives: [macroscopico] }
 mesos: { gloss: 'medio, che sta in mezzo', derivatives: [Mesopotamia] }
 krene: { gloss: 'fonte, fontana' }
+# 47-anger-and-joy
+poreuomai: { gloss: 'vado, viaggio' }
+aspazomai: { gloss: 'saluto, abbraccio' }
+euchomai: { gloss: 'prego (+ dativo); auguro' }
+orgizomai: { gloss: 'mi arrabbio (+ dativo)' }
+orge: { gloss: 'ira' }
+lype: { gloss: 'dolore, tristezza' }
+chara: { gloss: 'gioia' }
+stephanos: { gloss: 'corona', derivatives: [Stefano] }

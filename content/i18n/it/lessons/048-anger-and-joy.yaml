@@ -1,0 +1,68 @@
+# Italian: content/lessons/048-anger-and-joy.yaml. License: CC BY-SA 4.0.
+id: anger-and-joy
+title: Ira e gioia
+objectives:
+  - "Leggere l’imperfetto dei verbi in -ομαι: ἐβουλόμην, volevo"
+  - "Conoscere le sue desinenze: -όμην, -ου, -ετο; -όμεθα, -εσθε, -οντο"
+  - "Seguire la storia: un addio, con un bambino arrabbiato"
+exercises:
+  joy-match-1: { prompt: Abbina ogni parola al suo significato }
+  joy-match-2: { prompt: Abbina ogni parola al suo significato }
+  joy-story-1:
+    prompt: "Capitolo quarantesimo. πορεύομαι è «vado, viaggio»; -οντο è «loro», nel passato. Che cosa significa?"
+    answers: ["Gli amici andavano a casa di Teodoro."]
+    distractors: ["Gli amici vanno a casa di Teodoro.", "L’amico andava a casa di Teodoro.", "Gli amici di Teodoro lasciavano la casa."]
+  joy-story-2:
+    prompt: "ἀσπάζομαι è «saluto»: la prima vocale si allunga. στέφανος è una corona. Che cosa significa?"
+    answers: ["Mnesiteo li salutava, e Mirrina portava delle corone."]
+    distractors: ["Loro salutavano Mnesiteo, e lui portava a Mirrina delle corone.", "Mnesiteo li saluta, e Mirrina porta una corona.", "Mnesiteo li lasciava, e Mirrina comprava delle corone."]
+  joy-story-3:
+    prompt: "εὔχομαι è «prego» (εὐχή); al passato ηὐχόμην. Che cosa faceva la sacerdotessa?"
+    answers: ["La sacerdotessa pregava gli dèi: «Proteggete la nave.»"]
+    distractors: ["La sacerdotessa prega gli dèi: «Proteggiamo la nave.»", "Gli dèi ordinavano alla sacerdotessa: «Proteggi la nave.»", "Le sacerdotesse pregavano la dea: «Proteggi i marinai.»"]
+  joy-story-4:
+    prompt: "ὀργίζομαι con il dativo, «mi arrabbio con»; ὀργή è l’ira, λύπη il dolore. Che cosa significa?"
+    answers: ["Ma il bambino era arrabbiato con Mnesiteo, e l’ira diventava dolore."]
+    distractors: ["Ma Mnesiteo era arrabbiato con il bambino, e il dolore diventava ira.", "Ma il bambino non è arrabbiato con Mnesiteo, e il dolore diventa gioia.", "Ma il bambino seguiva Mnesiteo, e non c’erano né ira né dolore."]
+  joy-story-5:
+    prompt: "-όμην è «io». Che cosa dice il bambino?"
+    answers: ["«Volevo venire con te.»"]
+    distractors: ["«Volevi venire con me.»", "«Voglio venire con te.»", "«Volevamo venire dopo di te.»"]
+  joy-story-6:
+    prompt: "-ου è «tu». Che cosa risponde Mnesiteo?"
+    answers: ["«Ma tu volevi imparare le lettere.»"]
+    distractors: ["«Ma io volevo imparare le lettere.»", "«Ma tu vuoi scrivere le lettere.»", "«Ma lui voleva insegnare le lettere.»"]
+  joy-story-7:
+    prompt: "L’allievo si avvicina. Che cosa dice al bambino?"
+    answers: ["«Anche noi prima combattevamo, ma ora siamo amici.»"]
+    distractors: ["«Anche loro prima combattevano, ma ora sono amici.»", "«Anche noi prima eravamo amici, ma ora combattiamo.»", "«Anche voi prima combattevate, ma ora siete amici.»"]
+  joy-story-8:
+    prompt: "χαρά è la gioia. Che cosa significa?"
+    answers: ["Nella casa dolore e gioia erano insieme."]
+    distractors: ["Nella casa c’era dolore, ma non gioia.", "Nella casa ira e dolore erano insieme.", "Nella casa arriva la gioia insieme al dolore."]
+  joy-parse-1: { prompt: "Presente o imperfetto? Indica la forma della parola evidenziata." }
+  joy-parse-2: { prompt: "Le stesse desinenze valgono per il passivo. Indica la forma della parola evidenziata." }
+  joy-fill-1:
+    prompt: "Completa il verbo."
+    translation: "Io accoglievo lo straniero."
+  joy-fill-2:
+    prompt: "«Obbedivano» è medio. Completa il verbo."
+    translation: "I cittadini obbedivano alle leggi."
+  joy-inflect-1: { prompt: "«Viaggiava»: scrivi questa forma del verbo." }
+  joy-inflect-2: { prompt: "«Ricevevamo»: scrivi questa forma del verbo." }
+  joy-form-1:
+    prompt: "Completa la frase: «Il vento cessava.»"
+    answers: ["ἐπαύετο"]
+    distractors: ["παύεται", "ἐπαύοντο", "ἔπαυον"]
+  joy-form-2:
+    prompt: "Completa la frase: «Voi combattevate i soldati.»"
+    answers: ["ἐμάχεσθε"]
+    distractors: ["μάχεσθε", "ἐμάχετο", "ἐμαχόμεθα"]
+  joy-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Prima il villaggio era deserto, ma ora là ci sono persone."]
+    distractors: ["Prima nel villaggio c’erano persone, ma ora è deserto.", "Il villaggio è deserto, e là non ci sono persone.", "Prima i villaggi erano piccoli, ma ora ci sono molte persone."]
+  joy-motto:
+    prompt: "Dall’inizio dell’Iliade di Omero. Διός è «di Zeus»; ἐτελείετο, «si compiva». Che cosa dice?"
+    answers: ["E si compiva il piano di Zeus."]
+    distractors: ["E Zeus compiva il suo giuramento.", "E Zeus nascondeva il suo piano.", "E finiva l’ira di Zeus."]

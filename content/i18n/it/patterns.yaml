@@ -322,3 +322,12 @@ eimi-imperfect:
     parola precedente: conservano il loro accento.
   columns: [singolare, plurale]
   rows: [1ª persona, 2ª persona, 3ª persona]
+imperfect-middle:
+  title: "L'imperfetto in -όμην: volevo"
+  explanation: >-
+    I verbi in -ομαι hanno desinenze proprie anche al passato: ἐβουλόμην,
+    «volevo». L'aumento è lo stesso dell'attivo: ἐ- davanti a consonante, la
+    vocale lunga al posto della breve (ἠσπαζόμην). Come al presente, queste
+    forme valgono per il medio e per il passivo.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]
