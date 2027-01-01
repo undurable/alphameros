@@ -297,3 +297,12 @@ passive-agent:
       dai marinai,
       con la penna,
     ]
+imperfect-active:
+  title: "L'imperfetto: dicevo"
+  explanation: >-
+    Metti ἐ- davanti a un verbo che comincia per consonante e usa queste
+    desinenze. L'imperfetto mostra un'azione passata che durava o si ripeteva:
+    ἔγραφον, «scrivevo». «Io» e «loro» hanno la stessa forma: li distingue il
+    resto della frase.
+  columns: [singolare, plurale]
+  rows: [1ª persona, 2ª persona, 3ª persona]

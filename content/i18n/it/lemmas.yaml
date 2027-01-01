@@ -372,3 +372,12 @@ kolyo: { gloss: 'impedisco, trattengo' }
 himation: { gloss: 'mantello' }
 boe: { gloss: 'grido' }
 ochlos: { gloss: 'folla', derivatives: [oclocrazia] }
+# 43-long-ago
+palai: { gloss: 'molto tempo fa', derivatives: [paleografia, paleontologia] }
+tote: { gloss: 'allora, a quel tempo' }
+pote: { gloss: 'una volta, un tempo' }
+chthes: { gloss: 'ieri' }
+hote: { gloss: 'quando' }
+paizo: { gloss: 'gioco' }
+klaio: { gloss: 'piango' }
+rhabdos: { gloss: 'bastone, verga', derivatives: [rabdomante] }
