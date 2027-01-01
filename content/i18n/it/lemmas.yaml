@@ -425,3 +425,8 @@ ballo: { gloss: 'getto, lancio', derivatives: [balistica] }
 ekballo: { gloss: 'butto fuori' }
 phortion: { gloss: 'peso, (plurale) carico' }
 kibotos: { gloss: 'cassa' }
+# 49-the-last-evening
+selene: { gloss: 'luna', derivatives: [selenio] }
+astron: { gloss: 'stella, astro', derivatives: [astronomia] }
+sige: { gloss: 'silenzio' }
+opse: { gloss: 'tardi' }

@@ -1,0 +1,71 @@
+# Italian: content/lessons/050-the-last-evening.yaml. License: CC BY-SA 4.0.
+id: the-last-evening
+title: L’ultima sera
+objectives:
+  - "Leggere un capitolo più lungo: la notte prima del viaggio"
+  - "Ripassare tutte le forme dell’imperfetto"
+  - "Le prime parole di un libro sull’universo"
+exercises:
+  evening-match-1: { prompt: Abbina ogni parola al suo significato }
+  evening-story-1:
+    prompt: "Capitolo quarantaduesimo. ὀψέ è «tardi»; σελήνη, la luna. Che cosa significa?"
+    answers: ["Era tardi, e la luna appariva sopra il mare."]
+    distractors: ["È tardi, e la luna appare sopra il mare.", "Era tardi, e il sole non era più sul mare.", "Era l’alba, e la luna si nascondeva dietro le nuvole."]
+  evening-story-2:
+    prompt: "σιγή è il silenzio. Che cosa significa?"
+    answers: ["Nella casa c’era silenzio; gli amici sedevano davanti alla porta."]
+    distractors: ["Nella casa c’era silenzio; gli amici dormivano sotto il tetto.", "Nella casa c’era un grido, e gli amici correvano alla porta.", "Nella casa c’è silenzio; l’amico siede davanti alla porta."]
+  evening-story-3:
+    prompt: "ἄστρον è una stella. Che cosa significa?"
+    answers: ["Il bambino guardava le stelle e le nominava."]
+    distractors: ["Il bambino guarda le stelle e le nomina.", "Il bambino guardava la luna e aveva paura.", "I bambini guardavano la stella e la nominavano."]
+  evening-story-4:
+    prompt: "διδάσκω vuole due accusativi: chi, e che cosa. Che cosa dice il bambino?"
+    answers: ["«Quando ero piccolo, mio fratello mi insegnava le stelle.»"]
+    distractors: ["«Quando mio fratello era piccolo, gli insegnavo le stelle.»", "«Quando ero piccolo, mia sorella mi mostrava il mare.»", "«Ora che sono piccolo, mio fratello mi insegna le stelle.»"]
+  evening-story-5:
+    prompt: "Che cosa significa?"
+    answers: ["Mnesiteo raccoglieva i libri antichi nella cassa, e l’allievo teneva la lampada."]
+    distractors: ["Mnesiteo buttava i libri antichi fuori dalla cassa, e l’allievo teneva la lampada.", "L’allievo raccoglieva i libri antichi nella cassa, e Mnesiteo teneva la lampada.", "Mnesiteo raccoglie i libri nuovi nella cassa, e l’allievo tiene la lampada."]
+  evening-story-6:
+    prompt: "ἀποπέμπω è anche «congedo, saluto chi parte». Che cosa dice Teodoro?"
+    answers: ["«Prima congedavo il mio maestro, e ora te, figlio mio.»"]
+    distractors: ["«Prima il mio maestro congedava me, e ora tu, figlio mio.»", "«Prima seguivo il mio maestro, e ora tu segui me, figlio mio.»", "«Ora congedo il mio maestro, e domani te, figlio mio.»"]
+  evening-story-7:
+    prompt: "Che cosa risponde Mnesiteo?"
+    answers: ["«Dove sei tu, là è la mia casa.»"]
+    distractors: ["«Dove eri tu, là era la mia casa.»", "«Dove sono io, là è la tua casa.»", "«Dov’è la mia casa, là rimani tu.»"]
+  evening-story-8:
+    prompt: "Che cosa significa?"
+    answers: ["Teodoro era contento, e piangeva: gioia e dolore infatti sono sorelle."]
+    distractors: ["Teodoro era contento e non piangeva: la gioia infatti non ha sorelle.", "Teodoro era arrabbiato, e piangeva: ira e dolore infatti sono sorelle.", "Teodoro è contento, e piange: le sue sorelle infatti sono qui."]
+  evening-story-9:
+    prompt: "Che cosa significa?"
+    answers: ["Gli altri dormivano, ma il bambino sorvegliava la porta."]
+    distractors: ["Il bambino dormiva, ma gli altri sorvegliavano la porta.", "Gli altri dormono, ma il bambino apre la porta.", "Gli altri dormivano, e la porta era sorvegliata da uno schiavo."]
+  evening-parse-1: { prompt: "Presente o imperfetto? Indica la forma della parola evidenziata." }
+  evening-parse-2: { prompt: "Attivo o passivo? Indica la forma della parola evidenziata." }
+  evening-fill-1:
+    prompt: "Completa il verbo."
+    translation: "Tu sentivi la voce."
+  evening-fill-2:
+    prompt: "Completa il verbo."
+    translation: "I marinai volevano restare."
+  evening-inflect-1: { prompt: "«Tu eri»: scrivi questa forma del verbo." }
+  evening-inflect-2: { prompt: "«Avevano»: scrivi questa forma del verbo." }
+  evening-form-1:
+    prompt: "Un neutro plurale, ricorda. Completa la frase: «Le stelle apparivano.»"
+    answers: ["ἐφαίνετο"]
+    distractors: ["ἐφαινόμην", "φαίνεται", "ἔφαινεν"]
+  evening-form-2:
+    prompt: "Completa la frase: «I giovani salivano al tempio.»"
+    answers: ["ἀνέβαινον"]
+    distractors: ["ἀναβαίνουσιν", "ἀνέβαινεν", "κατέβαινον"]
+  evening-review-1:
+    prompt: "Che cosa significa?"
+    answers: ["Voi combattevate, e noi difendevamo il villaggio."]
+    distractors: ["Noi combattevamo, e voi difendevate il villaggio.", "Voi combattete, e noi difendiamo il villaggio.", "Loro combattevano, e voi lasciavate il villaggio."]
+  evening-motto:
+    prompt: "Il libro di Anassagora sull’universo si apriva con queste parole. πάντα χρήματα è «tutte le cose», un neutro plurale. Che cosa dicono?"
+    answers: ["Tutte le cose erano insieme."]
+    distractors: ["Tutte le cose sono simili.", "Non c’era assolutamente nulla.", "Tutte le cose erano lontane fra loro."]

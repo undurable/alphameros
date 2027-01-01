@@ -1,0 +1,43 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# translit fields follow docs/transliteration.md and are checked by validate:content.
+lemmas:
+  - id: selene
+    greek: σελήνη
+    translit: selēnē
+    gloss: moon
+    pos: noun
+    genitive: σελήνης
+    gender: f
+    derivatives: [selenium]
+    stage: 2
+    tags:
+      - lesson-50
+  - id: astron
+    greek: ἄστρον
+    translit: astron
+    gloss: star
+    pos: noun
+    genitive: ἄστρου
+    gender: n
+    derivatives: [astronomy]
+    stage: 2
+    tags:
+      - lesson-50
+  - id: sige
+    greek: σιγή
+    translit: sigē
+    gloss: silence
+    pos: noun
+    genitive: σιγῆς
+    gender: f
+    stage: 2
+    tags:
+      - lesson-50
+  - id: opse
+    greek: ὀψέ
+    translit: opse
+    gloss: late
+    pos: adv
+    stage: 2
+    tags:
+      - lesson-50
