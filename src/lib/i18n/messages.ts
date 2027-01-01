@@ -120,6 +120,9 @@ const en = {
     next: (title: string) => `Next: ${title}`,
     yourWords: 'Your words',
     allLessons: 'All lessons',
+    theory: 'Theory',
+    theoryMore: 'Go deeper, with examples',
+    theoryClose: 'Back to the exercise',
     practice: {
       link: (title: string) => `Practice: ${title}`,
       eyebrow: (title: string) => `Practice · ${title}`,
@@ -491,6 +494,9 @@ const it: Messages = {
     next: (title: string) => `Prossima: ${title}`,
     yourWords: 'Le tue parole',
     allLessons: 'Tutte le lezioni',
+    theory: 'Teoria',
+    theoryMore: 'Approfondisci, con esempi',
+    theoryClose: 'Torna all’esercizio',
     practice: {
       link: (title: string) => `Pratica: ${title}`,
       eyebrow: (title: string) => `Pratica · ${title}`,

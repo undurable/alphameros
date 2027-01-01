@@ -850,6 +850,110 @@ button.icon-link {
   font-size: 1.2rem;
 }
 
+/* Theory: the longer explanation of a pattern, opened on request */
+.theory {
+  margin-top: 0.75rem;
+}
+.theory summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--accent);
+  cursor: pointer;
+}
+.theory summary::-webkit-details-marker {
+  display: none;
+}
+.theory summary::before {
+  content: '+';
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.theory[open] summary::before {
+  content: '−';
+}
+.theory h4 {
+  margin: 1rem 0 0.25rem;
+  font-family: var(--font-greek);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+.theory p {
+  margin: 0 0 0.75rem;
+}
+.theory ul {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.theory li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.75rem 1rem;
+  background: var(--sheet);
+  border-radius: var(--radius-sheet);
+}
+.theory li .greek {
+  font-size: 1.25rem;
+}
+.theory mark {
+  background: transparent;
+  color: inherit;
+  border-bottom: 2px solid var(--accent);
+}
+.lesson-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+.theory-open {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+.theory-dialog {
+  width: min(40rem, 100%);
+  max-width: none;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.theory-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.theory-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+.theory-body {
+  overflow-y: auto;
+  padding: 0 1.25rem 1rem;
+}
+.theory-foot {
+  padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 720px) {
+  .theory-dialog {
+    margin: auto;
+    border-radius: 18px;
+  }
+}
+
 /* Lessons list */
 .summary {
   display: flex;
