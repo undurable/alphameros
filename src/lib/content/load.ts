@@ -13,6 +13,7 @@ import {
   Pattern,
   Practice,
   StagesFile,
+  Theory,
   type Lemma,
   type Letter,
   type Stage,
@@ -25,6 +26,8 @@ export interface Content {
   /** Optional exercises, in the order of the lessons they come after, then of their files. */
   practices: Practice[];
   patterns: Pattern[];
+  /** The longer explanations, for the patterns that have one (same id). */
+  theory: Theory[];
   fragments: Fragment[];
   stages: Stage[];
 }
@@ -62,7 +65,7 @@ function parseFile<S extends z.ZodType>(
 /** Read every content file and validate it against the schemas (no cross-references). */
 export function readContent(root: string): { content: Content; problems: string[] } {
   const problems: string[] = [];
-  const content: Content = { letters: [], lemmas: [], lessons: [], practices: [], patterns: [], fragments: [], stages: [] };
+  const content: Content = { letters: [], lemmas: [], lessons: [], practices: [], patterns: [], theory: [], fragments: [], stages: [] };
 
   const lettersFile = join(root, 'alphabet', 'letters.yaml');
   if (existsSync(lettersFile)) {
@@ -84,6 +87,10 @@ export function readContent(root: string): { content: Content; problems: string[
   for (const f of yamlFiles(join(root, 'patterns'))) {
     const pattern = parseFile(f, Pattern, problems);
     if (pattern) content.patterns.push(pattern);
+  }
+  for (const f of yamlFiles(join(root, 'theory'))) {
+    const theory = parseFile(f, Theory, problems);
+    if (theory) content.theory.push(theory);
   }
   for (const f of yamlFiles(join(root, 'fragments'))) {
     const fragment = parseFile(f, Fragment, problems);

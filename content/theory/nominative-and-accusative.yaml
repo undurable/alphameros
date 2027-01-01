@@ -1,0 +1,53 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Uses only words taught by lesson 009, where the pattern is introduced.
+id: nominative-and-accusative
+sections:
+  - title: What a case is
+    text: >-
+      “The teacher sees the friend” and “the friend sees the teacher” use the
+      same words: in English only their place tells who is looking. Greek
+      writes it into the word. The end of the noun, and its article, change
+      with the job the noun does in the sentence. Each of these forms is called
+      a case. English still does this with some pronouns: “he sees her”, but
+      “she sees him”.
+    examples:
+      - greek: ὁ διδάσκαλος βλέπει τὸν φίλον.
+        mark: τὸν φίλον
+        translation: The teacher sees the friend.
+      - greek: ὁ φίλος βλέπει τὸν διδάσκαλον.
+        mark: τὸν διδάσκαλον
+        translation: The friend sees the teacher.
+        note: The roles are swapped, and so are the endings.
+  - title: Two questions to find the case
+    text: >-
+      Start from the verb. Who does it? That is the subject, in the nominative.
+      Whom or what does the action fall on? That is the object, in the
+      accusative.
+    examples:
+      - greek: ὁ ἄνθρωπος φέρει τὸν οἶνον.
+        mark: τὸν οἶνον
+        translation: The man carries the wine.
+        note: Who carries? ὁ ἄνθρωπος, nominative. Carries what? τὸν οἶνον, accusative.
+  - title: Why the order is free
+    text: >-
+      Since the endings already tell who does what, the words can move without
+      changing the facts. What changes is the emphasis: a word placed first is
+      often the one the speaker wants you to notice.
+    examples:
+      - greek: ὁ ἵππος βλέπει τὸν ἄνθρωπον.
+        mark: ὁ ἵππος
+        translation: The horse sees the man.
+      - greek: τὸν ἄνθρωπον βλέπει ὁ ἵππος.
+        mark: ὁ ἵππος
+        translation: The horse sees the man.
+        note: Still the horse, even at the end. As if to say “it is the man that the horse sees”.
+  - title: With “is” there is no accusative
+    text: >-
+      “To be” does nothing to anyone: it only says what someone is. So the
+      words on both sides of it are in the nominative. The one without the
+      article is usually what is being said about the other.
+    examples:
+      - greek: ὁ Θεόδωρος φίλος ἐστίν.
+        mark: φίλος
+        translation: Theodoros is a friend.
+        note: φίλος, not φίλον.

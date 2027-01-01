@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Content } from './load.ts';
 import { readContent } from './load.ts';
 import { localize, readTranslation, type Translation } from './localize.ts';
-import { Lemma, Lesson, Pattern } from './schemas.ts';
+import { Lemma, Lesson, Pattern, Theory } from './schemas.ts';
 
 const hippos = Lemma.parse({ id: 'hippos', greek: 'ἵππος', translit: 'hippos', gloss: 'horse', pos: 'noun', genitive: 'ἵππου', gender: 'mf', derivatives: ['hippodrome'], stage: 0 });
 const lesson = Lesson.parse({
@@ -33,6 +33,7 @@ const content: Content = {
   lessons: [lesson],
   practices: [],
   patterns: [pattern],
+  theory: [],
   fragments: [],
   stages: [],
 };
@@ -61,6 +62,7 @@ const good: Translation = {
       rows: ['nominativo'],
     },
   },
+  theory: [],
 };
 
 const stage = {
@@ -73,6 +75,35 @@ const stage = {
 };
 
 describe('localize', () => {
+  it('translates the theory of a pattern, keeping its Greek', () => {
+    const theory = Theory.parse({
+      id: 'declension',
+      sections: [
+        {
+          title: 'Endings',
+          text: 'They change.',
+          examples: [{ greek: 'ὁ λόγος', mark: 'λόγος', translation: 'the word', note: 'English only' }],
+        },
+      ],
+    });
+    const source = { ...content, theory: [theory] };
+    const section = { title: 'Desinenze', text: 'Cambiano.', examples: [{ translation: 'la parola' }] };
+    const ok = localize(source, { ...good, theory: [{ id: 'declension', sections: [section] }] }, 'it');
+    expect(ok.problems).toEqual([]);
+    // A note without a translation is left out, not shown in English.
+    expect(ok.content.theory[0]?.sections).toEqual([
+      { ...section, examples: [{ greek: 'ὁ λόγος', mark: 'λόγος', translation: 'la parola' }] },
+    ]);
+
+    expect(localize(source, good, 'it').problems).toEqual(['it: theory declension: missing']);
+    const short = { id: 'declension', sections: [{ ...section, examples: [] }, section] };
+    expect(localize(source, { ...good, theory: [short, { id: 'gone', sections: [] }] }, 'it').problems).toEqual([
+      'it: theory declension: expected 1 section(s), got 2',
+      'it: theory declension / section 1: expected 1 example(s), got 0',
+      'it: theory: unknown id "gone"',
+    ]);
+  });
+
   it('replaces the translatable text and keeps Greek, readings and references', () => {
     const { content: it_, problems } = localize(content, good, 'it');
     expect(problems).toEqual([]);
@@ -163,6 +194,7 @@ describe('localize', () => {
         declension: { title: 'D', explanation: 'E', columns: ['singolare'], rows: ['nominativo', 'x'] },
         extra: { title: 'D', explanation: 'E', columns: ['a'], rows: ['b'] },
       },
+      theory: [],
     };
     expect(localize(content, bad, 'it').problems).toEqual([
       'it: lemma hippos: missing gloss',

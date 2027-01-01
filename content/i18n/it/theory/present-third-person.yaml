@@ -1,0 +1,40 @@
+# Italian: content/theory/present-third-person.yaml. License: CC BY-SA 4.0.
+id: present-third-person
+sections:
+  - title: Il verbo dice già chi
+    text: >-
+      Succede anche in italiano: «scrive» e «scrivono» bastano da soli, senza
+      «lui» o «loro». In greco è lo stesso: la desinenza dice chi compie
+      l’azione, e un verbo può essere una frase intera. Se è «lui» o «lei»,
+      dipende da chi si sta parlando.
+    examples:
+      - translation: Scrive.
+      - translation: Scrivono.
+  - title: Verbo e soggetto vanno d’accordo
+    text: >-
+      Quando il soggetto è espresso, il verbo si accorda: una persona, -ει; più
+      di una, -ουσι. Ti aiuta anche a leggere: se il verbo finisce in -ουσι,
+      cerca un soggetto al plurale, oppure due persone unite da καί.
+    examples:
+      - translation: L’amico si rallegra.
+      - translation: Gli amici si rallegrano.
+      - translation: Callia e Teodoro parlano.
+        note: Uno più uno fa due, perciò il verbo è al plurale.
+  - title: Il ν che va e viene
+    text: >-
+      Il ν di -ουσιν non significa niente: rende più facile dire due parole una
+      dopo l’altra, come la d di «ed ecco» in italiano. Compare davanti a
+      vocale e in fine di frase. Lo hai già visto in ἐστί ed ἐστίν.
+    examples:
+      - translation: Gli schiavi portano la penna.
+        note: Davanti alla consonante τ, niente ν.
+      - translation: Gli schiavi portano del vino.
+        note: Davanti alla vocale ο, ecco il ν.
+  - title: «Scrive» e «sta scrivendo»
+    text: >-
+      Il greco ha un solo presente: γράφει è sia «scrive» sia «sta scrivendo».
+      Decide la situazione. Un verbo è speciale: ἥκω è un presente, ma dice che
+      qualcuno è già arrivato.
+    examples:
+      - translation: Mnesiteo scrive. Mnesiteo sta scrivendo.
+      - translation: Il mercante è arrivato.

@@ -35,6 +35,7 @@ const content: Content = {
   lessons: [lesson('one', 1, ['nai']), lesson('two', 2, ['aei'])],
   practices: [],
   patterns: [],
+  theory: [],
   fragments: [],
   stages: [],
 };

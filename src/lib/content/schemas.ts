@@ -364,6 +364,41 @@ export const Pattern = z
   });
 export type Pattern = z.infer<typeof Pattern>;
 
+/**
+ * The longer explanation of a pattern, opened only by those who want it: short
+ * sections, each with examples. One file per pattern in content/theory/, with
+ * the pattern's id; a pattern may have none yet.
+ */
+export const Theory = z.strictObject({
+  id: Id,
+  sections: z
+    .array(
+      z.strictObject({
+        title: z.string().min(1),
+        text: z.string().min(1),
+        examples: z
+          .array(
+            z
+              .strictObject({
+                greek: Greek,
+                /** The part of `greek` the example is about, highlighted. */
+                mark: Greek.optional(),
+                translation: z.string().min(1),
+                /** What to notice in this example. */
+                note: z.string().min(1).optional(),
+              })
+              .refine((e) => !e.mark || e.greek.includes(e.mark), {
+                path: ['mark'],
+                message: 'must appear in the Greek',
+              }),
+          )
+          .min(1),
+      }),
+    )
+    .min(1),
+});
+export type Theory = z.infer<typeof Theory>;
+
 export const Lesson = z.object({
   id: Id,
   order: z.number().int().positive(),

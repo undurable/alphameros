@@ -7,6 +7,8 @@
  *   stages.yaml           { <stage id>: { title, topics, reading } }
  *   patterns.yaml         { <pattern id>: { title, explanation, columns, rows } }
  *                           (rows: the row labels, in order)
+ *   theory/<pattern id>.yaml { id, sections: [{ title, text, examples: [{
+ *                             translation, note? }] }] } (in the source's order)
  *   lessons/NNN-slug.yaml { id, title, objectives, exercises: { <exercise id>: {
  *                             prompt, answers?, distractors? } } }
  *   practice/NNN-slug.yaml the same as a lesson
@@ -46,6 +48,17 @@ export const PatternsTranslation = z.record(
     rows: z.array(Text).min(1),
   }),
 );
+export const TheoryTranslation = z.strictObject({
+  id: Id,
+  sections: z.array(
+    z.strictObject({
+      title: Text,
+      text: Text,
+      /** Notes are free: what is worth noticing depends on the learner's language. */
+      examples: z.array(z.strictObject({ translation: Text, note: Text.optional() })),
+    }),
+  ),
+});
 export const ExerciseTranslation = z.strictObject({
   prompt: Text,
   answers: z.array(Text).min(1).optional(),
@@ -67,6 +80,7 @@ export interface Translation {
   practices: z.infer<typeof LessonTranslation>[];
   stages: z.infer<typeof StagesTranslation>;
   patterns: z.infer<typeof PatternsTranslation>;
+  theory: z.infer<typeof TheoryTranslation>[];
 }
 
 function parseFile<S extends z.ZodType>(file: string, schema: S, problems: string[]): z.infer<S> | undefined {
@@ -102,6 +116,7 @@ export function readTranslation(root: string, locale: Locale): { translation: Tr
     practices: [],
     stages: {},
     patterns: {},
+    theory: [],
   };
   // Optional, like content/stages.yaml: a stage left untranslated is reported by localize.
   const stagesFile = join(dir, 'stages.yaml');
@@ -122,6 +137,13 @@ export function readTranslation(root: string, locale: Locale): { translation: Tr
     for (const f of readdirSync(folder).filter((f) => /\.ya?ml$/.test(f)).sort()) {
       const lesson = parseFile(join(folder, f), LessonTranslation, problems);
       if (lesson) list.push(lesson);
+    }
+  }
+  const theoryFolder = join(dir, 'theory');
+  if (existsSync(theoryFolder)) {
+    for (const f of readdirSync(theoryFolder).filter((f) => /\.ya?ml$/.test(f)).sort()) {
+      const theory = parseFile(join(theoryFolder, f), TheoryTranslation, problems);
+      if (theory) translation.theory.push(theory);
     }
   }
   return { translation, problems };
@@ -279,5 +301,45 @@ export function localize(content: Content, tr: Translation, locale: Locale): { c
   });
   extra(`${p} patterns`, new Set(content.patterns.map((x) => x.id)), Object.keys(tr.patterns), problems);
 
-  return { content: { ...content, letters, lemmas, lessons, practices, stages, patterns }, problems };
+  const theoryById = new Map(tr.theory.map((t) => [t.id, t]));
+  const theory = content.theory.map((source) => {
+    const t = theoryById.get(source.id);
+    const where = `${p} theory ${source.id}`;
+    if (!t) {
+      problems.push(`${where}: missing`);
+      return source;
+    }
+    if (t.sections.length !== source.sections.length) {
+      problems.push(`${where}: expected ${source.sections.length} section(s), got ${t.sections.length}`);
+    }
+    return {
+      ...source,
+      sections: source.sections.map((s, i) => {
+        const ts = t.sections[i];
+        if (!ts) return s;
+        if (ts.examples.length !== s.examples.length) {
+          problems.push(
+            `${where} / section ${i + 1}: expected ${s.examples.length} example(s), got ${ts.examples.length}`,
+          );
+        }
+        return {
+          title: ts.title,
+          text: ts.text,
+          // The source's note is never shown in its place: it would be in the wrong language.
+          examples: s.examples.map(({ greek, mark, translation }, j) => ({
+            greek,
+            ...(mark ? { mark } : {}),
+            translation,
+            ...ts.examples[j],
+          })),
+        };
+      }),
+    };
+  });
+  extra(`${p} theory`, new Set(content.theory.map((x) => x.id)), [...theoryById.keys()], problems);
+
+  return {
+    content: { ...content, letters, lemmas, lessons, practices, stages, patterns, theory },
+    problems,
+  };
 }

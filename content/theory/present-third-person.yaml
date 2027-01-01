@@ -1,0 +1,56 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Uses only words taught by lesson 010, where the pattern is introduced.
+id: present-third-person
+sections:
+  - title: The verb already says who
+    text: >-
+      English needs a word before the verb: “he writes”, “they write”. In Greek
+      the ending is enough, and a verb alone can be a whole sentence. Whether
+      it is “he”, “she” or “it” depends on who is being talked about.
+    examples:
+      - greek: γράφει.
+        translation: He writes. She writes.
+      - greek: γράφουσιν.
+        translation: They write.
+  - title: Verb and subject agree
+    text: >-
+      When the subject is named, the verb matches it: one person, -ει; more
+      than one, -ουσι. This helps you when you read, too: if the verb ends in
+      -ουσι, look for a subject in the plural, or for two people joined by καί.
+    examples:
+      - greek: ὁ φίλος χαίρει.
+        mark: χαίρει
+        translation: The friend is glad.
+      - greek: οἱ φίλοι χαίρουσιν.
+        mark: χαίρουσιν
+        translation: The friends are glad.
+      - greek: ὁ Καλλίας καὶ ὁ Θεόδωρος λέγουσιν.
+        mark: λέγουσιν
+        translation: Kallias and Theodoros speak.
+        note: One and one make two, so the verb is plural.
+  - title: The ν that comes and goes
+    text: >-
+      The ν of -ουσιν means nothing: it makes two words easier to say one after
+      the other, like the n in English “an apple”. It appears before a vowel
+      and at the end of a sentence. You have seen it in ἐστί and ἐστίν too.
+    examples:
+      - greek: οἱ δοῦλοι φέρουσι τὸν κάλαμον.
+        mark: φέρουσι
+        translation: The slaves carry the pen.
+        note: Before the consonant τ, no ν.
+      - greek: οἱ δοῦλοι φέρουσιν οἶνον.
+        mark: φέρουσιν
+        translation: The slaves carry wine.
+        note: Before the vowel ο, the ν appears.
+  - title: One present for two in English
+    text: >-
+      Greek has one present where English has two: γράφει is both “writes” and
+      “is writing”. The situation tells which. One verb is special: ἥκω is a
+      present, but it means that someone has already arrived.
+    examples:
+      - greek: ὁ Μνησίθεος γράφει.
+        mark: γράφει
+        translation: Mnesitheos writes. Mnesitheos is writing.
+      - greek: ὁ ἔμπορος ἥκει.
+        mark: ἥκει
+        translation: The merchant has come.

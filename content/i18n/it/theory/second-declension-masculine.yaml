@@ -1,0 +1,39 @@
+# Italian: content/theory/second-declension-masculine.yaml. License: CC BY-SA 4.0.
+id: second-declension-masculine
+sections:
+  - title: Una desinenza, due notizie
+    text: >-
+      Un nome ha una parte che resta, il tema (λογ-), e una parte che cambia,
+      la desinenza. La desinenza dice due cose insieme: il caso, e se si parla
+      di uno o di più. In italiano «amici» è plurale e basta; in greco i
+      plurali sono diversi secondo il compito: -οι è «più di uno, e agiscono»,
+      -ους è «più di uno, e subiscono».
+    examples:
+      - translation: Gli amici vedono il cavallo.
+      - translation: Il cavallo vede gli amici.
+  - title: Fatti aiutare dall’articolo
+    text: >-
+      L’articolo cambia insieme al suo nome, e di solito arriva prima che tu
+      abbia decifrato la desinenza. Guarda come comincia: ὁ e οἱ, senza τ,
+      accompagnano chi agisce; τόν e τούς, con τ, chi subisce.
+    examples:
+      - translation: Il mercante conduce gli schiavi.
+        note: τούς viene per primo e ti dice già che non sono gli schiavi a condurre.
+  - title: Perché l’accento si sposta
+    text: >-
+      In ἄνθρωπος l’accento è sulla terzultima sillaba. Può restare così
+      indietro solo se l’ultima sillaba è breve. La desinenza -ους è lunga, e
+      allora l’accento avanza di un posto. La desinenza -οι qui conta come
+      breve, e non si sposta niente. Il significato non cambia mai per questo:
+      è la stessa parola.
+    examples:
+      - translation: Gli uomini parlano.
+      - translation: Il dio vede gli uomini.
+  - title: Non tutti i nomi in -ος sono maschili
+    text: >-
+      Quasi tutti sì, ma alcuni sono femminili. Uno lo conosci già: ἡ ὁδός, «la
+      strada». Le desinenze sono quelle di λόγος; solo l’articolo mostra il
+      genere. È un po’ come «la mano» in italiano. Per questo conviene imparare
+      ogni nome con il suo articolo.
+    examples:
+      - translation: La strada è piccola.

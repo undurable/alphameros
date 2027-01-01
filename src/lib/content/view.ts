@@ -133,6 +133,17 @@ export function exerciseRefs(ex: Exercise): ItemRef[] {
   return ex.type === 'match' ? ex.pairs : ex.itemRefs;
 }
 
+/**
+ * The patterns whose theory the learner can open during an exercise: the ones
+ * it practises, or else the lesson's own. None when it only matches words or
+ * asks how to read the Greek.
+ */
+export function theoryPatterns(ex: Exercise, lesson: Pick<Lesson, 'patternIds'>): string[] {
+  const own = exerciseRefs(ex).filter((r) => r.itemType === 'pattern').map((r) => r.itemId);
+  if (own.length) return own;
+  return ex.type === 'match' || asksForReading(ex) ? [] : lesson.patternIds;
+}
+
 /** What the right-hand column of a match shows: explicit, or by item type. */
 export function matchShows(ex: Extract<Exercise, { type: 'match' }>): 'translit' | 'name' | 'gloss' {
   return ex.show ?? (ex.pairs.every((p) => p.itemType === 'lemma') ? 'gloss' : 'translit');
