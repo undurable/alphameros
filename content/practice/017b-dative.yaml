@@ -1,0 +1,176 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Practice (decisions.md, 2026-12-30): the dative, on its own.
+id: practice-dative
+after: the-agora
+title: "To whom, and where?"
+objectives:
+  - "Use the dative for the person you give, speak or sacrifice to, and after ἐν"
+  - "Write the dative yourself, with its iota under the vowel"
+patternIds: [genitive-and-dative]
+exercises:
+  - id: practice-dative-read-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "ὁ ἔμπορος τῇ ἀδελφῇ δῶρον πέμπει."
+    answers: ["The merchant sends his sister a gift."]
+    distractors: ["The merchant's sister sends a gift.", "The sister sends the merchant a gift.", "The merchant sends his sisters gifts."]
+    itemRefs:
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: pempo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-read-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "τοῖς θεοῖς θύομεν."
+    answers: ["We sacrifice to the gods."]
+    distractors: ["The gods sacrifice to us.", "You sacrifice to the gods.", "We sacrifice to the god."]
+    itemRefs:
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-dative-read-3
+    type: read-greek
+    prompt: "Genitive and dative together. What does this mean?"
+    greek: "ὁ δοῦλος τοῦ ἰατροῦ τῷ ξένῳ ὕδωρ φέρει."
+    answers: ["The doctor's slave brings the stranger water."]
+    distractors: ["The stranger's slave brings the doctor water.", "The doctor brings water to the stranger's slave.", "The slave brings the doctor the stranger's water."]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: hydor }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-parse-1
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: ἐν τῇ ἀγορᾷ φίλους εὑρίσκω.
+    form: τῇ ἀγορᾷ
+    answer: { case: dat, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: agora }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: heurisko }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-parse-2
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: ὁ διδάσκαλος τοῖς τέκνοις ἀναγιγνώσκει.
+    form: τοῖς τέκνοις
+    answer: { case: dat, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: practice-dative-fill-1
+    type: fill-ending
+    prompt: "Complete the word."
+    text: ὁ ἰατρὸς τῷ γεωργ[[ῷ]] φάρμακον φέρει.
+    distractors: [ὸν, οῦ, ὸς]
+    translation: "The doctor brings the farmer medicine."
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: pharmakon }
+      - { itemType: lemma, itemId: phero }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-fill-2
+    type: fill-ending
+    prompt: "Complete the word."
+    text: αἱ κόραι ταῖς θε[[αῖς]] θύουσιν.
+    distractors: [ὰς, ῶν, αὶ]
+    translation: "The girls sacrifice to the goddesses."
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: thea }
+      - { itemType: lemma, itemId: thyo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-fill-3
+    type: fill-ending
+    prompt: "Complete the word."
+    text: ἐν τῷ πλοί[[ῳ]] οἶνός ἐστιν.
+    distractors: [ον, ου, α]
+    translation: "There is wine in the ship."
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: practice-dative-inflect-1
+    type: inflect
+    prompt: "“To the friend”: write this form of the noun."
+    greek: φίλος
+    parse: { case: dat, number: sg }
+    forms: [φίλῳ]
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-inflect-2
+    type: inflect
+    prompt: "“To the girl”: write this form of the noun."
+    greek: κόρη
+    parse: { case: dat, number: sg }
+    forms: [κόρῃ]
+    itemRefs:
+      - { itemType: lemma, itemId: kore }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-inflect-3
+    type: inflect
+    prompt: "ἐν τῇ …, “in the sea”: write this form of the noun."
+    greek: θάλαττα
+    parse: { case: dat, number: sg }
+    forms: [θαλάττῃ]
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: thalassa }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-inflect-4
+    type: inflect
+    prompt: "“To the priestess”: after ι the feminine keeps its α. Write this form of the noun."
+    greek: ἱέρεια
+    parse: { case: dat, number: sg }
+    forms: [ἱερείᾳ]
+    itemRefs:
+      - { itemType: lemma, itemId: hiereia }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-inflect-5
+    type: inflect
+    prompt: "“To the strangers”: write this form of the noun."
+    greek: ξένος
+    parse: { case: dat, number: pl }
+    forms: [ξένοις]
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-dative-inflect-6
+    type: inflect
+    prompt: "“To the child”: write this form of the noun."
+    greek: τέκνον
+    parse: { case: dat, number: sg }
+    forms: [τέκνῳ]
+    itemRefs:
+      - { itemType: lemma, itemId: teknon }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: practice-dative-read-4
+    type: read-greek
+    prompt: "Complete the sentence: “The teacher writes a letter to his friends.”"
+    greek: "ὁ διδάσκαλος … ἐπιστολὴν γράφει."
+    answers: ["τοῖς φίλοις"]
+    distractors: ["τοὺς φίλους", "τῶν φίλων", "οἱ φίλοι"]
+    itemRefs:
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: genitive-and-dative }

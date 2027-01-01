@@ -1,0 +1,172 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Practice (decisions.md, 2026-12-30): the present active and εἰμί.
+id: practice-present
+after: who-are-you
+title: "I write, you write, we are"
+objectives:
+  - "Know who is acting from the ending of the verb"
+  - "Write the present of regular verbs and of εἰμί yourself"
+patternIds: [present-active, eimi-present]
+exercises:
+  - id: practice-present-read-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "τὴν ἐπιστολὴν οὐκ ἀναγιγνώσκομεν."
+    answers: ["We are not reading the letter."]
+    distractors: ["You are not reading the letter.", "They are not reading the letter.", "I am not reading the letter."]
+    itemRefs:
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-read-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "ἆρα ἰατροί ἐστε;"
+    answers: ["Are you doctors?"]
+    distractors: ["Are they doctors?", "Are we doctors?", "Are you a doctor?"]
+    itemRefs:
+      - { itemType: lemma, itemId: ara }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: practice-present-read-3
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "οὐ ξένοι ἐσμέν, ἀλλὰ φίλοι."
+    answers: ["We are not strangers but friends."]
+    distractors: ["You are not strangers but friends.", "They are not strangers but friends.", "We are strangers, not friends."]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: practice-present-parse-1
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: τὸν ἄρτον ἐσθίετε.
+    form: ἐσθίετε
+    answer: { person: '2', number: pl }
+    itemRefs:
+      - { itemType: lemma, itemId: artos }
+      - { itemType: lemma, itemId: esthio }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-parse-2
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: τοὺς φίλους πείθεις.
+    form: πείθεις
+    answer: { person: '2', number: sg }
+    itemRefs:
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: peitho }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-fill-1
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ἐγὼ ἐπιστολὴν γράφ[[ω]].
+    distractors: [εις, ει, ομεν]
+    translation: "I am writing a letter."
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: grapho }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-fill-2
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: ἡμεῖς οἶνον πίν[[ομεν]].
+    distractors: [ετε, ουσιν, ω]
+    translation: "We are drinking wine."
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: oinos }
+      - { itemType: lemma, itemId: pino }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-fill-3
+    type: fill-ending
+    prompt: "Complete the verb."
+    text: οἱ γεωργοὶ κάμν[[ουσιν]].
+    distractors: [ει, ομεν, ετε]
+    translation: "The farmers are tired."
+    itemRefs:
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: kamno }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-inflect-1
+    type: inflect
+    prompt: "“You say”, to one person: write this form of the verb."
+    greek: λέγω
+    parse: { person: '2', number: sg }
+    forms: [λέγεις]
+    itemRefs:
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-inflect-2
+    type: inflect
+    prompt: "“We have”: write this form of the verb."
+    greek: ἔχω
+    parse: { person: '1', number: pl }
+    forms: [ἔχομεν]
+    itemRefs:
+      - { itemType: lemma, itemId: echo }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-inflect-3
+    type: inflect
+    prompt: "“They take”: write this form of the verb."
+    greek: λαμβάνω
+    parse: { person: '3', number: pl }
+    forms: [λαμβάνουσιν, λαμβάνουσι]
+    itemRefs:
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-inflect-4
+    type: inflect
+    prompt: "“You learn”, to more than one person: write this form of the verb."
+    greek: μανθάνω
+    parse: { person: '2', number: pl }
+    forms: [μανθάνετε]
+    itemRefs:
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: pattern, itemId: present-active }
+  - id: practice-present-inflect-5
+    type: inflect
+    prompt: "“You are”, to one person: write this form of the verb."
+    greek: εἰμί
+    parse: { person: '2', number: sg }
+    forms: [εἶ]
+    itemRefs:
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: practice-present-inflect-6
+    type: inflect
+    prompt: "“We are”: write this form of the verb."
+    greek: εἰμί
+    parse: { person: '1', number: pl }
+    forms: [ἐσμέν]
+    itemRefs:
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: practice-present-inflect-7
+    type: inflect
+    prompt: "“They are”: write this form of the verb."
+    greek: εἰμί
+    parse: { person: '3', number: pl }
+    forms: [εἰσίν, εἰσί]
+    itemRefs:
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: practice-present-read-4
+    type: read-greek
+    prompt: "Complete the sentence: “You are not a farmer.”"
+    greek: "σὺ γεωργὸς οὐκ …."
+    answers: ["εἶ"]
+    distractors: ["εἰμί", "ἐστίν", "ἐστέ"]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: eimi-present }

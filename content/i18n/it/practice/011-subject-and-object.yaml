@@ -1,0 +1,50 @@
+# Italian: content/practice/011-subject-and-object.yaml. License: CC BY-SA 4.0.
+id: practice-subject-and-object
+title: "Chi fa l’azione e chi la riceve"
+objectives:
+  - "Trovare il soggetto e l’oggetto dalle desinenze, qualunque sia l’ordine delle parole"
+  - "Scrivere da te il nominativo e l’accusativo"
+exercises:
+  practice-subject-read-1:
+    prompt: "Che cosa significa?"
+    answers: ["Il maestro vede lo schiavo."]
+    distractors: ["Lo schiavo vede il maestro.", "Il maestro vede gli schiavi.", "I maestri vedono lo schiavo."]
+  practice-subject-read-2:
+    prompt: "L’ordine è cambiato. Fidati delle desinenze: che cosa significa?"
+    answers: ["Lo schiavo vede il maestro."]
+    distractors: ["Il maestro vede lo schiavo.", "Gli schiavi vedono il maestro.", "Lo schiavo vede i maestri."]
+  practice-subject-read-3:
+    prompt: "Che cosa significa?"
+    answers: ["La sacerdotessa istruisce la fanciulla."]
+    distractors: ["La fanciulla istruisce la sacerdotessa.", "La sacerdotessa istruisce le fanciulle.", "Le sacerdotesse istruiscono la fanciulla."]
+  practice-subject-parse-1:
+    prompt: "Indica la forma delle parole evidenziate."
+  practice-subject-parse-2:
+    prompt: "Indica la forma delle parole evidenziate."
+  practice-subject-fill-1:
+    prompt: "Completa la parola."
+    translation: "Il mercante ha il cavallo."
+  practice-subject-fill-2:
+    prompt: "Completa la parola."
+    translation: "La fanciulla vede la dea."
+  practice-subject-fill-3:
+    prompt: "Completa la parola."
+    translation: "L’amico ascolta le parole."
+  practice-subject-inflect-1:
+    prompt: "Scrivi questa forma del nome."
+  practice-subject-inflect-2:
+    prompt: "Scrivi questa forma del nome."
+  practice-subject-inflect-3:
+    prompt: "Scrivi questa forma del nome."
+  practice-subject-inflect-4:
+    prompt: "Scrivi questa forma del nome."
+  practice-subject-inflect-5:
+    prompt: "Scrivi questa forma del nome."
+  practice-subject-read-4:
+    prompt: "Completa la frase: «La fanciulla vede la sorella.»"
+    answers: ["τὴν ἀδελφὴν"]
+    distractors: ["ἡ ἀδελφὴ", "αἱ ἀδελφαὶ", "τὰς ἀδελφὰς"]
+  practice-subject-read-5:
+    prompt: "Completa la frase: «L’uomo non conosce gli dèi.»"
+    answers: ["τοὺς θεοὺς"]
+    distractors: ["τὸν θεὸν", "οἱ θεοὶ", "ὁ θεὸς"]

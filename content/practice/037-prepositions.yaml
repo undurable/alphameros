@@ -1,0 +1,206 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Practice (decisions.md, 2026-12-30): the prepositions of lessons 034, 036 and
+# 037 together.
+id: practice-prepositions
+after: the-strangers-table
+title: "Out, through, after, about"
+objectives:
+  - "Choose the preposition and its case together"
+  - "Write the noun in the case the preposition wants"
+patternIds: [prepositions-one-case, prepositions-two-cases, prepositions-three-cases]
+exercises:
+  - id: practice-prepositions-read-1
+    type: read-greek
+    prompt: "The same word twice, with two cases. What does this mean?"
+    greek: "μετὰ τὴν μάχην οἱ στρατιῶται μετὰ τοῦ στρατηγοῦ μένουσιν."
+    answers: ["After the battle the soldiers stay with the general."]
+    distractors: ["With the battle the soldiers stay behind the general.", "After the general the soldiers stay in the battle.", "Because of the battle the soldiers leave the general."]
+    itemRefs:
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: mache }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: lemma, itemId: strategos }
+      - { itemType: lemma, itemId: meno }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: practice-prepositions-read-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "ὁ δοῦλος ἐκ τῆς οἰκίας διὰ τοῦ κήπου εἰς τὴν κώμην τρέχει."
+    answers: ["The slave runs out of the house, through the garden, into the village."]
+    distractors: ["The slave runs out of the village, through the garden, into the house.", "The slave runs into the garden because of the house in the village.", "The slave runs out of the garden, through the village, into the house."]
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: ek }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: kepos }
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: trecho }
+      - { itemType: pattern, itemId: prepositions-one-case }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: practice-prepositions-read-3
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "ὁ ναύτης παρὰ τοῦ ἐμπόρου ἥκει καὶ παρὰ τὸν ἰατρὸν βαδίζει."
+    answers: ["The sailor comes from the merchant and walks to the doctor."]
+    distractors: ["The sailor comes from the doctor and walks to the merchant.", "The sailor stays with the merchant and talks about the doctor.", "The merchant comes from the sailor and walks to the doctor."]
+    itemRefs:
+      - { itemType: lemma, itemId: nautes }
+      - { itemType: lemma, itemId: para }
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: badizo }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: practice-prepositions-read-4
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "οὐ κατὰ τοῦ ξένου λέγω, ἀλλὰ περὶ τοῦ ξένου."
+    answers: ["I am not speaking against the stranger but about the stranger."]
+    distractors: ["I am not speaking about the stranger but against the stranger.", "I am not speaking to the stranger but with the stranger.", "The stranger is not speaking against me but about me."]
+    itemRefs:
+      - { itemType: lemma, itemId: ou }
+      - { itemType: lemma, itemId: kata }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: lemma, itemId: alla }
+      - { itemType: lemma, itemId: peri }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: practice-prepositions-parse-1
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: τὸ βιβλίον ἐπὶ τῆς κλίνης ἐστίν.
+    form: τῆς κλίνης
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: epi }
+      - { itemType: lemma, itemId: kline }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: practice-prepositions-parse-2
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: ὁ κῆπος πρὸ τῶν πυλῶν ἐστιν.
+    form: τῶν πυλῶν
+    answer: { case: gen, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: kepos }
+      - { itemType: lemma, itemId: pro }
+      - { itemType: lemma, itemId: pyle }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: practice-prepositions-fill-1
+    type: fill-ending
+    prompt: "νῆσος is feminine, but look at its endings. Complete the word."
+    text: ἀπὸ τῆς νήσ[[ου]] πλοῖον ἥκει.
+    distractors: [ης, ον, ῳ]
+    translation: "A ship has come from the island."
+    itemRefs:
+      - { itemType: lemma, itemId: apo }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: practice-prepositions-fill-2
+    type: fill-ending
+    prompt: "Complete the word."
+    text: ἐν ταῖς κώμ[[αις]] γεωργοί εἰσιν.
+    distractors: [ας, η, ην]
+    translation: "There are farmers in the villages."
+    itemRefs:
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: kome }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: practice-prepositions-fill-3
+    type: fill-ending
+    prompt: "Complete the word."
+    text: διὰ τὴν νόσ[[ον]] καθεύδω.
+    distractors: [ου, ην, ῳ]
+    translation: "I am sleeping because of my illness."
+    itemRefs:
+      - { itemType: lemma, itemId: dia }
+      - { itemType: lemma, itemId: nosos }
+      - { itemType: lemma, itemId: katheudo }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: practice-prepositions-inflect-1
+    type: inflect
+    prompt: "ἐκ τοῦ …, “out of the river”: write the form of the noun."
+    greek: ποταμός
+    parse: { case: gen, number: sg }
+    forms: [ποταμοῦ]
+    itemRefs:
+      - { itemType: lemma, itemId: ek }
+      - { itemType: lemma, itemId: potamos }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: practice-prepositions-inflect-2
+    type: inflect
+    prompt: "εἰς τὴν …, “to the island”: write the form of the noun."
+    greek: νῆσος
+    parse: { case: acc, number: sg }
+    forms: [νῆσον]
+    itemRefs:
+      - { itemType: lemma, itemId: eis }
+      - { itemType: lemma, itemId: nesos }
+      - { itemType: pattern, itemId: prepositions-one-case }
+  - id: practice-prepositions-inflect-3
+    type: inflect
+    prompt: "ὑπὸ τῷ …, “under the stone”: write the form of the noun."
+    greek: λίθος
+    parse: { case: dat, number: sg }
+    forms: [λίθῳ]
+    itemRefs:
+      - { itemType: lemma, itemId: hypo }
+      - { itemType: lemma, itemId: lithos }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: practice-prepositions-inflect-4
+    type: inflect
+    prompt: "μετὰ τῶν …, “with the soldiers”: write the form of the noun."
+    greek: στρατιώτης
+    parse: { case: gen, number: pl }
+    forms: [στρατιωτῶν]
+    itemRefs:
+      - { itemType: lemma, itemId: meta }
+      - { itemType: lemma, itemId: stratiotes }
+      - { itemType: pattern, itemId: prepositions-two-cases }
+  - id: practice-prepositions-inflect-5
+    type: inflect
+    prompt: "πρὸς τὴν …, “towards the sea”: write the form of the noun."
+    greek: θάλαττα
+    parse: { case: acc, number: sg }
+    forms: [θάλατταν]
+    itemRefs:
+      - { itemType: lemma, itemId: pros }
+      - { itemType: lemma, itemId: thalassa }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: practice-prepositions-read-5
+    type: read-greek
+    prompt: "Complete the sentence: “The poet speaks about the war.”"
+    greek: "ὁ ποιητὴς … λέγει."
+    answers: ["περὶ τοῦ πολέμου"]
+    distractors: ["μετὰ τὸν πόλεμον", "διὰ τὸν πόλεμον", "κατὰ τοῦ πολέμου"]
+    itemRefs:
+      - { itemType: lemma, itemId: poietes }
+      - { itemType: lemma, itemId: peri }
+      - { itemType: lemma, itemId: polemos }
+      - { itemType: lemma, itemId: lego }
+      - { itemType: pattern, itemId: prepositions-three-cases }
+  - id: practice-prepositions-read-6
+    type: read-greek
+    prompt: "Complete the sentence: “The lyre is on the table.”"
+    greek: "ἡ λύρα … ἐστίν."
+    answers: ["ἐπὶ τῆς τραπέζης"]
+    distractors: ["ὑπὸ τῇ τραπέζῃ", "ἀπὸ τῆς τραπέζης", "παρὰ τὴν τράπεζαν"]
+    itemRefs:
+      - { itemType: lemma, itemId: lyra }
+      - { itemType: lemma, itemId: epi }
+      - { itemType: lemma, itemId: trapeza }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: prepositions-three-cases }

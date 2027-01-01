@@ -33,6 +33,7 @@ const content: Content = {
   letters: [],
   lemmas: [lemma('nai', 'ναί', 'nai'), lemma('aei', 'ἀεί', 'aei')],
   lessons: [lesson('one', 1, ['nai']), lesson('two', 2, ['aei'])],
+  practices: [],
   patterns: [],
   fragments: [],
   stages: [],

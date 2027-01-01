@@ -420,3 +420,23 @@ learner types it. The first exercise in which Greek is written, not chosen.
   most learners have no Greek one installed. A physical Greek keyboard works.
 - **Latin letters are not converted**: the transliteration does not map back to
   one Greek spelling. The answer can be checked only once it is one Greek word.
+
+## 2026-12-30 — Optional practices
+
+Asked by the owner whether the earlier topics need more exercises. Counting
+them showed that the patterns come back often in the readings, but mostly to
+be recognised: few exercises asked for a form, and none asked to write a verb.
+
+- **Six practices**, on nominative and accusative, the present and εἰμί, the
+  genitive, the dative, the prepositions, the pronouns: new sentences and many
+  `inflect` exercises, no new words or rules. Not one for every pattern: the
+  story would slow down, and reviews already bring back what fades.
+- **Optional and without a number.** A practice names the lesson it comes
+  `after`; it is listed under it and offered at its end. Lesson numbers,
+  stages, addresses and the learner's place in the course do not change, and a
+  practice never counts as the next lesson. Its answers feed the memory of the
+  words and patterns as usual.
+- **Only what has been taught.** `validate:content` rejects a word or pattern
+  from a later lesson.
+- **Not chosen:** numbered lessons, which would renumber everything after
+  them; adding exercises to the existing lessons, already at 17 to 21.

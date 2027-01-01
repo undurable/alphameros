@@ -892,6 +892,14 @@ button.icon-link {
 .lessons li.next a:not(.button) {
   border: 2px solid var(--accent);
 }
+.lessons li.practice {
+  margin-left: 2.25rem;
+}
+.lessons li.practice a {
+  padding-block: 0.6rem;
+  background: none;
+  border-style: dashed;
+}
 .lesson-glyph {
   width: 44px;
   height: 44px;

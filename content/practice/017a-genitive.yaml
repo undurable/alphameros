@@ -1,0 +1,177 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Practice (decisions.md, 2026-12-30): the genitive, on its own.
+id: practice-genitive
+after: the-agora
+title: "Whose is it?"
+objectives:
+  - "Say whose something is with the genitive"
+  - "Write the genitive of masculine, feminine and neuter nouns yourself"
+patternIds: [genitive-and-dative]
+exercises:
+  - id: practice-genitive-read-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "τὸ βιβλίον τοῦ διδασκάλου παλαιόν ἐστιν."
+    answers: ["The teacher's book is old."]
+    distractors: ["The teacher of the old book is here.", "The teachers' books are old.", "The old teacher has a book."]
+    itemRefs:
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: didaskalos }
+      - { itemType: lemma, itemId: palaios }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: practice-genitive-read-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "ὁ ἀδελφὸς τῆς κόρης ἰατρός ἐστιν."
+    answers: ["The girl's brother is a doctor."]
+    distractors: ["The brother's daughter is a doctor.", "The girl is the doctor's sister.", "The girls' brother is a doctor."]
+    itemRefs:
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: kore }
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: eimi-present }
+  - id: practice-genitive-read-3
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "τὴν γνώμην τῶν φίλων ἀκούω."
+    answers: ["I am listening to my friends' opinion."]
+    distractors: ["My friends are listening to my opinion.", "I am listening to my friend's opinion.", "I am listening to my friends' opinions."]
+    itemRefs:
+      - { itemType: lemma, itemId: gnome }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: akouo }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-parse-1
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: ὁ δοῦλος τὸν ἵππον τοῦ ἐμπόρου ἄγει.
+    form: τοῦ ἐμπόρου
+    answer: { case: gen, number: sg }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: doulos }
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: ago }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-parse-2
+    type: parse
+    prompt: "Name the form of the marked words."
+    greek: οἱ νόμοι τῶν θεῶν ἀθάνατοί εἰσιν.
+    form: τῶν θεῶν
+    answer: { case: gen, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: nomos }
+      - { itemType: lemma, itemId: theos }
+      - { itemType: lemma, itemId: athanatos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-fill-1
+    type: fill-ending
+    prompt: "Complete the word."
+    text: ὁ οἶκος τοῦ γεωργ[[οῦ]] μικρός ἐστιν.
+    distractors: [ὸς, ῷ, ὸν]
+    translation: "The farmer's house is small."
+    itemRefs:
+      - { itemType: lemma, itemId: oikos }
+      - { itemType: lemma, itemId: georgos }
+      - { itemType: lemma, itemId: mikros }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-fill-2
+    type: fill-ending
+    prompt: "Complete the word."
+    text: τὴν ἐπιστολὴν τῆς ἀδελφ[[ῆς]] ἀναγιγνώσκω.
+    distractors: [ὴν, ῇ, ὴ]
+    translation: "I am reading my sister's letter."
+    itemRefs:
+      - { itemType: lemma, itemId: epistole }
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: anagignosko }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-fill-3
+    type: fill-ending
+    prompt: "Complete the word."
+    text: τὰ δῶρα τῶν φίλ[[ων]] καλά ἐστιν.
+    distractors: [οις, ους, οι]
+    translation: "The friends' gifts are beautiful."
+    itemRefs:
+      - { itemType: lemma, itemId: doron }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: kalos }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: practice-genitive-inflect-1
+    type: inflect
+    prompt: "“Of the horse”: write this form of the noun."
+    greek: ἵππος
+    parse: { case: gen, number: sg }
+    forms: [ἵππου]
+    itemRefs:
+      - { itemType: lemma, itemId: hippos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-inflect-2
+    type: inflect
+    prompt: "“Of the day”: after ρ the feminine keeps its α. Write this form of the noun."
+    greek: ἡμέρα
+    parse: { case: gen, number: sg }
+    forms: [ἡμέρας]
+    itemRefs:
+      - { itemType: lemma, itemId: hemera }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-inflect-3
+    type: inflect
+    prompt: "“Of the sea”: here α becomes η. Write this form of the noun."
+    greek: θάλαττα
+    parse: { case: gen, number: sg }
+    forms: [θαλάττης]
+    itemRefs:
+      - { itemType: lemma, itemId: thalassa }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-inflect-4
+    type: inflect
+    prompt: "“Of the sisters”: write this form of the noun."
+    greek: ἀδελφή
+    parse: { case: gen, number: pl }
+    forms: [ἀδελφῶν]
+    itemRefs:
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-inflect-5
+    type: inflect
+    prompt: "“Of the words”: write this form of the noun."
+    greek: λόγος
+    parse: { case: gen, number: pl }
+    forms: [λόγων]
+    itemRefs:
+      - { itemType: lemma, itemId: logos }
+      - { itemType: pattern, itemId: genitive-and-dative }
+  - id: practice-genitive-inflect-6
+    type: inflect
+    prompt: "“Of the work”: neuters have the endings of λόγος here. Write this form of the noun."
+    greek: ἔργον
+    parse: { case: gen, number: sg }
+    forms: [ἔργου]
+    itemRefs:
+      - { itemType: lemma, itemId: ergon }
+      - { itemType: pattern, itemId: genitive-and-dative }
+      - { itemType: pattern, itemId: second-declension-neuter }
+  - id: practice-genitive-read-4
+    type: read-greek
+    prompt: "Complete the sentence: “The merchant's silver is in the ship.”"
+    greek: "τὸ ἀργύριον … ἐν τῷ πλοίῳ ἐστίν."
+    answers: ["τοῦ ἐμπόρου"]
+    distractors: ["τῷ ἐμπόρῳ", "ὁ ἔμπορος", "τὸν ἔμπορον"]
+    itemRefs:
+      - { itemType: lemma, itemId: argyrion }
+      - { itemType: lemma, itemId: emporos }
+      - { itemType: lemma, itemId: en }
+      - { itemType: lemma, itemId: ploion }
+      - { itemType: lemma, itemId: eimi }
+      - { itemType: pattern, itemId: genitive-and-dative }

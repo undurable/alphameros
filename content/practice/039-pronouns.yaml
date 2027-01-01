@@ -1,0 +1,190 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Practice (decisions.md, 2026-12-30): the personal pronouns, the possessives
+# and αὐτός.
+id: practice-pronouns
+after: the-same-letters
+title: "Me, you, him, the same"
+objectives:
+  - "Follow who is speaking about whom"
+  - "Write the pronouns yourself in every case"
+patternIds: [personal-pronouns, autos]
+exercises:
+  - id: practice-pronouns-read-1
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "ἐγώ σοι πιστεύω, σὺ δέ μοι οὐ πιστεύεις."
+    answers: ["I trust you, but you do not trust me."]
+    distractors: ["You trust me, but I do not trust you.", "I trust him, but he does not trust me.", "I do not trust you, and you do not trust me."]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: lemma, itemId: sy }
+      - { itemType: lemma, itemId: pisteuo }
+      - { itemType: lemma, itemId: de }
+      - { itemType: lemma, itemId: ou }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-read-2
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "ὁ ἰατρὸς ἡμᾶς θεραπεύει καὶ φάρμακον ἡμῖν παρέχει."
+    answers: ["The doctor takes care of us and gives us medicine."]
+    distractors: ["The doctor takes care of you and gives you medicine.", "We take care of the doctor and give him medicine.", "The doctor takes care of them and gives us medicine."]
+    itemRefs:
+      - { itemType: lemma, itemId: iatros }
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: lemma, itemId: therapeuo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: pharmakon }
+      - { itemType: lemma, itemId: parecho }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-read-3
+    type: read-greek
+    prompt: "αὐτός twice, with two meanings. What does this mean?"
+    greek: "ἡ ἀδελφὴ αὐτοῦ τὴν αὐτὴν ᾠδὴν ἀεὶ μανθάνει."
+    answers: ["His sister is always learning the same song."]
+    distractors: ["His sister herself is always learning a song.", "The same sister is always learning his song.", "Her brother is always learning the same song."]
+    itemRefs:
+      - { itemType: lemma, itemId: adelphe }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: ode }
+      - { itemType: lemma, itemId: aei }
+      - { itemType: lemma, itemId: manthano }
+      - { itemType: pattern, itemId: autos }
+  - id: practice-pronouns-read-4
+    type: read-greek
+    prompt: "What does this mean?"
+    greek: "αὐτὸς ὁ Θεόδωρος τὰ ὑμέτερα βιβλία θαυμάζει."
+    answers: ["Theodoros himself admires your books."]
+    distractors: ["The same Theodoros admires our books.", "Theodoros admires his own books.", "You yourselves admire Theodoros's books."]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: theodoros }
+      - { itemType: lemma, itemId: hymeteros }
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: thaumazo }
+      - { itemType: pattern, itemId: autos }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-parse-1
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: ὁ ξένος ὑμῖν χρυσὸν παρέχει.
+    form: ὑμῖν
+    answer: { person: '2', case: dat, number: pl }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: lemma, itemId: chrysos }
+      - { itemType: lemma, itemId: parecho }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-parse-2
+    type: parse
+    prompt: "Name the form of the marked word."
+    greek: ὁ ἀδελφὸς αὐτὰς φυλάττει.
+    form: αὐτὰς
+    answer: { case: acc, number: pl, gender: f }
+    choices: { case: [nom, gen, dat, acc, voc] }
+    itemRefs:
+      - { itemType: lemma, itemId: adelphos }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: phylatto }
+      - { itemType: pattern, itemId: autos }
+  - id: practice-pronouns-fill-1
+    type: fill-ending
+    prompt: "Complete “your”."
+    text: τὴν σ[[ὴν]] οἰκίαν γιγνώσκω.
+    distractors: [ὸν, ὴ, ῆς]
+    translation: "I know your house."
+    itemRefs:
+      - { itemType: lemma, itemId: sos }
+      - { itemType: lemma, itemId: oikia }
+      - { itemType: lemma, itemId: gignosko }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-fill-2
+    type: fill-ending
+    prompt: "Complete “our”."
+    text: οἱ ἡμέτερ[[οι]] φίλοι ἥκουσιν.
+    distractors: [ους, αι, ων]
+    translation: "Our friends have come."
+    itemRefs:
+      - { itemType: lemma, itemId: hemeteros }
+      - { itemType: lemma, itemId: philos }
+      - { itemType: lemma, itemId: heko }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-fill-3
+    type: fill-ending
+    prompt: "Complete “the same”."
+    text: τοῖς αὐτ[[οῖς]] ξένοις πιστεύομεν.
+    distractors: [οὺς, ῶν, αῖς]
+    translation: "We trust the same strangers."
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: xenos }
+      - { itemType: lemma, itemId: pisteuo }
+      - { itemType: pattern, itemId: autos }
+  - id: practice-pronouns-inflect-1
+    type: inflect
+    prompt: "“Of me”: the long form and the short one are both right."
+    greek: ἐγώ
+    parse: { case: gen, number: sg }
+    forms: [ἐμοῦ, μου]
+    itemRefs:
+      - { itemType: lemma, itemId: ego }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-inflect-2
+    type: inflect
+    prompt: "“To you”, one person: write this form."
+    greek: σύ
+    parse: { case: dat, number: sg }
+    forms: [σοί]
+    itemRefs:
+      - { itemType: lemma, itemId: sy }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-inflect-3
+    type: inflect
+    prompt: "“Us”, as an object: write this form."
+    greek: ἡμεῖς
+    parse: { case: acc, number: pl }
+    forms: [ἡμᾶς]
+    itemRefs:
+      - { itemType: lemma, itemId: hemeis }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-inflect-4
+    type: inflect
+    prompt: "“Of you”, more than one person: write this form."
+    greek: ὑμεῖς
+    parse: { case: gen, number: pl }
+    forms: [ὑμῶν]
+    itemRefs:
+      - { itemType: lemma, itemId: hymeis }
+      - { itemType: pattern, itemId: personal-pronouns }
+  - id: practice-pronouns-inflect-5
+    type: inflect
+    prompt: "“Her”, as in “her book”: write this form."
+    greek: αὐτός
+    parse: { case: gen, number: sg, gender: f }
+    forms: [αὐτῆς]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: pattern, itemId: autos }
+  - id: practice-pronouns-inflect-6
+    type: inflect
+    prompt: "“To them”, of men: write this form."
+    greek: αὐτός
+    parse: { case: dat, number: pl, gender: m }
+    forms: [αὐτοῖς]
+    itemRefs:
+      - { itemType: lemma, itemId: autos }
+      - { itemType: pattern, itemId: autos }
+  - id: practice-pronouns-read-5
+    type: read-greek
+    prompt: "Complete the sentence: “I see the book and take it.”"
+    greek: "τὸ βιβλίον βλέπω καὶ … λαμβάνω."
+    answers: ["αὐτὸ"]
+    distractors: ["αὐτὸν", "αὐτὴν", "αὐτοῦ"]
+    itemRefs:
+      - { itemType: lemma, itemId: biblion }
+      - { itemType: lemma, itemId: blepo }
+      - { itemType: lemma, itemId: kai }
+      - { itemType: lemma, itemId: autos }
+      - { itemType: lemma, itemId: lambano }
+      - { itemType: pattern, itemId: autos }

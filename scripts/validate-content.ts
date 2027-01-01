@@ -36,7 +36,7 @@ if (problems.length) {
 
 console.log(
   `✓ content OK: ${content.letters.length} letters, ${content.lemmas.length} lemmas, ` +
-    `${content.lessons.length} lessons, ${content.patterns.length} patterns, ` +
+    `${content.lessons.length} lessons, ${content.practices.length} practices, ${content.patterns.length} patterns, ` +
     `${content.fragments.length} fragments, ` +
     `${oracle.tablets.length} oracle tablets, ` +
     `${content.stages.length} stages; ` +

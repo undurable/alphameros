@@ -1,0 +1,50 @@
+# Italian: content/practice/014-present.yaml. License: CC BY-SA 4.0.
+id: practice-present
+title: "Scrivo, scrivi, siamo"
+objectives:
+  - "Capire dalla desinenza del verbo chi compie l’azione"
+  - "Scrivere da te il presente dei verbi regolari e di εἰμί"
+exercises:
+  practice-present-read-1:
+    prompt: "Che cosa significa?"
+    answers: ["Non leggiamo la lettera."]
+    distractors: ["Non leggete la lettera.", "Non leggono la lettera.", "Non leggo la lettera."]
+  practice-present-read-2:
+    prompt: "Che cosa significa?"
+    answers: ["Siete medici?"]
+    distractors: ["Sono medici?", "Siamo medici?", "Sei un medico?"]
+  practice-present-read-3:
+    prompt: "Che cosa significa?"
+    answers: ["Non siamo stranieri, ma amici."]
+    distractors: ["Non siete stranieri, ma amici.", "Non sono stranieri, ma amici.", "Siamo stranieri, non amici."]
+  practice-present-parse-1:
+    prompt: "Indica la forma della parola evidenziata."
+  practice-present-parse-2:
+    prompt: "Indica la forma della parola evidenziata."
+  practice-present-fill-1:
+    prompt: "Completa il verbo."
+    translation: "Io scrivo una lettera."
+  practice-present-fill-2:
+    prompt: "Completa il verbo."
+    translation: "Noi beviamo vino."
+  practice-present-fill-3:
+    prompt: "Completa il verbo."
+    translation: "I contadini sono stanchi."
+  practice-present-inflect-1:
+    prompt: "«Tu dici»: scrivi questa forma del verbo."
+  practice-present-inflect-2:
+    prompt: "«Abbiamo»: scrivi questa forma del verbo."
+  practice-present-inflect-3:
+    prompt: "«Prendono»: scrivi questa forma del verbo."
+  practice-present-inflect-4:
+    prompt: "«Voi imparate»: scrivi questa forma del verbo."
+  practice-present-inflect-5:
+    prompt: "«Tu sei»: scrivi questa forma del verbo."
+  practice-present-inflect-6:
+    prompt: "«Siamo»: scrivi questa forma del verbo."
+  practice-present-inflect-7:
+    prompt: "«Sono», di più persone: scrivi questa forma del verbo."
+  practice-present-read-4:
+    prompt: "Completa la frase: «Tu non sei un contadino.»"
+    answers: ["εἶ"]
+    distractors: ["εἰμί", "ἐστίν", "ἐστέ"]

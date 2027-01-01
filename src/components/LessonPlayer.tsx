@@ -33,6 +33,10 @@ interface Props {
   lesson: Lesson;
   data: ItemData;
   next?: { id: string; title: string } | undefined;
+  /** The optional practices that come after this lesson, offered at its end. */
+  practices?: { id: string; title: string }[];
+  /** An optional practice: `lesson.order` is the lesson it comes after. */
+  practice?: boolean;
   /** Review session: no intro, no "next lesson", review wording. */
   review?: boolean;
   /** Shown on the last screen, before the links (the review's oracle callout). */
@@ -61,6 +65,8 @@ export default function LessonPlayer({
   lesson,
   data,
   next,
+  practices = [],
+  practice = false,
   review = false,
   endExtra,
   lessons = [],
@@ -83,7 +89,7 @@ export default function LessonPlayer({
   const total = queue.length;
   const weak = new Set(Object.values(missed).flat());
   const toRedo = lesson.exercises.filter((e) => missed[e.id]?.length);
-  const heading = review ? lesson.title : `${lesson.order}. ${lesson.title}`;
+  const heading = review || practice ? lesson.title : `${lesson.order}. ${lesson.title}`;
 
   const ended = started && !exercise;
   useEffect(() => {
@@ -129,6 +135,7 @@ export default function LessonPlayer({
         data={data}
         snapshot={snapshot}
         lessons={lessons}
+        practice={practice}
         onStart={() => {
           setStarted(true);
           window.scrollTo({ top: 0 });
@@ -196,6 +203,11 @@ export default function LessonPlayer({
           </div>
         )}
         <p className="actions" style={{ justifyContent: 'center', marginTop: '1.25rem' }}>
+          {practices.map((x) => (
+            <a key={x.id} className="button" href={link(`/learn/${x.id}/`)}>
+              {t.practice.link(x.title)}
+            </a>
+          ))}
           {next && (
             <a className="button" href={link(`/learn/${next.id}/`)}>
               {t.next(next.title)}
@@ -216,7 +228,7 @@ export default function LessonPlayer({
     Object.fromEntries(exerciseRefs(exercise).map((r) => [refKey(r), correct]));
   const fragment = review
     ? `rev. ${lesson.exercises.indexOf(exercise) + 1}`
-    : `fr. ${lesson.order}.${lesson.exercises.indexOf(exercise) + 1}`;
+    : `${practice ? 'ex.' : 'fr.'} ${lesson.order}.${lesson.exercises.indexOf(exercise) + 1}`;
 
   return (
     <section className="lesson">
@@ -245,9 +257,13 @@ export default function LessonPlayer({
           ? retrying
             ? m.review.redoEyebrow
             : m.review.eyebrow
-          : retrying
-            ? t.redoEyebrow(lesson.order)
-            : t.eyebrow(lesson.order, lesson.title)}
+          : practice
+            ? retrying
+              ? t.practice.redoEyebrow
+              : t.practice.eyebrow(lesson.title)
+            : retrying
+              ? t.redoEyebrow(lesson.order)
+              : t.eyebrow(lesson.order, lesson.title)}
       </p>
       {exercise.type === 'match' ? (
         <MatchExercise
@@ -313,6 +329,7 @@ function LessonIntro({
   data,
   snapshot,
   lessons,
+  practice,
   onStart,
 }: {
   locale: Locale;
@@ -320,12 +337,14 @@ function LessonIntro({
   data: ItemData;
   snapshot: Snapshot | null;
   lessons: LessonRef[];
+  practice: boolean;
   onStart: () => void;
 }) {
   const t = messages(locale).lesson.intro;
+  const tp = messages(locale).lesson.practice;
   // A lesson not yet complete suggests reviewing a fading one first; it never blocks.
   const first =
-    snapshot && lessonProgress(lesson, snapshot.items) < 1
+    snapshot && !practice && lessonProgress(lesson, snapshot.items) < 1
       ? reviewFirst(
           lessons.filter((l) => l.id !== lesson.id),
           snapshot.items,
@@ -341,9 +360,11 @@ function LessonIntro({
   const patterns = lesson.patternIds.flatMap((id) => data.patterns[id] ?? []);
   return (
     <section className="lesson-intro">
-      <p className="eyebrow">{t.eyebrow(lesson.order, lesson.exercises.length)}</p>
+      <p className="eyebrow">
+        {(practice ? tp.introEyebrow : t.eyebrow)(lesson.order, lesson.exercises.length)}
+      </p>
       <h1>{lesson.title}</h1>
-      <h2>{t.objectives}</h2>
+      <h2>{practice ? tp.objectives : t.objectives}</h2>
       <ul className="objectives">
         {lesson.objectives.map((o) => (
           <li key={o}>{o}</li>
@@ -362,13 +383,13 @@ function LessonIntro({
       )}
       <p className="actions intro-actions">
         <button type="button" className="button primary" onClick={onStart}>
-          {t.start}
+          {practice ? tp.start : t.start}
         </button>
         <a className="button" href={localePath(locale, '/learn/')}>
           {messages(locale).lesson.allLessons}
         </a>
       </p>
-      <h2>{t.meet}</h2>
+      <h2>{practice ? tp.meet : t.meet}</h2>
       {letters.length > 0 && (
         <ul className="intro-letters" aria-label={t.letters}>
           {letters.map((l) => (

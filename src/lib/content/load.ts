@@ -11,6 +11,7 @@ import {
   Lesson,
   LettersFile,
   Pattern,
+  Practice,
   StagesFile,
   type Lemma,
   type Letter,
@@ -21,6 +22,8 @@ export interface Content {
   letters: Letter[];
   lemmas: Lemma[];
   lessons: Lesson[];
+  /** Optional exercises, in the order of the lessons they come after, then of their files. */
+  practices: Practice[];
   patterns: Pattern[];
   fragments: Fragment[];
   stages: Stage[];
@@ -59,7 +62,7 @@ function parseFile<S extends z.ZodType>(
 /** Read every content file and validate it against the schemas (no cross-references). */
 export function readContent(root: string): { content: Content; problems: string[] } {
   const problems: string[] = [];
-  const content: Content = { letters: [], lemmas: [], lessons: [], patterns: [], fragments: [], stages: [] };
+  const content: Content = { letters: [], lemmas: [], lessons: [], practices: [], patterns: [], fragments: [], stages: [] };
 
   const lettersFile = join(root, 'alphabet', 'letters.yaml');
   if (existsSync(lettersFile)) {
@@ -73,6 +76,10 @@ export function readContent(root: string): { content: Content; problems: string[
   for (const f of yamlFiles(join(root, 'lessons'))) {
     const lesson = parseFile(f, Lesson, problems);
     if (lesson) content.lessons.push(lesson);
+  }
+  for (const f of yamlFiles(join(root, 'practice'))) {
+    const practice = parseFile(f, Practice, problems);
+    if (practice) content.practices.push(practice);
   }
   for (const f of yamlFiles(join(root, 'patterns'))) {
     const pattern = parseFile(f, Pattern, problems);
@@ -88,6 +95,8 @@ export function readContent(root: string): { content: Content; problems: string[
   }
   content.stages.sort((a, b) => a.number - b.number);
   content.lessons.sort((a, b) => a.order - b.order);
+  const place = new Map(content.lessons.map((l) => [l.id, l.order]));
+  content.practices.sort((a, b) => (place.get(a.after) ?? 0) - (place.get(b.after) ?? 0));
   content.letters.sort((a, b) => a.order - b.order);
   return { content, problems };
 }

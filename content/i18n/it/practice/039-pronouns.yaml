@@ -1,0 +1,52 @@
+# Italian: content/practice/039-pronouns.yaml. License: CC BY-SA 4.0.
+id: practice-pronouns
+title: "Me, te, lui, lo stesso"
+objectives:
+  - "Seguire chi parla di chi"
+  - "Scrivere da te i pronomi in ogni caso"
+exercises:
+  practice-pronouns-read-1:
+    prompt: "Che cosa significa?"
+    answers: ["Io mi fido di te, ma tu non ti fidi di me."]
+    distractors: ["Tu ti fidi di me, ma io non mi fido di te.", "Io mi fido di lui, ma lui non si fida di me.", "Io non mi fido di te, e tu non ti fidi di me."]
+  practice-pronouns-read-2:
+    prompt: "Che cosa significa?"
+    answers: ["Il medico si prende cura di noi e ci dà una medicina."]
+    distractors: ["Il medico si prende cura di voi e vi dà una medicina.", "Noi ci prendiamo cura del medico e gli diamo una medicina.", "Il medico si prende cura di loro e ci dà una medicina."]
+  practice-pronouns-read-3:
+    prompt: "αὐτός due volte, con due significati. Che cosa significa?"
+    answers: ["Sua sorella impara sempre la stessa canzone."]
+    distractors: ["Sua sorella in persona impara sempre una canzone.", "La stessa sorella impara sempre la sua canzone.", "Il fratello di lei impara sempre la stessa canzone."]
+  practice-pronouns-read-4:
+    prompt: "Che cosa significa?"
+    answers: ["Teodoro in persona ammira i vostri libri."]
+    distractors: ["Lo stesso Teodoro ammira i nostri libri.", "Teodoro ammira i propri libri.", "Voi stessi ammirate i libri di Teodoro."]
+  practice-pronouns-parse-1:
+    prompt: "Indica la forma della parola evidenziata."
+  practice-pronouns-parse-2:
+    prompt: "Indica la forma della parola evidenziata."
+  practice-pronouns-fill-1:
+    prompt: "Completa «tua»."
+    translation: "Conosco la tua casa."
+  practice-pronouns-fill-2:
+    prompt: "Completa «nostri»."
+    translation: "I nostri amici sono arrivati."
+  practice-pronouns-fill-3:
+    prompt: "Completa «stessi»."
+    translation: "Ci fidiamo degli stessi stranieri."
+  practice-pronouns-inflect-1:
+    prompt: "«Di me»: vanno bene sia la forma lunga sia la breve."
+  practice-pronouns-inflect-2:
+    prompt: "«A te»: scrivi questa forma."
+  practice-pronouns-inflect-3:
+    prompt: "«Noi», complemento oggetto: scrivi questa forma."
+  practice-pronouns-inflect-4:
+    prompt: "«Di voi»: scrivi questa forma."
+  practice-pronouns-inflect-5:
+    prompt: "«Di lei»: scrivi questa forma."
+  practice-pronouns-inflect-6:
+    prompt: "«A loro», di uomini: scrivi questa forma."
+  practice-pronouns-read-5:
+    prompt: "Completa la frase: «Vedo il libro e lo prendo.»"
+    answers: ["αὐτὸ"]
+    distractors: ["αὐτὸν", "αὐτὴν", "αὐτοῦ"]
