@@ -1,0 +1,65 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Uses only words taught by lesson 011, where the pattern is introduced.
+id: first-declension-feminine
+sections:
+  - title: The same two jobs, other endings
+    text: >-
+      You already know the idea from ὁ λόγος and τὸν λόγον: one form for the
+      one who acts, another for the one acted on. Feminine nouns do the same
+      with a different vowel, η where λόγος has ο. One thing does not change:
+      in the singular, the one acted on ends in -ν.
+    examples:
+      - greek: ἡ ἀδελφὴ βλέπει τὴν κόρην.
+        mark: τὴν κόρην
+        translation: The sister sees the girl.
+      - greek: ἡ κόρη βλέπει τὴν ἀδελφήν.
+        mark: τὴν ἀδελφήν
+        translation: The girl sees the sister.
+        note: The roles are swapped, so -ην moves to the other word.
+      - greek: ἡ κόρη βλέπει τὸν διδάσκαλον.
+        mark: τὸν διδάσκαλον
+        translation: The girl sees the teacher.
+        note: The teacher is masculine, so τόν and -ον; but the job, and the final -ν, are the same.
+  - title: More than one
+    text: >-
+      In the plural the masculine and the feminine run side by side. Those who
+      act: οἱ φίλοι, αἱ κόραι. Those acted on: τοὺς φίλους, τὰς κόρας. Again
+      the article with τ goes with the ones acted on.
+    examples:
+      - greek: αἱ κόραι βλέπουσι τὴν θεάν.
+        mark: αἱ κόραι
+        translation: The girls see the goddess.
+      - greek: ἡ θεὰ βλέπει τὰς κόρας.
+        mark: τὰς κόρας
+        translation: The goddess sees the girls.
+  - title: When there is α instead of η
+    text: >-
+      Some feminine nouns have α in the singular: ἡ ἡμέρα, ἡ θεά. It happens
+      after ε, ι or ρ; elsewhere you find η, as in τιμή and ᾠδή. A few nouns go
+      their own way: κόρη has η after ρ, and θάλαττα has a short α. In the
+      plural there is no difference: αἱ ἡμέραι, like αἱ τιμαί.
+    examples:
+      - greek: ὁ ἥλιος φέρει τὴν ἡμέραν.
+        mark: τὴν ἡμέραν
+        translation: The sun brings the day.
+        note: -αν instead of -ην, but τήν does not change.
+      - greek: ἡ κόρη βλέπει τὴν θάλατταν.
+        mark: τὴν θάλατταν
+        translation: The girl sees the sea.
+        note: Short α in the nominative too, ἡ θάλαττα; the article is always that of τιμή.
+  - title: How to read a sentence turned around
+    text: >-
+      Do not translate word by word from the left. Find the verb first, then
+      look at the articles: the one without τ (ὁ, ἡ, οἱ, αἱ) leads you to who
+      acts, the one with τ to who or what is acted on. Only
+      the neuter τό does not tell: it is the same for both. Then put the
+      sentence together.
+    examples:
+      - greek: τὴν ᾠδὴν μανθάνει ἡ ἀδελφή.
+        mark: ἡ ἀδελφή
+        translation: The sister learns the song.
+        note: The verb is “learns”. ἡ leads to who learns, the sister; τήν to what she learns, the song.
+      - greek: τὰς κόρας διδάσκει ὁ Θεόδωρος.
+        mark: τὰς κόρας
+        translation: Theodoros teaches the girls.
+        note: The girls come first, but τάς says that they are the ones taught.

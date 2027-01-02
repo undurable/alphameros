@@ -179,6 +179,49 @@ test('exercises answered wrong can be redone at the end of the lesson', async ({
   await expect(page.locator('.lesson-end .weak')).toHaveCount(0);
 });
 
+test('theory: opens on the lesson intro and over an exercise, without losing the place', async ({
+  page,
+}) => {
+  const lesson = italian.lessons.find((l) => l.id === 'the-priestess');
+  const theory = italian.theory.find((t) => t.id === 'first-declension-feminine');
+  const section = theory?.sections[0];
+  if (!lesson || !section) throw new Error('lesson or theory missing');
+  const heading = page.getByRole('heading', { name: section.title });
+  const open = page.getByRole('button', { name: 'Teoria' });
+
+  await page.goto('/it/learn/the-priestess/');
+  await expect(heading).toBeHidden();
+  await page.getByText('Approfondisci, con esempi').click();
+  await expect(heading).toBeVisible();
+
+  await page.getByRole('button', { name: 'Inizia la lezione' }).click();
+  for (const ex of lesson.exercises) {
+    await expect(page.getByText(ex.prompt, { exact: true })).toBeVisible();
+    if (ex.type === 'match') {
+      await expect(open).toHaveCount(0);
+      for (const pair of ex.pairs) {
+        const key = `${pair.itemType}:${pair.itemId}`;
+        await page.locator(`[data-column="greek"] [data-key="${key}"]`).click();
+        await page.locator(`[data-column="matches"] [data-key="${key}"]`).click();
+      }
+    } else if (ex.type === 'read-greek') {
+      if (ex.id === 'priestess-pattern-1') break;
+      await page.getByRole('button', { name: ex.answers[0], exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'Continua' }).click();
+  }
+  const place = await page.locator('.progress-count').textContent();
+  await open.click();
+  await expect(heading).toBeVisible();
+  await page.getByRole('button', { name: 'Torna all’esercizio' }).click();
+  await expect(heading).toBeHidden();
+  await open.click();
+  await page.keyboard.press('Escape');
+  await expect(heading).toBeHidden();
+  await expect(open).toBeFocused();
+  await expect(page.locator('.progress-count')).toHaveText(place ?? '');
+});
+
 test('lesson controls are reachable by keyboard', async ({ page }) => {
   await page.goto('/learn/alphabet/');
   await page.getByRole('button', { name: 'Start the lesson' }).focus();

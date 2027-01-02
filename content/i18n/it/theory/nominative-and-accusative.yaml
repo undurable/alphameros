@@ -1,0 +1,40 @@
+# Italian: content/theory/nominative-and-accusative.yaml. License: CC BY-SA 4.0.
+id: nominative-and-accusative
+sections:
+  - title: Che cos’è un caso
+    text: >-
+      «Il maestro vede l’amico» e «l’amico vede il maestro» usano le stesse
+      parole: in italiano è solo il posto a dire chi guarda. Il greco lo scrive
+      nella parola. La fine del nome, e il suo articolo, cambiano secondo il
+      compito che il nome ha nella frase. Ognuna di queste forme si chiama
+      caso. In italiano ne resta una traccia nei pronomi: «io vedo te», ma
+      «tu vedi me».
+    examples:
+      - translation: Il maestro vede l’amico.
+      - translation: L’amico vede il maestro.
+        note: I ruoli si scambiano, e con loro le desinenze.
+  - title: Due domande per trovare il caso
+    text: >-
+      Parti dal verbo. Chi compie l’azione? È il soggetto, al nominativo. Su
+      chi o su che cosa cade l’azione? È il complemento oggetto,
+      all’accusativo.
+    examples:
+      - translation: L’uomo porta il vino.
+        note: Chi porta? ὁ ἄνθρωπος, nominativo. Che cosa porta? τὸν οἶνον, accusativo.
+  - title: Perché l’ordine è libero
+    text: >-
+      Poiché le desinenze dicono già chi fa che cosa, le parole possono
+      spostarsi senza cambiare i fatti. Cambia il rilievo: la parola messa per
+      prima è spesso quella che chi parla vuole farti notare.
+    examples:
+      - translation: Il cavallo vede l’uomo.
+      - translation: Il cavallo vede l’uomo.
+        note: È sempre il cavallo a vedere, anche se sta in fondo. Come dire «è l’uomo che il cavallo vede».
+  - title: Con «è» non c’è accusativo
+    text: >-
+      «Essere» non fa niente a nessuno: dice soltanto che cosa è qualcuno.
+      Perciò le parole che unisce sono tutte e due al nominativo. Quella senza
+      articolo è di solito ciò che si dice dell’altra.
+    examples:
+      - translation: Teodoro è un amico.
+        note: φίλος, non φίλον.

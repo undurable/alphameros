@@ -30,6 +30,7 @@ content/practice/NNN-slug.yaml  an optional practice: like a lesson, with `after
                                 NNN is that lesson's number, and two for the
                                 same lesson (017a, 017b) are shown in file order
 content/patterns/<id>.yaml      one grammar pattern per file
+content/theory/<id>.yaml        the longer explanation of that pattern; optional
 content/fragments/*.yaml        one fragment per file (phase 3)
 content/stages.yaml             the stage map (curriculum.md §4); the lesson
                                 list shows the stages not written yet
@@ -104,6 +105,37 @@ related: [nominative-and-accusative]
   `second-declension-masculine` would quiz learners of lesson 010 on cases
   they have not been taught. Fix mistakes in a table in place; keep the id.
 
+## Theory
+
+The pattern's `explanation` is a reminder of a few lines. The theory explains
+the same thing at length, for those who want it: the lesson intro keeps it
+closed under the table, and the **Theory** button opens it over an exercise.
+
+```yaml
+# License: CC BY-SA 4.0 (written for Alphameros).
+id: first-declension-feminine # the pattern's id
+sections:
+  - title: More than one
+    text: >-
+      In the plural the masculine and the feminine run side by side. ...
+    examples: # at least one per section
+      - greek: ἡ θεὰ βλέπει τὰς κόρας.
+        mark: τὰς κόρας # optional: the part the example is about, highlighted
+        translation: The goddess sees the girls.
+        note: ... # optional: what to notice here
+```
+
+- One idea per section, three or four sections. Start from what the learner
+  already knows, and compare with their own language.
+- Use only words taught by the lesson that introduces the pattern.
+- An example must not be the sentence of an exercise, since the theory can be
+  open while the learner answers: validation rejects it.
+- The translation may compare with other things than the English does, and
+  have notes where the English has none: a note is never shown untranslated.
+- The Theory button offers the patterns in the exercise's `itemRefs`, or else
+  the lesson's `patternIds`; none for a `match` or "how do you read this?".
+  A pattern without theory shows its table and short explanation.
+
 ## Grammar exercises
 
 **`parse`**: the learner names a form, one row of choices per dimension
@@ -175,6 +207,8 @@ content/i18n/it/lemmas.yaml           <lemma id>: { gloss, derivatives? }
 content/i18n/it/stages.yaml           <stage id>: { title, topics, reading }
 content/i18n/it/patterns.yaml         <pattern id>: { title, explanation, columns, rows }
                                       (rows: the row labels, in order)
+content/i18n/it/theory/<id>.yaml      id, sections: [{ title, text, examples: [{ translation, note? }] }]
+                                      (in the order of the source)
 content/i18n/it/lessons/NNN-slug.yaml id, title, objectives,
                                       exercises: { <exercise id>: { prompt, answers?, distractors?, translation? } }
 content/i18n/it/practice/NNN-slug.yaml the same as a lesson

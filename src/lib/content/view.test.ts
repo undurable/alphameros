@@ -15,6 +15,7 @@ import {
   lessonProgress,
   resumeLesson,
   shuffle,
+  theoryPatterns,
   upcomingStages,
 } from './view.ts';
 
@@ -281,5 +282,33 @@ describe('cellParse', () => {
     expect(cellParse([a, cell('λόγον')], a)).toBeNull();
     expect(cellParse([a, cell('λόγοι', { case: 'nom' })], a)).toBeNull();
     expect(cellParse([a, cell('λόγοι', { case: 'nom' }), cell('λόγον', { case: 'acc' })], a)).toBeNull();
+  });
+});
+
+describe('theoryPatterns', () => {
+  const lesson = { patternIds: ['taught'] };
+  const read = (answers: string[], itemId?: string) =>
+    Exercise.parse({
+      id: 'e',
+      type: 'read-greek',
+      prompt: 'p',
+      greek: 'λόγος',
+      answers,
+      itemRefs: [itemId ? { itemType: 'pattern', itemId } : { itemType: 'lemma', itemId: 'logos' }],
+    });
+
+  it('offers the patterns an exercise practises, or else those of the lesson', () => {
+    expect(theoryPatterns(read(['word'], 'earlier'), lesson)).toEqual(['earlier']);
+    expect(theoryPatterns(read(['word']), lesson)).toEqual(['taught']);
+  });
+
+  it('offers none for matching words or reading Greek aloud', () => {
+    const pairs = [
+      { itemType: 'lemma', itemId: 'a' },
+      { itemType: 'lemma', itemId: 'b' },
+    ];
+    const match = Exercise.parse({ id: 'm', type: 'match', prompt: 'p', pairs });
+    expect(theoryPatterns(match, lesson)).toEqual([]);
+    expect(theoryPatterns(read(['logos']), lesson)).toEqual([]);
   });
 });

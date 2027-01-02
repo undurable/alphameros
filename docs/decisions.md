@@ -461,3 +461,17 @@ no choice ever mattered.
   are keyed by ending, so no migration is needed.
 - **Drawings in inline SVG** after black-figure vases, composed in the content
   from named figures: no licensed images, and they work offline.
+
+## 2027-01-01 — Theory to open on request
+
+The owner found the grammar explained too quickly: a few lines over a table.
+
+- **Longer explanations, closed by default**, with worked examples: under the
+  table on the lesson intro, and behind a **Theory** button during the
+  exercises. The lesson is no longer for those who do not open them.
+- **Opening it costs nothing**: the answer counts as usual. No guilt (SPEC §2).
+  To keep the exercise an exercise, no example is a sentence asked about.
+- **Not in reviews**, which ask about the very tables the theory shows.
+- **One per pattern, in files of their own** (`content/theory`), so the same
+  text serves every lesson and practice that uses the pattern. Written first
+  for the patterns of lessons 009–011; the others show their table until then.

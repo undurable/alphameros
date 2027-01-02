@@ -1,0 +1,45 @@
+# Italian: content/theory/first-declension-feminine.yaml. License: CC BY-SA 4.0.
+id: first-declension-feminine
+sections:
+  - title: Gli stessi due compiti, altre desinenze
+    text: >-
+      L’idea la conosci già da ὁ λόγος e τὸν λόγον: una forma per chi agisce,
+      un’altra per chi subisce. I nomi femminili fanno lo stesso con un’altra
+      vocale, η dove λόγος ha ο. Una cosa non cambia: al singolare, chi subisce
+      l’azione finisce in -ν.
+    examples:
+      - translation: La sorella vede la ragazza.
+      - translation: La ragazza vede la sorella.
+        note: I ruoli si scambiano, e -ην passa all’altra parola.
+      - translation: La ragazza vede il maestro.
+        note: Il maestro è maschile, perciò τόν e -ον; ma il compito, e il -ν finale, sono gli stessi.
+  - title: Più di una
+    text: >-
+      Al plurale maschile e femminile vanno in parallelo. Chi agisce: οἱ φίλοι,
+      αἱ κόραι. Chi subisce: τοὺς φίλους, τὰς κόρας. Anche qui l’articolo con τ
+      accompagna chi subisce.
+    examples:
+      - translation: Le ragazze vedono la dea.
+      - translation: La dea vede le ragazze.
+  - title: Quando c’è α invece di η
+    text: >-
+      Alcuni nomi femminili hanno α al singolare: ἡ ἡμέρα, ἡ θεά. Succede dopo
+      ε, ι o ρ; altrove trovi η, come in τιμή e ᾠδή. Qualche nome fa di testa
+      sua: κόρη ha η dopo ρ, e θάλαττα ha un α breve. Al plurale non c’è
+      differenza: αἱ ἡμέραι, come αἱ τιμαί.
+    examples:
+      - translation: Il sole porta il giorno.
+        note: -αν invece di -ην, ma τήν non cambia. E «giorno» in greco è femminile.
+      - translation: La ragazza vede il mare.
+        note: Anche «mare» in greco è femminile, ἡ θάλαττα; l’articolo è sempre quello di τιμή.
+  - title: Come leggere una frase capovolta
+    text: >-
+      Non tradurre parola per parola da sinistra. Trova prima il verbo, poi
+      guarda gli articoli: quello senza τ (ὁ, ἡ, οἱ, αἱ) ti porta a chi agisce,
+      quello con τ a chi o che cosa subisce. Solo il neutro τό non aiuta: è
+      uguale nei due casi. Poi rimetti insieme la frase.
+    examples:
+      - translation: La sorella impara il canto.
+        note: Il verbo è «impara». ἡ porta a chi impara, la sorella; τήν a ciò che impara, il canto.
+      - translation: Teodoro insegna alle ragazze.
+        note: In italiano si insegna «a» qualcuno; in greco chi impara è all’accusativo, come se dicessimo «istruisce le ragazze».

@@ -2,6 +2,7 @@
  * Cross-file checks on parsed content. Pure: takes data, returns problems.
  */
 import { transliterate } from '../greek/transliterate.ts';
+import { fillGap, splitGap } from './gap.ts';
 import type { Content } from './load.ts';
 import type { ItemRef } from './schemas.ts';
 import { exerciseRefs, lessonItemKeys, refKey } from './view.ts';
@@ -26,6 +27,7 @@ export function checkIntegrity(content: Content): string[] {
     // Lessons and practices share their addresses.
     ['lesson', [...content.lessons, ...content.practices].map((l) => l.id)],
     ['pattern', content.patterns.map((p) => p.id)],
+    ['theory', content.theory.map((t) => t.id)],
     ['lesson order', content.lessons.map((l) => String(l.order))],
     ['fragment', content.fragments.map((f) => f.id)],
     ['stage', content.stages.map((s) => s.id)],
@@ -105,6 +107,21 @@ export function checkIntegrity(content: Content): string[] {
     for (const id of p.related) {
       if (!patternIds.has(id)) problems.push(`pattern ${p.id}: unknown related pattern "${id}"`);
       if (id === p.id) problems.push(`pattern ${p.id}: related to itself`);
+    }
+  }
+
+  // Theory can be opened during an exercise: an example must not be one of the sentences asked about.
+  const asked = new Map<string, string>();
+  for (const ex of [...content.lessons, ...content.practices].flatMap((l) => l.exercises)) {
+    const gap = ex.type === 'fill-ending' ? splitGap(ex.text) : null;
+    if (gap) asked.set(fillGap(gap), ex.id);
+    else if ('greek' in ex) asked.set(ex.greek, ex.id);
+  }
+  for (const t of content.theory) {
+    if (!patternIds.has(t.id)) problems.push(`theory ${t.id}: unknown pattern`);
+    for (const { greek } of t.sections.flatMap((s) => s.examples)) {
+      const ex = asked.get(greek);
+      if (ex) problems.push(`theory ${t.id}: "${greek}" is the sentence of exercise ${ex}`);
     }
   }
 

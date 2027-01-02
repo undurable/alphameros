@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { ItemType, Lesson } from '../lib/content/schemas.ts';
+import type { ItemType, Lesson, Theory } from '../lib/content/schemas.ts';
 import {
   describeItem,
   dictionaryTail,
@@ -8,6 +8,7 @@ import {
   lessonProgress,
   refKey,
   reviewFirst,
+  theoryPatterns,
   type ItemData,
 } from '../lib/content/view.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
@@ -26,12 +27,15 @@ import { ParseExercise } from './ParseExercise.tsx';
 import { PatternTable } from './PatternTable.tsx';
 import { ReadGreekExercise } from './ReadGreekExercise.tsx';
 import { SoundToggle } from './SoundPicker.tsx';
+import { TheoryButton, TheoryDetails } from './Theory.tsx';
 import { TranslitReveal } from './TranslitReveal.tsx';
 
 interface Props {
   locale: Locale;
   lesson: Lesson;
   data: ItemData;
+  /** The longer explanations of the patterns in `data`, by pattern id. */
+  theory?: Record<string, Theory>;
   next?: { id: string; title: string } | undefined;
   /** The optional practices that come after this lesson, offered at its end. */
   practices?: { id: string; title: string }[];
@@ -64,6 +68,7 @@ export default function LessonPlayer({
   locale,
   lesson,
   data,
+  theory = {},
   next,
   practices = [],
   practice = false,
@@ -133,6 +138,7 @@ export default function LessonPlayer({
         locale={locale}
         lesson={lesson}
         data={data}
+        theory={theory}
         snapshot={snapshot}
         lessons={lessons}
         practice={practice}
@@ -230,6 +236,11 @@ export default function LessonPlayer({
     ? `rev. ${lesson.exercises.indexOf(exercise) + 1}`
     : `${practice ? 'ex.' : 'fr.'} ${lesson.order}.${lesson.exercises.indexOf(exercise) + 1}`;
 
+  // Not in a review, which asks about the very tables the theory shows.
+  const patterns = review
+    ? []
+    : theoryPatterns(exercise, lesson).flatMap((id) => data.patterns[id] ?? []);
+
   return (
     <section className="lesson">
       <h1 className="visually-hidden">{heading}</h1>
@@ -252,19 +263,24 @@ export default function LessonPlayer({
         </span>
         <SoundToggle label={t.mute} />
       </div>
-      <p className="eyebrow">
-        {review
-          ? retrying
-            ? m.review.redoEyebrow
-            : m.review.eyebrow
-          : practice
+      <div className="lesson-line">
+        <p className="eyebrow">
+          {review
             ? retrying
-              ? t.practice.redoEyebrow
-              : t.practice.eyebrow(lesson.title)
-            : retrying
-              ? t.redoEyebrow(lesson.order)
-              : t.eyebrow(lesson.order, lesson.title)}
-      </p>
+              ? m.review.redoEyebrow
+              : m.review.eyebrow
+            : practice
+              ? retrying
+                ? t.practice.redoEyebrow
+                : t.practice.eyebrow(lesson.title)
+              : retrying
+                ? t.redoEyebrow(lesson.order)
+                : t.eyebrow(lesson.order, lesson.title)}
+        </p>
+        {patterns.length > 0 && (
+          <TheoryButton key={exercise.id} patterns={patterns} theory={theory} t={t} />
+        )}
+      </div>
       {exercise.type === 'match' ? (
         <MatchExercise
           key={exercise.id}
@@ -327,6 +343,7 @@ function LessonIntro({
   locale,
   lesson,
   data,
+  theory,
   snapshot,
   lessons,
   practice,
@@ -335,6 +352,7 @@ function LessonIntro({
   locale: Locale;
   lesson: Lesson;
   data: ItemData;
+  theory: Record<string, Theory>;
   snapshot: Snapshot | null;
   lessons: LessonRef[];
   practice: boolean;
@@ -435,7 +453,9 @@ function LessonIntro({
       {patterns.length > 0 && (
         <div className="intro-patterns" aria-label={t.patterns}>
           {patterns.map((p) => (
-            <PatternTable key={p.id} pattern={p} />
+            <PatternTable key={p.id} pattern={p}>
+              <TheoryDetails theory={theory[p.id]} label={messages(locale).lesson.theoryMore} />
+            </PatternTable>
           ))}
         </div>
       )}

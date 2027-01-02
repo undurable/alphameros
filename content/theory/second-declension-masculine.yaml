@@ -1,0 +1,52 @@
+# License: CC BY-SA 4.0 (written for Alphameros).
+# Uses only words taught by lesson 010, where the pattern is introduced.
+id: second-declension-masculine
+sections:
+  - title: One ending, two pieces of news
+    text: >-
+      A noun has a part that stays, the stem (λογ-), and a part that changes,
+      the ending. The ending tells two things at once: the case, and whether
+      there is one or more than one. So there is no single mark for the plural,
+      like English -s: -οι is “more than one, acting”, -ους is “more than one,
+      acted on”.
+    examples:
+      - greek: οἱ φίλοι βλέπουσι τὸν ἵππον.
+        mark: οἱ φίλοι
+        translation: The friends see the horse.
+      - greek: ὁ ἵππος βλέπει τοὺς φίλους.
+        mark: τοὺς φίλους
+        translation: The horse sees the friends.
+  - title: Let the article help you
+    text: >-
+      The article changes together with its noun, and often comes before you
+      have worked out the ending. Look at its first letter: ὁ and οἱ, without
+      τ, go with the one who acts; τόν and τούς, with τ, go with the one acted
+      on.
+    examples:
+      - greek: τοὺς δούλους ἄγει ὁ ἔμπορος.
+        mark: τοὺς δούλους
+        translation: The merchant leads the slaves.
+        note: τούς comes first, and already tells you that the slaves are not the ones leading.
+  - title: Why the accent moves
+    text: >-
+      In ἄνθρωπος the accent is on the third syllable from the end. It can stay
+      that far back only if the last syllable is short. The ending -ους is
+      long, so the accent moves one step forward. The ending -οι counts as
+      short here, so nothing moves. The meaning never depends on this: it is
+      the same word.
+    examples:
+      - greek: οἱ ἄνθρωποι λέγουσιν.
+        mark: ἄνθρωποι
+        translation: The people speak.
+      - greek: ὁ θεὸς βλέπει τοὺς ἀνθρώπους.
+        mark: ἀνθρώπους
+        translation: The god sees the people.
+  - title: Not every noun in -ος is masculine
+    text: >-
+      Most are, but a few are feminine. You have already met one: ἡ ὁδός, “the
+      road”. Its endings are those of λόγος; only the article shows the gender.
+      That is why it pays to learn each noun with its article.
+    examples:
+      - greek: ἡ ὁδὸς μικρά ἐστιν.
+        mark: ἡ ὁδὸς
+        translation: The road is small.

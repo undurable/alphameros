@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { checkIntegrity } from './integrity.ts';
 import { readContent, type Content } from './load.ts';
-import { Lemma, Lesson, Pattern, Practice } from './schemas.ts';
+import { Lemma, Lesson, Pattern, Practice, Theory } from './schemas.ts';
 
 const alpha = {
   id: 'alpha',
@@ -15,7 +15,7 @@ const alpha = {
 };
 
 function content(partial: Partial<Content>): Content {
-  return { letters: [alpha], lemmas: [], lessons: [], practices: [], patterns: [], fragments: [], stages: [], ...partial };
+  return { letters: [alpha], lemmas: [], lessons: [], practices: [], patterns: [], theory: [], fragments: [], stages: [], ...partial };
 }
 
 const logos = Lemma.parse({
@@ -238,6 +238,38 @@ describe('patterns', () => {
       'pattern a: unknown related pattern "b"',
       'pattern a: related to itself',
     ]);
+  });
+});
+
+describe('theory', () => {
+  const theory = (id: string, greek: string) =>
+    Theory.parse({ id, sections: [{ title: 'T', text: 'x', examples: [{ greek, translation: 'y' }] }] });
+
+  it('reports an unknown pattern, and an example that is the sentence of an exercise', () => {
+    const lesson = Lesson.parse({
+      id: 'l1',
+      order: 1,
+      title: 'One',
+      objectives: ['x'],
+      exercises: [
+        {
+          id: 'fill',
+          type: 'fill-ending',
+          prompt: 'p',
+          text: 'ὁ λόγ[[ος]]',
+          distractors: ['ον'],
+          itemRefs: [{ itemType: 'lemma', itemId: 'logos' }],
+        },
+      ],
+    });
+    expect(
+      checkIntegrity(content({ lemmas: [logos], lessons: [lesson], theory: [theory('gone', 'ὁ λόγος')] })),
+    ).toEqual(['theory gone: unknown pattern', 'theory gone: "ὁ λόγος" is the sentence of exercise fill']);
+  });
+
+  it('rejects a mark that is not in the example', () => {
+    const examples = [{ greek: 'ὁ λόγος', mark: 'τὸν', translation: 'y' }];
+    expect(Theory.safeParse({ id: 'a', sections: [{ title: 'T', text: 'x', examples }] }).success).toBe(false);
   });
 });
 
