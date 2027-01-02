@@ -18,6 +18,8 @@ import type { ReviewInput, Snapshot } from '../lib/sync/client.ts';
 import { translitNeeded } from '../lib/content/scaffold.ts';
 import { vitalityAt } from '../lib/decay/model.ts';
 import { lettersToReinforce } from '../lib/srs/review.ts';
+import type { PlacedFind } from '../lib/finds/content.ts';
+import { FindAtEnd } from './finds/FindAtEnd.tsx';
 import { Icon } from './Icon.tsx';
 import { getLearner, useSnapshot } from './learner.ts';
 import { FillEndingExercise } from './FillEndingExercise.tsx';
@@ -47,6 +49,8 @@ interface Props {
   endExtra?: ReactNode;
   /** Every lesson, to suggest reviewing a fading one before this lesson starts. */
   lessons?: LessonRef[];
+  /** The ancient finds these words bring back, shown on the last screen. */
+  finds?: PlacedFind[];
 }
 
 /** What the player needs of the other lessons. */
@@ -75,6 +79,7 @@ export default function LessonPlayer({
   review = false,
   endExtra,
   lessons = [],
+  finds = [],
 }: Props) {
   const m = messages(locale);
   const t = m.lesson;
@@ -90,6 +95,8 @@ export default function LessonPlayer({
   const [missed, setMissed] = useState<Record<string, string[]>>({});
   /** Letters already reinforced by reading in this lesson or session. */
   const reinforced = useRef(new Set<string>());
+  /** The learner's memory before the first answer: what the finds looked like. */
+  const [before, setBefore] = useState<Snapshot | null>(null);
   const exercise = queue[index];
   const total = queue.length;
   const weak = new Set(Object.values(missed).flat());
@@ -120,6 +127,8 @@ export default function LessonPlayer({
       ? lettersToReinforce(done, results, data, snapshot?.items ?? new Map(), reinforced.current)
       : [];
     for (const id of letters) reinforced.current.add(id);
+    // A review starts at once, maybe before the snapshot is loaded: take it at the first answer.
+    setBefore((b) => b ?? snapshot);
     await getLearner().client.record([
       ...entries.map(([k, ok]) => toReview(k, ok)),
       ...letters.map((itemId) => ({
@@ -195,6 +204,9 @@ export default function LessonPlayer({
               {t.redo(toRedo.length)}
             </button>
           </p>
+        )}
+        {snapshot && finds.length > 0 && (
+          <FindAtEnd locale={locale} finds={finds} before={before} snapshot={snapshot} />
         )}
         {endExtra}
         {snapshot && !snapshot.user && (

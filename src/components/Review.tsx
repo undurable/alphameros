@@ -9,6 +9,8 @@ import LessonPlayer from './LessonPlayer.tsx';
 import { OracleCallout } from './oracle/OracleCallout.tsx';
 import type { OracleLesson } from './oracle/Oracle.tsx';
 import type { Oracle } from '../lib/oracle/schemas.ts';
+import type { PlacedFind } from '../lib/finds/content.ts';
+import { findItemKeys } from '../lib/finds/state.ts';
 
 interface Props {
   locale: Locale;
@@ -18,16 +20,26 @@ interface Props {
   /** The oracle game, offered at the end of a review (docs/oracle.md). */
   oracle: Oracle;
   lessons: OracleLesson[];
+  finds: PlacedFind[];
 }
 
 /**
  * A review session of the faintest items, played like a lesson; with
  * `?lesson=<id>`, of that lesson's items only (from the lesson list), its
- * weakest ones even when none is fading yet. The session is
+ * weakest ones even when none is fading yet; with `?find=<id>`, of the words of
+ * that find. The session is
  * built once, from the first snapshot: answers update vitality, but the
  * session in progress does not change under the learner.
  */
-export default function Review({ locale, letters, lemmas, patterns, oracle, lessons }: Props) {
+export default function Review({
+  locale,
+  letters,
+  lemmas,
+  patterns,
+  oracle,
+  lessons,
+  finds,
+}: Props) {
   const m = messages(locale);
   const t = m.review;
   const link = (p: string) => localePath(locale, p);
@@ -38,20 +50,17 @@ export default function Review({ locale, letters, lemmas, patterns, oracle, less
   useEffect(() => {
     if (!snapshot || session) return;
     setMet([...snapshot.items.keys()].filter(isTaughtKey).length);
-    const id = new URLSearchParams(window.location.search).get('lesson');
-    const lesson = lessons.find((l) => l.id === id);
-    const keys = lesson
-      ? pickForReview(
-          snapshot.items,
-          snapshot.now,
-          SESSION_SIZE,
-          Infinity,
-          new Set(lessonItemKeys(lesson)),
-        )
+    const query = new URLSearchParams(window.location.search);
+    const lesson = lessons.find((l) => l.id === query.get('lesson'));
+    const find = finds.find((f) => f.id === query.get('find'));
+    const only = find ? findItemKeys(find) : lesson ? lessonItemKeys(lesson) : null;
+    const of = find ?? lesson;
+    const keys = only
+      ? pickForReview(snapshot.items, snapshot.now, SESSION_SIZE, Infinity, new Set(only))
       : pickForReview(snapshot.items, snapshot.now);
     const built = buildReviewSession(keys, { letters, lemmas, patterns }, t);
-    setSession(lesson ? { ...built, title: t.lessonTitle(lesson.title) } : built);
-  }, [snapshot, session, letters, lemmas, patterns, lessons, t]);
+    setSession(of ? { ...built, title: t.lessonTitle(of.title) } : built);
+  }, [snapshot, session, letters, lemmas, patterns, lessons, finds, t]);
 
   if (!session || !snapshot) return <p className="muted">{m.loading}</p>;
   const callout = (
@@ -83,5 +92,15 @@ export default function Review({ locale, letters, lemmas, patterns, oracle, less
     lemmas: Object.fromEntries(lemmas.map((l) => [l.id, l])),
     patterns: Object.fromEntries(patterns.map((p) => [p.id, p])),
   };
-  return <LessonPlayer locale={locale} lesson={session} data={data} review endExtra={callout} />;
+  const reviewed = new Set(session.lemmaIds.map((id) => `lemma:${id}`));
+  return (
+    <LessonPlayer
+      locale={locale}
+      lesson={session}
+      data={data}
+      review
+      endExtra={callout}
+      finds={finds.filter((f) => findItemKeys(f).some((k) => reviewed.has(k)))}
+    />
+  );
 }

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Review from '../components/Review.tsx';
-import { siteContent, siteOracle } from '../lib/content/site.ts';
+import { siteContent, siteFinds, siteOracle } from '../lib/content/site.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 
@@ -31,6 +31,7 @@ const oracleLessons = lessons.map(({ id, order, title, letterIds, lemmaIds, patt
     patterns={patterns}
     oracle={oracle}
     lessons={oracleLessons}
+    finds={siteFinds(locale)}
   />
   <noscript>
     <p>

@@ -1540,3 +1540,101 @@ button.icon-link {
 .gifts p {
   margin: 0 0 0.2rem;
 }
+
+/* Ancient finds: an old amber monitor, the same in both themes. */
+.find {
+  --amber: #ffb000;
+  --amber-text: #f0d9a8;
+  --amber-dim: #b98a35;
+  --amber-line: #6b5222;
+  margin: 1.25rem 0;
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 6px;
+  background: #0a0908;
+  color: var(--amber-text);
+  font-family: 'Fira Mono', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+.find h2 {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+.find a {
+  color: inherit;
+}
+.find :focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.find canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 22 / 15;
+}
+.find-place,
+.find-tip,
+.find-source {
+  color: var(--amber-dim);
+  font-size: 0.8125rem;
+}
+.find-place {
+  margin: 0.15rem 0 0;
+}
+.find-text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7rem;
+  margin: 0;
+}
+.find-text button {
+  gap: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--amber-line);
+  border-radius: 0;
+  background: none;
+  color: var(--amber);
+  font: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.find-text button[aria-pressed='true'] {
+  border-color: var(--amber);
+}
+.find-pale {
+  opacity: 0.5;
+}
+.find-lost {
+  color: var(--amber-dim);
+}
+.find-tip {
+  min-height: 1.5em;
+  margin: 0.6rem 0 0.9rem;
+}
+.find-translation {
+  color: var(--amber);
+}
+.find-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  text-decoration: none;
+}
+.find a.find-button.primary {
+  background: var(--amber);
+  color: #0a0908;
+}
+.find-source {
+  margin: 0.9rem 0 0;
+}
+.find-end h3 {
+  margin: 1.5rem 0 0;
+}

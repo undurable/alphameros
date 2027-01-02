@@ -475,3 +475,24 @@ The owner found the grammar explained too quickly: a few lines over a table.
 - **One per pattern, in files of their own** (`content/theory`), so the same
   text serves every lesson and practice that uses the pattern. Written first
   for the patterns of lessons 009–011; the others show their table until then.
+
+## 2027-01-02 — Ancient finds that surface and crumble (owner's idea)
+
+The owner asked for lessons to bring ancient objects and texts to light a bit
+at a time, and for forgetting to take them away again.
+
+- **Nothing new to keep.** A find is the visible face of words the app already
+  fades: each of its words stands or falls with the vitality of its lemma, with
+  the same thresholds. No new learner data, no second thing to look after.
+- **Never lost for good.** Reviewing its words (`/review/?find=<id>`) brings a
+  find back: a permanent loss would punish those who were away (SPEC §2).
+- **Real texts only**, with edition and source. A word the course does not
+  teach appears when all the others have, and lasts as they do on average.
+- **Amber points on a dark screen** (chosen by the owner among four styles,
+  after rejecting soil, gold and marble): drawn by code on a canvas, one point
+  cloud per find, every point tied to a letter or to the object. Small, offline,
+  no image licenses. The same in the light and dark themes, still for those who
+  prefer no motion, and idle when out of view.
+- **Reached from Your words** and from the end of a lesson or review; no fifth
+  tab while there is one find.
+- **Fira Mono** (SIL OFL), self-hosted, for the finds only.

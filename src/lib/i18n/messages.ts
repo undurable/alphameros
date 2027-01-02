@@ -198,6 +198,37 @@ const en = {
     callout: 'The oracle’s story goes on',
     calloutButton: 'Go to the oracle',
   },
+  finds: {
+    title: 'Your finds',
+    description: 'Ancient inscriptions that your words bring back, and forgetting takes away.',
+    intro:
+      'Real inscriptions, in pieces. Each word you learn puts one of theirs back in place. When your words fade, so do the finds: review them and they come back.',
+    fromWords: 'See what your words have brought to light',
+    tapWord: 'Tap a word to read it.',
+    notFound: 'a word not found yet',
+    fromLesson: (order: number) => `This word comes back with lesson ${order}.`,
+    withTheOthers: 'Not a word of the course: it comes back when all the others have.',
+    picture: (found: number, of: number, stage: string) =>
+      `The inscription in points of light: ${found} of ${of} words found, ${stage}.`,
+    stages: { none: 'no signal', lost: 'signal lost', fading: 'fading', vivid: 'vivid' },
+    none: 'No signal yet.',
+    lost: 'Signal lost. Review its words and the find comes back together.',
+    partial: (found: number, of: number) => `${found} of ${of} words found.`,
+    fading: 'Some letters are coming loose.',
+    fadesIn: (when: string) => `The first letters will come loose ${when}.`,
+    review: 'Review its words',
+    nextWord: (order: number) => `Next word: lesson ${order}`,
+    found: (n: number): string =>
+      n === 1 ? 'You found a word of an ancient text' : `You found ${n} words of an ancient text`,
+    restored: 'The find comes back together',
+    held: 'The find your words hold together',
+    quote: (text: string) => `“${text}”`,
+    source: ['Real text: ', 'source', '. The drawing is invented.'] as readonly [
+      string,
+      string,
+      string,
+    ],
+  },
   pwa: {
     offline: 'Offline. Your answers are saved here and sync later.',
     update: 'A new version of Alphameros is ready.',
@@ -531,6 +562,45 @@ const it: Messages = {
     replay: 'Rileggi e rispondi in un altro modo',
     callout: 'La storia dell’oracolo continua',
     calloutButton: 'Vai all’oracolo',
+  },
+  finds: {
+    title: 'I tuoi reperti',
+    description: 'Iscrizioni antiche che le tue parole ricompongono e la dimenticanza disperde.',
+    intro:
+      'Iscrizioni vere, in frantumi. Ogni parola che impari rimette al suo posto una delle loro. Quando le tue parole sbiadiscono, si sgretolano anche i reperti: ripassale e si ricompongono.',
+    fromWords: 'Guarda che cosa hanno riportato alla luce le tue parole',
+    tapWord: 'Tocca una parola per leggerla.',
+    notFound: 'una parola non ancora trovata',
+    fromLesson: (order: number) => `Questa parola si compone con la lezione ${order}.`,
+    withTheOthers: 'Non è una parola del corso: si compone quando hai trovato tutte le altre.',
+    picture: (found: number, of: number, stage: string) =>
+      `L’iscrizione in punti luminosi: ${found} parole trovate su ${of}, ${stage}.`,
+    stages: {
+      none: 'nessun segnale',
+      lost: 'segnale perso',
+      fading: 'si sta sgretolando',
+      vivid: 'nitida',
+    },
+    none: 'Ancora nessun segnale.',
+    lost: 'Segnale perso. Ripassa le sue parole e il reperto si ricompone.',
+    partial: (found: number, of: number) =>
+      found === 1 ? `1 parola trovata su ${of}.` : `${found} parole trovate su ${of}.`,
+    fading: 'Alcune lettere si stanno staccando.',
+    fadesIn: (when: string) => `Le prime lettere si staccheranno ${when}.`,
+    review: 'Ripassa le sue parole',
+    nextWord: (order: number) => `Prossima parola: lezione ${order}`,
+    found: (n: number) =>
+      n === 1
+        ? 'Hai ritrovato una parola di un testo antico'
+        : `Hai ritrovato ${n} parole di un testo antico`,
+    restored: 'Il reperto si ricompone',
+    held: 'Il reperto tenuto insieme dalle tue parole',
+    quote: (text: string) => `«${text}»`,
+    source: ['Testo autentico: ', 'fonte', '. Il disegno è inventato.'] as readonly [
+      string,
+      string,
+      string,
+    ],
   },
   pwa: {
     offline: 'Sei offline. Le risposte restano salvate qui e si sincronizzano dopo.',

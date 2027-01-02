@@ -222,6 +222,37 @@ test('theory: opens on the lesson intro and over an exercise, without losing the
   await expect(page.locator('.progress-count')).toHaveText(place ?? '');
 });
 
+test('finds: a lesson brings back a word of the tablet, and it can be reviewed', async ({
+  page,
+}) => {
+  await page.goto('/finds/');
+  const find = page.getByTestId('find-petelia-tablet');
+  await expect(find).toHaveAttribute('data-stage', 'none');
+  await expect(find.getByRole('button', { name: 'a word not found yet' })).toHaveCount(6);
+
+  await playLesson(page, 'first-words');
+  await expect(page.getByText('You found a word of an ancient text')).toBeVisible();
+  await expect(find.getByRole('button', { name: 'καὶ' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Your finds' }).click();
+  await expect(page).toHaveURL(/\/finds\/$/);
+  await expect(find).toHaveAttribute('data-stage', 'vivid');
+  await expect(find.getByRole('button', { name: 'a word not found yet' })).toHaveCount(5);
+  await find.getByRole('button', { name: 'καὶ' }).click();
+  await expect(find.locator('.find-tip')).toHaveText('καὶ: and');
+  await expect(find.getByRole('link', { name: 'Next word: lesson 3' })).toHaveAttribute(
+    'href',
+    '/learn/the-world/',
+  );
+
+  // Only the words of the find, even when nothing else is fading.
+  await page.goto('/review/?find=petelia-tablet');
+  await expect(page.locator('.progress-count')).toHaveText('1/1');
+  await page.getByRole('button', { name: 'and; also', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText('The find comes back together')).toBeVisible();
+});
+
 test('lesson controls are reachable by keyboard', async ({ page }) => {
   await page.goto('/learn/alphabet/');
   await page.getByRole('button', { name: 'Start the lesson' }).focus();
@@ -378,7 +409,7 @@ test.describe('without JavaScript', () => {
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`every page renders without CSP or script errors (${colorScheme})`, async ({ browser }) => {
-    test.slow(); // 16 pages, each waiting for network idle
+    test.slow(); // 20 pages, each waiting for network idle
     const context = await browser.newContext({ colorScheme });
     const page = await context.newPage();
     const errors: string[] = [];
@@ -393,6 +424,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/learn/alphabet/',
       '/learn/memory/',
       '/words/',
+      '/finds/',
       '/review/',
       '/oracle/',
       '/account/',
@@ -402,6 +434,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/it/learn/alphabet/',
       '/it/learn/memory/',
       '/it/words/',
+      '/it/finds/',
       '/it/review/',
       '/it/oracle/',
       '/it/account/',
