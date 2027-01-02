@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Finds from '../components/finds/Finds.tsx';
+import { siteFinds } from '../lib/content/site.ts';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
+import { messages } from '../lib/i18n/messages.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = messages(locale);
+---
+
+<Base
+  locale={locale}
+  title={m.finds.title}
+  description={m.finds.description}
+  current="words"
+  noindex
+>
+  <h1>{m.finds.title}</h1>
+  <p class="muted">{m.finds.intro}</p>
+  <Finds client:only="react" locale={locale} finds={siteFinds(locale)} />
+  <noscript>
+    <p>
+      {m.learn.noScript} <a href={localePath(locale, '/learn/')}>{m.learn.backToLessons}</a>
+    </p>
+  </noscript>
+</Base>

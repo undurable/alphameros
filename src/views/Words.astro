@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import WordList from '../components/WordList.tsx';
 import { siteContent } from '../lib/content/site.ts';
-import type { Locale } from '../lib/i18n/locales.ts';
+import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 
 interface Props {
@@ -16,6 +16,9 @@ const { letters, lemmas, patterns } = siteContent(locale);
 <Base locale={locale} title={t.title} current="words" noindex>
   <h1>{t.title}</h1>
   <p class="muted">{t.intro}</p>
+  <p>
+    <a href={localePath(locale, '/finds/')}>{messages(locale).finds.fromWords}</a>
+  </p>
   <WordList
     client:only="react"
     locale={locale}

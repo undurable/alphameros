@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import LessonPlayer from '../components/LessonPlayer.tsx';
 import type { Lesson } from '../lib/content/schemas.ts';
-import { siteContent } from '../lib/content/site.ts';
+import { siteContent, siteFinds } from '../lib/content/site.ts';
 import { exerciseRefs, itemDataFor } from '../lib/content/view.ts';
+import { findItemKeys } from '../lib/finds/state.ts';
 import { localePath, type Locale } from '../lib/i18n/locales.ts';
 import { messages } from '../lib/i18n/messages.ts';
 
@@ -43,6 +44,10 @@ const lessons = siteContent(locale).lessons.map(
     patternIds,
   }),
 );
+// The finds this lesson brings a word of back to.
+const finds = siteFinds(locale).filter((f) =>
+  findItemKeys(f).some((k) => lesson.lemmaIds.some((id) => k === `lemma:${id}`)),
+);
 const description = (practice ? t.practiceDescription : t.lessonDescription)(
   lesson.order,
   lesson.title,
@@ -61,6 +66,7 @@ const description = (practice ? t.practiceDescription : t.lessonDescription)(
     practices={practices}
     practice={practice}
     lessons={lessons}
+    finds={finds}
   />
   <noscript>
     <p>

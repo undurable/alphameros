@@ -7,6 +7,8 @@ import { localize, readTranslation } from './localize.ts';
 import { checkOracle, localizeOracle } from '../oracle/content.ts';
 import { readOracle, readOracleTranslation } from '../oracle/load.ts';
 import type { Oracle } from '../oracle/schemas.ts';
+import { checkFinds, localizeFinds, placeFind, type PlacedFind } from '../finds/content.ts';
+import { readFinds, readFindsTranslation } from '../finds/load.ts';
 
 const cached = new Map<Locale, Content>();
 
@@ -47,4 +49,29 @@ export function siteOracle(locale: Locale = DEFAULT_LOCALE): Oracle {
   if (problems.length) throw new Error(`Invalid oracle content:\n- ${problems.join('\n- ')}`);
   cachedOracle.set(locale, oracle);
   return oracle;
+}
+
+const cachedFinds = new Map<Locale, PlacedFind[]>();
+
+/** The ancient finds for a locale, in the order of the lessons that start them. */
+export function siteFinds(locale: Locale = DEFAULT_LOCALE): PlacedFind[] {
+  const hit = cachedFinds.get(locale);
+  if (hit) return hit;
+  const root = resolve(process.cwd(), 'content');
+  const { finds: source, problems } = readFinds(root);
+  problems.push(...checkFinds(source, siteContent(DEFAULT_LOCALE)));
+  let finds = source;
+  if (locale !== DEFAULT_LOCALE) {
+    const { translation, problems: trProblems } = readFindsTranslation(root, locale);
+    const localized = localizeFinds(source, translation, locale);
+    problems.push(...trProblems, ...localized.problems);
+    finds = localized.finds;
+  }
+  if (problems.length) throw new Error(`Invalid finds:\n- ${problems.join('\n- ')}`);
+  const first = (f: PlacedFind) => Math.min(...f.lines.flat().map((w) => w.lesson?.order ?? Infinity));
+  const placed = finds
+    .map((f) => placeFind(f, siteContent(locale).lessons))
+    .sort((a, b) => first(a) - first(b));
+  cachedFinds.set(locale, placed);
+  return placed;
 }

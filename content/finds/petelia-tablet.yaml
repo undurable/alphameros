@@ -1,0 +1,24 @@
+# The object and its text are ancient; the translation and notes are CC BY-SA 4.0.
+# The words follow the collated text below; a philologist should check them
+# against a critical edition (docs/content-guide.md, "Finds").
+id: petelia-tablet # seeds how the letters fade: never changes
+title: The gold tablet of Petelia
+place: Petelia, in Calabria · British Museum, London (1843,0724.3)
+edition: IG XIV 638; Orphicorum fragmenta 476 (Bernabé)
+license: public domain (ancient text)
+sourceUrl: https://en.wikipedia.org/wiki/Petelia_Gold_Tablet
+shape: leaf
+# One entry per line of the drawing. `lemma`: the course word that brings it back;
+# a word without one appears when all the others have.
+lines:
+  - - { greek: Γῆς, lemma: ge, gloss: of Earth }
+    - { greek: παῖς, lemma: pais, gloss: child }
+  - - { greek: εἰμι, lemma: eimi, gloss: I am }
+    - { greek: καὶ, lemma: kai, gloss: and }
+    - { greek: Οὐρανοῦ, lemma: ouranos, gloss: of Heaven }
+  - - { greek: ἀστερόεντος, gloss: starry }
+translation: I am a child of Earth and of starry Heaven.
+about: >-
+  A gold leaf buried with someone who had died. It tells them which spring to
+  avoid in the underworld, and what to say to the guards to drink from the lake
+  of Mnemosyne, Memory. This is the answer to give.

@@ -31,6 +31,7 @@ content/practice/NNN-slug.yaml  an optional practice: like a lesson, with `after
                                 same lesson (017a, 017b) are shown in file order
 content/patterns/<id>.yaml      one grammar pattern per file
 content/theory/<id>.yaml        the longer explanation of that pattern; optional
+content/finds/<id>.yaml         one ancient find per file (see Finds)
 content/fragments/*.yaml        one fragment per file (phase 3)
 content/stages.yaml             the stage map (curriculum.md §4); the lesson
                                 list shows the stages not written yet
@@ -135,6 +136,22 @@ sections:
 - The Theory button offers the patterns in the exercise's `itemRefs`, or else
   the lesson's `patternIds`; none for a `match` or "how do you read this?".
   A pattern without theory shows its table and short explanation.
+
+## Finds
+
+An ancient inscription that the words learned bring back, word by word, and
+that crumbles as they fade (page `/finds/`, end of lessons and reviews). Schema:
+`src/lib/finds/schemas.ts`; Italian in `content/i18n/it/finds.yaml`.
+
+- **Only real texts**, never one written for the course. Record the edition,
+  the license and a source; have a philologist check the text against a
+  critical edition. The drawing is invented and says so.
+- `lines` is the text as it is drawn: up to three lines, one entry per word.
+  `lemma` is the course word that brings it back; a word without `lemma`
+  appears when all the others have been found, so at least one must have it.
+- The `id` seeds the order in which letters fade: it never changes.
+- `shape` is the object drawn behind the letters; only `leaf` exists so far
+  (`src/components/finds/phosphor.ts`).
 
 ## Grammar exercises
 

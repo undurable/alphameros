@@ -248,6 +248,14 @@ version made of ciphers. Next: a chapter every two lessons from lesson 13, and
 real oracles at stages 6–7. Each chapter needs the same philological review as
 the lessons.
 
+## 7c. Ancient finds
+
+Started January 2027 with one find, the gold tablet of Petelia (lessons 2–7).
+Next, once their texts are checked against an edition: the ostracon of
+Themistocles, the cup of Nestor, the Seikilos stele, the base of Phrasikleia;
+then the most faded find on the home page, in place of another invitation to
+review, not on top of it.
+
 ## 8. Phase 3: fragments and readings
 
 As in SPEC §7: `fill-lacuna`, the fragment viewer with gloss popups, 10–15
